@@ -1,0 +1,32 @@
+{
+  "catalog": {
+    "slug": "bead-rail",
+    "kind": "component",
+    "category": "Drag"
+  },
+  "design": {
+    "slug": "bead-rail",
+    "title": "Bead rail",
+    "kind": "component",
+    "what": "design",
+    "component": "BeadRail",
+    "file": "components/design/BeadRail.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=bead-rail&part=code&key=[REDACTED]",
+    "promptUrl": null,
+    "assets": [],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=bead-rail&part=code&key=[REDACTED]\" -o components/design/BeadRail.tsx"
+    ],
+    "inline": false,
+    "characters": 18453,
+    "parts": 1,
+    "prompt": false,
+    "lessons": [],
+    "tastes": [
+      "ring-and-rail",
+      "drag"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=bead-rail"
+  },
+  "instructions": "# Bead rail · Component from Construct Design\n\nA quantity counted on a rail of beads. Slide one over and it takes every bead in its way; flick it and it keeps your speed, knocks the next and passes the blow along with a clack. Let go short of the middle and it slides home.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=bead-rail\n\n## Install\nRun this from the project's root. It writes the exact file. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=bead-rail&part=code&key=[REDACTED]\" -o components/design/BeadRail.tsx\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"bead-rail\" and what \"code\". The file comes inline.\n\n## Use it\nRender `<BeadRail />` where it belongs, in a container with a deliberate width.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** the page's own type.\n- **Colour:** dark charcoal ground #17181a, ink #ffffff, one accent: green #1f8a5b; neutrals #737270, #cdcdcb.\n- **Tuned to take** (its `tone` prop): #1f8a5b, #17181a, #2f6bff, #f0a020. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 3px, 10px, 12px.\n- **Curves:** `cubic-bezier(.3,1.5,.5,1)`.\n- **Made of:** grain, sound, pointer.\nFiled under **Many things, one in focus** (`ring-and-rail`), **Drag: the finger is the physics** (`drag`). Those rules are what to keep when you make it theirs: design_taste with taste \"ring-and-rail\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (18,453 characters of code follow it in the file; read the file after the command has written it):\n\nBEAD RAIL\n\nA quantity you count the old way: beads on a rail. Slide one across and it\ntakes every bead in its path with it; flick it and it carries its speed,\nknocks into the others and passes the blow along. Beads let go short of the\nmiddle slide back home. The ones on the left are the number.\n\nOne file, React only. Paste it anywhere in a React 18+ project.\n\n  <BeadRail label=\"seats\" defaultValue={4} count={10} idle={false} onChange={setSeats} />\n\nProps\n  label         what is being counted (after the number)     \"seats\"\n  value         controlled value (leave out for uncontrolled)\n  defaultValue  starting value when uncontrolled             4\n  count         how many beads there are (the maximum)       10\n  onChange      called with the new value\n  tone          the colour of the counted beads              \"#1f8a5b\"\n  sound         a clack when beads meet, louder the harder they hit   true\n  idle          flicks its own beads while nobody touches it (turn off in a product)  true\n\nKeyboard: Tab to the rail; Right/Up flicks one more across, Left/Down sends\none back, Home and End move them all. It is a role=\"slider\".\nReduced motion: the keys move beads at once; dragging still works by hand.\n\n## Make it theirs\n\nRender it untouched once and use it. Then fit it.\n\n**Change, through the props (listed at the top of the file):**\n- **The labels and values** become real. The label says what happens (\"Pay 49 euros\", not \"Submit\").\n- **The handlers** do the real thing. Loading, success and error come from the real request, never from a timer.\n- **The demo, off.** Left alone, most components play by themselves: that is for the library. In a product pass autoplay={false} (a few files call it idle). A control that presses itself is a bug.\n- **The one colour.** Give the colour prop (accent, tone or ink) the page's colour. One, not a gradient.\n- **Sound.** Pass sound={false} where the product is silent.\n\n**Never change:** the spring and timing constants, the reduced-motion branch, the keyboard handling, the focus ring. Do not wrap it in a card with a shadow, and do not put two showpiece components in one view.\n\n**Before you say done:**\n1. Mouse, then keyboard only, then touch. Interrupt it halfway: it answers from where it is.\n2. Reduced motion on: values still change, the travel does not play.\n3. A 320px container, their dark mode, contrast on their ground.\n4. design_guide kind \"component\", topic \"review\"."
+}

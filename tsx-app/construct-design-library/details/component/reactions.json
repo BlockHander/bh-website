@@ -1,0 +1,32 @@
+{
+  "catalog": {
+    "slug": "reactions",
+    "kind": "component",
+    "category": "Drag"
+  },
+  "design": {
+    "slug": "reactions",
+    "title": "Reactions",
+    "kind": "component",
+    "what": "design",
+    "component": "Reactions",
+    "file": "components/design/Reactions.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=reactions&part=code&key=[REDACTED]",
+    "promptUrl": null,
+    "assets": [],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=reactions&part=code&key=[REDACTED]\" -o components/design/Reactions.tsx"
+    ],
+    "inline": false,
+    "characters": 26273,
+    "parts": 2,
+    "prompt": false,
+    "lessons": [],
+    "tastes": [
+      "drag",
+      "one-hot"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=reactions"
+  },
+  "instructions": "# Reactions · Component from Construct Design\n\nReactions as stickers. Grab one from the row and throw it at the message: it slaps down where your throw carries it, squashes, rocks to a stop a little crooked and stays. The message takes the knock. Point at a stuck one: its corner lifts; click to peel it.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=reactions\n\n## Install\nRun this from the project's root. It writes the exact file. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=reactions&part=code&key=[REDACTED]\" -o components/design/Reactions.tsx\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"reactions\" and what \"code\". The file comes inline in 2 parts.\n\n## Use it\nRender `<Reactions />` where it belongs, in a container with a deliberate width.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** the page's own type.\n- **Colour:** light white ground #f1f1f1, ink #17181a, one accent: red #ff3d7f; neutrals #8a8a87.\n- **Tuned to take** (its `edge` prop): #ffffff, #17181a. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Curves:** `cubic-bezier(.2,1.9,.4,1)`, `cubic-bezier(.3,1.5,.5,1)`.\n- **Made of:** 3d, sound, pointer.\nFiled under **Drag: the finger is the physics** (`drag`), **One hot colour on a calm ground** (`one-hot`). Those rules are what to keep when you make it theirs: design_taste with taste \"drag\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (26,273 characters of code follow it in the file; read the file after the command has written it):\n\nREACTIONS\n\nReactions as stickers. The message is just type on the page; a row of\ndie-cut stickers waits under it. Grab one and throw it at the message: it\nleaves with the speed of your hand, slaps down where the throw carries it,\nsquashes, rocks to a stop a little crooked and stays there. The message\ntakes the knock. A fresh sticker pops into the row. Stuck stickers can be\nslid somewhere else, or peeled off: point at one and its corner lifts;\nclick it, or drag it back down, and it comes away.\n\nLeft alone it throws and peels by itself, silently; it stops the moment\nyou point at it or focus it.\n\nOne file, React only. Paste it anywhere in a React 18+ project.\n\n  <Reactions author=\"Mara Lind\" message=\"Pricing page is live.\" onChange={(stuck) => save(stuck)} />\n\nProps\n  author, time   the small line over the message                \"Mara Lind\", \"14:02\"\n  message        the message                                    \"Pricing page is live. …\"\n  stickers       { name, label, shape, color, ink? }[]; shape is\n                 \"heart\" | \"circle\" | \"burst\" | \"square\" | \"pill\"   five stickers\n  defaultStuck   { sticker, x, y }[] already on the message\n                 (x, y are 0–1 across the message)               two\n  max            how many can stick; the oldest falls off        8\n  tilt           how crooked they land, degrees                  12\n  edge           the die-cut border                              \"#ffffff\"\n  autoplay       play by itself while nobody is using it         true\n  sound          a slap when a sticker lands                     true\n  onChange       called with what is stuck: { name, x, y }[]\n\nKeyboard: Tab to a sticker in the row, Enter or Space throws it at the\nmessage; Tab to a stuck one, Enter, Space, Delete or Backspace peels it.\nReduced motion: stickers change place at once, nothing flies or plays alone.\n\n## Make it theirs\n\nRender it untouched once and use it. Then fit it.\n\n**Change, through the props (listed at the top of the file):**\n- **The labels and values** become real. The label says what happens (\"Pay 49 euros\", not \"Submit\").\n- **The handlers** do the real thing. Loading, success and error come from the real request, never from a timer.\n- **The demo, off.** Left alone, most components play by themselves: that is for the library. In a product pass autoplay={false} (a few files call it idle). A control that presses itself is a bug.\n- **The one colour.** Give the colour prop (accent, tone or ink) the page's colour. One, not a gradient.\n- **Sound.** Pass sound={false} where the product is silent.\n\n**Never change:** the spring and timing constants, the reduced-motion branch, the keyboard handling, the focus ring. Do not wrap it in a card with a shadow, and do not put two showpiece components in one view.\n\n**Before you say done:**\n1. Mouse, then keyboard only, then touch. Interrupt it halfway: it answers from where it is.\n2. Reduced motion on: values still change, the travel does not play.\n3. A 320px container, their dark mode, contrast on their ground.\n4. design_guide kind \"component\", topic \"review\"."
+}

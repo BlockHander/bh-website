@@ -1,0 +1,15 @@
+# Wayside · a focus timer seen through a train window
+
+Build the first screen of "Wayside", a focus timer that works in stretches between stations. The whole page is the window of an old cream-and-green enamel railcar, and the page's words are written on the glass.
+
+**Pictures (generate, real photographs, no text).** (1) The carriage wall: cream enamel panels with rivets, one large rounded window in a dark green and brass frame, a leather strap with a brass buckle under it, slivers of the neighbouring windows left and right. Fill the glass with a flat key colour and cut it to transparency, so the wall is a frame. (2) The view, as four very wide strips that loop sideways: a calm sea with a far headland and a lighthouse under a high bright sky; low dunes with marram grass; telegraph poles with wires on a transparent ground; trackside grass as a blur.
+
+**Layers, back to front.** Sea and headland, dunes, poles, verge, a faint reflection of the carriage, the glass with the text, the carriage wall.
+
+**Words.** Logo "Wayside" with a small rail-arc glyph. Nav in a glass pill: How it works · Stretches · Teams · Journal. White pill "Board now". Badge "12,400 people on board today". Headline, two lines, dark grotesk, about 4.6% of the width: "One thing done / before the next station." Copy: "Wayside turns your work into a journey. Pick one task, pick a stretch, and the world stays outside the glass until you arrive." Glass field "Your email" with a white pill "Get a seat". Small line: "Stretch 2 of 5 · 18:39 to Saltmarsh Halt".
+
+**Type and colour.** One tight grotesk (Inter Tight or similar), 500 for the headline, 400 for copy. Ink #16201c on the bright glass, enamel cream #e9e2cb, frame green #1f4a35, brass #b08a45.
+
+**Motion.** The train is moving from the first frame. Each strip slides left at its own speed (sea slowest, verge fastest) and loops without a seam. About once a second the carriage ticks over a rail joint (the wall moves 1px down and back). Every few seconds the train passes under a bridge: the glass darkens for half a second, the reflection comes up, the text turns warm, then the day returns. A band of light travels through the headline's letters. Moving the pointer left or right slides the frame against the view, like moving your head. "Get a seat" punches a ticket and shows a done state. With reduced motion, show one still frame.
+
+**Phone.** One tall window fills the screen; the text sits inside it, headline on three lines.

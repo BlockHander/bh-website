@@ -1,0 +1,34 @@
+# Ledger: one holding in a crypto wallet (iPhone)
+
+Build the asset screen of a crypto/stock wallet called Ledger. The whole screen is built around one chart that runs edge to edge and that you scrub with your finger; you can *hear* its shape, because every point you cross ticks at a pitch set by its price. White, black ink, one accent for the finger. Nothing like the category default (no dark ground, no neon green, no candlestick wall, no stat-tile grid).
+
+Build it in **SwiftUI first** (iOS 26), then notes for React Native.
+
+## Tokens
+- ground `#FFFFFF`, ink `#111214`, ink-2 `#6B6C70`, ink-3 `#9A9A9E`, tile `#F2F2F3`, track `#E7E7E9`, rule `rgba(17,18,20,.07)`.
+- gains use the accent (cobalt), losses `#E5484D`: no broker green anywhere.
+- accent `#1F4DFF` (cobalt): the scrub head and the hold-to-buy fill, nothing else. Alternatives: Signal `#FF3B30`, Ink.
+- Type: **Geist** for everything, **Geist Mono** for timestamps, quantities and the chart's high/low. Price 52pt semibold, tracking −4.5%, tabular; the currency sign and decimals in the same size and ink (no greyed cents). Other sizes 20 / 17 / 15 / 14 / 13 / 12 / 11.5.
+- Side margin 20 (bars 16). Radii: capsules for every button and segment.
+
+## Layout (393×852 pt)
+1. Status bar 9:41. Toolbar at y 56: a 44pt tile circle (back chevron), a centred segmented capsule **BTC · ETH · SOL** (62pt segments, white sliding thumb with a soft shadow), a 44pt tile circle (bell).
+2. Header at y 116: a 24pt black circle with the asset glyph + "Ethereum" (15 medium), and on the right a green dot + "Live" in mono. Price **€3,309.84**. Under it "▲ €214.20 · 6.92% Past month" in green with "Past month" in ink-2.
+3. Chart at y 236, full width, 268pt tall: faint dot grid (1pt dots every 14pt, 9% ink), a dashed baseline at the range's opening price, the line (2.2pt ink, Catmull-Rom smoothed, 96 points) with an ink gradient fill (9% → 0) under it, a live dot at the end with a ping ring every 1.4s. High and low labels in 11pt mono ink-3 at the right/left. On 1M, your three recurring buys sit on the line: white dots with a 2pt cobalt ring, a dashed cobalt-30% drop line, and "€100" in 10pt mono cobalt with a white halo.
+4. Ranges at y 516: 1D 1W 1M 3M 1Y ALL as text buttons; the selected one is an ink capsule with white text.
+5. Position at y 576: "Balance" / **€8,213.55**, a mono line "2.4816 ETH … Avg. cost €2,904.10", a hairline, "Total return" / **+€1,006.43 14.0%** in green, then a stats row over a hairline: Market cap €399.2B, Volume 24h €18.2B, Auto-buy **€100 Mon** in cobalt.
+6. Bottom buttons (56pt, 16pt from the sides, 42pt from the bottom): **Sell** (tile) and **Buy ETH** (ink), 1 : 1.6.
+
+Data: BTC €84,210.55 (0.1842 owned, cost €61,840), ETH €3,309.84 (2.4816, €2,904.10), SOL €162.47 (38.5, €171.20; a loss, so red). Each range has its own move (ETH 1D +1.41%, 1W +3.2%, 1M +6.92%, 3M −4%, 1Y +21%, ALL +460%); the series is a seeded random walk pinned to start and end on those numbers. Timestamps: "Today · 14:15", "Thu 5 Nov", "4 Mar 2026".
+
+## The buy sheet
+Buy slides a white sheet up (34pt top radius, 640pt tall) while the screen behind scales to 0.94 and desaturates. Inside: close (36pt tile circle), "Buy Ethereum", the amount **€250** at 64pt with a blinking 2.5pt cobalt caret, "≈ 0.0755 ETH at €3,309.84" in mono, quick amounts €50 / €100 / €250 / €500 (tile capsules, selected = ink), a 3×4 keypad (56pt keys, 26pt medium digits, a delete glyph), a row "Visa ·· 4021 … Fee €1.22", and a 58pt **Hold to buy €250** capsule. Holding fills it left to right in cobalt over 900ms; at the end it turns green with a check and "Done", the line says "Bought 0.0755 ETH", the balance updates and the sheet closes.
+
+## Motion and sound (the signature is the scrub)
+- **Scrub:** touch the chart and a 1pt hairline + a 5pt cobalt head with a 9pt halo follow your finger; the line after the finger turns 16% ink; the price, the change ("from start") and the timestamp follow the point. On every new point play a 28ms triangle tick at `380 + 900 × normalised price` Hz (peak gain 0.03): the month sounds like its graph. Haptic `.selection` per point. Let go and it springs back to live.
+- **Morph:** switching asset or range interpolates the 96 points from the old shape (rescaled into the new band first) to the new one in ~540ms with a hair of overshoot. SwiftUI: animate an `AnimatableData` of the points.
+- Live tick every 1.4s on the last price when idle. Asset switch: two soft sines (660, 990 Hz). Keypad: a 12ms band-passed noise click. Buy done: 784 → 1175 Hz.
+- Reduce Motion: no morph, no ping, no live tick.
+
+## React Native
+`react-native-svg` for the chart, a `PanResponder`/Gesture Handler pan for the scrub, Reanimated for the morph (shared value array), `expo-av` or `react-native-audio-api` for the ticks.

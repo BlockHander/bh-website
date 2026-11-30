@@ -1,0 +1,33 @@
+{
+  "catalog": {
+    "slug": "select-frame",
+    "kind": "component",
+    "category": "Drag"
+  },
+  "design": {
+    "slug": "select-frame",
+    "title": "Select frame",
+    "kind": "component",
+    "what": "design",
+    "component": "SelectFrame",
+    "file": "components/design/SelectFrame.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=select-frame&part=code&key=[REDACTED]",
+    "promptUrl": null,
+    "assets": [],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=select-frame&part=code&key=[REDACTED]\" -o components/design/SelectFrame.tsx"
+    ],
+    "inline": false,
+    "characters": 22687,
+    "parts": 2,
+    "prompt": false,
+    "lessons": [],
+    "tastes": [
+      "drag",
+      "one-hot",
+      "self-play"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=select-frame"
+  },
+  "instructions": "# Select frame · Component from Construct Design\n\nA word in pixel type inside a design tool's selection frame. Drag any of its eight handles and the word stretches or squashes with the frame while the size readout counts. Let go and it bounces back. Left alone, a cursor pulls a handle by itself.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=select-frame\n\n## Install\nRun this from the project's root. It writes the exact file. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=select-frame&part=code&key=[REDACTED]\" -o components/design/SelectFrame.tsx\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"select-frame\" and what \"code\". The file comes inline in 2 parts.\n\n## Use it\nRender `<SelectFrame />` where it belongs, in a container with a deliberate width.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** the page's own type.\n- **Colour:** light white ground #ffffff, ink #17181a, one accent: vermilion #f0452e.\n- **Tuned to take** (its `tone` prop): #f0452e, #2f6bff, #1faa64, #17181a. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Curves:** `cubic-bezier(.3,1.5,.5,1)`.\n- **Made of:** grain, sound, pointer.\nFiled under **Drag: the finger is the physics** (`drag`), **One hot colour on a calm ground** (`one-hot`), **Plays by itself, no still second** (`self-play`). Those rules are what to keep when you make it theirs: design_taste with taste \"drag\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (22,687 characters of code follow it in the file; read the file after the command has written it):\n\nSELECT FRAME\n\nA word in a chunky pixel face inside a design tool's selection frame: a\nthin coloured rule, eight square handles and a small size readout. Drag any\nhandle and the frame follows it, the word squashes or stretches with it\n(it is drawn from pixels, so it stays sharp) and the readout counts. Let go\nand the frame eases back to its size with a little bounce.\n\nLeft alone, a cursor comes in now and then, pulls one handle and lets go.\nIt stops for six seconds after you touch anything.\n\n  <SelectFrame />\n  <SelectFrame word=\"SHIP IT\" tone=\"#2f6bff\" />\n\nProps\n  word    the word in the frame (A–Z, 0–9, ! ? . -)      \"HELLO\"\n  tone    the frame's colour                             \"#f0452e\"\n  ink     the word's colour                              \"#17181a\"\n  width   the frame's resting width in px                300\n  height  the frame's resting height in px               112\n  demo    pull a handle by itself when idle              true\n  sound   a tiny tick on grab, a soft tap on release     true\n  onResize(w, h)  called while the frame is being pulled\n\nKeyboard: each handle is a Tab stop. Arrow keys move the focused handle\n(12px a press); it eases back a moment after the last key.\nReduced motion: no self-play; the frame returns without a bounce.\nSound: silent until the visitor interacts, when `sound` is false, and when\n<html data-cd-mute=\"1\">.\n\n## Make it theirs\n\nRender it untouched once and use it. Then fit it.\n\n**Change, through the props (listed at the top of the file):**\n- **The labels and values** become real. The label says what happens (\"Pay 49 euros\", not \"Submit\").\n- **The handlers** do the real thing. Loading, success and error come from the real request, never from a timer.\n- **The demo, off.** Left alone, most components play by themselves: that is for the library. In a product pass autoplay={false} (a few files call it idle). A control that presses itself is a bug.\n- **The one colour.** Give the colour prop (accent, tone or ink) the page's colour. One, not a gradient.\n- **Sound.** Pass sound={false} where the product is silent.\n\n**Never change:** the spring and timing constants, the reduced-motion branch, the keyboard handling, the focus ring. Do not wrap it in a card with a shadow, and do not put two showpiece components in one view.\n\n**Before you say done:**\n1. Mouse, then keyboard only, then touch. Interrupt it halfway: it answers from where it is.\n2. Reduced motion on: values still change, the travel does not play.\n3. A 320px container, their dark mode, contrast on their ground.\n4. design_guide kind \"component\", topic \"review\"."
+}

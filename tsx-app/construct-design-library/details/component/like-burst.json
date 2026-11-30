@@ -1,0 +1,31 @@
+{
+  "catalog": {
+    "slug": "like-burst",
+    "kind": "component",
+    "category": "Press"
+  },
+  "design": {
+    "slug": "like-burst",
+    "title": "Like burst",
+    "kind": "component",
+    "what": "design",
+    "component": "LikeBurst",
+    "file": "components/design/LikeBurst.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=like-burst&part=code&key=[REDACTED]",
+    "promptUrl": null,
+    "assets": [],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=like-burst&part=code&key=[REDACTED]\" -o components/design/LikeBurst.tsx"
+    ],
+    "inline": false,
+    "characters": 20059,
+    "parts": 2,
+    "prompt": false,
+    "lessons": [],
+    "tastes": [
+      "press"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=like-burst"
+  },
+  "instructions": "# Like burst · Component from Construct Design\n\nA like button with a count. Like it and the heart squashes and pops full with a soft sound, sparks in its own colour fly out, and the count rolls up like an odometer. Unlike it and it all goes back quietly.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=like-burst\n\n## Install\nRun this from the project's root. It writes the exact file. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=like-burst&part=code&key=[REDACTED]\" -o components/design/LikeBurst.tsx\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"like-burst\" and what \"code\". The file comes inline in 2 parts.\n\n## Use it\nRender `<LikeBurst />` where it belongs, in a container with a deliberate width.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** the page's own type.\n- **Colour:** dark near-black ground #000000, ink #ffffff, one accent: red #f2334f; neutrals #17181a.\n- **Tuned to take** (its `tone` prop): #f2334f, #17181a, #0a66ff, #1f8a5b. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii none fixed, pills.\n- **Curves:** `cubic-bezier(.3,.7,.4,1)`, `cubic-bezier(.3,1.5,.5,1)`.\n- **Made of:** grain, color-mix, sound.\nFiled under **Press: weight, then a new shape** (`press`). Those rules are what to keep when you make it theirs: design_taste with taste \"press\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (20,059 characters of code follow it in the file; read the file after the command has written it):\n\nLIKE BURST\n\nA like button with a count. Like it: the heart squashes, then pops and\nfills from the middle with a soft pop, a ring and a spray of sparks in\nthe heart's own colour fly out and drift down, and the count rolls up like\nan odometer (1,289 → 1,290 turns two wheels). Unlike it and it goes back\nquietly: the fill drains, the count rolls down, no party.\n\nOne file, React only. Paste it anywhere in a React 18+ project.\n\n  <LikeBurst count={post.likes} defaultLiked={post.likedByMe} onChange={(on) => save(on)} />\n\nProps\n  count         likes from everyone else                 1289\n  defaultLiked  whether you already like it              false\n  tone          the heart and spark colour               \"#f2334f\"\n  label         what the button does                     \"Like\"\n  onChange      called with true / false on every press\n  autoplay      likes and unlikes itself while nobody is on it (silent,\n                never calls onChange)            true\n  sound         a soft pop on like, a quiet tick on unlike  true\n\nKeyboard: Tab to it, Space or Enter toggles. It is a toggle button\n(aria-pressed) and its label carries the current count.\nReduced motion: no scraps and no squash; the fill fades and the number\nchanges in place.\n\n## Make it theirs\n\nRender it untouched once and use it. Then fit it.\n\n**Change, through the props (listed at the top of the file):**\n- **The labels and values** become real. The label says what happens (\"Pay 49 euros\", not \"Submit\").\n- **The handlers** do the real thing. Loading, success and error come from the real request, never from a timer.\n- **The demo, off.** Left alone, most components play by themselves: that is for the library. In a product pass autoplay={false} (a few files call it idle). A control that presses itself is a bug.\n- **The one colour.** Give the colour prop (accent, tone or ink) the page's colour. One, not a gradient.\n- **Sound.** Pass sound={false} where the product is silent.\n\n**Never change:** the spring and timing constants, the reduced-motion branch, the keyboard handling, the focus ring. Do not wrap it in a card with a shadow, and do not put two showpiece components in one view.\n\n**Before you say done:**\n1. Mouse, then keyboard only, then touch. Interrupt it halfway: it answers from where it is.\n2. Reduced motion on: values still change, the travel does not play.\n3. A 320px container, their dark mode, contrast on their ground.\n4. design_guide kind \"component\", topic \"review\"."
+}

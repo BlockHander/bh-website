@@ -1,0 +1,52 @@
+# Pitch: sales-call coach hero
+
+Build the first screen of an AI that sits in on a founder's sales calls, reads the buyer's mood and whispers what to say next. Dark, cinematic, one colour. The idea you feel in the hand: **the call is a wall of light running through a dark office. The line is the buyer's mood with the transcript written along it; "now" is beside you on the right and the past runs away into the dark on the left. The room is lit by the call: it dims and greys when she cools, and burns pink when she leans in. Drag the line to scrub the call.**
+
+## The pictures (2)
+`room.webp` (1536×1024, the far plane). Prompt: "Cinematic photograph of a dark, empty office at night seen completely out of focus, shot wide open at f/1.2 so everything is soft bokeh. Almost black overall, deep wine-black and oxblood shadows. On the right third, far away, a tall window with distant city lights rendered as soft round bokeh discs in hot pink, magenta-rose and a few warm white ones, of different sizes, sparse. A faint glossy dark floor in the lower third catching long, soft, blurred pink reflections. The left half of the frame is nearly pure black negative space with only a faint wine-coloured haze. Moody, quiet, premium, anamorphic feel, fine film grain. No people, no screens, no furniture in focus, no text, no logos."
+
+`buyer.webp` (900×900, the video tile). A woman in her forties with dark curly hair and a charcoal jumper on a video call in a daylit office, plants and a harbour window behind her, looking just off camera with a small knowing smile. Natural webcam framing, no text.
+
+## Layers (back to front)
+1. `room.webp`, cover, anchored right. Its `opacity` is `.3 + m·.7` and its `saturate()` `.2 + m`, where `m` (0…1) is the buyer's mood at "now", eased (lerp .05 a frame). Parallax −8 px.
+2. Far lights (canvas at half resolution, `lighter` blend, blur 1.5 px): 18 soft discs with a brighter rim, radius 7–31 px, drifting right at 0.2–0.6% of the width per second. Each disc is drawn twice: in the glow colour at alpha·m and in grey at alpha·(1−m)·.55, so the lights turn grey as she cools.
+3. Shade: a wine-black radial over the top-left (for the copy), top and bottom gradients. A pool of light on the floor under "now" (900×190 px ellipse in the glow colour, blur 18 px, opacity `.04 + m·.3`).
+4. **The wall.** One wrapper the size of the hero with `transform-origin` at "now" (x = width − 190 px, y = 70% of the height) and `transform: perspective(1500px) rotateY(-27deg)`; the pointer adds ±1.6° of yaw and ±.8° of pitch. Inside it, a clip ending exactly at "now" and just long enough to reach the left edge in that perspective (about 2,700 px at 1440) (mask: transparent at the far end → opaque by 36%, and a 26 px fade at the "now" edge so words appear softly). Inside the clip, one very wide SVG holding the whole call, moved only with `translate3d` (never repainted). So 2.4 screens of call are visible, shrinking to about 57% at the left edge.
+   The SVG, back to front: faint vertical hairlines every 10 s (7% white); a curtain of light from the line down to the floor (vertical gradient of the glow colour, 26% → 0); the floor line (16% white) with a tick every 2 s, a taller one every 10 s and the call time under it ("13:42", 13 px); the line's reflection (the same path flipped about the floor line and squashed to 36%, strokes 16 px at 7% and 4 px at 24%); the bloom (the path stroked 70/48/30/17/9 px at 4.5/6/10/16/26%); the line itself 3.6 px; a 1.5 px white core that only appears where mood is above the middle.
+   The line's stroke is a horizontal gradient sampled every 120 px of call: `rgb(150,150,150)` at 34% alpha when she is cold, the glow colour at 100% when she is in (smoothstep between).
+   The transcript rides 14 px above the line on a `textPath` (24 px; start offsets are converted from x to arc length so words stay over their mood). The buyer's sentences are white 600 with a small "MARTA" tag in the glow colour; yours are 56% white 500 tagged "YOU".
+   Moments: a 6 px ring on the line, a dotted stem down 42 px, and a flag hanging under it whose right edge is at the stem (so it is already in the past when it appears). Objections: dark pill, white text. Good moments: glow-colour pill, dark text. The flag pops (opacity, −8 px, scale .9 → 1, 500 ms spring `cubic-bezier(.3,1.6,.5,1)`) when "now" passes it.
+5. At "now" (not in the wall, so it never moves sideways): a 660 px radial glow in screen blend (opacity `.03 + m·.33`), a 14 px white dot with a glow-colour halo and a ring that pulses every 1.8 s, a dotted stem rising to the coach card, and to its right the readout "INTEREST / 76%" (11 px caps over 19 px tabular), updated from `m`.
+6. Near lights (second canvas, blur 5 px): five huge discs (radius 80–190 px, 3–7% alpha) and 34 dust specks drifting up-left, parallax 14–22 px. Under the copy and cards, over the wall.
+7. Copy, the call tile, the moment buttons. Grain on top (fractal noise, 13%, overlay).
+
+## The call (the data)
+A founder ("You", selling Routewise, a route planner) and Marta Ruiz, Head of Ops at Tidewater Freight. Eight sentences with the buyer's mood from −1 to 1: opening small talk (.12, .24, .34) → "It sounds good, but you are almost double what we pay now." (−.66, **Price objection**) → "Fair. Your three planners each lose about three hours a week to this." (−.2) → "Three hours each… that would finally free my team for the carrier reviews." (.54, **Champion: "my team"**) → "Want to run it on your Tuesday routes as a two-week pilot?" (.6) → "Yes. Send me the pilot plan and loop in Jonas from finance." (.92, **Next step: pilot**). Mood between sentences is smoothstepped, plus two small sine wobbles; 96 px between sentences; 88 px of line per second of call; the call clock starts at 12:52.
+Whispers: before any moment "Let her talk. She hasn't named the problem yet."; after the objection "She's comparing on price. Don't discount. Anchor on the hours her planners get back."; after the champion "She owns the problem now. Ask for a pilot with a date on it."; after the next step "Send the plan today and add Jonas. I've moved the deal to Pilot in HubSpot."
+
+## Copy
+- Nav: "Pitch" (a small waveform mark in the glow colour) · How it works · For founders · Integrations · Pricing · Log in.
+- H1: "Know what to say next on every sales call."
+- Sub: "Pitch sits in on your calls, reads the buyer's mood sentence by sentence and whispers the next move while you're still talking. Built for founders who sell their own product."
+- Button: "Coach my next call →" (white pill, wine text, a soft glow-colour shadow). Beside it: "Joins Zoom, Google Meet and Teams".
+- Proof: "**38%** more second calls booked, across 12,400 founder-led calls."
+- Right column (300 px, top 96 px, centred on "now"): the video tile (262 px tall, radius 20, "● Live 13:56" pill, "Marta Ruiz / Head of Ops, Tidewater Freight", four level bars that dance while she speaks, an outer glow in the glow colour), then the coach card (wine glass: `rgba(24,9,16,.8)` + 18 px backdrop blur, 1 px white 12% edge): "● PITCH WHISPERS" in the glow colour, then the whisper at 15 px/500. It re-enters with a small pop each time it changes.
+- Bottom left: "THIS CALL" and three pill buttons, "13:31 Price objection", "13:51 Champion: "my team"", "14:10 Next step: pilot". Bottom right: "Drag the line to scrub the call".
+
+## Type
+Instrument Sans (Google Fonts, 400–700), one family. H1 600, `clamp(36px, 4.4cqi, 70px)`, line-height 1.02, tracking −.04em. Sub 16.5 px/1.5 at 72% white. Labels 11–13.5 px; caps labels tracked .08–.1em. Tabular figures for clocks and the readout.
+
+## Colour
+Ground #0c0408 (wine-black). White type. One colour, the glow: #ff4f9a (prop `glow`; amber #ffb020 and mint #3ddc97 also work). Cold is never a second hue, only grey and darkness.
+
+## Motion
+- The call plays at 88 px/s (prop `speed`); when it ends it starts again. It opens 2.8 s before the "Champion" moment, so the room warms as you arrive.
+- Drag anywhere on the band around the line to scrub (1.35× the pointer's travel, pointer capture, `touch-action: pan-y`); the call holds while you hold it. Arrow keys step 2.5 s, Page Up/Down 10 s (the band is a `role="slider"`).
+- A moment button rushes the wall to 2.6 s before that moment (950 ms, ease-in-out cubic) so you watch it land.
+- Pointer parallax eased at .06 a frame. Everything pauses off screen. Reduced motion: the call is shown paused just after the champion moment; buttons and keys still move it.
+
+## Sound
+A soft sine tick as each moment lands while the call plays: 880 → 1320 Hz for a good moment, 620 → 480 Hz for an objection, 55 ms, peak gain .045. A 30 ms triangle click on buttons, and a 14 ms tick (gain .012) every 70 px while scrubbing. Nothing before the first gesture, with `sound={false}`, or while `<html data-cd-mute="1">`.
+
+## Phone (≤700 px container)
+Copy full width at the top (H1 9.1cqi, the sub without its last sentence, the button). Under it one row: the video as a 104×118 tile and the coach card filling the rest. "Now" moves to 78% of the width and 73.5% of the height, the wall becomes `perspective(900px) rotateY(-26deg)`, transcript 19 px, flags smaller (26 px tall, 30 px stem). The readout shows only the number. The three moment buttons share the bottom edge without their times. Hint, nav links, proof line hidden.

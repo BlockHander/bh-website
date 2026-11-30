@@ -1,0 +1,82 @@
+# Construct Design's taste, filed
+
+Everything the library does well, by shelf. Every entry is drawn from real designs in the library, with their faces, colours and curves read from the designs themselves. Choose the taste first, then the design that carries it.
+
+## Headers: the first screen
+
+**The subject**
+- `person-in-light` **One person, one action, one light.** The first screen is a photograph of one person doing one thing, lit in the brand's colour, with the giant name behind them and everything else small. (`verso`, `auge`, `cusp`)
+- `object-in-light` **One object in the light.** One real object, lit like a product shot, owns a calm ground; its light travels through it and lands on the words. (`klef`, `kron`, `catena`)
+
+**The words**
+- `type-is-the-picture` **The type is the picture.** The words are the composition: one face chosen for its shapes, set huge enough to be the image, with tiny captions as its only company. (`kron`, `yarrow`, `vigil`)
+- `poster-wall` **The poster wall.** The frame is the brand: flat colour blocks, hard crops, a print texture and many small labels, arranged like posters that re-stack themselves. (`dozen`, `gassa`, `ciao`)
+
+**The product**
+- `product-is-hero` **The product runs the first screen.** For a tool people use all day the strongest evidence is the whole product at full size, running by itself, with a short plain headline beside it. (`rota`, `ferry`, `nightshift`)
+- `routed-line` **The process is the picture.** One hairline runs through small mono pills; each stage shows a fragment of its work and the line ends on a finished thing. (`ferry`, `route-pills`, `flow-canvas`)
+- `screen-is-the-thing` **The screen is the thing.** An app's core screen is its metaphor made physical: a budget you pour, a month you knead like dough, payments as marbles in a tank. The finger moves the thing, not a control for it. (`pocket`, `knead`, `till`)
+
+**The world**
+- `world-as-metaphor` **The idea becomes a place.** The product's idea is a place in depth: the market is a ridge at blue hour, the support queue floats above the clouds, focus is the window of an old railcar. (`vault`, `aloft`, `relay`)
+- `ring-and-rail` **Many things, one in focus.** Objects stand on a ring, an arc or a rail in real perspective: the centre one flat, lit and open, the others turned away and dimmer. (`farsight`, `stratus`, `signal`)
+- `light-as-data` **The condition is the light.** A colour field carries the data: an aura, a glow or a lit card says the state before any word, and the figure is set in dots. (`vane`, `alba`, `torus`)
+
+## Components: how they are driven
+
+**How it is driven**
+- `press` **Press: weight, then a new shape.** A press answers at once with weight, and the result is a new shape, not a new colour. (`untangle`, `task-stack`, `hold-to-confirm`)
+- `hover` **Hover: light and material, never a lift.** Pointing reveals light or material (a lens of dots swelling, a glint, frost clearing), and everything it shows is reachable without a mouse. (`dot-trend`, `contact-pill`, `layer-stack`)
+- `drag` **Drag: the finger is the physics.** What the finger drags follows it exactly, keeps its velocity when let go and settles on a spring. (`card-arc`, `channel-rail`, `swipe-to-pay`)
+- `type` **Type: words that move like type.** Fields and titles where the words themselves move: a ripple when text changes, an insight that writes itself, captions on arcs. (`paren-name`, `arc-title`, `orbit-text`)
+- `select` **Select: the choice moves as an object.** The selection is a thing that travels (a pill, a lens, a marble) with weight in its edges. (`glide-nav`, `shift-heatmap`, `segmented-control`)
+- `loading` **Loading: honest progress.** Waiting shows real work and real time: stages with shapes, figures that agree, a bar with life that never lies. (`route-pills`, `battery-split`, `agent-run`)
+- `scroll` **Scroll: the page is the timeline.** Scroll drives one thing at a time, and everything is already there before the script runs. (`figure-rows`, `ghost-header`, `side-reel`)
+- `shader` **Shader: a live ground with an owner.** A live background belongs to a material or an idea (wet paint, poured chrome, rain on a shower door), never a blurred blob. (`poured-chrome`, `wet-paint`, `shower-door`)
+
+**What every component keeps**
+- `manners` **The manners.** What makes a library component read as made and not generated once it is in a product.
+
+## Styles: type, colour, material, motion, pictures
+
+**Type**
+- `faces` **Faces with a voice.** The library casts type like a voice and sets it like a printer; here is every face it really uses, by class.
+- `pairings` **Pairings and the mono.** Two families at most, with a mono for figures and labels: the pairings the library ships, counted. (`battery-split`, `dot-trend`, `priority-card`)
+
+**Colour**
+- `colour-field` **The ground is the colour.** The whole ground is the brand colour at full strength, and everything else is black, white or a photograph graded into it. (`kron`, `verso`, `gale`)
+- `one-hot` **One hot colour on a calm ground.** Cream or pale grey, near-black ink, and one saturated colour spent on large working objects. (`ferry`, `rota`, `sayso`)
+- `dark-one-light` **Dark, with one source of light.** A deep ground that keeps a hue and one source of light: a glare at the fingertips, a beam along a tube, a flash on a crowd. (`cusp`, `ember`, `vigil`)
+- `warm-dark` **Warm dark.** Oxblood, plum or warm black with amber and rust lights: numbers and pictures about people feel personal, not clinical. (`kino`, `ostra`, `sleeve`)
+- `owned-palette` **Every hue has an owner.** Many colours are fine when each belongs to one object, one habit or one person on every screen, with neutral chrome around them. (`almanac`, `tonic`, `orla`)
+
+**Material and light**
+- `glass` **Glass with something behind it.** Glass only where there is something worth seeing through: a photograph, a lit colour stage, a glow. (`hana`, `lumen`, `cairn`)
+- `layered-light` **Light built like a lens sees it.** A glare in layers (a hot core, a bloom, a streak, the light landing on things), tied to one action. (`cusp`, `catena`, `aloft`)
+- `print-and-dots` **Print, dots and grain.** A printed material on a screen: halftone, dither, figures in dots, grain. One treatment per page. (`orla`, `limelight`, `face-card`)
+- `real-3d` **Real depth, used once.** Real 3D for the one object that deserves it, or honest depth from flat layers, never a 3D effect for its own sake. (`kron`, `catena`, `sora`)
+
+**Motion**
+- `self-play` **Plays by itself, no still second.** A first screen that moves with nobody touching it is judged in two seconds: something changes every second, a beat every 1.6 to 2.5 s. (`ferry`, `rota`, `yarrow`)
+- `the-tour` **The long page that shows itself.** A hero that is a scene, then five or six short sections, each a different kind of thing, on two or three alternating grounds, ending on a scene again. (`ferry`, `yarrow`, `refract`)
+- `one-photo-moves` **One photograph that moves.** A head that turns, a chin that lifts: one photograph and a depth map in a small shader, never a video and never two photographs dissolved. (`auge`, `verso`, `indaco`)
+
+**Imagery**
+- `directed-photographs` **Directed photographs, one light.** Every picture is shot, or generated like a shoot: one subject, one light, one grade, a set and not a pile. (`petal`, `harvest`, `maison-sel`)
+- `drawn-in-code` **Drawn in code, when drawing is the idea.** A scene drawn in code is right when the drawing is the data or the idea: the ridge is your sleep, the loop you ran burns on a night map. (`drift`, `trail`, `commons`)
+
+## Industries: what a local business's visitors need
+
+**Every local business**
+- `local-site` **A site a local business would pay for.** The page answers the visitor's one real question in place (can you, when, how much, where) and proves it with the trade's own numbers, in a design no drag-and-drop builder makes. (`harlow-vane`, `tally-pine`, `fernway`)
+
+**Trades and professions**
+- `counsel` **Counsel: law, accounting, advice.** Permanence and plain numbers: the firm's name set like a building, the people named beside what they do, the record stated, and an intake that feels confidential. (`harlow-vane`, `tally-pine`)
+- `trades` **Trades: the van is on its way.** Speed, price and the area before any story: someone with water on the floor or the power out decides in one screen. (`fernway`, `voltline`)
+
+**Care and hospitality**
+- `care-rituals` **Beauty and wellness: book the feeling.** The feeling sells before the menu; the booking is building a ritual, with the hands and the ingredients named. (`maison-olive`, `ember-bathhouse`)
+- `clinics` **Clinics: calm, then a time.** A calm page that gets a worried person to a named clinician and a real time in three choices, with the prices that can be stated stated. (`calder-health`, `lumen-dental`)
+- `table` **Restaurants: the menu and a table.** The room and the food in the first screen, the menu as readable text, and a table held in place in four choices. (`marlos`)
+
+Next: design_taste with taste "<id>" for one in full (its rules, every design filed under it and what each taught), with query and your brief for the tastes that fit it, or with slug for one design's taste. Then get_design with the design you take.

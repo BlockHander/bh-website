@@ -1,0 +1,66 @@
+> For a component, "color" is covered by the website guide "color". Here it is.
+
+# Website: colour
+
+A palette you can name and remember, one hot colour with one job, every pair measured.
+
+## Where it comes from
+
+- From the idea's world, never from the category or a mood word. "A tide chart" gives chart paper, survey blue and a tide-table red.
+- Name the source of every colour. One you cannot explain is a default.
+- Refuse the category colour and write it down: green for money, blue for trust and SaaS, violet for AI, warm paper and forest green for "considered", navy for finance, sage for wellness, black and lime for crypto.
+- The design you took has one accent, exposed as a prop. Give it the user's colour. Keep the count at one.
+
+## Proportion
+
+- About 70% calm ground and surfaces, 20% ink and neutral detail, 10% saturated colour, concentrated in objects.
+- **One hot colour** at full strength on few, large things (a card, a block, a word). Or an **owned palette**: five hues are fine when each belongs to one object or one person. Six hues doing six jobs is confetti.
+- Neutrals tinted toward the ground's hue (chroma 0.005 to 0.02 in OKLCH). Never a framework's pure grey.
+
+## Tokens by role
+
+Name them by job, in OKLCH: ground, surface (what floats), ink, ink-2 (secondary, still 4.5:1 on the ground), rule (hairlines, 6 to 8% ink), accent (its one job), accent-ink (text on the accent), focus. Put color-scheme on :root so scrollbars and form controls match.
+
+## Contrast, measured
+
+- Body and interface text 4.5:1. Large text (24px and up, or 18.66px bold) 3:1. Icons, input borders and focus rings 3:1 against their neighbours.
+- Text over a photo or a gradient: measure the real pixels behind it. Fix with a scrim, a solid band, a darker crop, or by moving the text.
+- Disabled is the only exemption, and it must still be legible.
+
+## Light and gradients
+
+| Generated | Crafted |
+|---|---|
+| Indigo to violet on the hero, the buttons, the background | Neighbouring hues (amber to ember, rose to plum, sky to cobalt) |
+| Saturated end to end | Stops close in lightness, light from one side |
+| On everything | On an object that owns it: a card, an orb, a ground with a time of day |
+| A blurred blob behind the headline | Light inside an object, or a scene |
+| A glow around a button | No glow on a control, ever. The button is solid |
+
+Never gradient text. Prefer a gradient to filter: blur (a blurred 800px element costs frames). backdrop-filter only on small floating pieces.
+
+## Colour as the structure
+
+When colour is what the user loves about a reference, it is doing a job, not decorating. Four patterns the library keeps returning to:
+
+- **Complements inside the photo.** A deep cobalt sky and one small figure in signal orange: the picture holds the contrast, and the interface takes only one of the two as its accent (the asterisks, the link, one word). The page around it stays cream and ink.
+- **One electric accent on cream.** For a product that does work (agents, automation, a platform): cream ground, near-black ink, and one saturated accent spent on large objects (a whole panel, a pill, the line that runs the process). Never sprinkled on small icons. Red only for the problem, green only for done. What keeps it from the generic paper look is the accent's size and the working detail on the page, not the cream.
+- **Warm dark for data about a person.** A deep oxblood or plum ground with two or three static radial lights in amber and rust, frosted cards with a hairline top edge, one card in a cross-hue gradient (cobalt to rust) holding the written insight, white numbers, mint for good change. The warmth makes numbers about a body feel personal, not clinical.
+- **One hot colour in three strengths carries data.** A light grey product: the hot colour at full, a pink or peach version, and the ground grey make a heatmap, a segmented bar and a status, with one black card as the exception. Readable at a glance without a legend.
+
+Nudging a reference's palette: move the accent 10 to 30 degrees of hue or change its family (cobalt to ultramarine, periwinkle to sea-glass, blue to vermilion), keep its lightness and its job, retune the ground a few degrees warmer or cooler.
+
+## Dark mode
+
+Designed, not inverted. The dark ground is a deep version of the idea's hue, not #000. Elevation goes lighter, not shadowed. Keep the hot colour at full strength and lower the surfaces so objects glow. Measure every pair again. No dark mode: say so, and set color-scheme: light.
+
+## Status, in apps
+
+Four states with hue at most (positive, attention, critical, neutral). Never hue alone: pair it with a shape, a position or a word. Only what needs action is saturated.
+
+## Windows High Contrast
+
+Backgrounds and shadows are removed. Give every button, input, toggle and card a border or outline (1px solid transparent is enough) so it keeps its shape.
+
+---
+More for a component: design_guide with kind "component" and topic "process", "platforms", "library", "review".

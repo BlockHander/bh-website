@@ -1,0 +1,61 @@
+> For a component, "reference" is covered by the website guide "reference". Here it is.
+
+# Working from a reference
+
+The user shows a screenshot, a link or a mood board and says "like this". Every family in the library was built this way. The result must be the same look at the same level, and nobody may be able to say it is the same page.
+
+## 0. Write down why they love it
+
+When the user says what they like ("the use of colour", "how the text is placed", "the font is the main character", "so many elements, it's fun", "just the components"), that sentence is the brief. Keep that quality at full strength and change everything around it. Then decide what the reference becomes: a whole page, a page whose best parts also become components, or components only (a style board or a dashboard is often components only).
+
+"Slightly different, not too much" means: a new brand and a context that makes sense for it, every word rewritten, the accent moved in hue (topic "color"), one composition move and one interaction of your own. The feeling stays; the page is new.
+
+## 1. Read it before you build
+
+Write a short table from the reference, at full size:
+
+- **Grounds and colours:** sample the hexes. Which is the ground, which is the one hot colour, what is ink.
+- **Type:** the class of each face (condensed heavy, extended heavy, neo-grotesk, script, mono, pixel), its weight, its case, its tracking, and the size as a ratio (cap height of the headline against the frame height).
+- **Grid:** the margins as a share of the width, the verticals things sit on, what is centred and what is not.
+- **Radii, rules, glass:** every radius you can see, hairline weights, where glass is and what is behind it.
+- **Light and pictures:** where the light comes from, what glows, the grade, what the pictures are of, how they are cropped.
+- **Motion,** if it is a video: what moves first, how long, what eases.
+- **Words:** how many on the first screen, the voice, the case.
+
+## 2. Name the look in one line
+
+"A red studio poster: a condensed heavy name over a close portrait, one script word crossing it, tiny uppercase lines above and below." If you cannot name it, you have not read it.
+
+## 3. Keep the look, replace the content
+
+| Keep | Replace |
+|---|---|
+| The type classes, weights, case and size ratios | The name, every word, every number |
+| The palette's relationships (ground, one hot colour, ink) | Every picture: new subject, new place, same light and grade |
+| The composition, density and the planes | Icons and small details |
+| The picture treatment (glass letters, haze, a strip) | Anything that is their brand: logo, sentences, faces, product |
+
+Find the closest free face for each class: condensed heavy (Anton, Bebas Neue, Big Shoulders Display, Oswald), extended heavy (Archivo at width 125, Unbounded, Anybody), neo-grotesk (Inter Tight, Schibsted Grotesk, Hanken Grotesk), script (Mrs Saint Delafield, Monsieur La Doulaise, Herr Von Muellerhoff), mono (Space Mono, IBM Plex Mono, JetBrains Mono), friendly UI (DM Sans, Manrope). A face the reference uses is a reason: write it down.
+
+## 4. Make it theirs
+
+The look carries their idea, not the reference's. Give it a signature motion born from their product (the reference is usually a still). Several references: choose one look per product. Blending three gives the average.
+
+## 5. Look in the library first
+
+search_designs with the look's words ("red poster wordmark", "glass letters on landscape", "portrait strip", "haze product shot", "dark chat over photo"). A design in that look may already exist: take it and change its content, which is faster and already tuned.
+
+## 6. Build at the same scale, then recompose
+
+Match ratios, not pixels: the headline takes the same share of the frame, the margins the same share of the width. References almost never show the phone: recompose it yourself (website topic "phone").
+
+## 7. Lift the pieces
+
+Once the screen is right, its best parts become components (a tab set, a strip, a nav, a card, a counter, a button) with the same values pasted in, each standing alone. Build the whole screen first. A piece designed alone never matches.
+
+## 8. Check side by side
+
+Your render beside the reference, same size, full resolution. Pass: a designer says "same league, same look", the type ratios are within about 10%, the palette reads the same at a squint. Fail: any sentence, name, picture or logo from the reference, or a layout that matches it element for element.
+
+---
+More for a component: design_guide with kind "component" and topic "process", "platforms", "library", "review".

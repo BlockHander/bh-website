@@ -1,0 +1,59 @@
+# Signal: AI-native brand studio hero, a reel on a dark stage
+
+Build the first screen of a studio that sells one thing: brand, site and launch in a fixed two-week sprint. Dark, cinematic, centred. The studio's launches stand on a stage as a reel of tall frames on an arc. The idea you feel in the hand: **drag the reel; the launch in the middle plays its fourteen days and its colour lights the whole room.**
+
+## The pictures (generated, 4, all 2:3 portrait, 1100×1650)
+One visual language: bold flat colour, one geometric shape per object, hard sunlight, no text anywhere.
+- `case-kvik.webp`: three matte silver drink cans of different heights on a seamless acid-lime ground, each with one shape (a white stripe, a white circle, a black half circle), hard light from the left, crisp shadows.
+- `case-havre.webp`: a large pasted street poster at dusk, cobalt blue with one big orange blob, on a weathered concrete wall under a small lamp; a cyclist blurred in the foreground, a city street behind.
+- `case-lumen.webp`: a skincare shop interior, a cobalt wall with a huge off-white circle, a pale stone counter with a row of plain white bottles and jars, skylight shadows.
+- `case-dose.webp`: prompt: "Studio packaging photograph, vertical. Three matte white stand-up pouches of different heights and one small white round tin, a tight group in the lower two thirds, on a seamless vivid hot pink background (#ff2e7e). Each pack carries exactly one bold flat black shape: a quarter circle, a vertical stripe, a circle, a square. No text, no logos. Hard sunlight from the upper left, long crisp shadows to the right. Top third empty pink."
+The fifth launch (Parcel, an AI bookkeeping app) is drawn in code: a product page on deep teal #052521 with a mint glow (#2ee2b2) rising from the bottom right, a small nav ("Parcel", a mint "Join waitlist" pill), the headline "Books that close themselves." and three transaction rows (Figma · Software · −€45.00, Stripe payout · Revenue · +€8,240.10, Hetzner · Hosting · −€61.88).
+
+## Layers (back to front)
+1. Ground #050506.
+2. **The wall of haze**, lit by the work. `--sg-rgb` is the colour of the launch in the middle. Four gradients: a thin flare `radial-gradient(48cqi .5cqi at 50% 69.5%, rgba(rgb,.55), transparent 72%)`, a pool `30cqi 21cqi at 50% 71%` at .5, a wide one `74cqi 34cqi at 50% 80%` at .16, and a white top light `46cqi 20cqi at 50% -6%` at .13.
+3. **Three beams** from the top centre (`mix-blend-mode: screen`): 20–30cqi wide columns, white 20% fading through the room colour to nothing, masked soft at the sides, blurred 1.4cqi, at −27°, 0° and 27°, each swaying ±2.5° over 13–17 s.
+4. **The floor**: the bottom 13%, a 1px white 7% horizon, a pool of the room colour under the middle frame.
+5. **The reel** (below).
+6. Smoke: two blurred dark blobs at the left and right edges over the far frames, drifting 16–20 s.
+7. **Dust** on a canvas (`screen`): 42 seeded motes; far ones are 1 px and faint, near ones up to 30 px, soft and faster; they drift up and shift against the pointer.
+8. A vignette (`rgba(0,0,0,.72)` at the corners) and film grain (SVG turbulence, overlay, 26%).
+9. Text and glass.
+
+## The reel
+Five frames, `--sg-w` wide (17.4cqi, between 190 and 290 px; 48cqi on a phone) and 1.5× as tall, radius 14px, standing on an arc: frame `d` places from the middle sits at `rotateY(d × 14deg)` on a cylinder of radius 4.6 × its width (`translate3d(sin·R, 0, (cos − 1)·R)`), inside `perspective: 1500px`. The middle one is 6% larger. Each frame is dimmed toward the ground colour by `min(.7, |d| × .23)` and fades out between |d| 1.95 and 2.5, so the five wrap around without a seam.
+- Under every frame, its mirror: the same picture flipped, 56% tall, blurred 2.5px, masked to fade, at 50% opacity.
+- Behind the middle frame, a glow of its own colour.
+- Every frame: its number top left and "12 days" in a small glass pill top right (Geist Mono 11.5px); bottom left its name (19px, 600) and kind.
+- **The middle frame plays.** A dark glass panel (96px, radius 11, backdrop blur 18px) springs up at its foot and steps through three states as fourteen days tick by: "DAYS 1–4 · BRAND" (the wordmark at 32px and three overlapping colour dots), "DAYS 5–10 · SITE" (the URL in a mono chip and the site's headline), "DAY 12 · LIVE" with a green dot (the number counting up over 1 s, and what it counts). The picture pushes in from 1.02 to 1.11 while it plays.
+
+Launches: Kvik · Sparkling soda · drinkkvik.com · "Soda with nothing to hide." · 12 days · 4,180 preorders in week one · rgb 196,240,0. Havre · Oat drink · havre.co · "Oats, made loud." · 14 days · 61 stores sold out by day nine · 255,112,30. Lumen · Skincare · lumenskin.com · "Four bottles. That is the routine." · 13 days · +38% checkout conversion · 36,104,255. Dose · Daily vitamins · takedose.com · "One scoop. Every morning." · 14 days · €212k revenue in the first month · 255,46,126. Parcel · AI bookkeeping · parcel.ai · "Books that close themselves." · 10 days · 11,300 on the waitlist in three weeks · 46,226,178.
+
+## Copy
+- Nav: "Signal" (a dot between two arcs) · Work · The sprint · Pricing · Journal · hello@signal.studio.
+- Eyebrow, with a pulsing green dot: "Next sprint starts 30 Nov · 2 of 4 slots open".
+- H1, centred: "Brand, site and launch." / "Live in fourteen days." (second line at 50% white).
+- Sub: "Six senior designers and a bench of AI agents take you from a name to a site that sells, in one fixed sprint. €14,000, flat."
+- The booking bar, one glass capsule (radius 18, 6px padding): "Intro call / 20 min, video", three slots as radio buttons ("Tomorrow 10:30", "Tomorrow 16:00", "Friday 09:30"; the chosen one gets a brighter fill and a white 50% ring), and a white button "Book 10:30 →" that turns green "✓ Booked. Invite sent" for 2.2 s.
+- Under the reel, centred: "01 / 05 **Kvik** Identity, Shopify store, launch film", and the sprint as fourteen 17×3 px dashes in three groups (Brand 4, Site 6, Launch 4) that fill with the room colour, the current group's label lit.
+- Corners: "↔ Drag the reel" (left), "**47** launches since 2024 · 13.2 days on average" (right).
+
+## Type
+Geist (Google Fonts, variable 300–700) and Geist Mono 400/500 for labels, times and numbers in chips. H1 `clamp(34px, 3.75cqi, 66px)`, 500, line-height 1.02, tracking −.048em. Sub 16px/1.5. UI 11.5–14.5px.
+
+## Colour
+Ground #050506, text #f5f5f3, secondary `rgba(238,238,234,.6)`. No brand colour: the only colour is the work, and the room borrows it. Green #43e08a only for "live" and "booked". Glass: white at 7–14% with a 1px white 10% inner line.
+
+## Motion
+- The reel's position is one number. Dragging moves it with the pointer (one frame of travel = 1.11 × the frame width); on release it keeps its speed, coasts to the frame it would reach and settles with a spring (k 70, damping 13, a little overshoot). Click a frame to bring it to the middle. Arrow keys step.
+- Each launch plays for 7 s: 62% of that walks the fourteen days, the rest holds on the result; then the next one comes, unless the reel was touched in the last 2.6 s.
+- The room colour is blended between the two nearest launches by the fractional position, every frame, so the light turns with the reel.
+- The pointer turns the reel ±2.4° / ±1.4° and slides the haze and the dust.
+- Paused off screen. Reduced motion: a still on the first launch with its number shown; arrows, clicks and booking still work.
+
+## Sound (WebAudio, quiet, after a gesture, silent while `<html data-cd-mute="1">`)
+A shutter click for every frame that reaches the middle within 1.6 s of a touch: a square tick 2400→900 Hz for 18 ms (gain .03) with a 190→120 Hz body for 40 ms (gain .05). Picking a slot: 1320 Hz, 35 ms. Booking: 880 then 1318 Hz.
+
+## Phone (≤ 640px container)
+The copy stays centred on top (H1 8.9cqi, sub 14.5px); the booking bar becomes three equal slots over a full-width button. The reel starts at 47% of the height: one frame 48cqi wide in the middle, its neighbours looking in from the edges, perspective 1100px. The panel is 84px and drops the URL chip. Under it the launch's name and the fourteen dashes (14px each). The corner notes and nav links are hidden.

@@ -1,0 +1,30 @@
+# Mise: cooking mode you can read from across the kitchen (iPhone, SwiftUI first)
+
+One screen of a recipe app: **cooking mode**, step 4 of 7 of Pasta alla Norma. Your hands are floury and the phone is a metre away on the counter, so the step is set big and heavy, the timer is a thick ring you can read at a glance, and the only buttons are big. The world is the food and one warm field of colour, not beige paper.
+
+## Image
+`pan.webp` (1200 × 800): a straight top-down photo of a wide carbon-steel pan of rigatoni alla Norma (glossy tomato, fried aubergine cubes, torn basil, a snowfall of ricotta salata, a wooden spoon) on pale speckled terrazzo, soft window light from the left, a little steam. Generation prompt: "Overhead food photograph, straight top-down: a wide dark carbon-steel frying pan of rigatoni alla Norma… soft window daylight from the left, real shadows, gentle steam, editorial food photography, no text, no hands." Fill the top 322 pt, scaled to 128 % of that height, centred on the pan, with a 0→55 % dark scrim behind the status bar and a 22 % scrim at its foot.
+
+## Tokens
+- field (ground) `#F3B92D` saffron; ink `#1B1407`; ink-2 ink at 70 %; ink-3 ink at 50 %; line ink at 16 %. The field is the colour: everything on it is ink (a colour-field direction, so no extra accent). The primary button is ink with saffron text.
+- Type: Archivo (variable width + weight). Step 33 / 760 / width 86 % / line 1.04 / -2.2 % tracking. Timer 38 / 700 / width 80 %, tabular. Ingredient 16 / 650 with its quantity 13 / 400 under it. Meta 15 / 13. Next button 18 / 700 over a 12 pt "Next".
+- Margins 24 (field), 16 (top bar), 20 (bottom bar). Radii: checkboxes 7, everything else round or capsule.
+
+## Layout (393 × 852 pt)
+1. Photo with white status bar; on it, a toolbar row at y 58: a dark-glass 44 pt circle "×" (leave cooking mode), a glass capsule "Pasta alla Norma · serves 4", a 44 pt circle for the full ingredient list.
+2. The saffron field from y 322: a 7-segment progress bar (done = ink, the current one fills as its timer runs), "**Step 4** of 7" with "6 min" on the right.
+3. The step, as the hero: "Fold the aubergine into the sauce and simmer until it turns glossy."
+4. A row: the **timer ring** (138 pt, 12 pt stroke, round cap, ink on 16 % ink) with "4:48" and a small play/pause + "Simmer" under it; beside it the ingredients for this step as 44 pt rows with hairlines: Fried aubergine 320 g (ticked) · Tomato sauce 400 g · Basil 8 leaves · Pasta water 1 ladle.
+5. Bottom bar 40 pt above the edge: a 60 pt outlined back circle and a 60 pt ink capsule "Next / Boil the rigatoni →".
+
+## Interactions
+- **Timer**: tap the ring to start or pause (`.sensoryFeedback(.impact(weight: .medium))`). It counts real seconds; the ring and the current progress segment drain together (1 s linear). At zero the ring rocks ±4° four times with `.success` haptics and a notification, then resets.
+- **Ingredients**: tap a row; the square fills ink with a saffron tick that draws in (0.28 s), the name strikes through. `.selection` haptic.
+- **Steps**: Next / Back (and a horizontal swipe on the step) slide the new step in from the side with `.spring(duration: 0.5, bounce: 0.25)`; the new step's timer waits at full time. The last step shows a dotted ring "Serve".
+- **Idle**: steam rises off the pan (three blurred white wisps, 7 s loop, staggered). Keep the screen awake (`isIdleTimerDisabled`).
+
+## Reduced motion
+No steam, steps cross-fade, no rocking (haptic only).
+
+## React Native
+Same tokens; react-native-svg for the ring with an animated strokeDashoffset, Reanimated for the step slide, expo-keep-awake, expo-haptics.

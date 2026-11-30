@@ -1,0 +1,67 @@
+{
+  "catalog": {
+    "slug": "maison-sel",
+    "kind": "website",
+    "category": "Commerce"
+  },
+  "design": {
+    "slug": "maison-sel",
+    "title": "Maison Sel",
+    "kind": "website",
+    "what": "design",
+    "component": "MaisonSel",
+    "file": "components/design/MaisonSel.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=maison-sel&part=code&key=[REDACTED]",
+    "promptUrl": "https://www.tobiadonadon.com/api/mcp?file=maison-sel&part=prompt&key=[REDACTED]",
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/maison-sel/marin.webp",
+        "saveTo": "public/design/websites/maison-sel/marin.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/maison-sel/marin-bottle.webp",
+        "saveTo": "public/design/websites/maison-sel/marin-bottle.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/maison-sel/rose.webp",
+        "saveTo": "public/design/websites/maison-sel/rose.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/maison-sel/rose-bottle.webp",
+        "saveTo": "public/design/websites/maison-sel/rose-bottle.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/maison-sel/noir.webp",
+        "saveTo": "public/design/websites/maison-sel/noir.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/maison-sel/noir-bottle.webp",
+        "saveTo": "public/design/websites/maison-sel/noir-bottle.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=maison-sel&part=code&key=[REDACTED]\" -o components/design/MaisonSel.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/maison-sel/marin.webp\" -o public/design/websites/maison-sel/marin.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/maison-sel/marin-bottle.webp\" -o public/design/websites/maison-sel/marin-bottle.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/maison-sel/rose.webp\" -o public/design/websites/maison-sel/rose.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/maison-sel/rose-bottle.webp\" -o public/design/websites/maison-sel/rose-bottle.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/maison-sel/noir.webp\" -o public/design/websites/maison-sel/noir.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/maison-sel/noir-bottle.webp\" -o public/design/websites/maison-sel/noir-bottle.webp"
+    ],
+    "inline": false,
+    "characters": 48953,
+    "parts": 3,
+    "prompt": true,
+    "lessons": [],
+    "tastes": [
+      "directed-photographs",
+      "object-in-light",
+      "colour-field",
+      "world-as-metaphor",
+      "glass",
+      "self-play"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=maison-sel"
+  },
+  "instructions": "# Maison Sel · Website from Construct Design\n\nA fragrance shop hero: the bottle on salted basalt, on its own layer over the sea. Live water caustics pool under your pointer and run through the glass; the notes are pinned to the picture. Pick a scent and its whole world opens from the bottle. Add to bag.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=maison-sel\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=maison-sel&part=code&key=[REDACTED]\" -o components/design/MaisonSel.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/maison-sel/marin.webp\" -o public/design/websites/maison-sel/marin.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/maison-sel/marin-bottle.webp\" -o public/design/websites/maison-sel/marin-bottle.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/maison-sel/rose.webp\" -o public/design/websites/maison-sel/rose.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/maison-sel/rose-bottle.webp\" -o public/design/websites/maison-sel/rose-bottle.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/maison-sel/noir.webp\" -o public/design/websites/maison-sel/noir.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/maison-sel/noir-bottle.webp\" -o public/design/websites/maison-sel/noir-bottle.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"maison-sel\" and what \"code\". The file comes inline in 3 parts.\n\n## Use it\nRender `<MaisonSel />` as the first thing on the page. It fills its container's width and is as tall as the screen (set `--design-h` on a parent to change that).\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** Jost (geometric, display).\n- **Colour:** dark ink blue ground #031247 (the ground is the colour), ink #000000; neutrals #a5f0ff, #3b0518, #ffc9d8.\n- **Shape:** radii 12px, pills.\n- **Curves:** `cubic-bezier(.3,1.5,.5,1)`, `cubic-bezier(.2,.8,.2,1)`.\n- **Made of:** canvas, glass, blend, grain, clip, sound, pointer.\nFiled under **Directed photographs, one light** (`directed-photographs`), **One object in the light** (`object-in-light`), **The ground is the colour** (`colour-field`). Those rules are what to keep when you make it theirs: design_taste with taste \"directed-photographs\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (48,953 characters of code follow it in the file; read the file after the command has written it):\n\nMAISON SEL · website hero\n\nThe shop hero of a fragrance house with three scents of one shore: noon,\ndusk and midnight. The bottle is the hero, shot on salted basalt in the\nwater, and it is a separate layer from the sea behind it, so the two slide\napart a little under the pointer, with soft discs of light drifting close to\nthe lens in front of both.\n\nThe signature is the light. A field of water caustics is computed live and\npooled where the pointer is, as if you were holding the sun; the same light\nruns, magnified, inside the glass. When nobody is pointing, the light rests\non the note that is playing: the three notes are pinned to what they are in\nthe picture (the salt, the juice, the stone) and take turns like a dry-down.\n\nPick another scent and its whole world opens from the bottle outward: the\nsea, the juice, the light, the headline, the notes and the price. Pick a\nsize, add to bag (a struck-glass sound, the water flares, the bag counts).\n\nOne file, React only. The typeface comes from Google Fonts (loaded in the CSS).\n\n  <MaisonSel />\n  <MaisonSel start={2} size=\"50\" sound={false} onAdd={(item) => cart.add(item)} />\n\nProps\n  scenes     the three scenes WITHOUT the bottle (3:2), in scent order\n             [\"/design/websites/maison-sel/marin.webp\", \".../rose.webp\", \".../noir.webp\"]\n  bottles    the three bottles alone, same frame as their scene (transparent)\n             [\"/design/websites/maison-sel/marin-bottle.webp\", \".../rose-bottle.webp\", \".../noir-bottle.webp\"]\n  start      the scent shown first: 0 Sel Marin, 1 Sel Rose, 2 Sel Noir     0\n  size       the size selected first: \"100\" | \"50\"                          \"100\"\n  brand      the wordmark                                                   \"Maison Sel\"\n  sound      a quiet struck-glass sound on scent, size and add              true\n  onScent    called with the scent's index when one is picked\n  onAdd      called with { scent, size, price } when \"Add to bag\" is pressed\n\nSound: WebAudio, created on the first click, never before a gesture, silent\nwhile document.documentElement.dataset.cdMute === \"1\".\nThe \"Added\" state of the button resets itself after 1.8s so the next visitor\ncan try it (remove the timeout in your shop). Fills its container's width;\nheight is var(--design-h, 100svh), never under 640px. Responsive by container\nquery (the phone is recomposed around the bottle).\nKeyboard: arrows move between scents and between sizes, Enter/Space adds.\nPaused off screen. Reduced motion: one still frame of light, scenes change\nwith a short fade, nothing drifts or cycles.\n\n## Another stack\nFor SwiftUI, React Native or a different web framework, the full rebuild prompt: get_design with slug \"maison-sel\" and what \"prompt\", or `curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=maison-sel&part=prompt&key=[REDACTED]\" -o MaisonSel.prompt.md`.\n\n## Make it theirs\n\nRender it untouched once. Then change only what makes it the user's.\n\n**Change, through the props first (they are listed at the top of the file):**\n- **The words.** The headline says what their product is, in under 10 words a customer would say. The sub-line adds one fact. The button says what happens (\"Book a table\", not \"Get started\"). Names, prices and numbers shown in the scene become their real ones: uneven and believable. Never invent logos, testimonials, ratings or statistics.\n- **The one colour.** Give the accent prop their colour. Keep it to one. Check text on it still reaches 4.5:1.\n- **Sound.** Pass sound={false} unless the product wants it. It stays silent until the first gesture either way.\n- **The pictures.** Their own photographs through the picture props, at the same crop and aspect, graded like the originals. No stock, no placeholder, no drawing standing in for a photo.\n- **The brand face,** only if they have one: swap the display face, keep the text face, retune the tracking.\n\n- **A site that scrolls** (its file takes a flow prop): on a real page pass flow, so it is a normal document that the browser scrolls, and its tour is off. Without flow it scrolls inside its own box, which is right for a preview, a card or a frame. Its sections are theirs to rewrite, reorder or cut; keep at least the hero, two sections and the closing scene.\n\n**Never change:** the composition (what sits behind what, what crosses what), the spring and timing constants, the reduced-motion branch, the pause when it is off screen, the keyboard handling. Do not wrap it in a card, add a pill badge over the headline, a second headline under it, gradient text or a glow. Do not put a second showpiece beside it.\n\n**Then the rest of the page must hold its level:** four to six sections, each with its own move or image, never three feature cards by habit. design_guide kind \"website\", topic \"layout\".\n\n**Before you say done:**\n1. Look at it at 390, 768, 1280 and 1440 wide, then 320 (nothing scrolls sideways) and 1536x864.\n2. Keyboard only: every control reachable, focus visible.\n3. Reduced motion on: complete and calm.\n4. design_guide kind \"website\", topic \"review\": run the scan and score it."
+}

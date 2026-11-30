@@ -1,0 +1,45 @@
+{
+  "catalog": {
+    "slug": "kin",
+    "kind": "website",
+    "category": "Health"
+  },
+  "design": {
+    "slug": "kin",
+    "title": "Kin",
+    "kind": "website",
+    "what": "design",
+    "component": "Kin",
+    "file": "components/design/Kin.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=kin&part=code&key=[REDACTED]",
+    "promptUrl": "https://www.tobiadonadon.com/api/mcp?file=kin&part=prompt&key=[REDACTED]",
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/kin/tube.webp",
+        "saveTo": "public/design/websites/kin/tube.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/kin/tube-tall.webp",
+        "saveTo": "public/design/websites/kin/tube-tall.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=kin&part=code&key=[REDACTED]\" -o components/design/Kin.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/kin/tube.webp\" -o public/design/websites/kin/tube.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/kin/tube-tall.webp\" -o public/design/websites/kin/tube-tall.webp"
+    ],
+    "inline": false,
+    "characters": 29695,
+    "parts": 2,
+    "prompt": true,
+    "lessons": [],
+    "tastes": [
+      "dark-one-light",
+      "layered-light",
+      "object-in-light",
+      "directed-photographs"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=kin"
+  },
+  "instructions": "# Kin · Website from Construct Design\n\nA blood-testing clinic hero: one tube of blood lies across a dark screen and a cold beam reads along it. Move the pointer along the tube to scrub all 112 biomarkers; each reading rides the light, with a glassy tick per marker.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=kin\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=kin&part=code&key=[REDACTED]\" -o components/design/Kin.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/kin/tube.webp\" -o public/design/websites/kin/tube.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/kin/tube-tall.webp\" -o public/design/websites/kin/tube-tall.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"kin\" and what \"code\". The file comes inline in 2 parts.\n\n## Use it\nRender `<Kin />` as the first thing on the page. It fills its container's width and is as tall as the screen (set `--design-h` on a parent to change that).\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** Mona Sans (wide grotesk, display).\n- **Colour:** dark near-black ground #05080c, ink #ffffff, one accent: vermilion #ff3347; neutrals #000000.\n- **Shape:** radii 4px, 6px, 12px, pills.\n- **Curves:** `cubic-bezier(.2,.8,.2,1)`, `cubic-bezier(.3,1.4,.5,1)`.\n- **Made of:** blend, sound, pointer.\nFiled under **Dark, with one source of light** (`dark-one-light`), **Light built like a lens sees it** (`layered-light`), **One object in the light** (`object-in-light`). Those rules are what to keep when you make it theirs: design_taste with taste \"dark-one-light\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (29,695 characters of code follow it in the file; read the file after the command has written it):\n\nKIN · website hero\n\nThe first screen of a clinic that reads your blood in full. One glass tube\nof blood lies across a dark screen, lit from behind, and a cold beam of\nlight reads along it. Under the tube runs a scale of 112 ticks, one per\nbiomarker (the flagged ones in red). Wherever the beam stands, that marker's\nreading rides on the glass in big type (name, value, unit) and the strip at\nthe bottom shows its range, the optimal band and the trend.\nMove the pointer along the tube to read it yourself: each marker you cross\ngives a small glassy tick (a lower one for flagged markers). Left alone, the\nbeam glides between the eight markers worth talking about and rests on each.\n\nOne file, React only. The typeface comes from Google Fonts (loaded in the CSS).\n\n  <Kin />\n  <Kin cta=\"See what we test\" sound={false} />\n\nProps\n  image      the wide photo (tube lying across)   \"/design/websites/kin/tube.webp\"\n  imageTall  the phone photo (tube standing)      \"/design/websites/kin/tube-tall.webp\"\n  brand      the wordmark                         \"Kin\"\n  cta        the main button                      \"Book your first draw · £390\"\n  sound      a soft tick per marker read          true\n  onCta      called when the button is pressed\n\nFills its container's width; height is var(--design-h, 100svh), never under\n640px. Responsive by container query: on a phone the tube stands upright and\nthe beam reads it top to bottom. Paused off screen. The scale is a slider:\nfocus it and use the arrow keys (Page Up/Down jump ten, Home/End).\nSound: silent until the first click or key press, and whenever\n<html data-cd-mute=\"1\">. Reduced motion: the beam rests on ApoB, no glide;\nthe keys still read every marker.\n\n## Another stack\nFor SwiftUI, React Native or a different web framework, the full rebuild prompt: get_design with slug \"kin\" and what \"prompt\", or `curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=kin&part=prompt&key=[REDACTED]\" -o Kin.prompt.md`.\n\n## Make it theirs\n\nRender it untouched once. Then change only what makes it the user's.\n\n**Change, through the props first (they are listed at the top of the file):**\n- **The words.** The headline says what their product is, in under 10 words a customer would say. The sub-line adds one fact. The button says what happens (\"Book a table\", not \"Get started\"). Names, prices and numbers shown in the scene become their real ones: uneven and believable. Never invent logos, testimonials, ratings or statistics.\n- **The one colour.** Give the accent prop their colour. Keep it to one. Check text on it still reaches 4.5:1.\n- **Sound.** Pass sound={false} unless the product wants it. It stays silent until the first gesture either way.\n- **The pictures.** Their own photographs through the picture props, at the same crop and aspect, graded like the originals. No stock, no placeholder, no drawing standing in for a photo.\n- **The brand face,** only if they have one: swap the display face, keep the text face, retune the tracking.\n\n- **A site that scrolls** (its file takes a flow prop): on a real page pass flow, so it is a normal document that the browser scrolls, and its tour is off. Without flow it scrolls inside its own box, which is right for a preview, a card or a frame. Its sections are theirs to rewrite, reorder or cut; keep at least the hero, two sections and the closing scene.\n\n**Never change:** the composition (what sits behind what, what crosses what), the spring and timing constants, the reduced-motion branch, the pause when it is off screen, the keyboard handling. Do not wrap it in a card, add a pill badge over the headline, a second headline under it, gradient text or a glow. Do not put a second showpiece beside it.\n\n**Then the rest of the page must hold its level:** four to six sections, each with its own move or image, never three feature cards by habit. design_guide kind \"website\", topic \"layout\".\n\n**Before you say done:**\n1. Look at it at 390, 768, 1280 and 1440 wide, then 320 (nothing scrolls sideways) and 1536x864.\n2. Keyboard only: every control reachable, focus visible.\n3. Reduced motion on: complete and calm.\n4. design_guide kind \"website\", topic \"review\": run the scan and score it."
+}

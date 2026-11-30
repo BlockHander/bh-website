@@ -1,0 +1,56 @@
+# Pith: skincare shop hero, one serum in three formulas
+
+Build the first screen of a direct-to-consumer skincare brand that sells one serum in three formulas. The product is the hero: **the bottle floats in the middle and splits the headline in two ("Smoother [bottle] by morning."), its real ingredients hang around it on three planes of focus, and picking another formula changes the whole scene: colour, serum, ingredients, words, label.** Subscribe or one-time really switches the price, and Add to bag works. Light, bright, lit like a shoot. No giant brand word behind the product.
+
+## The pictures (generated; one sheet of cut-outs per formula)
+Each formula is ONE transparent image holding the bottle and six ingredients, well apart, which the code crops. Shared part of the prompt: "Product photography sprite sheet of separate cut-out objects on a fully transparent background. In the exact centre, large (about 85% of the image height): one rectangular clear glass skincare serum bottle with a perfectly flat front face, standing upright, seen exactly straight-on, about 2.3 times taller than wide, thick heavy glass base, a matte white rubber-bulb dropper cap with a matte white collar, and one blank matte white rectangular paper label on the lower half of the front with absolutely nothing printed on it (no text, no logo, no lines), filled with a translucent {COLOUR} serum that glows where light passes through. Arranged around it, each smaller: {SIX INGREDIENTS}. Every object is fully visible, separated from every other object by wide empty space, nothing overlapping, nothing touching, nothing cropped by the frame. Lit like a high-end beauty campaign shoot: one large soft key light from the top-left, crisp specular highlights on the glass, gentle rim light on the right. No cast shadows, no ground, no surface, no background. No text, no letters, no numbers, no logos anywhere. Photoreal, razor sharp, medium format, 100mm macro."
+- `rosehip.webp`: rosy coral-red serum; a twig with three red rosehips and two leaves; a rosehip cut in half; a curled deep-pink rose petal; a larger pink-red rose petal; five pomegranate arils; a golden-red drop of oil.
+- `yuzu.webp`: golden-yellow serum; a whole yuzu with a leaf; a yuzu cut in half; a thin translucent slice; a curl of peel; two glossy citrus leaves on a twig; a golden droplet.
+- `matcha.webp`: soft-green serum; a tea sprig (two leaves and a bud); one tea leaf; a cucumber slice; a small mound of matcha powder; a cut section of aloe leaf; a pale-green droplet.
+
+Then re-pack each sheet so every cut-out has its own cell with a 12px gap (bottle at the left, pieces in rows; drop alpha under 22) and note each piece's rectangle. **The label stays blank in the image and is set in code**, so the packaging text is always sharp: note the label's rectangle as fractions of the bottle (ours: about 8% from the left, 54% down, 83% wide, 30% tall).
+
+A piece is a `div` whose background is the whole sheet, scaled and shifted so only that piece shows: `background-size: (W/w·100)% (H/h·100)%`, `background-position: (x/(W−w)·100)% (y/(H−h)·100)%`, `aspect-ratio: w/h`.
+
+## Layers (back to front)
+1. **Backdrop** (moves −10px × pointer): `linear-gradient(158deg, B 22%, C 96%)`, a wash of the lightest tone A from the top left (`radial-gradient(80cqi 62cqi at 24% 10%)`), a white bloom behind the bottle. Rosehip A/B/C `#ffdcdc / #ffa3b0 / #f2637f`, ink `#470a1c`; Yuzu `#fff6bd / #ffe066 / #fbbb12`, ink `#3d2c00`; Matcha `#eaf7cf / #bfe392 / #84c257`, ink `#12340f`. All type is the formula's deep ink, never white.
+2. **A shaft of light** from the top left: a white band rotated 27°, blurred 18px, 30% at its brightest.
+3. **The floor**: the bottom 27% multiplied with the ink colour, fading in softly; a coloured glow the serum throws on it under the bottle (soft-light, the formula's glow colour `#ff2f55 / #ffae00 / #58c41f`).
+4. **Ingredients, ten places on three planes**, every place with its own size, tilt, drift and parallax:
+   - far (2): 4.5cqi wide, blur 5–6px, 80% opacity, move −8/−10px (against the pointer);
+   - beside the bottle (6): 2.5–14.5cqi, sharp (one at blur 1.5px), move 12–38px; the two lowest throw small soft shadows on the floor;
+   - against the lens (2): 21–27cqi, blur 11–13px, cut by the frame (bottom-left corner, right edge), move 64–74px.
+   Each drifts on its own 5.6–11 s loop (translateY −5% ↔ 6%, rotate −3° ↔ 3.5°).
+5. **The bottle**: centred, top at 13.5%, 66% of the hero tall, hovering ±1.4% over 6.4 s, leaning 2.4° toward the pointer, a soft shadow on the floor that tightens as it rises. The label text is real type on the blank label (`mix-blend-mode: multiply`, sized in `cqw` of the label): brand 21cqw bold, formula name 10.4cqw, a hairline, then "Retinal 0.05%" and "Night serum · 30 ml" at 6.6cqw.
+6. Grain (feTurbulence, multiply, 22%), then the type and the buy bar.
+
+## Copy
+- Nav: "Pith" (bold, narrow) · Serums · Routine · Ingredients · Reviews · "Bag" with a count in an ink circle.
+- H1 is one sentence in two halves, on one line at 29.5% of the height: the first word right-aligned to the left of the bottle, the rest left-aligned to its right, a gap of 12.6cqi from the centre each side.
+  - Rosehip A (Retinal 0.05%, night serum): "Smoother" / "by morning." Left: "SERUM 01 OF 03" and "A 0.05% retinal night serum in cold-pressed rosehip oil. Fine lines soften in four weeks, without the peeling." Right: "0.05% encapsulated retinal" · "Rosehip and pomegranate seed oil" · "30 ml, about eight weeks of nights" · ★★★★★ "4.8 from 2,140 reviews".
+  - Yuzu C (Vitamin C 15%, day serum): "Brighter" / "by breakfast." "15% vitamin C with yuzu peel and ferulic acid. Dark spots fade and dull skin wakes up, with no sting." · "15% L-ascorbic acid" · "Yuzu peel and ferulic acid" · "30 ml, about eight weeks of mornings" · "4.9 from 3,412 reviews".
+  - Matcha B3 (Niacinamide 10%, day and night): "Calmer" / "by tonight." "10% niacinamide with matcha, cucumber and aloe. Redness settles and pores look smaller within two weeks." · "10% niacinamide" · "Matcha, cucumber and aloe" · "30 ml, about eight weeks, twice a day" · "4.7 from 1,286 reviews".
+- **Buy bar** (a white pill, bottom centre, 8px padding, soft shadow tinted with the ink): a three-way formula picker (colour dot + name, a white thumb that springs between them), a two-way plan picker ("Subscribe −20%" / "One time"), the price ("€32" with "every 8 weeks · ~~€40~~", or "€40" with "one bottle · no plan"; the figure rolls up when it changes), and the ink button "Add to bag". Under the bar: "Free delivery in the EU over €40 · skip, swap formula or cancel in two taps".
+
+## Type
+Bricolage Grotesque (Google Fonts, variable opsz/wdth/wght). Headline 600, width 94%, opsz 60, `clamp(44px, 5.5cqi, 88px)`, tracking −.028em. Body 16px/1.45 at 450, facts 15px at 500 between hairlines, eyebrow 12.5px caps tracked .09em, wordmark 30px 700 at width 84%.
+
+## Changing formula (the signature moment, about 1 s)
+- The new backdrop sweeps out from the bottle: `clip-path: circle(0% → 80% at 50% 48%)`, 1.05 s, `cubic-bezier(.6,0,.2,1)`, over the old one.
+- The bottle cross-fades to the new serum (0.5 s) while it hops (up 3.4%, −3.2°, scale 1.03, then lands on a spring, 0.9 s) and a glint runs across the glass (a white 105° band masked to the bottle's own alpha, 1.15 s).
+- The old ingredients fly out to their corners (0.55 s, shrinking to half size, spinning 50°, blurring to 16px); the new ones fly in from the same corners on a spring (`cubic-bezier(.2,1.25,.35,1)`, 1 s, staggered 80–320 ms) and rack into focus.
+- Headline halves, both text blocks, the ink colour, the badge and the button colour follow (0.6 s colour transitions; text rises 0.35em out of an 8px blur).
+- Left alone, the formulas take turns every 5.2 s until someone touches anything.
+
+## Buying
+- Plan: the thumb springs across (0.55 s) and the price rolls (0.45 s).
+- Add to bag: a drop in the serum's colour leaves the button and flies to the bag on an arc (0.62 s: across with ease-in-out, up with a fast-then-slow curve), the bag count pops, the button reads "✓ In your bag" and resets after 1.8 s.
+- Pointer parallax eased .07 per frame. Paused off screen and when the tab is hidden. Reduced motion: nothing drifts or tours; changes are plain swaps.
+
+## Sound (WebAudio, only after a gesture, silent when `<html data-cd-mute="1">`)
+Formula: a glass tick, sines at 2090 and 3140 Hz, 60 ms, peak .04. Plan: a triangle click 520→380 Hz, 28 ms, .045. Added: a drop, sine 380→760 Hz for 60 ms then 1140 Hz for 50 ms, .05.
+
+## Responsive (container queries; the bottle's place and size are custom properties on an inner stage)
+- ≤1180px: bottle 60% tall, nav links hide, text blocks 26cqi.
+- ≤900px: the two text blocks hide, bottle 50% tall, the buy bar wraps into a rounded card (formula row, plan row, price + button).
+- ≤640px (phone, recomposed): the sentence stacks centred above the bottle (11.6cqi), the bottle is 42% of the height from 22.5%, the ingredients are re-placed around it and larger, the reviews line sits under the bottle, and the buy bar is a full-width sheet at the bottom: three formulas, the plan, then price and "Add to bag".

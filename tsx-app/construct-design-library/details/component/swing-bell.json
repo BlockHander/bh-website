@@ -1,0 +1,31 @@
+{
+  "catalog": {
+    "slug": "swing-bell",
+    "kind": "component",
+    "category": "Press"
+  },
+  "design": {
+    "slug": "swing-bell",
+    "title": "Swing bell",
+    "kind": "component",
+    "what": "design",
+    "component": "SwingBell",
+    "file": "components/design/SwingBell.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=swing-bell&part=code&key=[REDACTED]",
+    "promptUrl": null,
+    "assets": [],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=swing-bell&part=code&key=[REDACTED]\" -o components/design/SwingBell.tsx"
+    ],
+    "inline": false,
+    "characters": 17847,
+    "parts": 1,
+    "prompt": false,
+    "lessons": [],
+    "tastes": [
+      "press"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=swing-bell"
+  },
+  "instructions": "# Swing bell · Component from Construct Design\n\nA notification toggle on a pin. Turn it on and it rings: the bell swings and the clapper, a pendulum of its own, knocks the wall with a ding each time. Pull it aside and let go, or swat it in passing. Off, it greys behind a slash.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=swing-bell\n\n## Install\nRun this from the project's root. It writes the exact file. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=swing-bell&part=code&key=[REDACTED]\" -o components/design/SwingBell.tsx\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"swing-bell\" and what \"code\". The file comes inline.\n\n## Use it\nRender `<SwingBell />` where it belongs, in a container with a deliberate width.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** the page's own type.\n- **Colour:** dark charcoal ground #17181a, ink #c8c8c6, one accent: red #f0386b; neutrals #737270.\n- **Tuned to take** (its `tone` prop): #f0386b, #2f6bff, #f0a020, #1f9d55. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 24px.\n- **Curves:** `cubic-bezier(.5,0,.9,.4)`, `cubic-bezier(.2,.8,.3,1)`.\n- **Made of:** grain, sound, pointer.\nFiled under **Press: weight, then a new shape** (`press`). Those rules are what to keep when you make it theirs: design_taste with taste \"press\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (17,847 characters of code follow it in the file; read the file after the command has written it):\n\nSWING BELL\n\nA notification toggle that is a bell on a pin. Turn it on and it rings: the\nbell swings, the clapper inside is its own pendulum, lags behind and knocks\nthe wall on every swing. Grab the bell, pull it aside and let go, or just\nswat it with the pointer on your way past: it takes the speed you gave it.\nTurn it off and it goes grey behind a slash, the clapper held still.\n\nOne file, React only. Paste it anywhere in a React 18+ project.\n\n  <SwingBell defaultChecked idle={false} onChange={(on) => subscribe(on)} />\n\nProps\n  label           the button's name, for screen readers         \"Notifications\"\n  onText          the line under it while on (\"\" hides it)      \"Notifications on\"\n  offText         the line under it while off                   \"Notifications off\"\n  checked         controlled value (leave out for uncontrolled)\n  defaultChecked  starting value when uncontrolled              true\n  onChange        called with the new value\n  tone            the colour of the badge and the ringing       \"#f0386b\"\n  swing           how hard turning it on rings it (2 … 9)        6\n  sound           a small ding each time the clapper knocks     true\n  idle            rings itself while nobody touches it (turn off in a product)  true\n\nKeyboard: Tab to it, Space or Enter turns it on or off (a real button with\naria-pressed). Reduced motion: it changes state without swinging.\n\n## Make it theirs\n\nRender it untouched once and use it. Then fit it.\n\n**Change, through the props (listed at the top of the file):**\n- **The labels and values** become real. The label says what happens (\"Pay 49 euros\", not \"Submit\").\n- **The handlers** do the real thing. Loading, success and error come from the real request, never from a timer.\n- **The demo, off.** Left alone, most components play by themselves: that is for the library. In a product pass autoplay={false} (a few files call it idle). A control that presses itself is a bug.\n- **The one colour.** Give the colour prop (accent, tone or ink) the page's colour. One, not a gradient.\n- **Sound.** Pass sound={false} where the product is silent.\n\n**Never change:** the spring and timing constants, the reduced-motion branch, the keyboard handling, the focus ring. Do not wrap it in a card with a shadow, and do not put two showpiece components in one view.\n\n**Before you say done:**\n1. Mouse, then keyboard only, then touch. Interrupt it halfway: it answers from where it is.\n2. Reduced motion on: values still change, the travel does not play.\n3. A 320px container, their dark mode, contrast on their ground.\n4. design_guide kind \"component\", topic \"review\"."
+}

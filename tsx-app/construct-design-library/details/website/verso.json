@@ -1,0 +1,85 @@
+{
+  "catalog": {
+    "slug": "verso",
+    "kind": "website",
+    "category": "Agency"
+  },
+  "design": {
+    "slug": "verso",
+    "title": "Verso",
+    "kind": "website",
+    "what": "design",
+    "component": "Verso",
+    "file": "components/design/Verso.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=verso&part=code&key=[REDACTED]",
+    "promptUrl": "https://www.tobiadonadon.com/api/mcp?file=verso&part=prompt&key=[REDACTED]",
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/verso/portrait.webp",
+        "saveTo": "public/design/websites/verso/portrait.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/verso/depth.webp",
+        "saveTo": "public/design/websites/verso/depth.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/verso/avatar.webp",
+        "saveTo": "public/design/websites/verso/avatar.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/verso/wheel.webp",
+        "saveTo": "public/design/websites/verso/wheel.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/verso/cyclist.webp",
+        "saveTo": "public/design/websites/verso/cyclist.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/verso/dancer.webp",
+        "saveTo": "public/design/websites/verso/dancer.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/verso/train.webp",
+        "saveTo": "public/design/websites/verso/train.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/verso/studio.webp",
+        "saveTo": "public/design/websites/verso/studio.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=verso&part=code&key=[REDACTED]\" -o components/design/Verso.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/verso/portrait.webp\" -o public/design/websites/verso/portrait.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/verso/depth.webp\" -o public/design/websites/verso/depth.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/verso/avatar.webp\" -o public/design/websites/verso/avatar.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/verso/wheel.webp\" -o public/design/websites/verso/wheel.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/verso/cyclist.webp\" -o public/design/websites/verso/cyclist.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/verso/dancer.webp\" -o public/design/websites/verso/dancer.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/verso/train.webp\" -o public/design/websites/verso/train.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/verso/studio.webp\" -o public/design/websites/verso/studio.webp"
+    ],
+    "inline": false,
+    "characters": 65744,
+    "parts": 4,
+    "prompt": true,
+    "lessons": [
+      "A face turns from ONE photograph: a cut-out plus a blurred depth map (0.5 at the ears, nose near 1), each pixel pulled sideways by (depth - 0.5) x angle x 0.076 of the width in two passes. Start from a near-frontal pose with sleek hair; up to 12 degrees each way stays a real photograph.",
+      "Pin what must not move in a second channel of the depth map: 1 on the head, a smoothstep to 0 from the jaw line to the collarbones. Start the fade below the jaw (63% of the height here), or the chin stays behind and the jaw line kinks.",
+      "Light the turn, do not only move it: take slopes from the depth map, sweep the light direction from -0.85 to +0.55 with the angle, add photo x warm x (dot(n,L)^6 + a travelling soft band) x key, and dim the whole photo to 84% when the face is away. The light arriving is what reads as a turn.",
+      "A cut-out whose shoulders are cropped by the picture's sides needs no bigger picture: mask the outer 17% of each side to transparent and lay a dark gradient of the ground colour over the lowest third, and the shoulders melt into the light.",
+      "A site that tours itself rests at marked places, not at every screen: one rest per section (two for a tall one), 1.1 to 1.6 s eased moves, about 3 s rests timed so each section's own motion finishes, a 1.7 s return; any wheel, touch or key pauses it 8 s."
+    ],
+    "tastes": [
+      "person-in-light",
+      "colour-field",
+      "one-photo-moves",
+      "layered-light",
+      "the-tour",
+      "type-is-the-picture",
+      "real-3d",
+      "directed-photographs"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=verso"
+  },
+  "instructions": "# Verso · Website from Construct Design\n\nA design studio in red-orange light. A portrait turns her face to the camera in front of the giant name while a key light crosses her cheek. Then a short scroll: stats that count, motion-blur work, services, one price card.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=verso\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=verso&part=code&key=[REDACTED]\" -o components/design/Verso.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/verso/portrait.webp\" -o public/design/websites/verso/portrait.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/verso/depth.webp\" -o public/design/websites/verso/depth.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/verso/avatar.webp\" -o public/design/websites/verso/avatar.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/verso/wheel.webp\" -o public/design/websites/verso/wheel.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/verso/cyclist.webp\" -o public/design/websites/verso/cyclist.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/verso/dancer.webp\" -o public/design/websites/verso/dancer.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/verso/train.webp\" -o public/design/websites/verso/train.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/verso/studio.webp\" -o public/design/websites/verso/studio.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"verso\" and what \"code\". The file comes inline in 4 parts.\n\n## Use it\nIt is a whole short page: the hero and its sections, in one file. On a real page render `<Verso flow />`: it is then a normal document the browser scrolls, and its tour (the page scrolling itself to show its sections) is off. Without `flow` it is as tall as the screen and scrolls inside its own box (set `--design-h` on a parent to change the height), which suits a preview or a frame. Rewrite, reorder or cut its sections; keep the hero, at least two sections and the closing scene.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** Inter Tight (neo-grotesk, display) + JetBrains Mono (mono, figures and labels).\n- **Colour:** light vermilion ground #d83a16 (the ground is the colour), ink #000000, one accent: peach #ffb26b; neutrals #ffffff, #cfcfcf, #555555.\n- **Tuned to take** (its `accent` prop): #d83a16, #c22030, #e2680e. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii none fixed, pills.\n- **Curves:** `cubic-bezier(.3,1.4,.5,1)`, `cubic-bezier(.2,.8,.2,1)`.\n- **Made of:** webgl, blend, grain, clip, color-mix, sound, pointer, tour.\nFiled under **One person, one action, one light** (`person-in-light`), **The ground is the colour** (`colour-field`), **One photograph that moves** (`one-photo-moves`). Those rules are what to keep when you make it theirs: design_taste with taste \"person-in-light\" has them in full, beside its sibling designs.\n\n## Why it works\nWhat this design taught, the things to keep when you make it theirs:\n- A face turns from ONE photograph: a cut-out plus a blurred depth map (0.5 at the ears, nose near 1), each pixel pulled sideways by (depth - 0.5) x angle x 0.076 of the width in two passes. Start from a near-frontal pose with sleek hair; up to 12 degrees each way stays a real photograph.\n- Pin what must not move in a second channel of the depth map: 1 on the head, a smoothstep to 0 from the jaw line to the collarbones. Start the fade below the jaw (63% of the height here), or the chin stays behind and the jaw line kinks.\n- Light the turn, do not only move it: take slopes from the depth map, sweep the light direction from -0.85 to +0.55 with the angle, add photo x warm x (dot(n,L)^6 + a travelling soft band) x key, and dim the whole photo to 84% when the face is away. The light arriving is what reads as a turn.\n- A cut-out whose shoulders are cropped by the picture's sides needs no bigger picture: mask the outer 17% of each side to transparent and lay a dark gradient of the ground colour over the lowest third, and the shoulders melt into the light.\n- A site that tours itself rests at marked places, not at every screen: one rest per section (two for a tall one), 1.1 to 1.6 s eased moves, about 3 s rests timed so each section's own motion finishes, a 1.7 s return; any wheel, touch or key pauses it 8 s.\n\n## What is in the file\nFrom the comment at its top (65,744 characters of code follow it in the file; read the file after the command has written it):\n\nVERSO · website (a hero and a short scroll)\n\nA design studio's site in red-orange light. The hero: one editorial\nportrait, cut out, standing in front of the studio's name set as wide as\nthe page. She turns her face: away, then slowly round to the camera and a\nlittle past it, and as she comes round a warm key light crosses her cheek\nand hair, a glare blooms at the edge of the frame and a streak of light\nruns over the giant name behind her. The pointer steers her gaze.\n\nUnder the hero, a short scroll: four chamfered stat cards whose figures\ncount up, a loose grid of black-and-white motion-blur photographs that\ncome sharp as you reach them, the services as mono rows that open one at\na time, a wide photograph with a line of type running over it, one\nred-orange price card with a switch, and a red-orange closing form.\n\nThe portrait is ONE photograph (a transparent cut-out) and a depth map,\ndrawn in a small WebGL shader: every pixel is pulled sideways by its\ndepth times the angle of the turn, the slopes are lit by a light that\ntravels with the turn. No second photo, no cross-dissolve.\n\nOne file, React only, a little WebGL (no library). Typefaces from Google\nFonts (loaded in the CSS): Inter Tight for headings, JetBrains Mono for\nthe small labels.\n\n  <Verso />\n  <Verso flow />                       as the real page of a site: it scrolls with the document\n  <Verso tour={false} accent=\"#c22030\" turn={7} />\n\nProps\n  brand     the name: the nav, the giant word              \"Verso\"\n  portrait  the photograph, a transparent cut-out          \"/design/websites/verso/portrait.webp\"\n  depth     its depth map: red = nearness (0.5 is the axis of the turn),\n            green = what may move (1 the head, 0 the shoulders)   \"/design/websites/verso/depth.webp\"\n  avatar    the small face beside the buttons              \"/design/websites/verso/avatar.webp\"\n  photos    the four project photographs and the wide one  wheel, cyclist, dancer, train, studio\n  accent    the red-orange                                 \"#d83a16\"\n  turn      how far she turns, in degrees each way         12\n  pace      how fast everything runs                       1\n  tour      with no touch, the page shows itself: the hero plays, then it\n            glides down section by section and returns     true\n  flow      false: it scrolls inside its own box (height var(--design-h, 100svh)).\n            true: it is the page: natural height, the document scrolls, no tour   false\n  sound     a tiny tick on the rows, the switch and the buttons   true\n  onCta     called with \"call\", \"projects\", \"start\", \"plan\" or \"send\"\n\nScrolling: the inner box carries data-design-scroll and\noverflow-y: var(--design-scroll, auto), so a host can close it\n(--design-scroll: hidden) and leave only the tour to move it.\nAny wheel, touch, press or key stops the tour for 8 s.\nResponsive by container query: under 700px wide every section is a single\ncolumn and the portrait stands larger under the name.\nEverything pauses off screen and in a hidden tab.\nReduced motion: one finished frame (she faces the camera, lit), every\nsection in its final state, no tour. Without WebGL the photograph stands still.\nKeyboard: nav items, rows, the switch, the field and the buttons are real controls.\n\n## Another stack\nFor SwiftUI, React Native or a different web framework, the full rebuild prompt: get_design with slug \"verso\" and what \"prompt\", or `curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=verso&part=prompt&key=[REDACTED]\" -o Verso.prompt.md`.\n\n## Make it theirs\n\nRender it untouched once. Then change only what makes it the user's.\n\n**Change, through the props first (they are listed at the top of the file):**\n- **The words.** The headline says what their product is, in under 10 words a customer would say. The sub-line adds one fact. The button says what happens (\"Book a table\", not \"Get started\"). Names, prices and numbers shown in the scene become their real ones: uneven and believable. Never invent logos, testimonials, ratings or statistics.\n- **The one colour.** Give the accent prop their colour. Keep it to one. Check text on it still reaches 4.5:1.\n- **Sound.** Pass sound={false} unless the product wants it. It stays silent until the first gesture either way.\n- **The pictures.** Their own photographs through the picture props, at the same crop and aspect, graded like the originals. No stock, no placeholder, no drawing standing in for a photo.\n- **The brand face,** only if they have one: swap the display face, keep the text face, retune the tracking.\n\n- **A site that scrolls** (its file takes a flow prop): on a real page pass flow, so it is a normal document that the browser scrolls, and its tour is off. Without flow it scrolls inside its own box, which is right for a preview, a card or a frame. Its sections are theirs to rewrite, reorder or cut; keep at least the hero, two sections and the closing scene.\n\n**Never change:** the composition (what sits behind what, what crosses what), the spring and timing constants, the reduced-motion branch, the pause when it is off screen, the keyboard handling. Do not wrap it in a card, add a pill badge over the headline, a second headline under it, gradient text or a glow. Do not put a second showpiece beside it.\n\n**Then the rest of the page must hold its level:** four to six sections, each with its own move or image, never three feature cards by habit. design_guide kind \"website\", topic \"layout\".\n\n**Before you say done:**\n1. Look at it at 390, 768, 1280 and 1440 wide, then 320 (nothing scrolls sideways) and 1536x864.\n2. Keyboard only: every control reachable, focus visible.\n3. Reduced motion on: complete and calm.\n4. design_guide kind \"website\", topic \"review\": run the scan and score it."
+}

@@ -1,0 +1,32 @@
+{
+  "catalog": {
+    "slug": "inline-alert",
+    "kind": "component",
+    "category": "Press"
+  },
+  "design": {
+    "slug": "inline-alert",
+    "title": "Inline alert",
+    "kind": "component",
+    "what": "design",
+    "component": "InlineAlert",
+    "file": "components/design/InlineAlert.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=inline-alert&part=code&key=[REDACTED]",
+    "promptUrl": null,
+    "assets": [],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=inline-alert&part=code&key=[REDACTED]\" -o components/design/InlineAlert.tsx"
+    ],
+    "inline": false,
+    "characters": 21740,
+    "parts": 2,
+    "prompt": false,
+    "lessons": [],
+    "tastes": [
+      "press",
+      "one-hot"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=inline-alert"
+  },
+  "instructions": "# Inline alert · Component from Construct Design\n\nOne alert that deals with itself. Press its action: green floods across the bar, the ! becomes a drawn check and the words roll to the good news. Then the bar pulls into its own dot, which pops open as the next alert. Flick it to throw it away.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=inline-alert\n\n## Install\nRun this from the project's root. It writes the exact file. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=inline-alert&part=code&key=[REDACTED]\" -o components/design/InlineAlert.tsx\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"inline-alert\" and what \"code\". The file comes inline in 2 parts.\n\n## Use it\nRender `<InlineAlert />` where it belongs, in a container with a deliberate width.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** the page's own type.\n- **Colour:** light white ground #f1f1f1, ink #17181a, one accent: vermilion #e5484d; neutrals #000000.\n- **Shape:** radii 3px, 17px, 22px, 32px, pills.\n- **Curves:** `cubic-bezier(.6,0,.2,1)`, `cubic-bezier(.3,1.5,.5,1)`.\n- **Made of:** grain, clip, color-mix, sound, pointer.\nFiled under **Press: weight, then a new shape** (`press`), **One hot colour on a calm ground** (`one-hot`). Those rules are what to keep when you make it theirs: design_taste with taste \"press\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (21,740 characters of code follow it in the file; read the file after the command has written it):\n\nINLINE ALERT\n\nOne banner that deals with itself. It arrives as a solid bar of its\ncolour: red for a failed payment, amber for a limit, blue for news. Press\nits action and the button works for a beat, then green floods across the\nbar from the left, the \"!\" turns into a drawn check and the words roll\nover to the good news. A moment later the whole bar pulls itself into its\nown icon, a single dot, which pops and opens again as the next alert in\nline. Dismiss one with × and the dot drops off the page; on touch, flick\nthe bar sideways and it leaves at the speed you threw it.\n\nAs a demo it goes round its alerts for ever, and plays itself when nobody\nis on it (stop both by removing the AUTOPLAY effect and the `% n` in next()).\n\nOne file, React only. Paste it anywhere in a React 18+ project. The alerts\nare plain data (tone, title, body, action, and what it says once resolved).\n\n  <InlineAlert onAction={(id) => fix(id)} onDismiss={(id) => hide(id)} />\n\nProps\n  alerts     the queue                                            3 billing alerts\n  swipe      dismiss by flicking the bar sideways                 true\n  autoplay   resolve and dismiss by itself while nobody is on it  true\n  sound      a click on the action, two rising notes when it resolves,\n             a low drop on dismiss (never from autoplay; silent under\n             <html data-cd-mute=\"1\">)                             true\n  onAction   called with the alert's id when its action is pressed\n  onDismiss  called with the alert's id when it is dismissed\n\nKeyboard: the action and × are buttons; Escape inside the bar dismisses.\nThe text is a polite live region. Reduced motion: no autoplay; the bar\nchanges colour and words with a short fade and never collapses.\n\n## Make it theirs\n\nRender it untouched once and use it. Then fit it.\n\n**Change, through the props (listed at the top of the file):**\n- **The labels and values** become real. The label says what happens (\"Pay 49 euros\", not \"Submit\").\n- **The handlers** do the real thing. Loading, success and error come from the real request, never from a timer.\n- **The demo, off.** Left alone, most components play by themselves: that is for the library. In a product pass autoplay={false} (a few files call it idle). A control that presses itself is a bug.\n- **The one colour.** Give the colour prop (accent, tone or ink) the page's colour. One, not a gradient.\n- **Sound.** Pass sound={false} where the product is silent.\n\n**Never change:** the spring and timing constants, the reduced-motion branch, the keyboard handling, the focus ring. Do not wrap it in a card with a shadow, and do not put two showpiece components in one view.\n\n**Before you say done:**\n1. Mouse, then keyboard only, then touch. Interrupt it halfway: it answers from where it is.\n2. Reduced motion on: values still change, the travel does not play.\n3. A 320px container, their dark mode, contrast on their ground.\n4. design_guide kind \"component\", topic \"review\"."
+}

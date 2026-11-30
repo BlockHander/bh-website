@@ -1,0 +1,11 @@
+# Gale: a storm-shell hero that turns and rains
+
+Build a one-screen hero for a fictional outerwear brand, GALE, as a single React component with a 2D canvas, a small WebGL shader and no library.
+
+On a signal-red page (#ff3b12) a figure in a black wet parka, hood up, goggles on, fills the middle of the screen, cropped at the hips, a black-and-white cut-out photograph with alpha. It turns slowly as if it were a 3D object: the photograph and a soft depth map (white is near) are drawn in a fragment shader that shifts each pixel sideways by depth × angle and lights the slopes, and a sheen band crosses the jacket in a gust.
+
+Three heavy lowercase words ("stay / out / longer", Outfit 600, about 132 px at 1440 wide, tight leading) lie across the chest in two stacked copies: an ice-blue one underneath and a white one on top that is masked by the figure's own alpha plus everything left of the body's middle. So a letter is white on the body and to its left, and ice blue where it leaves the body on the right; as the lines sway against each other the colour edge follows the silhouette.
+
+Rain falls on two canvases, one behind and one in front of the figure. A glass panel at the top left ("Storm test") has three square-thumb sliders: rainfall (how many drops), wind (slant and speed) and drop size. Left alone, they take turns gliding to new values, and every few seconds a gust leans the rain, slides the words and scales the product picture. A pill gauge at the right reads the rain on the shell in mm/h with a hairline to the shoulder. Around it: a segmented nav at the top right (active item black), a stacked mark, an uppercase statement and a small paragraph at the bottom left, and a product tile with a goggle detail, a bar code and a caption at the right.
+
+The scene is 1440×900 and covers the container; a portrait container gets its own arrangement (figure full height, words lower, sliders as a strip at the bottom). The pointer turns the figure and parts the layers. Reduced motion: one still frame; the sliders still set the picture.

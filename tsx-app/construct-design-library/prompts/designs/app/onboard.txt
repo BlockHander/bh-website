@@ -1,0 +1,42 @@
+# Onboard: first-run tour and paywall (iPhone)
+
+Build the first-run flow of a day-planner app called **Ordo**: three swipeable value pages, then the paywall, all in one pager. Each value page is a studio still life shot on seamless paper the exact colour of the page, so the photo melts into the screen and the ground blends from one paper to the next as you drag. One black pill button stays in place through the whole flow and re-labels itself. No illustrations, no gradient blobs, no "AI sparkle", no feature-card grid.
+
+Build it in **SwiftUI first** (iOS 26), then notes for React Native.
+
+## Images (generated, 1:1, ~1250 px; shown 433×430 pt, top-anchored)
+1. `stones.webp` — "Minimal still-life studio photograph: five smooth matte stone blocks of different sizes neatly stacked and balanced into a calm tower, colours graphite, chalk white and one vivid orange-red block, on a seamless saturated orange-red paper backdrop (#ff4b26), soft single key light from upper left, gentle long shadow, medium format, crisp, no text."
+2. `timer.webp` — the same set-up: a chunky retro mechanical kitchen timer in glossy white plastic with a black dial, on seamless electric blue paper (#1e4bff), key light upper right.
+3. `tray.webp` — a brushed aluminium wire letter tray holding blank white index cards, on seamless sunflower yellow paper (#ffc928), key light from the left.
+Mask each photo top 0→70 pt and bottom 80 %→100 % to transparent so its edges dissolve into the ground.
+
+## Tokens
+- Page grounds: Plan `#FA4211` (white ink), Focus `#183EF1` (white ink), Capture `#FCC215` (ink `#141414`), Paywall `#FFFFFF` (ink `#141414`). Grey `#6F6F6F`, rule `rgba(20,20,20,.10)`, trial switch and timeline in the brand orange `#FA4211`.
+- Face: **Bricolage Grotesque** (Google Fonts) for the wordmark and headlines: 37 pt (value pages) / 31 pt (paywall), weight 680, opsz 96, wdth 85, tracking −1.4 %, line height 1.02, balanced wrap. Everything else SF Pro: body 16/1.42 at 82 % opacity, labels 15 semibold at 72 %.
+- Spring: `cubic-bezier(.32,1.2,.42,1)` 620 ms for page moves (SwiftUI `.spring(response: 0.55, dampingFraction: 0.78)`).
+
+## Layout (393×852 pt)
+- Status bar and a top row at y 56: the Ordo wordmark (three stacked blocks glyph + "Ordo", 19 pt) left, "Skip" right. On the paywall: "Restore" left, "Back to tour" right. Status-bar and wordmark colour follow the page ink.
+- Value page: photo 433×430 from y 40 (overhangs 20 pt each side), copy block from y 466 with 24 pt margins: label ("Plan", "Focus", "Capture"), headline, body.
+  - Plan — "Your whole day, stacked in the right order." / "Ordo reads your calendar and your list and builds the day around the one thing that matters most."
+  - Focus — "Focus blocks that defend themselves." / "Notifications wait outside, meetings can't land on top, and the hour you planned stays yours."
+  - Capture — "Everything you jot down finds its day." / "Type it, say it, or forward an email. Ordo files it where it fits, so nothing sits in an inbox."
+- Footer 34 pt from the bottom: three story bars (3 pt, gap 6, ink at 26 % with an ink fill) and the 58 pt black pill (`#141414`, white 17 pt semibold, a soft drop shadow).
+- Paywall (padding 112 top, 20 sides): "Ordo Pro" (15, grey) · "Plan every day without planning every day." · three feature rows, each a 42 pt rounded-12 crop of that page's photo + bold line + grey line ("Auto-planned days / built from your calendar and list", "Guarded focus blocks / unlimited, with Do Not Disturb", "Capture from anywhere / mail, voice, Share Sheet, Watch") · two plan rows (66 pt, radius 16, 1 pt rule; selected = 2 pt ink border and a filled radio): **Yearly** with a `#FA4211` "Save 58%" tag, "€3.33 a month, billed yearly", €39.99 · **Monthly**, "Cancel anytime", €7.99 · a "Free for 7 days" row with an iOS switch (on = brand orange) · a three-step trial timeline (Today Full access → 22 Nov Reminder → 24 Nov €39.99 billed) on a 2 pt line, orange up to today.
+- Pill label: "Continue" on value pages; on the paywall "Start 7-day free trial", or with the trial off "Subscribe · €39.99 a year" / "· €7.99 a month". Under it the fine print rolls: "7 days free, then €39.99 a year. Cancel anytime." / "Billed yearly. Cancel anytime in Settings."
+
+## Motion
+- Drag the pager: pages follow the finger 1:1, the photo inside moves at 0.58× (parallax), the ground colour is mixed live between the two papers by drag progress (OKLab), and the copy of the arriving page rises 14 pt with a 60/120 ms stagger. Release past 70 pt or with velocity > 0.45 pt/ms to change page; rubber-band at the ends.
+- Autoplay: a page every 3.4 s, the paywall rests 6 s, then loops. The current story bar fills linearly over 3.4 s. Any touch stops it.
+- Pill label and fine print swap with a spring from 60 % below.
+- Trial switch off: the timeline folds up (opacity, −8 pt, height to 0) and the prices re-render.
+
+## Sound and haptics
+- Page lands: a 35 ms triangle at 520 + 90·page Hz plus a quiet octave (`.selection` haptic).
+- Plan pick: 30 ms triangle 760/640 Hz. Switch on: sine 880→1180 Hz; off: 1180→820 Hz. Subscribe: two notes 660 then 990 Hz. Peak gain ≤ 0.06, silent before the first tap and when muted.
+
+## SwiftUI notes
+`TabView(.page)` with a custom `GeometryReader` offset for the parallax and colour mix, or a `ScrollView(.horizontal)` with `.scrollTargetBehavior(.paging)` and `onScrollGeometryChange`. StoreKit 2 `SubscriptionStoreView` can supply the prices; keep this layout with `.subscriptionStoreControlStyle(.custom)`.
+
+## React Native
+`react-native-pager-view` + Reanimated `interpolateColor` on the scroll offset; `expo-haptics`; RevenueCat for the paywall.

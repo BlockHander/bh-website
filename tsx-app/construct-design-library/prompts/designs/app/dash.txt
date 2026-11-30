@@ -1,0 +1,35 @@
+# Dash: a delivery you follow on a diorama (iPhone)
+
+Build the order-tracking screen of a food delivery app. It is NOT a map with a bottom sheet: the neighbourhood is a little clay model floating on a sky, and the courier is a pin riding its road while the minutes roll down above. You can pick the model up and tilt it. No map tiles, no stepper of order states, no white cards.
+
+Build it in **SwiftUI first** (iOS 26), then notes for React Native.
+
+## The images
+- `block.webp` (square, transparent, drawn 405×405 pt). Prompt: "Isometric miniature diorama of one small city block on a thick rounded square base with a visible earth-coloured edge, a handmade matte clay and painted-wood scale model under soft studio daylight, seen from a high three-quarter angle. At the far back-left corner a tiny Japanese ramen shop with a tomato-red noren curtain, a small glowing paper lantern and a steam vent on the roof; at the near front-right corner a four-storey white apartment building with a bright blue front door and small balconies; one smooth pale-grey road, wide and fully visible, runs in a single S-curve from the shop's door to the apartment door; a zebra crossing, round deep-green trees, a tiny park with a bench and a pond, two street lamps, a few low houses with tomato-red and teal roofs. No vehicles, no people, no text. Transparent background."
+- `ramen.webp` (square, shown as a 58 pt circle): a bowl of spicy miso ramen from straight above.
+
+## Tokens
+- sky: `#8FC6FF` → `#B9DCFF` (38%) → `#DCEDFF` (74%) → `#EEF6FF`. ink `#0C1A2B`, ink-2 the same at 62%.
+- accent `#F0401D` (the shop's curtain): the courier, the road already ridden, "Here". Alternatives Green `#00A862`, Ink blue `#1D5CFF`.
+- Type: SF Pro. The minutes 104 bold (tracking −5.5%, line height 0.88) with "min" at 34; the door time 26 semibold; status 16; courier name 17 semibold; chips 14 semibold. Tabular figures.
+- Spring `cubic-bezier(.3,1.4,.5,1)`.
+
+## Layout (393×852 pt)
+1. Header at y 64, 24 pt margins: "Menya Kōbō · order 4821" (14 semibold, ink-2); then **4** min on the left and, right-aligned, "At your door" over **9:45**; then "Tomás is **780 m** away". Both numbers roll digit by digit.
+2. The model at (−6, 226), 405 pt square, in a 760 pt perspective, with a blurred blue shadow on the "ground" under it. Drawn over the picture in its own 1000-unit space: the road as a path from the shop's door (262, 296) through the S-curve to your door (736, 800), white round dots for what is left, an 11-unit accent line for what has been ridden; warm glows on the lantern and the two street lamps that flicker; three puffs of steam leaving the chimney; a pulsing ring at each end of the road.
+3. The courier: a 38 pt accent puck with a white bicycle and a 3 pt white ring, hovering 10 pt over a small shadow and bobbing; above it a dark tag with his name ("Tomás"; "Picking up" at the shop, "Ding dong" at the door). Two 34 pt white pins: a bowl over the shop, a house over your building. Two clay clouds float 90 pt above the model and drop soft shadows on it (the shadows are masked by the picture's own alpha).
+4. Floating Liquid Glass bar (12 pt from the edges, bottom 30, radius 34): an accent puck "T", **Tomás**, "E-bike · 4.9 · 1,240 deliveries", a 48 pt dark call button; under it three 44 pt chips: "Leave at door", "Coming down", "Ring the bell".
+
+## Motion and sound
+- **The ride:** 1,400 m door to door; the pin follows the path, the accent line grows behind it, the metres roll in tens, the minutes are metres ÷ 230 rounded up, the door time follows. At the door: **Here** springs in in the accent, the pin hops three times, the tag reads "Ding dong", two notes ring (784 then 622 Hz), then the next order leaves the kitchen ("Tomás is picking up the next order").
+- **Tilt (signature):** drag the model and it turns under the finger, up to ±16° and ±22° (0.17° per point). The pins, the courier and the clouds sit above the ground (34 to 120 pt in z), so they slide against the model as it tilts: real parallax. Let go and it springs back level with the speed you gave it (stiffness 70, damping 7, so it wobbles), with a soft low knock. Left alone it sways a few degrees.
+- **Pins:** tap the bowl and a white card grows out of it on a spring (520 ms): the ramen photo, "2 × Spicy miso ramen", "Gyoza (5) · extra egg", "€38.40 · paid". The house: "Via Pascoli 12", "3rd floor, flat 3B · the blue door", "Door code 4821". A rising pop.
+- **Quick reply:** the words leave their chip as a white capsule and fly to the courier (620 ms, slight overshoot, a whoosh), become his tag for 2.5 s, then his answer slides into the bar ("Got it, by the blue door.") with two soft notes.
+- **Call:** a black capsule drops from the top like a Live Activity (scale 0.5 × 0.4 → 1, 620 ms): "Tomás · Calling…", then a running time, a green waveform, a red end button. It hangs up after a few seconds in the demo.
+- Reduce Motion: the model stays level, the courier stands part-way, nothing drifts.
+
+## SwiftUI notes
+`ZStack` with the image and a `Canvas`/`Path` overlay (`trim(from:to:)` for the ridden road, `Path.trimmedPath` to place the pin); `.rotation3DEffect` on two axes driven by a `DragGesture`, released with `.interpolatingSpring(stiffness: 70, damping: 7)`; give the floating layers their own smaller offsets for the parallax. `TimelineView(.animation)` for the ride. `.contentTransition(.numericText(countsDown: true))`. `.glassEffect()` for the bar. Start a Live Activity for the delivery and the call.
+
+## React Native
+`react-native-svg` for the road with `strokeDasharray`, Reanimated for the tilt (`rotateX`/`rotateY` with `perspective`) and the ride, `expo-haptics`.

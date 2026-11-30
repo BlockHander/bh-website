@@ -1,0 +1,44 @@
+{
+  "catalog": {
+    "slug": "look-up",
+    "kind": "component",
+    "category": "Hover"
+  },
+  "design": {
+    "slug": "look-up",
+    "title": "Look up",
+    "kind": "component",
+    "what": "design",
+    "component": "LookUp",
+    "file": "components/design/LookUp.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=look-up&part=code&key=[REDACTED]",
+    "promptUrl": null,
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/components/look-up/figure.webp",
+        "saveTo": "public/design/components/look-up/figure.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/components/look-up/depth.webp",
+        "saveTo": "public/design/components/look-up/depth.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=look-up&part=code&key=[REDACTED]\" -o components/design/LookUp.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/look-up/figure.webp\" -o public/design/components/look-up/figure.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/look-up/depth.webp\" -o public/design/components/look-up/depth.webp"
+    ],
+    "inline": false,
+    "characters": 17211,
+    "parts": 1,
+    "prompt": false,
+    "lessons": [],
+    "tastes": [
+      "one-photo-moves",
+      "hover",
+      "real-3d"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=look-up"
+  },
+  "instructions": "# Look up · Component from Construct Design\n\nA man in low light, a black silhouette in an amber visor. Raise the pointer and he tips his head back: the visor flares, top light runs over brow and shoulders, the grey ground turns white. Lower it and the light eases back. Alone, he looks up by himself.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=look-up\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=look-up&part=code&key=[REDACTED]\" -o components/design/LookUp.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/look-up/figure.webp\" -o public/design/components/look-up/figure.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/look-up/depth.webp\" -o public/design/components/look-up/depth.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"look-up\" and what \"code\". The file comes inline.\n\n## Use it\nRender `<LookUp />` where it belongs, in a container with a deliberate width.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** the page's own type.\n- **Colour:** light cool grey ground #989ca4, ink #ffffff; neutrals #e2e5e9.\n- **Tuned to take** (its `tone` prop): #989ca4, #a59d94, #8a96ad. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 28px, pills.\n- **Made of:** webgl, blend, grain, sound, pointer.\nFiled under **One photograph that moves** (`one-photo-moves`), **Hover: light and material, never a lift** (`hover`), **Real depth, used once** (`real-3d`). Those rules are what to keep when you make it theirs: design_taste with taste \"one-photo-moves\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (17,211 characters of code follow it in the file; read the file after the command has written it):\n\nLOOK UP\n\nA picture that answers the pointer with its whole light. A man stands in\nlow light, a black silhouette in an amber visor on a grey ground. Raise\nthe pointer and he raises his head: the visor flares, light pours down\nfrom the top of the panel and the ground goes from grey to near white.\nLower it and the light eases back. Left alone, he looks up by himself\nevery nine seconds. Click (or press Enter) and he looks up at once.\n\nHe is ONE photograph (a transparent cut-out) and a depth map, drawn in a\nsmall WebGL shader: the head pitches about the base of the skull, so the\nvisor, the nose and the chin come up, the visor's curve opens, the neck\nlengthens and the crown tips back and down, while the shoulders stay. The\nlight is top light: brow, nose, cheekbones and shoulders catch it first.\nNo second photograph, no cross-fade.\n\nOne file, React only. Paste it anywhere in a React 18+ project and put the\ntwo pictures in your public folder.\n\n  <LookUp />\n  <LookUp lift={1.2} onLight={(v) => setGlow(v)} />\n\nProps\n  figure     the photograph, a transparent cut-out, 3:2        \"/design/components/look-up/figure.webp\"\n  depth      its map: R = how far each pixel rises (signed,     \"/design/components/look-up/depth.webp\"\n             0.5 = stays; the shoulders are pinned there),\n             G = the top light, B = the lens\n  tone       the ground in low light                           \"#989ca4\"\n  lift       how far he looks up, 1 = about 24 degrees          1\n  pace       how fast he does it by himself, 1 = a 9 s loop     1\n  autoplay   looks up by himself while nobody is on it          true\n  sound      a soft rising note when you make him look up      true\n  onLight    called with the light, 0 to 1, as it changes (ten times a second at most)\n\nKeyboard: Tab to the picture; Arrow Up raises his head, Arrow Down lowers\nit, Enter or Space makes him look up once.\nReduced motion: the lit picture, head up, still.\nWithout WebGL the photograph itself is lit.\n\n## Make it theirs\n\nRender it untouched once and use it. Then fit it.\n\n**Change, through the props (listed at the top of the file):**\n- **The labels and values** become real. The label says what happens (\"Pay 49 euros\", not \"Submit\").\n- **The handlers** do the real thing. Loading, success and error come from the real request, never from a timer.\n- **The demo, off.** Left alone, most components play by themselves: that is for the library. In a product pass autoplay={false} (a few files call it idle). A control that presses itself is a bug.\n- **The one colour.** Give the colour prop (accent, tone or ink) the page's colour. One, not a gradient.\n- **Sound.** Pass sound={false} where the product is silent.\n\n**Never change:** the spring and timing constants, the reduced-motion branch, the keyboard handling, the focus ring. Do not wrap it in a card with a shadow, and do not put two showpiece components in one view.\n\n**Before you say done:**\n1. Mouse, then keyboard only, then touch. Interrupt it halfway: it answers from where it is.\n2. Reduced motion on: values still change, the travel does not play.\n3. A 320px container, their dark mode, contrast on their ground.\n4. design_guide kind \"component\", topic \"review\"."
+}

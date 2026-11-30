@@ -1,0 +1,51 @@
+{
+  "catalog": {
+    "slug": "canopy",
+    "kind": "website",
+    "category": "SaaS"
+  },
+  "design": {
+    "slug": "canopy",
+    "title": "Canopy",
+    "kind": "website",
+    "what": "design",
+    "component": "Canopy",
+    "file": "components/design/Canopy.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=canopy&part=code&key=[REDACTED]",
+    "promptUrl": "https://www.tobiadonadon.com/api/mcp?file=canopy&part=prompt&key=[REDACTED]",
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/canopy/forest.webp",
+        "saveTo": "public/design/websites/canopy/forest.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/canopy/leaves.webp",
+        "saveTo": "public/design/websites/canopy/leaves.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/canopy/shade.webp",
+        "saveTo": "public/design/websites/canopy/shade.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=canopy&part=code&key=[REDACTED]\" -o components/design/Canopy.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/canopy/forest.webp\" -o public/design/websites/canopy/forest.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/canopy/leaves.webp\" -o public/design/websites/canopy/leaves.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/canopy/shade.webp\" -o public/design/websites/canopy/shade.webp"
+    ],
+    "inline": false,
+    "characters": 43164,
+    "parts": 3,
+    "prompt": true,
+    "lessons": [],
+    "tastes": [
+      "world-as-metaphor",
+      "product-is-hero",
+      "dark-one-light",
+      "owned-palette",
+      "directed-photographs"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=canopy"
+  },
+  "instructions": "# Canopy · Website from Construct Design\n\nA team tool whose docs and boards update each other, under a real canopy: misty forest behind, light shafts and dust, leaf shadows swaying over the product, blurred leaves near the lens. A teammate drags a card to Shipped and the doc ticks it off; try it too.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=canopy\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=canopy&part=code&key=[REDACTED]\" -o components/design/Canopy.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/canopy/forest.webp\" -o public/design/websites/canopy/forest.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/canopy/leaves.webp\" -o public/design/websites/canopy/leaves.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/canopy/shade.webp\" -o public/design/websites/canopy/shade.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"canopy\" and what \"code\". The file comes inline in 3 parts.\n\n## Use it\nRender `<Canopy />` as the first thing on the page. It fills its container's width and is as tall as the screen (set `--design-h` on a parent to change that).\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** Gabarito (geometric, display).\n- **Colour:** dark white ground #ffffff, ink #000000, accents: cobalt #2f6fe4, orange #e0821e, pink #ff5fa2; neutrals #18201c, #78807c, #3c4541.\n- **Tuned to take** (its `field` prop): #1d7a4c, #1f4fd8, #e0432b, #1b1f24. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 6px, 7px, 20px, 40px, pills.\n- **Curves:** `cubic-bezier(.16,1.12,.3,1)`, `cubic-bezier(.65,0,.25,1)`.\n- **Made of:** canvas, blend, grain, 3d, color-mix, sound, pointer.\nFiled under **The idea becomes a place** (`world-as-metaphor`), **The product runs the first screen** (`product-is-hero`), **Dark, with one source of light** (`dark-one-light`). Those rules are what to keep when you make it theirs: design_taste with taste \"world-as-metaphor\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (43,164 characters of code follow it in the file; read the file after the command has written it):\n\nCANOPY · website hero\n\nThe first screen of a team productivity tool whose docs and boards update\neach other, set under a real canopy. Three planes: a misty forest far\nbehind (printed in the field colour), the product in the middle, and\nout-of-focus leaves close to the lens. Light falls in shafts from the upper\nright, dust drifts through it, and leaf shadows sway across the board, the\ncards and the doc, so a card flies through sun and shade on its way.\nThe product assembles itself: the app window lands, the cards drop into\ntheir columns, the spec doc floats in above, and two teammates' cursors\narrive. Then it works on its own: Maya drags a card to Shipped and the doc\nticks it off. Tick a box in the doc and the card flies across the board;\nclick a card and the doc follows. Point at the stack and its layers lift\napart, and the three planes of the forest slide against each other.\n\nOne file, React only. The typeface comes from Google Fonts (Gabarito).\n\n  <Canopy />\n  <Canopy field=\"#1f4fd8\" cta=\"Try it with your team\" />\n\nProps\n  field      the colour the whole forest is printed in          \"#1d7a4c\"\n  forest     the far plate (any soft, misty picture)            \"/design/websites/canopy/forest.webp\"\n  leaves     a cut-out branch, used near the lens               \"/design/websites/canopy/leaves.webp\"\n  shade      leaf shadows as an alpha mask                      \"/design/websites/canopy/shade.webp\"\n  brand      the wordmark                                       \"Canopy\"\n  cta        the main button                                    \"Start free\"\n  autoplay   the cursors move cards on their own when idle       true\n  sound      a soft synthesized pop when you move a card         true\n  onCta      called when the main button is pressed\n\nFills its container's width; height is var(--design-h, 100svh), never under\n640px. Container queries scale and recompose the stack for phones.\nKeyboard: every card and every checklist row is a button (Enter/Space).\nReduced motion: the stack is shown assembled, the light and the leaves\nhold still, nothing moves on its own; clicks still move cards, without\nthe flight. The dust and the light pause off screen.\nSound stays silent before any gesture and when\ndocument.documentElement.dataset.cdMute === \"1\".\n\n## Another stack\nFor SwiftUI, React Native or a different web framework, the full rebuild prompt: get_design with slug \"canopy\" and what \"prompt\", or `curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=canopy&part=prompt&key=[REDACTED]\" -o Canopy.prompt.md`.\n\n## Make it theirs\n\nRender it untouched once. Then change only what makes it the user's.\n\n**Change, through the props first (they are listed at the top of the file):**\n- **The words.** The headline says what their product is, in under 10 words a customer would say. The sub-line adds one fact. The button says what happens (\"Book a table\", not \"Get started\"). Names, prices and numbers shown in the scene become their real ones: uneven and believable. Never invent logos, testimonials, ratings or statistics.\n- **The one colour.** Give the accent prop their colour. Keep it to one. Check text on it still reaches 4.5:1.\n- **Sound.** Pass sound={false} unless the product wants it. It stays silent until the first gesture either way.\n- **The pictures.** Their own photographs through the picture props, at the same crop and aspect, graded like the originals. No stock, no placeholder, no drawing standing in for a photo.\n- **The brand face,** only if they have one: swap the display face, keep the text face, retune the tracking.\n\n- **A site that scrolls** (its file takes a flow prop): on a real page pass flow, so it is a normal document that the browser scrolls, and its tour is off. Without flow it scrolls inside its own box, which is right for a preview, a card or a frame. Its sections are theirs to rewrite, reorder or cut; keep at least the hero, two sections and the closing scene.\n\n**Never change:** the composition (what sits behind what, what crosses what), the spring and timing constants, the reduced-motion branch, the pause when it is off screen, the keyboard handling. Do not wrap it in a card, add a pill badge over the headline, a second headline under it, gradient text or a glow. Do not put a second showpiece beside it.\n\n**Then the rest of the page must hold its level:** four to six sections, each with its own move or image, never three feature cards by habit. design_guide kind \"website\", topic \"layout\".\n\n**Before you say done:**\n1. Look at it at 390, 768, 1280 and 1440 wide, then 320 (nothing scrolls sideways) and 1536x864.\n2. Keyboard only: every control reachable, focus visible.\n3. Reduced motion on: complete and calm.\n4. design_guide kind \"website\", topic \"review\": run the scan and score it."
+}

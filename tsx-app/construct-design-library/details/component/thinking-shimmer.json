@@ -1,0 +1,32 @@
+{
+  "catalog": {
+    "slug": "thinking-shimmer",
+    "kind": "component",
+    "category": "Loading"
+  },
+  "design": {
+    "slug": "thinking-shimmer",
+    "title": "Thinking shimmer",
+    "kind": "component",
+    "what": "design",
+    "component": "ThinkingShimmer",
+    "file": "components/design/ThinkingShimmer.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=thinking-shimmer&part=code&key=[REDACTED]",
+    "promptUrl": null,
+    "assets": [],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=thinking-shimmer&part=code&key=[REDACTED]\" -o components/design/ThinkingShimmer.tsx"
+    ],
+    "inline": false,
+    "characters": 16670,
+    "parts": 1,
+    "prompt": false,
+    "lessons": [],
+    "tastes": [
+      "loading",
+      "dark-one-light"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=thinking-shimmer"
+  },
+  "instructions": "# Thinking shimmer · Component from Construct Design\n\nThe line an AI shows while it works: \"Thinking\" with light sweeping through it, then each step rolls up into place beside a small timer. Open Show steps and finished steps tick themselves off.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=thinking-shimmer\n\n## Install\nRun this from the project's root. It writes the exact file. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=thinking-shimmer&part=code&key=[REDACTED]\" -o components/design/ThinkingShimmer.tsx\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"thinking-shimmer\" and what \"code\". The file comes inline.\n\n## Use it\nRender `<ThinkingShimmer />` where it belongs, in a container with a deliberate width.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** the page's own type.\n- **Colour:** dark charcoal ground #17181a, ink #ffffff.\n- **Tuned to take** (its `tone` prop): #17181a, #0a84ff, #2f9e5f. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 6px, 8px, 22px.\n- **Curves:** `cubic-bezier(.3,1.6,.5,1)`, `cubic-bezier(.6,0,.2,1)`.\n- **Made of:** grain, clip, color-mix, sound.\nFiled under **Loading: honest progress** (`loading`), **Dark, with one source of light** (`dark-one-light`). Those rules are what to keep when you make it theirs: design_taste with taste \"loading\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (16,670 characters of code follow it in the file; read the file after the command has written it):\n\nTHINKING SHIMMER\n\nThe status line an AI shows while it works. \"Thinking\" with a band of\nlight sweeping through the letters, then each step rolls up into place\n(\"Reading your files\", \"Planning the change\"…) with a small timer\ncounting beside it. Open \"Show steps\" to see the whole plan: finished\nsteps tick themselves off, the current one spins.\n\nOne file, React only. Paste it anywhere in a React 18+ project.\n\n  <ThinkingShimmer steps={[\"Reading your files\", \"Writing code\"]} />\n\nProps\n  tone     the text and spinner colour                       \"#17181a\"\n  speed    how long each step takes in the demo, in ms        1800\n  steps    what it does, in order                             four coding steps\n  active   drive it yourself: the index of the current step; leave it\n           out and the demo plays the steps on a loop\n  sound    a soft click when Show steps opens or closes (the demo itself stays\n           quiet; silent under <html data-cd-mute=\"1\">)            true\n\nThe demo loops: when it's done it says so for ~2s and starts again. In\nyour app, pass `active` from your own progress and remove the loop.\n\nKeyboard: the \"Show steps\" button opens and closes the list (Space/Enter).\nScreen readers hear each new step once, politely; the timer stays quiet.\nReduced motion: no sweep, no roll, labels simply change; the spinner slows.\n\n## Make it theirs\n\nRender it untouched once and use it. Then fit it.\n\n**Change, through the props (listed at the top of the file):**\n- **The labels and values** become real. The label says what happens (\"Pay 49 euros\", not \"Submit\").\n- **The handlers** do the real thing. Loading, success and error come from the real request, never from a timer.\n- **The demo, off.** Left alone, most components play by themselves: that is for the library. In a product pass autoplay={false} (a few files call it idle). A control that presses itself is a bug.\n- **The one colour.** Give the colour prop (accent, tone or ink) the page's colour. One, not a gradient.\n- **Sound.** Pass sound={false} where the product is silent.\n\n**Never change:** the spring and timing constants, the reduced-motion branch, the keyboard handling, the focus ring. Do not wrap it in a card with a shadow, and do not put two showpiece components in one view.\n\n**Before you say done:**\n1. Mouse, then keyboard only, then touch. Interrupt it halfway: it answers from where it is.\n2. Reduced motion on: values still change, the travel does not play.\n3. A 320px container, their dark mode, contrast on their ground.\n4. design_guide kind \"component\", topic \"review\"."
+}

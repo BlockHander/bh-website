@@ -1,0 +1,43 @@
+# Canopy: team-productivity website hero
+
+Build the first screen of a tool whose docs and boards update each other, set under a real forest canopy. A white headline, and the product itself assembling in 3D layers, then working on its own: a teammate drags a card to Shipped and the spec doc ticks it off. The product UI is drawn in HTML/CSS at real fidelity; three small pictures give the ground its depth.
+
+## Images (3)
+1. **forest.webp** (landscape, the far plate): "Photograph from inside a dense temperate beech forest in late morning, shot with a long lens wide open so the whole frame is softly out of focus. Tall slender trunks dissolving into green mist, a high leaf canopy with round bokeh light spots, strong volumetric sun rays slanting diagonally down from the upper right corner toward the lower left. Deep fern green, darker in the upper left third and along the bottom, brightest in the upper right. No people, no path, no text. Cinematic, fine film grain."
+2. **leaves.webp** (square, transparent cut-out, near the lens): "A single branch of fresh spring beech leaves, about fourteen leaves on thin twigs, entering from the top right corner and hanging diagonally toward the centre, backlit so the leaves glow translucent with visible veins. Sharp, isolated on a transparent background, no shadow." Erode the alpha 2–3px to lose the matte fringe.
+3. **shade.webp** (landscape, an alpha mask): "Black and white photograph of dappled sunlight through tree leaves on a plain white wall: soft-edged overlapping leaf and branch shadows, bright sun patches between them, slightly out of focus, texture only." Turn it into a mask: alpha = how dark the pixel is (smoothstep between the 3rd and 58th luminance percentile, so about a third of the area is shadow), slight blur.
+
+## Ground: three planes and one light
+The whole forest is printed in the `field` prop (default fern **#1d7a4c**), so the same pictures serve cobalt, tomato or ink. Two derived tones: deep = field 46% + #020a06, lit = field 38% + white.
+- **Far**: a box 12% bigger than the hero, background = field; on it forest.webp (`cover`, position 24% 80%; 78% 80% on phones) with `filter: grayscale(1) contrast(1.3) brightness(.84)` and `mix-blend-mode: luminosity`, so the photograph only supplies light and dark. Over it the falloff: deep from the top (80% → 0 by 36%), deep from the bottom (90% → 0 by 36%), a soft deep radial behind the headline. Fades in over 1.8s.
+- **Light**: five shafts from beyond the upper right (`left` 60–104cqi, `top` −46%, 3–15cqi wide, 230% tall, rotated 30–39° about their top, blurred 16% of their width, a horizontal gradient of lit), `mix-blend-mode: screen`, masked to fade in from the top and out at the bottom. Each breathes between 35% and 100% of its opacity (.36–.7) and swings ±1.1° over 9–16s, out of phase.
+- **Dust**: a canvas of 84 motes (seeded), drifting slowly up and sideways. A mote is only bright while it crosses a band of light (bands run along the shafts: `sin((x·.79 + y·.62) / (w·.085))` cubed), brighter toward the sun's side; near ones are larger, softer and fainter. Screen blend. Overlay grain (.26) on top of the far plane.
+- **The product in the light**: every sheet (window, each card, the doc) carries a `dapple` layer: a field-tinted fill (field 70% + #03130a) shown through shade.webp as a mask, opacity .21 / .2 / .15. The mask is 1340px wide and positioned in stage coordinates (a card at x,y uses `mask-position: -x -y`, transitioned with the card), so all sheets show pieces of one pattern and a moving card passes through sun and shade. The pattern sways 46px over 12s. Behind the window, 150px below it, a blurred deep shape thrown down-left (its shadow in the haze) and a blurred lit shape up-right (the light the white sheet bounces back).
+- **Near**: leaves.webp twice, as a mask filled with the field colour with the photograph blended in by luminosity (contrast 1.5, brightness .43–.5). One big at the bottom-left corner (54cqi, rotated 184°, blur .58cqi), one at the top-right corner (38cqi, blur .4cqi), each swaying ±1.5° over 9–12s. A very faint broad shaft (screen, .03–.1) passes in front of the product.
+- White text; the second headline line at white .72; a soft deep text-shadow under the headline.
+
+## Type
+Gabarito (400–700). Headline 600, clamp(44px, 5.4cqi, 84px), line-height .95, tracking -0.04em. UI inside the product 12.5–15px, 20–24px for its titles.
+
+## Layout (1440×900)
+- **Nav**: a white canopy mark (a dome on a stem) + "Canopy"; Product · Templates · Customers · Pricing; "Sign in" and a white pill "Start free".
+- **Header band** (112px down): the headline left on two lines, "Docs and boards" / "that update each other."; on the right (340px, bottom-aligned with it): "Write the spec and its tasks appear on the board. Move a card and the doc ticks it off. 3,100 teams stopped pasting status into chat." + a white pill "Start free →" (field-coloured text) + "Free for up to 10 people".
+- **The stack** from 45% down, crossing the bottom edge: a 1180×700 plane in `perspective: 2400px`, `rotateX(44deg) rotateZ(-19deg)`, scale .9 (container steps: .8 / .68 / .54 / .42), with `transform-style: preserve-3d` all the way down.
+
+## The four layers (translateZ)
+0. **App window** (z 0): white, radius 20, deep green-tinted shadows. A grey sidebar (196px): workspace "Fernhill", pages (Launch plan, **Week 47 board**, Pricing page spec, Hiring: iOS, Retro notes), team names. Title "Week 47 board · Launch · 7 tasks · 3 linked to Pricing page spec". Four columns (226px, gap 12, #f3f5f4, radius 14): Backlog · This week · In review · Shipped with counts and coloured dots.
+1. **Cards** (z 18): white, radius 12, 92px tall, a title, a tag chip tinted by its own colour (Research violet, Pricing amber, Eng blue, Growth green), an assignee name and a due date; a link icon on cards that belong to the spec. Cards: Synthesize 12 customer interviews · Annual plan at two months free · Draft pricing page copy · Fix SSO redirect loop on Okta · New plan comparison table · Onboarding email #2: invite your team · Team seats in billing.
+2. **The spec doc** (z 96) floating over the right of the board: "Pricing page, v3", a paragraph, and **Tasks on the board**: a checklist of the three linked cards, each with a status chip (Backlog / This week / In review / Shipped). A box is ticked (stroke draws in) exactly when its card is in Shipped.
+3. **Cursors** (z 150): Maya (pink #ff5fa2) and Tomás (amber #f0a70f), an arrow and a name pill.
+
+## Motion
+- **Assembly**: layers start far above (z +420 / +760 / +900, the window from −260) and transparent, then land with a springy cubic-bezier(.16,1.12,.3,1): window first, cards at .25s (each also drops in on its own stagger), doc at .6s (slides in from the right), cursors at 1s. Then the layers follow the pointer directly.
+- **Pointer**: the plane turns up to ±3.5° (Z) and ±3° (X); with the pointer over the lower part of the hero the layers **lift apart** (card layer +46px, doc +120px, cursors +120px), eased (lerp .06). The forest planes part with it: far −16/−10px, shafts −26/−14px, dust up to 26px by depth, near leaves +30 and +46px.
+- **It works on its own** (idle 6s after any click, paused off screen): a cursor glides to a card (.95s ease in-out), grabs it (the card lifts 46px and tilts −2°), carries it to the top of another column with the cursor, drops it; the doc row of that card flashes green and its status chip and checkbox update. Script: New plan table → Shipped (Maya), Draft copy → In review (Tomás), Annual plan → This week (Maya), Draft copy → Shipped (Tomás); then the week resets.
+- **Two-way**: click a card to move it one column on; tick a row in the doc to send its card to Shipped (or back). Both play a soft sine pop (520→880 Hz up, 760→460 down, 60ms, gain .05).
+
+## Responsive
+Under 1080px: no links, the header stacks (headline, then copy), the stack starts at 52%. Under 560px: 36px headline on two lines, the stack at scale .42 pulled left (left 22%, top 55%) so the Shipped column and the doc are what you see, the far plate shifted to its bright side with a longer dark falloff behind the copy, the near leaves larger (96cqi bottom-left, 84cqi top-right).
+
+## Reduced motion
+Shown assembled, no autoplay, no tilt; the shafts, the leaf shadows, the leaves and the dust hold still (the dust is drawn once); clicks still move cards without the flight. The dust loop also pauses off screen.

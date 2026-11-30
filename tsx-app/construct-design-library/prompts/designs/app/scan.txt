@@ -1,0 +1,30 @@
+# Scan: a receipt scanner's camera (iPhone)
+
+Build the camera screen of a receipt and document scanner. A photo of a receipt on a café table fills the screen; the app hunts for the paper, locks onto its four corners, takes the picture itself, and the page flattens and flies into the stack while what it read appears. Camera-native, dark, one detection colour.
+
+Build it in **SwiftUI first** (iOS 26, VisionKit's `VNDocumentCameraViewController` is the real engine; this is the custom UI over `AVCaptureVideoPreviewLayer` + `VNDetectDocumentSegmentationRequest`), then notes for React Native.
+
+## The image
+`receipt.webp`, full-bleed (568×852 at cover, centred). Prompt: "Phone camera photograph looking straight down at a dark charcoal slate stone café table at night, lit by a warm pendant lamp from the upper left. In the exact centre lies one short flat thermal paper receipt, slightly curled at the corners, tilted about 7 degrees, small in the frame (38% width, 46% height), plenty of table around it. Printed rows faint and illegible. An espresso cup at the top right corner, a brass key at the bottom left. Realistic phone-camera look, slight grain, no logos, no legible words, no hands." The receipt's corners on screen: (122,276) (299,296) (276,564) (93,539).
+
+## Tokens
+- black `#000`, glass `rgba(28,28,30,.5)` + blur 20 + 0.5pt white-16% rim, white text.
+- tone `#FFD60A` (camera yellow): outline, corner brackets, the shutter ring, the selected mode, the counter, the check. Alternatives Mint `#3DFFA8`, White.
+- SF Pro for UI (15 / 13.5 / 13 / 12.5 / 11.5); **Martian Mono** (width 87.5) for what the scanner read (24pt total, 11.5pt fields).
+
+## Layout (393×852 pt)
+1. A 150pt black gradient at the top for legibility. Toolbar at y 58: "Cancel" glass capsule, a 44pt glass torch button (fills yellow when on), an **Auto | Manual** glass segment with a white sliding thumb.
+2. A status capsule at y 120: "Looking for a receipt" (dark glass, blinking dot) → "Hold still" (yellow fill, black text) when locked → "Saved to Expenses".
+3. Overlay: the room outside the outline dims (34% → 52% black when locked) through a mask; the outline fills tone at 6% → 14%, a 1.5pt edge, and a 4.5pt round **L-bracket** at each corner along both edges (22pt).
+4. Bottom 210pt: a black gradient; the mode row ID CARD · DOCUMENT · **RECEIPT** · WHITEBOARD · BOOK (13pt semibold, tracked 6%, uppercase, faded at the sides, the selected one yellow and centred); then a row: the stack (three 44×58 page thumbs fanned −9°/+5°/0° with a white 1.5pt rim, a yellow count badge "2"), the shutter (84pt: white 4pt ring, a yellow progress ring over it, a 66pt white disc), and a "Save 2" glass capsule.
+
+## Motion and sound (the signature is lock → capture → flight)
+- **Search (1.9s):** the outline starts as a loose rectangle (56,178)…(48,664), wanders (sine jitter ~9pt shrinking to 1.6pt) and eases (cubic out) onto the four corners. A tone scan line (90pt gradient band) sweeps down inside the outline every 1.5s.
+- **Lock:** what it read appears on the paper: thin tone boxes (16% fill, 1.2pt edge, tilted with the receipt) over the merchant, the date and the total, each with a small tone chip above in mono ("Café Brina", "17 Nov", "€23.40"), 220ms apart. Brackets snap, a 22ms 1250 Hz triangle tick, haptic `.rigid`. In Auto, the shutter ring fills over 1.5s (2.8s the first time) while the corners breathe ±0.7pt.
+- **Capture:** a 110ms white flash at 85%, the shutter disc shrinks to 0.86; sound = band-passed noise 3200 Hz for 20ms then 900 Hz for 30ms (peak 0.05). The receipt (the photo clipped to the outline) lifts −6pt, scales 1.03, brightens and casts a shadow, then flies to the stack in 620ms (ease 0.55,0,0.25,1), shrinking to 15% and rotating −6°. The top thumb lands with a spring, the counter goes to 3.
+- **Read:** a glass card (26pt radius) springs up at y 400: yellow check, "Café Brina", "Corso Vinzaglio 12, Torino", **€23.40** in mono; then Date "17 Nov 2026 · 21:48", VAT 10% "€2.13", Category "Meals" typing in left to right one after another. A two-note 1046 → 1568 Hz. After 3.4s the demo starts over.
+- Manual mode: the ring stays empty; "Ready · tap to scan". Mode row: tap or ←/→, slides with a spring and a noise tick.
+- Reduce Motion: outline jumps to the corners, no sweep, no flight.
+
+## React Native
+`react-native-vision-camera` + a frame processor for document edges, `react-native-svg` for the mask and brackets, Reanimated for the flight (`withTiming` on translate/scale of a clipped `Image`).

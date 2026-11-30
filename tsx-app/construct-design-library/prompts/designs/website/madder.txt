@@ -1,0 +1,41 @@
+# Madder: the shop hero of a clothing label that dyes to order
+
+Build the first screen of a small clothing label ("Madder", Porto) that cuts six pieces in undyed cotton and dyes each one the Monday after it is ordered. The hero is the rail: six garments on hangers on a steel rail that curves away into a daylight studio. Flick it. The piece in the middle is the one you are buying; pick a colour and the dye climbs the cloth.
+
+## The pictures (two files)
+1. `wall.webp` (1536×1024): "An empty daylight photography studio, straight-on: a smooth pale cool-grey plaster wall meets a polished pale grey concrete floor in the bottom fifth. Soft daylight from a tall window out of frame on the left throws one large soft-edged window-pane shape diagonally across the wall, falling off into cool shadow to the right and in the top corners. Completely empty. Neutral cool greys only, medium format, very fine grain." Shadows lifted afterwards (gamma .74) so dark text reads on it.
+2. `garments.webp` (2100×2000, alpha): ONE sprite, 3×2 cells of 700×1000, each piece on a slim matte black hanger with the hook's apex at the top centre of its cell: heavy tee, loopback crew, hoodie / overshirt, chore jacket, car coat. Generated three to a picture as "…each on its own identical slim matte black metal hanger, perfectly front-on e-commerce product photography, soft studio daylight from the upper left… all made of undyed natural off-white cotton, tone-on-tone stitching, completely plain: no logos, no prints, no labels, no text. Transparent background." Then cut, the cloth taken almost to neutral grey-white (highlights near white, folds a little deeper) and packed at one scale.
+
+## The colour trick (why one photo is enough)
+Each garment is three stacked layers the size of its cell: the undyed photo; a flat dye colour with `mix-blend-mode: multiply`, cut to the garment with `mask-image` (the same sprite cell); and a soft-light gradient for the window light (white from the left, black to the right), cut the same way. A new colour is one hex. Dyes: Undyed #efe8d9, Madder #b1242b, Indigo #233b72, Weld #dcae1c, Walnut #6a4732, Nettle #5f7343, Woad #7fa5c9, Iron #2a2a2d.
+**Changing colour**: there are two tint layers, new and old, each inside a wrapper masked by a vertical gradient driven by one custom property (`--w`): the new colour shows below the line, the old above, and in the 9% where they overlap both multiply, so the dye front is darker, like wet cloth. `--w` runs from just under the hem to just over the collar in 1050 ms (ease in-out cubic) while the piece dips about 12px on its hanger and swings.
+
+## Planes, back to front
+- **Far**: the wall, bottom-anchored cover, drifting ±8px against the pointer, its brightness breathing 1.02 → 1.09 over 14 s (a cloud). Behind the middle piece a soft-light white pool and a 17% wash of the current dye colour (radial mask, 1.1 s colour transition): the piece throws its colour on the wall.
+- **Mid**: the rail and the six pieces (below), ±5px with the pointer.
+- **Near**: one more tee from the sprite at 1.8×, blur 9px, hanging in from the top right corner, in the current dye colour, moving ±27px with the pointer (the most). Hidden under 1180px.
+- 16% film grain (SVG turbulence, multiply).
+
+## The rail (the signature motion)
+- Geometry: a piece `d` places from the middle sits at angle φ = 0.5·d rad: x = centre + R·sin φ (R = 56% of the width), scale s = 1 / (1 + 2.6·(1 − cos φ)) (neighbours 76%, the next 46%), y = rail + 120px·(1 − s), turned `rotateY(0.9·φ)` under `perspective(1400px)`, blurred 1.3px per place, fading out between 2 and 2.75 places so the wrap-around is never seen. Each has a drop shadow on the wall (20px/24px, blur 18px). The rail itself is an SVG path through the same points (7px matte black stroke fading at both ends, a thin highlight, two wall flanges).
+- Physics: the rail's position is a spring toward a whole number (stiffness 74, damping 12.5: one small overshoot). Dragging moves it 1:1; on release it goes to round(position + velocity × 0.24), so a flick carries it several pieces. A click on a side piece brings it to the middle; arrow keys and the pager step by one.
+- Hangers: each piece is a pendulum about its hook (own frequency, 5.2–7.6 rad/s, the coat slowest; damping ratio .13) driven by the rail's acceleration × 5.4°, clamped to ±17°, plus a ±0.4° idle sway.
+- Each piece crossing the middle clicks. Left alone for 5.2 s the rail moves on by one; any touch stops that for 16 s. It runs in from 2.4 places away on load.
+- Beside the middle piece a thin length rule (collar to hem) with the length in cm; it fades while the rail moves.
+
+## Copy and layout (1440×900)
+- Nav (24px / 44px in): a ring half-filled with the current dye + "Madder" (21px 600); Shop · Colours · The dye house · Repairs (14px 500); right a white pill "Bag 0" whose counter turns black and bumps when something is added.
+- Bottom left (44px in, max 470px): headline, two lines: "Dyed to order," ink / "in your colour." in the current dye colour (a darker text version of it: Weld #7a5a00, Woad #2b5c8c…). clamp(38px, 4.3cqi, 68px), weight 500, width 88%, line-height .96, tracking −0.035em. Sub 15px: "Six pieces cut in undyed organic cotton in Porto. Yours goes into the vat the Monday after you order: no stock, no sale rail, nothing left over."
+- Bottom centre: ‹ 05 / 06 › pager (34px round buttons).
+- Bottom right (30px in, 372px): a frosted white panel (rgba(255,255,255,.62), blur 22px, radius 20). "Chore jacket" 24px 600 + "€165"; "12 oz canvas · chest 59 cm · length 72 cm" (follows the size); a row "Colour **Madder**" + eight 20px swatches (the chosen one gets an ink ring that springs in); a row "Size" + XS S M L XL (chosen = ink pill); the button, ink, 52px, radius 12: "Add to bag  €165", which slides to "✓ In your bag · Madder, M" for 1.9 s; "Dyed on Monday, shipped Thursday 26 November."
+- Pieces and prices: Heavy tee €48 (Weld), Loopback crew €95 (Woad), Hoodie €118 (Nettle), Overshirt €128 (Indigo), Chore jacket €165 (Madder, in the middle at the start), Car coat €240 (Walnut). Size changes the piece's scale (94% to 106%, eased) and its measurements (±2.5 cm chest, ±2 cm length per size).
+
+## Sound
+Hanger click: triangle 2.1–2.4 kHz → 1.5 kHz, 30 ms, gain .03. Dye: sine 190 → 330 Hz, 60 ms, .05. Add to bag: two sines, 660 then 990 Hz, 50 ms each. WebAudio, created on the first click or key, silent before one and while `html[data-cd-mute="1"]`.
+
+## Type and colour
+Archivo (variable width 75–110, weights 400–700; headline at width 88). Wall greys from the photo, fallback ground #c9cdd0, ink #111315, dim rgba(17,19,21,.66). No brand colour: the dye in the middle is the accent, everywhere at once.
+
+## Responsive (container queries)
+Under 1180px: nav links and the near piece hide, panel 300px. Under 640px: headline (9.6cqi) and sub at the top, the rail at 26% of the height with the middle piece half the height tall and its neighbours cut by the edges, the buying part flat across the bottom (name and price, cloth and measurements, swatches, sizes, a 54px button), no length rule; swipe to move the rail.
+Reduced motion: the rail steps without swing, the colour changes at once, nothing moves by itself.

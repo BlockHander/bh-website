@@ -1,0 +1,41 @@
+# Halo: an assistant's home screen as a wheel of marbles (iPhone)
+
+Build the home screen of an AI assistant called Halo. Not a chat list and not a grid of app icons: a big wheel of eight glass marbles around one larger marble, on a near-white ground. Each marble is one part of the day and holds its own aura (a soft, blurred, saturated glow). The marble that reaches the top of the wheel opens into a card filled with the same light. At the bottom, one bright pill you hold to speak. No face, no eyes, no sparkle icon, no purple gradient.
+
+Build it in **SwiftUI first** (iOS 26), then notes for React Native.
+
+## Tokens
+- Ground `#F4F4F6` with a white radial light (radius 300) behind the wheel. Ink `#0D0E12`, ink-2 ink at 58%. Pill `#1F3DFF` with white on it.
+- Type: **Figtree**. Wordmark 19 bold; card name 19 bold; card kicker and meta 13.5 medium at 72%; card title 19 semibold; note 22/28 semibold; what it hears 25/31 semibold.
+- A fine grain over everything (fractal noise 0.85, 2 octaves, greyscale, 50%, overlay).
+- The eight marbles (core hue, mid hue, edge; light or dark):
+  Next up `#FF4A1C` `#FF1F8E` `#1C0618` dark · Reminders `#C8FF14` `#FFE62E` `#F6FFD0` light · Pinned `#22FFA6` `#00B3A4` `#042624` dark · Inbox `#18E0FF` `#7DF7D0` `#E8FFFB` light · Trip `#8AF4FF` `#2A5CFF` `#070C2E` dark · Tasks `#FF7A14` `#FFC61A` `#FFF4D2` light · Focus `#FFFFFF` `#9AA0B4` `#101116` dark · Home `#FF3D9A` `#FFA3D4` `#FFF0F8` light. Dark ones carry white text and icons, light ones ink.
+
+## An aura
+The edge colour as the fill, then two blurred radial lights over it: the core hue (solid to 18% of its radius, then fading out) top right, the mid hue bottom left, blur 14 pt, each drifting ±16 pt and breathing 0.96 to 1.06 over 9 to 12 s. When the colours change they cross-fade in 550 ms. In a marble the two lights turn slowly (13 to 21 s a turn) under a glass highlight: a white ellipse across the top, a 1 pt inner rim, a soft inner light at the bottom, and a drop shadow tinted with the mid hue.
+
+## Dot-matrix
+Figures are a 5×7 map of round dots (0: `.###. #...# #...# #...# #...# #...# .###.`, 1: `..#.. .##.. ..#.. ..#.. ..#.. ..#.. .###.`, the classic LED face; `:` is one column, `/` and `°` three). Pitch 8 pt, dot 72% of it, unlit dots at 16% so the matrix shows. Every dot springs on or off by itself (scale 0.5 → 1, 400 ms, overshoot), delayed 14 ms × (column + row) + 26 ms × the digit's place, so a figure lights left to right on the diagonal.
+
+## Layout (393×852 pt)
+1. Header (y 60): "Halo" left, "Tue 18 Nov · 8 live" right.
+2. The card: 345 wide, its bottom edge at y 340. Open it is 250 tall, radius 40; folded it is an 82 pt capsule at 94% scale showing only the name, the kicker and the round glass button. Inside when open: name + kicker, a 46 pt glass button top right, the dot figure, a hairline rule of 45 ticks with a pin, a title, a line of detail.
+3. A 2 pt stem (11 pt long) joins the card to the marble under it.
+4. The wheel: centre (196.5, 578), radius 176, so the side marbles are cut by the screen edges. Marbles 74 pt; the one on top grows 17% and wears a thin ink ring; the one at the foot fades out under the pill. Reminders, Inbox and Tasks wear an ink count badge.
+5. Between hub and marbles a ring of 120 hairline ticks (radius 100 to 106, every 15th longer) that turns with the wheel.
+6. The hub: a 148 pt pearl-white glass marble holding the aura of whatever is on top, with three rings of 40 small ink dots (radius 33, 41.5, 50) that ripple slowly.
+7. Bottom (44 pt up): round glass button (keyboard), the pill (172×54, mic glyph + a 16×5 dot meter), round glass button (next).
+
+## Behaviour
+- **Turn the wheel**: it follows the finger's angle round the hub. On release it keeps its speed (capped at 1500°/s), slows (friction 2.3/s), and under 150°/s a spring (stiffness 150, damping 15.5) pulls it into the nearest of eight notches with a little overshoot. A tick (filtered noise, 14 ms) for every notch passed, a low click (240 → 150 Hz) when it lands.
+- While it turns the card folds to its capsule and its name and light follow the marble passing the top; when it lands the card opens (620 ms spring) and the figure lights up dot by dot. Tapping a marble brings it to the top the short way round.
+- **The cards**: Next up counts down live ("12:48", "Pricing review", "10:30 · Sala 2 · Inês, Kofi and 2 more"). Reminders: the tick button sends the reminder away and the next takes its place ("16:00 Call the framer about the oak"). Pinned is a note in large type. Inbox "04". Trip "17:42 Lisbon Oriente to Porto · Platform 4 · seat 12A · on time". Tasks "5/8", plus counts one more. Focus "25:00", play starts and pauses it. Home "21°", the button turns the heating off.
+- **Hold to speak**: the pill widens to 196 pt, grows 5% and gets a 9 pt halo; its meter lights from the middle row outwards with the voice; the hub swells up to 10% and its dot rings open; the card turns black with the pill's colour and white light and writes what it hears, a word every 190 ms ("Remind me to send Kofi the deck at three."). Let go: two notes, then the wheel spins a full turn round to Reminders and opens on the new one ("15:00 Send Kofi the deck"), badge up by one. Let go before three words and nothing is sent.
+- Left alone the wheel moves on one notch every six seconds.
+- Reduce Motion: the wheel jumps to its notch, nothing drifts.
+
+## SwiftUI notes
+One `@Observable` wheel model stepped in a `TimelineView(.animation)`: angle, angular velocity, mode (rest, drag, free, snap). Marbles are `Button`s placed with `.offset` from the angle; the aura is two blurred `Circle`s in a `ZStack` clipped to the shape, or a `MeshGradient`; glass with `.glassEffect()`. The card: animate its height and corner radius with `.spring(response: 0.62, dampingFraction: 0.6)`; dots as a `Grid` of `Circle`s with a per-dot `.animation(...delay)`. Voice level from `AVAudioEngine` (RMS of the input buffer) drives the meter and the hub. Haptics: `.selection` per notch, `.impact(.rigid)` on landing.
+
+## React Native
+Reanimated shared values for the wheel (`withDecay` then `withSpring` to the notch), `react-native-gesture-handler` for the pan, `@shopify/react-native-skia` for the auras, the hub's dots and the meter, `expo-av` metering for the voice.

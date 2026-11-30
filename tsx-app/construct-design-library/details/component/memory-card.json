@@ -1,0 +1,52 @@
+{
+  "catalog": {
+    "slug": "memory-card",
+    "kind": "component",
+    "category": "Drag"
+  },
+  "design": {
+    "slug": "memory-card",
+    "title": "Memory card",
+    "kind": "component",
+    "what": "design",
+    "component": "MemoryCard",
+    "file": "components/design/MemoryCard.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=memory-card&part=code&key=[REDACTED]",
+    "promptUrl": null,
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/components/memory-card/peach.webp",
+        "saveTo": "public/design/components/memory-card/peach.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/components/memory-card/lantern.webp",
+        "saveTo": "public/design/components/memory-card/lantern.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/components/memory-card/mimosa.webp",
+        "saveTo": "public/design/components/memory-card/mimosa.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/components/memory-card/sail.webp",
+        "saveTo": "public/design/components/memory-card/sail.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=memory-card&part=code&key=[REDACTED]\" -o components/design/MemoryCard.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/memory-card/peach.webp\" -o public/design/components/memory-card/peach.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/memory-card/lantern.webp\" -o public/design/components/memory-card/lantern.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/memory-card/mimosa.webp\" -o public/design/components/memory-card/mimosa.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/memory-card/sail.webp\" -o public/design/components/memory-card/sail.webp"
+    ],
+    "inline": false,
+    "characters": 27848,
+    "parts": 2,
+    "prompt": false,
+    "lessons": [],
+    "tastes": [
+      "drag"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=memory-card"
+  },
+  "instructions": "# Memory card · Component from Construct Design\n\nA deck of memories. Each picture is a photograph set in type, melting into a warm frost with a date, a line and three glass keys. Drag right to keep, left to let go: the key you head for lights up and the next card rises. Left alone, it sorts itself.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=memory-card\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=memory-card&part=code&key=[REDACTED]\" -o components/design/MemoryCard.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/memory-card/peach.webp\" -o public/design/components/memory-card/peach.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/memory-card/lantern.webp\" -o public/design/components/memory-card/lantern.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/memory-card/mimosa.webp\" -o public/design/components/memory-card/mimosa.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/memory-card/sail.webp\" -o public/design/components/memory-card/sail.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"memory-card\" and what \"code\". The file comes inline in 2 parts.\n\n## Use it\nRender `<MemoryCard />` where it belongs, in a container with a deliberate width.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** the page's own type.\n- **Colour:** dark charcoal ground #1b1b1c, ink #ffffff, one accent: peach #f0a65e; neutrals #000000, #3a3331.\n- **Tuned to take** (its `accent` prop): #f0a65e, #7fe0b0, #7cb8ff. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 2px, 14px, 22px, 34px, pills.\n- **Curves:** `cubic-bezier(.32,.72,.3,1)`, `cubic-bezier(.3,1.4,.5,1)`.\n- **Made of:** canvas, clip, sound, pointer.\nFiled under **Drag: the finger is the physics** (`drag`). Those rules are what to keep when you make it theirs: design_taste with taste \"drag\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (27,848 characters of code follow it in the file; read the file after the command has written it):\n\nMEMORY CARD\n\nA deck of memories to keep or let go. The picture on each card is a\nphotograph set in type: a blurred copy is the ground and the bright parts\nare drawn over it as small characters, re-read line by line. Under it the\ncard melts into a warm frost of its own colours that carries the date, one\nsentence, the note it came from, and three glass keys.\n\nDrag the card: left lets it go, right keeps it. It tilts with your hand,\nthe key it is heading for lights up, and past the line it flies off while\nthe next card rises out of the stack. The ✕ and ✓ keys do the same. The\nwave key plays the note (the bars move and the quote lights). The eye\nshows the real photograph.\n\nOne file, React only. The pictures are props (same-origin images with a\nbright subject; they are read on a canvas).\n\n  <MemoryCard onSort={(card, kept) => save(card.date, kept)} />\n\nProps\n  cards     { kind, date, line, quote, src }[] (four or more)   four memories\n  accent    the playing note and the focus ring                 \"#f0a65e\"\n  auto      sorts a card every few seconds while idle           true\n  onSort    called with (card, kept)\n  sound     two notes on keep, a low one on let go (never on auto)   true\n\nKeyboard: Tab to the deck and press ← to let go, → to keep; the keys on the\ncard are real buttons. Touch: horizontal drags sort, vertical swipes still\nscroll the page. Reduced motion: the characters hold still, cards change\nwith a fade, nothing plays by itself. Off screen everything stops.\nAuto: it waits six seconds after your last touch (remove `auto` in a real app).\n\n## Make it theirs\n\nRender it untouched once and use it. Then fit it.\n\n**Change, through the props (listed at the top of the file):**\n- **The labels and values** become real. The label says what happens (\"Pay 49 euros\", not \"Submit\").\n- **The handlers** do the real thing. Loading, success and error come from the real request, never from a timer.\n- **The demo, off.** Left alone, most components play by themselves: that is for the library. In a product pass autoplay={false} (a few files call it idle). A control that presses itself is a bug.\n- **The one colour.** Give the colour prop (accent, tone or ink) the page's colour. One, not a gradient.\n- **Sound.** Pass sound={false} where the product is silent.\n\n**Never change:** the spring and timing constants, the reduced-motion branch, the keyboard handling, the focus ring. Do not wrap it in a card with a shadow, and do not put two showpiece components in one view.\n\n**Before you say done:**\n1. Mouse, then keyboard only, then touch. Interrupt it halfway: it answers from where it is.\n2. Reduced motion on: values still change, the travel does not play.\n3. A 320px container, their dark mode, contrast on their ground.\n4. design_guide kind \"component\", topic \"review\"."
+}

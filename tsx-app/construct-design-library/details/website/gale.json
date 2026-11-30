@@ -1,0 +1,50 @@
+{
+  "catalog": {
+    "slug": "gale",
+    "kind": "website",
+    "category": "Commerce"
+  },
+  "design": {
+    "slug": "gale",
+    "title": "Gale",
+    "kind": "website",
+    "what": "design",
+    "component": "Gale",
+    "file": "components/design/Gale.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=gale&part=code&key=[REDACTED]",
+    "promptUrl": "https://www.tobiadonadon.com/api/mcp?file=gale&part=prompt&key=[REDACTED]",
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/gale/figure.webp",
+        "saveTo": "public/design/websites/gale/figure.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/gale/depth.webp",
+        "saveTo": "public/design/websites/gale/depth.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/gale/goggle.webp",
+        "saveTo": "public/design/websites/gale/goggle.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=gale&part=code&key=[REDACTED]\" -o components/design/Gale.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/gale/figure.webp\" -o public/design/websites/gale/figure.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/gale/depth.webp\" -o public/design/websites/gale/depth.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/gale/goggle.webp\" -o public/design/websites/gale/goggle.webp"
+    ],
+    "inline": false,
+    "characters": 30504,
+    "parts": 2,
+    "prompt": true,
+    "lessons": [],
+    "tastes": [
+      "colour-field",
+      "one-photo-moves",
+      "real-3d",
+      "person-in-light"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=gale"
+  },
+  "instructions": "# Gale · Website from Construct Design\n\nA storm-shell brand on signal red. A hooded figure in a wet black parka turns like a 3D object, heavy words across its chest turn ice blue where they leave the body, and three sliders set the rain, moving by themselves between gusts.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=gale\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=gale&part=code&key=[REDACTED]\" -o components/design/Gale.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/gale/figure.webp\" -o public/design/websites/gale/figure.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/gale/depth.webp\" -o public/design/websites/gale/depth.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/gale/goggle.webp\" -o public/design/websites/gale/goggle.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"gale\" and what \"code\". The file comes inline in 2 parts.\n\n## Use it\nRender `<Gale />` as the first thing on the page. It fills its container's width and is as tall as the screen (set `--design-h` on a parent to change that).\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** Inter Tight (neo-grotesk, display) + Outfit (geometric, text).\n- **Colour:** light vermilion ground #ff3b12 (the ground is the colour), ink #000000, one accent: teal #2fc6ff; neutrals #ffffff, #0c0a09.\n- **Tuned to take** (its `ground` prop): #ff3b12, #1f4bff, #3f6b2c. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii none fixed, pills.\n- **Made of:** webgl, canvas, glass, clip, color-mix, pointer.\nFiled under **The ground is the colour** (`colour-field`), **One photograph that moves** (`one-photo-moves`), **Real depth, used once** (`real-3d`). Those rules are what to keep when you make it theirs: design_taste with taste \"colour-field\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (30,504 characters of code follow it in the file; read the file after the command has written it):\n\nGALE · website hero\n\nThe first screen of a brand that makes storm shells. On a signal-red ground\na figure in a black wet parka, hood up, goggles on, fills the middle of the\nscreen and slowly turns, as if it were a 3D object. Three heavy lowercase\nwords lie across its chest: where a letter leaves the body on the right it\nturns ice blue. Rain falls behind and in front of the figure.\n\nThe page is a storm you can set. A glass panel at the top left has three\nsliders (rainfall, wind, drop size) that drive the rain, the slant of\neverything and the reading in the gauge; when nobody touches them they move\nby themselves, and every few seconds a gust goes through: the rain leans,\nthe words slide and a sheen crosses the jacket.\n\nOne file, React, a 2D canvas and WebGL (no library). Typefaces from Google\nFonts (loaded in the CSS). The turn is one photograph and a depth map moved\nin a small shader; without WebGL the photograph stands still and the rest\nworks.\n\n  <Gale />\n  <Gale lines={[\"dry\", \"all\", \"winter\"]} ground=\"#1f4bff\" onCta={() => openShop()} />\n\nProps\n  brand      the name in the mark                         \"Gale\"\n  lines      the three words across the figure            [\"stay\", \"out\", \"longer\"]\n  statement  the heading at the left                      \"Shells for the days the forecast gets wrong\"\n  figure     the figure, cut out (alpha)                  \"/design/websites/gale/figure.webp\"\n  depth      its depth map (white is near)                \"/design/websites/gale/depth.webp\"\n  detail     the picture in the product tile              \"/design/websites/gale/goggle.webp\"\n  ground     the colour of the page                       \"#ff3b12\"\n  tint       the colour the letters take off the body     \"#2fc6ff\"\n  storm      how hard it all blows (1 = as designed)      1\n  autoplay   the sliders move by themselves               true\n  onCta      called when a nav item is pressed, with its name\n\nFills its container's width; height is var(--design-h, 100svh), never under\n600px. Laid out in a 1440×900 scene that covers the container; on a\nportrait container the panel becomes a strip at the bottom, the words sit\nlower on the figure and the side copy is dropped.\nPointer: the figure turns towards the pointer and the layers part; drag a\nslider (or focus it and use the arrow keys) to set the storm. The sliders\ntake over again six seconds after the last touch.\nPauses off screen and in a hidden tab.\nReduced motion: one finished frame, a still rain, no turn; the sliders\nstill set the picture.\n\n## Another stack\nFor SwiftUI, React Native or a different web framework, the full rebuild prompt: get_design with slug \"gale\" and what \"prompt\", or `curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=gale&part=prompt&key=[REDACTED]\" -o Gale.prompt.md`.\n\n## Make it theirs\n\nRender it untouched once. Then change only what makes it the user's.\n\n**Change, through the props first (they are listed at the top of the file):**\n- **The words.** The headline says what their product is, in under 10 words a customer would say. The sub-line adds one fact. The button says what happens (\"Book a table\", not \"Get started\"). Names, prices and numbers shown in the scene become their real ones: uneven and believable. Never invent logos, testimonials, ratings or statistics.\n- **The one colour.** Give the accent prop their colour. Keep it to one. Check text on it still reaches 4.5:1.\n- **Sound.** Pass sound={false} unless the product wants it. It stays silent until the first gesture either way.\n- **The pictures.** Their own photographs through the picture props, at the same crop and aspect, graded like the originals. No stock, no placeholder, no drawing standing in for a photo.\n- **The brand face,** only if they have one: swap the display face, keep the text face, retune the tracking.\n\n- **A site that scrolls** (its file takes a flow prop): on a real page pass flow, so it is a normal document that the browser scrolls, and its tour is off. Without flow it scrolls inside its own box, which is right for a preview, a card or a frame. Its sections are theirs to rewrite, reorder or cut; keep at least the hero, two sections and the closing scene.\n\n**Never change:** the composition (what sits behind what, what crosses what), the spring and timing constants, the reduced-motion branch, the pause when it is off screen, the keyboard handling. Do not wrap it in a card, add a pill badge over the headline, a second headline under it, gradient text or a glow. Do not put a second showpiece beside it.\n\n**Then the rest of the page must hold its level:** four to six sections, each with its own move or image, never three feature cards by habit. design_guide kind \"website\", topic \"layout\".\n\n**Before you say done:**\n1. Look at it at 390, 768, 1280 and 1440 wide, then 320 (nothing scrolls sideways) and 1536x864.\n2. Keyboard only: every control reachable, focus visible.\n3. Reduced motion on: complete and calm.\n4. design_guide kind \"website\", topic \"review\": run the scan and score it."
+}

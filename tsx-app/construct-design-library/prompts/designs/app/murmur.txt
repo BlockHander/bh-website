@@ -1,0 +1,80 @@
+# Murmur: a voice assistant that lives on the home screen (iPhone, 393×852 pt)
+
+Build one screen with two pages for a voice-first assistant called **Murmur**. White and very light grey, black type, three saturated objects only: a pair of red eyes made of squares, a deep blue agenda tile, an acid-yellow talk key. Nothing on it is a chart you have to read; every piece is one object that moves. SwiftUI first; notes for React Native and the web at the end.
+
+## Tokens
+
+- Ground `#f1f1f1`. Ink `#0b0b0c`. Secondary text `#8b8b8b`, hints `#a3a3a3`.
+- Field squares `#ebebeb` with a 1 pt inner edge of white at 75%. Lit squares `#ff1a0a` (the accent; also good in `#1747ff` or `#111111`).
+- Agenda tile: linear gradient at 162°, `#0b1bb0` → `#0f3cf0` 38% → `#1c86ff` 70% → `#2cc3f4`; its foot darkened with `rgba(4,16,170,.72)`.
+- Talk key: radial from the top, `#fbff7a` → `#f0fb1e` 46% → `#dcec00`. Gauge markers `#e6dc00`.
+- Type: Inter Tight (SF Pro works). Page title 35/40 weight 800, tracking −0.035em. Answer 20/24 weight 600, −0.03em. Question 15/20 weight 500 grey. Tile labels 15/16 weight 700. Agenda time 45/48 weight 300, tabular. Small labels 11 to 13.
+- Radii: field square 5, tiles 26, agenda tile and tray 28, keys 20 or round, talk key 27, round keys 27.
+- One spring for everything that lands: response 0.5, damping 0.62 (CSS `cubic-bezier(.3,1.35,.45,1)`, 260 to 520 ms).
+
+## Layout (points, from the top left of the 393×852 screen)
+
+Status bar 9:41, signal, Wi-Fi, battery in black; home indicator 138×5 at the foot. The two pages sit side by side in a 786 pt strip that slides.
+
+**Page 1, "Ask"**
+- Title at x 20, y 70. Two 30 pt round portraits at the right (overlapping by 9, 2 pt ring of the ground).
+- The field: x 19, y 124, 14 columns × 16 rows of 23 pt squares, 2.5 pt apart (355 × 406).
+- A caption inside the field, centred, from y 438: the question in grey, the answer under it in ink (two lines at most).
+- A small white state chip at the top centre of the field ("Listening", "Thinking", "Murmur", "Typing", "Looking") with a pulsing red dot; hidden at rest.
+- Agenda tile 182×174 at x 14, y 548: "Agenda" top left, a ring top right, the name of the next event small at y 63, the time big at y 77, a row of 1.5 pt ticks 44 pt tall along the foot.
+- Tray 177×174 at x 202, y 548 (`#f8f8f8`, radius 28) holding four 70 pt keys with 22 pt corners, 13 apart, each a small glossy object: a green stopwatch (`#35cf98` → `#128a66` → `#0a5a45`, white face, one hand); an orange note with a folded corner (`#ffb45c` → `#ff7a45` → `#ee4b3c`, a white sheet with three lines); a pearl voice recorder (`#ffffff` → `#ece8ff` → `#b9b0e6`, five ink bars); a navy compass (`#4168dc` → `#1a2f7a` → `#0c1538`, a red and white needle).
+- Page marks at y 731, centred: the current one 18×6, the other 6×6.
+- Bottom keys at y 756: a white 54 pt round key (keyboard), the 124×54 talk key with a dotted grille (4.5 pt pitch, masked to an ellipse), a white round key (camera).
+
+**Page 2, "Glance"**
+- Title as above. Four tiles 178×206 at (14,128), (201,128), (14,342), (201,342).
+- A tile: three blurred discs of colour (blur 22) under a white veil that is 96% at the foot and clear by 70% of the height; label two lines top left (second line at 42% ink); a two-digit figure in the middle set in black dots (each digit 4×5 dots of 4.5 pt, 1.5 apart); one grey word bottom left.
+  - Air outside 18° "Clear": green `#3fbf97`, blue `#7d9df6`, peach `#f8ab82`; a scale of 1 pt ticks with a yellow needle.
+  - Rest last night 82% "Deep": navy `#0a2378`, `#2c5bd2`, pale `#9fc0f7`; a 104 pt hairline ring with a yellow bead of light on it; white label.
+  - Focus this hour 46 "Steady": greys `#6a6f7c`, `#cfd6e4`; a ring of 48 small beads, five of them yellow.
+  - Energy today 71 "Bright": blue `#3b78f2`, green `#59c98a`, yellow `#f2dc4a` low in the tile; a meter of 31 ticks with a yellow double marker.
+- A grey hint at y 592 ("Hold a tile, or press Arrange, to move it."). Bottom row, its own: a grey text key "Arrange" at the left (46 pt tall; "Cancel" while arranging) and one white round key at the right that takes new readings (it turns black with a white tick while arranging).
+
+## Motion
+
+- **Eyes.** Each eye is 4 squares wide and 6 tall (rows `.XX.`, then four of `XXXX`, then `.XX.`), two squares apart, at rows 4 to 9. They blink every 3.4 s (close and open in 270 ms, row by row), shift one square toward the pointer or the finger, and wander when nobody is near.
+- **Shapes.** Listening: one bar a column across all 14, heights 1 to 10 from two sines, redrawn 30 times a second. Thinking: two flat 4×2 lines that glance left, centre, right every 170 ms. Speaking: two small 4×4 eyes and a mouth of six columns, 1 to 4 squares tall, moving. Typing: the eyes look down and follow the text. Looking: a full row sweeps down the field every 42 ms a row.
+- **The rule of the field.** When the shape changes, every square that differs gets its own moment: (column + row × 0.6) × 9 ms after the change. Inside a shape squares answer at once. A square's colour changes in 80 ms and it pops to 1.03 with the spring. Never cross-fade two shapes. Lit squares sit above the others so their glow (16 pt of the accent at 34%) blooms over the neighbours.
+- **Asking.** Hold the talk key: it widens to 150 pt, sinks, its grille swells and a ring ripples out every 0.9 s; the question is written a word every 250 ms. Let go: 680 ms of thinking, then the answer a word every 95 ms; a second later the eyes are back. The caption fades after 3.2 s. "Push stand-up ten minutes" rolls the agenda's time to 10:20, digit by digit (each digit rises 46% and fades in, 34 ms apart).
+- **Agenda tile.** The light leak (a blurred radial of dark red, orange, yellow, green in the top left corner) drifts 34 pt and 24° over 11 s, back and forth. The ticks run left forever (300 pt in 34 s). A press slides them on by 75 pt in 0.9 s and shows the event after.
+- **Keys.** A press sinks a key to 0.92. The stopwatch hand sweeps once every 9 s and whips round once on a press; the note's last line is written again (620 ms) and its corner folds over; the recorder's bars breathe, and a press starts a recording (bars red, three times as fast) until the next press; the compass needle sways 16° and on a press spins and settles with the spring.
+- **Pages.** A sideways drag follows the finger (a quarter of it past the ends); past 64 pt it changes page, with a 620 ms spring that overshoots a little. The marks and their arrow keys do the same.
+- **Glance.** A press takes a reading: each dot of the figure switches with its own delay (column × 22 ms + row × 16 ms), the gauge moves to the new place in 0.8 s. Hold a tile 430 ms, or press Arrange: the tiles wiggle ±1.15° every 300 ms, out of step; the one under the finger lifts to 1.05 with a deeper shadow; when its middle is nearer another place the two trade, the other gliding over in 520 ms. The tick keeps the order; Cancel or Escape puts it back.
+- **First frame.** The first painted frame is the finished screen: eyes whole and open, the time set. The stagger, the roll of the digits and the fade of the event name run only when something changes.
+- **By itself.** With nobody touching: after about 4 s it asks and answers, slides to Glance, takes four readings 130 ms apart, wiggles and trades two tiles, slides back. One loop about 16 s. Any touch stops it for 6 s.
+- **Reduced motion.** Eyes open and still; each state is one still shape; pages and tiles change place without moving; nothing plays by itself.
+
+## Copy
+
+Ask · Glance · Agenda · Stand-up 10:10 · Design review 11:30 · Lunch, Ines 13:00
+"What's next today?" → "Stand-up is next, then you're clear until two."
+"Push stand-up ten minutes." → "Done. Stand-up moves to 10:20."
+"How did I sleep?" → "Seven hours ten. Deep sleep was up twelve percent."
+"Move stand-up back to 10:10." → "Back at 10:10."
+"Remind me to call Ines at four." → "Set for 4:00. I'll ring once."
+Typed: "table for two, friday" → "Friday, 8:15 at Lume. Held for two."
+Camera: "Looking." → "That's a pothos. Water it once a week."
+Hints: "Hold a tile, or press Arrange, to move it." · "Drag a tile onto another. The tick keeps it."
+
+## Pictures
+
+Two 120 px round portraits of invented adults for the header. Prompts: "Editorial studio headshot of an invented woman in her early thirties with short dark curly hair and a calm half smile, charcoal knit, plain warm light-grey backdrop, soft window light from the left, 85mm, natural skin, fine grain, no text" and "…an invented man in his mid thirties with a short beard, cropped dark hair and round thin glasses, rust overshirt, plain deep olive backdrop, soft window light from the right…". Everything else is drawn in code.
+
+## SwiftUI
+
+- `TabView` with `.page(indexDisplayMode: .never)` for the two pages, your own marks under it; or a `ScrollView(.horizontal)` with `.scrollTargetBehavior(.paging)`.
+- The field: a `Canvas` driven by a `TimelineView(.animation(minimumInterval: 1/30))`. Keep two arrays of 224 values, `planned` and `shown`, and a `due` time for each square; draw `shown`, and flip a square when its time has come. Draw lit squares last, each with a red shadow of radius 8.
+- Talk key: `DragGesture(minimumDistance: 0)` for press and release (`onChanged` once, `onEnded`), `.sensoryFeedback(.impact(weight: .medium), trigger: held)`; wire it to `SFSpeechRecognizer` and your assistant.
+- Agenda tile: a `ZStack` of the gradient, an `Ellipse` filled with an `AngularGradient` or a radial of the leak colours under `.blur(radius: 13)` animated with `.easeInOut(duration: 11).repeatForever(autoreverses: true)`, and the type. The time: one `Text` a character with `.contentTransition(.numericText())`.
+- Glance tiles: `LazyVGrid` of two columns; while arranging use `.draggable` and `.dropDestination`, or a `DragGesture` with a `matchedGeometryEffect` per tile; wiggle with a repeating `rotationEffect`. Dot figures: a `Canvas` of 2 × 20 circles, each with `.animation(.spring.delay(…))` on its opacity.
+- Keys: plain `Button`s with a custom `ButtonStyle` that scales to 0.92; one `.sensoryFeedback(.selection, …)` each. No Liquid Glass on these: they are objects, not bars.
+- Respect `accessibilityReduceMotion` as above. VoiceOver: the field is one element ("Murmur, listening"); every tile reads its label, value and word.
+
+## React Native and the web
+
+React Native: Reanimated for the strip and the tiles, a Skia canvas for the field and the dot figures, `expo-haptics`. Web: the React file in the library is the reference: squares are spans switched by class in one `requestAnimationFrame` loop, the pages a flex strip moved by `translate3d`.

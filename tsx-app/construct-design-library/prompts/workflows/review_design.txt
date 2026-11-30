@@ -1,0 +1,5 @@
+[user]
+{
+  "type": "text",
+  "text": "Review what was just built in this conversation against Construct Design's bar.\n\n1. Decide what it is: a website, an iPhone app screen or a component. Call design_guide with that kind and topic \"review\".\n2. Look at the real thing, not the code alone: render it and take screenshots at the sizes the guide lists (for an app: the simulator, the smallest phone, the largest text size). If you cannot render it, say so before you score.\n3. Run the scan list. Name every item you find, with where it is.\n4. Run the tests the guide names.\n5. Score every rubric line 1 to 5, with one sentence of evidence that points at something visible. If you can start a sub-agent, give it only the screenshots, the brief and the rubric and let it score: fresh eyes grade harder. Clean and correct is a 3.\n6. Say pass or not by the guide's bar. List the five changes that would raise the lowest lines most, each specific enough to do: which section, which element, what value or what words.\nDo not fix anything until I have seen the review, unless I asked you to fix as you go. Report honest scores: a truthful 3 is worth more than an inflated 4."
+}

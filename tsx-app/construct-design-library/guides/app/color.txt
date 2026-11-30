@@ -1,0 +1,52 @@
+# iPhone app: colour and finish
+
+## Where it comes from
+
+From the app's world, never from the category. Refuse the category colour in writing: green for money, sage for plants, navy and violet for sleep, cream and terracotta for calm, lime on black for finance.
+
+## The accent
+
+- **One accent, one role.** Pick the role: the primary action, or "today", or "done", or "live". Use it only there. About 5 to 10% of the screen.
+- If its role is action or selection, tint the system with it (.tint) so toggles, links and the selected tab agree. If its role is a state ("over budget"), tint the system with ink and keep the accent for that state.
+- A light accent that works as a fill often fails as text: pair it with a darker value of the same hue for text. That is still one accent.
+- Never a pure default (#FF0000). Shift the hue and drop a little saturation.
+- Or an **identity palette**: a family of hues where each belongs to one habit, mode or person on every screen, with neutral chrome. The difference from confetti is the owner.
+
+## Proportion
+
+About 70% calm ground and surfaces, 20% ink and neutral detail, 10% saturated colour, concentrated in small objects at full strength. Spread thin over everything, it is noise.
+
+## Neutrals and contrast
+
+- Tint neutrals 2 to 6% toward the accent or ground hue. Three or four levels of ink, two of surface, each distinct at a glance.
+- Body 4.5:1. Large text and glyphs 3:1. Measured, including text on colour.
+
+## Depth, in three levels
+
+1. **The ground:** flat, warm or cool.
+2. **Objects on it:** two soft shadows, one tight contact shadow (1 to 2px, 4 to 6% opacity) and one wide ambient (24 to 40px blur, 8 to 12%, pulled in with negative spread), tinted with the ground's hue.
+3. **What floats:** the tab bar, a sheet, a floating card. A stronger shadow, or Liquid Glass.
+
+One shadow style per level, the same on every screen.
+
+## Cards are objects, not boxes
+
+- A card is earned by something people act on: a habit, a route, a bill, a person. Then it gets the full finish: a large continuous corner (28 to 36), a top a hair lighter than the bottom, the two shadows, its colour token in a fixed place.
+- One card style per object type, everywhere it appears. 12 to 16 between cards, 20 to 24 inside.
+- Sections are not cards. Never cards in cards. Inner radius = outer radius minus padding.
+- One card per screen may break the system (the celebration, the advice in a dark card). That is the moment.
+
+## Gradients
+
+Neighbouring hues (amber to tangerine, sky to cobalt), stops close in lightness, light from the top, on an object that owns it. A button may go from its hue to a slightly darker one so it looks pressable. Never two hues on a button, never gradient text, never a blurred blob behind the interface, never a glow.
+
+## Small things that look expensive
+
+Hairlines at 6 to 8% ink. Progress as a filled shape, not a 4pt grey bar. Avatars as faces or initials on the person's colour, with a 2px ring in the ground colour where they overlap. Text 20 to 24 from a card's edge. Chart bars rounded, in the owner's colour, one highlighted.
+
+## Dark mode is a second design
+
+Not an inversion. Raised surfaces are lighter than the ground. #000 base is native on OLED, #1C1C1E and #2C2C2E for raised levels, or a dark that keeps the direction's hue. Lighten and desaturate the accent a few steps. Colour objects stay at full strength so they glow. Design both, screenshot both.
+
+---
+More for a iPhone app: design_guide with kind "app" and topic "process", "reference", "slop", "copy", "type", "imagery", "layout", "motion", "swiftui", "android", "paywall", "library", "review".

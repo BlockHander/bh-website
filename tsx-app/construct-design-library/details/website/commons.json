@@ -1,0 +1,96 @@
+{
+  "catalog": {
+    "slug": "commons",
+    "kind": "website",
+    "category": "Travel"
+  },
+  "design": {
+    "slug": "commons",
+    "title": "Commons",
+    "kind": "website",
+    "what": "design",
+    "component": "Commons",
+    "file": "components/design/Commons.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=commons&part=code&key=[REDACTED]",
+    "promptUrl": "https://www.tobiadonadon.com/api/mcp?file=commons&part=prompt&key=[REDACTED]",
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/commons/reader.webp",
+        "saveTo": "public/design/websites/commons/reader.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/commons/sleeper.webp",
+        "saveTo": "public/design/websites/commons/sleeper.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/commons/eater.webp",
+        "saveTo": "public/design/websites/commons/eater.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/commons/cyclist.webp",
+        "saveTo": "public/design/websites/commons/cyclist.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/commons/bike.webp",
+        "saveTo": "public/design/websites/commons/bike.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/commons/dog.webp",
+        "saveTo": "public/design/websites/commons/dog.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/commons/playera.webp",
+        "saveTo": "public/design/websites/commons/playera.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/commons/playerb.webp",
+        "saveTo": "public/design/websites/commons/playerb.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/commons/flyer.webp",
+        "saveTo": "public/design/websites/commons/flyer.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/commons/child.webp",
+        "saveTo": "public/design/websites/commons/child.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/commons/cards.webp",
+        "saveTo": "public/design/websites/commons/cards.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/commons/sunbather.webp",
+        "saveTo": "public/design/websites/commons/sunbather.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=commons&part=code&key=[REDACTED]\" -o components/design/Commons.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/commons/reader.webp\" -o public/design/websites/commons/reader.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/commons/sleeper.webp\" -o public/design/websites/commons/sleeper.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/commons/eater.webp\" -o public/design/websites/commons/eater.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/commons/cyclist.webp\" -o public/design/websites/commons/cyclist.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/commons/bike.webp\" -o public/design/websites/commons/bike.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/commons/dog.webp\" -o public/design/websites/commons/dog.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/commons/playera.webp\" -o public/design/websites/commons/playera.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/commons/playerb.webp\" -o public/design/websites/commons/playerb.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/commons/flyer.webp\" -o public/design/websites/commons/flyer.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/commons/child.webp\" -o public/design/websites/commons/child.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/commons/cards.webp\" -o public/design/websites/commons/cards.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/commons/sunbather.webp\" -o public/design/websites/commons/sunbather.webp"
+    ],
+    "inline": false,
+    "characters": 55287,
+    "parts": 3,
+    "prompt": true,
+    "lessons": [],
+    "tastes": [
+      "drawn-in-code",
+      "world-as-metaphor",
+      "print-and-dots",
+      "person-in-light",
+      "colour-field"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=commons"
+  },
+  "instructions": "# Commons · Website from Construct Design\n\nA guide to a city's parks whose first screen is a lawn seen from above, drawn flat and grainy. A tree's shadow sways, a cloud passes, a kite flies a figure of eight, the shuttlecock goes back and forth. Press the ball: the dog runs after it.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=commons\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=commons&part=code&key=[REDACTED]\" -o components/design/Commons.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/commons/reader.webp\" -o public/design/websites/commons/reader.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/commons/sleeper.webp\" -o public/design/websites/commons/sleeper.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/commons/eater.webp\" -o public/design/websites/commons/eater.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/commons/cyclist.webp\" -o public/design/websites/commons/cyclist.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/commons/bike.webp\" -o public/design/websites/commons/bike.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/commons/dog.webp\" -o public/design/websites/commons/dog.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/commons/playera.webp\" -o public/design/websites/commons/playera.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/commons/playerb.webp\" -o public/design/websites/commons/playerb.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/commons/flyer.webp\" -o public/design/websites/commons/flyer.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/commons/child.webp\" -o public/design/websites/commons/child.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/commons/cards.webp\" -o public/design/websites/commons/cards.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/commons/sunbather.webp\" -o public/design/websites/commons/sunbather.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"commons\" and what \"code\". The file comes inline in 3 parts.\n\n## Use it\nRender `<Commons />` as the first thing on the page. It fills its container's width and is as tall as the screen (set `--design-h` on a parent to change that).\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** Figtree (geometric, display).\n- **Colour:** light lime ground #a4c03a (the ground is the colour), ink #ffffff, accents: vermilion #e4553a, saffron #e9b53a, lime #8db06a; neutrals #f6ecd6, #d9c48d, #1f2f55.\n- **Tuned to take** (its `lawn` prop): #a4c03a, #74b257, #c2bd49, #56a05a. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 99px, pills.\n- **Curves:** `cubic-bezier(.2,.8,.2,1)`, `cubic-bezier(.5,0,.3,1)`.\n- **Made of:** blend, grain, clip, color-mix, sound, pointer.\nFiled under **Drawn in code, when drawing is the idea** (`drawn-in-code`), **The idea becomes a place** (`world-as-metaphor`), **Print, dots and grain** (`print-and-dots`). Those rules are what to keep when you make it theirs: design_taste with taste \"drawn-in-code\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (55,287 characters of code follow it in the file; read the file after the command has written it):\n\nCOMMONS · website hero\n\nThe first screen of a guide to a city's parks, lawn by lawn. The page IS a\nlawn, seen from straight above on a summer afternoon and drawn as a flat,\ngrainy editorial illustration: a reader on a striped blanket, two people\nplaying badminton, a child with a hoop and her dog, someone flying a kite,\na cyclist beside his bike, card players, a sunbather, a man asleep under his\nnewspaper. Over it lies a quiet white nav, and the words sit in the shade of\na tree that stands just outside the picture.\n\nThe afternoon goes on by itself. The tree's dappled shadow sways and creeps,\na cloud's shadow crosses the whole lawn, the kite flies a slow figure of\neight over the grass with its shadow far below it, the shuttlecock goes back\nand forth, the hoop turns, the reader turns a page, the sleeper breathes.\nThe child throws the ball, the dog runs after it and brings it back. The\ncount of people on the lawn ticks.\n\nThe pointer is a passer-by: people near it look up. Press the ball and you\nthrow it; the dog goes after it wherever it is.\n\nOne file, React only. The typeface (Figtree) comes from Google Fonts, loaded\nin the CSS. The lawn, its shadows, the kite, the ball, the shuttlecock, the\nhoop and the blankets are drawn in code; the twelve figures are pictures\nwith a transparent ground.\n\n  <Commons />\n  <Commons lawn=\"#6fb35a\" pace={1.3} park=\"Villa Borghese · the pine lawn\" />\n\nProps\n  brand      the letter mark                          \"C.\"\n  title      the headline, \" / \" breaks the line      \"Somewhere to lie down, / ten minutes from anywhere.\"\n  lede       the line under it\n  cta        the button                               \"Open the map\"\n  chip       the chip in the nav                      \"Sunny until 19:40\"\n  search     the search field's placeholder           \"Find a lawn near you\"\n  park       bottom label, the lawn you are over      \"Parco Sempione · east lawn\"\n  people     how many are here now (it ticks)         214\n  shade      bottom label                             \"shade until 16:10\"\n  lawn       the colour of the grass                  \"#a4c03a\"\n  pace       how fast the afternoon goes, 0.6 to 1.6  1\n  reader, sleeper, eater, cyclist, bike, dog, playera, playerb, flyer,\n  child, cards, sunbather                             the twelve cut-outs (transparent)\n  sound      a soft pop when you throw the ball       true\n  onCta      called when the button is pressed\n  onSearch   called with the text when the search is sent\n\nFills its container's width; height is var(--design-h, 100svh), never under\n640px. Responsive by container query: on a phone the lawn is a tall crop\nwith six of the figures, the nav becomes the mark, the chip and a search\nkey, and the shade with the words lies across the bottom.\nThe scene pauses off screen and in a hidden tab. The child's own throws wait\nabout six seconds after you press or type.\nReduced motion: one finished frame, nothing loops; pressing the ball still\nmoves the ball and the dog, at once.\nKeyboard: the nav, the search, the button and the ball are real controls.\nSound: silent until the visitor interacts, when `sound` is false, and when\n<html data-cd-mute=\"1\">. The AudioContext is created on the first sound.\n\n## Another stack\nFor SwiftUI, React Native or a different web framework, the full rebuild prompt: get_design with slug \"commons\" and what \"prompt\", or `curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=commons&part=prompt&key=[REDACTED]\" -o Commons.prompt.md`.\n\n## Make it theirs\n\nRender it untouched once. Then change only what makes it the user's.\n\n**Change, through the props first (they are listed at the top of the file):**\n- **The words.** The headline says what their product is, in under 10 words a customer would say. The sub-line adds one fact. The button says what happens (\"Book a table\", not \"Get started\"). Names, prices and numbers shown in the scene become their real ones: uneven and believable. Never invent logos, testimonials, ratings or statistics.\n- **The one colour.** Give the accent prop their colour. Keep it to one. Check text on it still reaches 4.5:1.\n- **Sound.** Pass sound={false} unless the product wants it. It stays silent until the first gesture either way.\n- **The pictures.** Their own photographs through the picture props, at the same crop and aspect, graded like the originals. No stock, no placeholder, no drawing standing in for a photo.\n- **The brand face,** only if they have one: swap the display face, keep the text face, retune the tracking.\n\n- **A site that scrolls** (its file takes a flow prop): on a real page pass flow, so it is a normal document that the browser scrolls, and its tour is off. Without flow it scrolls inside its own box, which is right for a preview, a card or a frame. Its sections are theirs to rewrite, reorder or cut; keep at least the hero, two sections and the closing scene.\n\n**Never change:** the composition (what sits behind what, what crosses what), the spring and timing constants, the reduced-motion branch, the pause when it is off screen, the keyboard handling. Do not wrap it in a card, add a pill badge over the headline, a second headline under it, gradient text or a glow. Do not put a second showpiece beside it.\n\n**Then the rest of the page must hold its level:** four to six sections, each with its own move or image, never three feature cards by habit. design_guide kind \"website\", topic \"layout\".\n\n**Before you say done:**\n1. Look at it at 390, 768, 1280 and 1440 wide, then 320 (nothing scrolls sideways) and 1536x864.\n2. Keyboard only: every control reachable, focus visible.\n3. Reduced motion on: complete and calm.\n4. design_guide kind \"website\", topic \"review\": run the scan and score it."
+}

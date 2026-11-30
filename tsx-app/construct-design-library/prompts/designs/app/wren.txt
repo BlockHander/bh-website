@@ -1,0 +1,44 @@
+# Wren: an AI assistant at work (iPhone)
+
+Build the main screen of a voice assistant called Wren. It is not a chat list. The screen shows one request being carried out: a drop of black ferrofluid on a white stage is the assistant, and it has a different body for listening, working, speaking and done. Under it: what you said, the steps as they tick off, and the answer, which streams in and then becomes a card you can keep. Refuse the category default: no purple gradient orb, no sparkle icon, no bubbles.
+
+Build it in **SwiftUI first** (iOS 26), then notes for React Native.
+
+## Tokens
+- Ground: radial light behind the drop, `#FFFFFF` → `#F6F7F9` (45%) → `#ECEEF2`, centred at y 238, radius 330.
+- Ink `#0C0D10`, ink-2 `#5C606B`, ink-3 `#9DA1AB`, hairline ink 8%. One accent, **`#1F5BFF`**, only for what is live: the waveform ring, the bounce light in the drop, the spinner of the running step, the caret, the pill while listening.
+- Type: **Mona Sans** 500/600. What you said 26/30 (−2.2%) while listening, 17/22 ink-2 after. Steps 15. Answer 18.5/24 (−1.8%). Status 14 semibold. Step times 11.5 monospaced.
+- Liquid Glass only on what floats: the two 44 pt round buttons and the status capsule at the top, and the 68 pt bottom bar.
+
+## Layout (393×852 pt)
+1. Top (y 58): a round glass button (past requests), a glass status capsule with an LED and one of "Ready / Listening / Working · 3 of 4 / Speaking / Done in 5.8 s / Stopped" (the text swaps with a 340 ms spring from 7 pt below), a round glass button for voice on/off.
+2. The drop: centre (196, 238), radius 84 × state scale, on two hairline rings (r 128 and 160) with a soft contact shadow 104 pt below the centre.
+3. The flow (y 392, margins 22): what you said; the steps (38 pt rows, hairlines, a spinner that becomes a black disc with a drawn tick, the time on the right); the answer.
+4. Bottom bar (glass capsule, 14 pt margins, 28 pt from the bottom): keyboard button, the main pill (52 pt, black "Hold to talk"; white "Stop" while it works; black "Resume" when stopped; accent "Release to send" while you hold), and the kept tray with a count badge.
+
+## The drop (the signature)
+One closed curve of 360 points, radius = base + one term per state; the weights of the states ease towards 0 or 1 (rate 7/s), so it flows from one body to the next and never cuts. The base radius sits on a spring (stiffness 190, damping 13) with its own target per state, so every change lands with a little overshoot.
+- **Idle** (scale 0.84): two slow lobes, 2.4 pt and 1.7 pt.
+- **Listening** (0.98): 26 spikes, profile `(0.5 + 0.5·cos(26θ))^2.6`, height = 50% of the radius × the voice level × a spectrum that drifts round the drop; the body shrinks 10% as they grow. A highlight ridge runs up each spike on the lit side. Around it the inner ring becomes a live waveform in the accent (±13 pt). The voice level is a sum of three sines; while you hold, moving your finger adds to it.
+- **Working** (0.88): three travelling lobes (7, 4 and 2.5 pt at 3θ, 5θ, 2θ) and three droplets (6.5 / 8.7 / 10.9 pt) that pinch off and orbit at 1.42 × radius, 1.55 rad/s; the body bulges towards each. They sink back in when the state ends.
+- **Speaking** (0.94): the whole body swells 13 pt on every word and decays (rate 9/s); every third word throws a ring that grows 78 pt and fades in 1.1 s.
+- **Done** (0.80): every term fades out, leaving a perfect disc; a white tick (7.5 pt, round) draws in 250 ms.
+- Material: radial fill `#565B6B → #23252D → #0B0C10 → #000` lit from the upper left, a soft elliptical highlight plus a hard glint that drift a few points, and an accent bounce light from the lower right (30% idle, 80% while live).
+
+## Behaviour
+- **Hold the drop or the pill**: it listens; the words appear at 150 ms each with a blur-in; a caret blinks in the accent. Release: it sends (under two words: back to Ready). Rising blip 520→880 Hz on press, 880+660 Hz on send.
+- **Working**: steps arrive one by one (0.7–1.2 s each), each with a 2.1 kHz tick; the running one shimmers. **Stop** freezes it mid-step (the drop slows to 15%); **Resume** carries on. Holding to talk at any time redirects it with a follow-up.
+- **Speaking**: the steps fold into "4 steps · 3.9 s"; the answer streams at 74 ms a word.
+- **Done**: two-note chime (784, 1175 Hz); a white card (radius 26, soft shadow) forms around the answer with a spring (the text slides 8 pt into it), and a row grows in: a black date tile, a title, a line of detail, **Keep** and **Undo**. Keep: the card shrinks to 7% along an anticipating curve into the tray, the badge pops in the accent, the count goes up. Undo: it drops away.
+- Seven seconds after it is done the card lets go by itself and the screen is **Ready**: "Hold and say what you need." in ink-3 and three suggestions as 44 pt capsules that spring in one after the other ("Move a call", "This week's sales", "Reply to Marta"); a tap starts that request.
+- Left alone it plays four requests in a loop (move a supplier call; "actually make it ten"; "what did the shop make this week"; "reply to Marta that the aprons ship on Monday").
+- Reduce Motion: one still shape per state, text without the stream.
+
+## Copy
+"Move Thursday's supplier call to Friday morning and tell Dario why." → Found it: Thu 19 Nov, 15:00 with Dario / Friday is free for both until 11:00 / Moved the call to Fri 20 Nov, 09:30 / Wrote Dario a two-line note → "Done. You and Dario now meet Friday at 09:30. I told him the samples land Thursday night, so you'd rather talk with them on the table." Card: FRI 20 · Supplier call, moved · 09:30 to 10:00 · Dario Conti · note sent.
+
+## SwiftUI notes
+Draw the drop in a `Canvas` inside `TimelineView(.animation)`; keep the state weights and the spring in an `@Observable` model stepped each frame. `SFSpeechRecognizer` + `AVAudioEngine` give the real voice level (RMS of the input buffer) in place of the sines. The card: `matchedGeometryEffect` from the plain text to the card and from the card to the tray button; `.contentTransition(.numericText())` on the badge. Glass: `.glassEffect()` on the bar and the round buttons. Haptics: `.impact(.soft)` per step, `.notification(.success)` when done.
+
+## React Native
+`@shopify/react-native-skia` for the drop (a `Path` rebuilt per frame from a Reanimated shared value), `expo-av` metering for the voice level, Reanimated layout transitions for the card.

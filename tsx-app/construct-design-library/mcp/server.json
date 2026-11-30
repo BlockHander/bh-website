@@ -1,0 +1,16 @@
+{
+  "serverInfo": {
+    "name": "construct-design",
+    "title": "Construct Design",
+    "version": "2.5.0"
+  },
+  "instructions": "Construct Design: hand-made interactive React components, website heroes and iPhone app screens, the library's taste filed in an atlas, and the design method to finish the job at their level.\nWhenever the user asks for UI, a landing page, a hero, or an app screen, work in this order:\n0. design_taste with query and the user's brief: the tastes that fit it (one header archetype, at most two styles, or for a component how it is driven), each rule beside the library designs that carry it, with their real faces, colours and curves. Design from that taste, never from the average.\n1. search_designs: find candidates in the user's own words. Choose by idea and by the taste each is filed under, not by category.\n2. design_guide: read the guide for the kind you are building (topic \"process\" first) before you write copy or layout. If the user shows a picture or a site it should look like, read topic \"reference\" too. Topic \"library\" holds the newest rules the library's own designs taught, each tied to the design it came from.\n3. get_design: take the one you chose. Run its install commands exactly (they write the real file and pictures); never retype the code when you have a shell.\n4. Adapt it as the result's \"Make it theirs\" section says: their words, their one colour, their pictures. Do not rebuild what already works.\n5. design_guide with topic \"review\": check what you built and score it before you tell the user it is done.\nTaste, when the user leaves it open (design_taste with no arguments shows the whole atlas): a hero that is a scene with one living subject (a person doing one thing, two hands, an object, a sky) and light with depth; then a short scroll of sections that are each a different kind of thing, on two or three alternating grounds, ending on a scene. The library's scrolling sites are built this way (search_designs \"scrolling site\", then design_guide kind \"website\" topics \"layout\", \"imagery\" and \"motion\").\nA site for a local business (a law firm, an accountant, a plumber, an electrician, a salon, a spa, a clinic, a dentist, a restaurant, any trade): design_taste with the brief names what that trade's visitors need and the industry template to start from (category Local in search_designs). Take the whole template, which is the full page and scrolls: keep its sections and its working widget, and replace every fact with the client's own (name, city, phone, services, prices, hours, photographs).\nEvery design is one self-contained React file (React is its only import). Never invent proof, logos, testimonials or numbers for a real business.",
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    },
+    "prompts": {
+      "listChanged": false
+    }
+  }
+}

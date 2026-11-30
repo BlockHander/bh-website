@@ -1,0 +1,74 @@
+{
+  "catalog": {
+    "slug": "apogee",
+    "kind": "website",
+    "category": "Studio"
+  },
+  "design": {
+    "slug": "apogee",
+    "title": "Apogee",
+    "kind": "website",
+    "what": "design",
+    "component": "Apogee",
+    "file": "components/design/Apogee.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=apogee&part=code&key=[REDACTED]",
+    "promptUrl": "https://www.tobiadonadon.com/api/mcp?file=apogee&part=prompt&key=[REDACTED]",
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/apogee/sky.webp",
+        "saveTo": "public/design/websites/apogee/sky.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/apogee/flat.webp",
+        "saveTo": "public/design/websites/apogee/flat.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/apogee/planet.webp",
+        "saveTo": "public/design/websites/apogee/planet.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/apogee/ridge.webp",
+        "saveTo": "public/design/websites/apogee/ridge.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/apogee/stars.webp",
+        "saveTo": "public/design/websites/apogee/stars.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/apogee/mist-a.webp",
+        "saveTo": "public/design/websites/apogee/mist-a.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/apogee/mist-b.webp",
+        "saveTo": "public/design/websites/apogee/mist-b.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/apogee/grain.webp",
+        "saveTo": "public/design/websites/apogee/grain.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=apogee&part=code&key=[REDACTED]\" -o components/design/Apogee.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/apogee/sky.webp\" -o public/design/websites/apogee/sky.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/apogee/flat.webp\" -o public/design/websites/apogee/flat.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/apogee/planet.webp\" -o public/design/websites/apogee/planet.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/apogee/ridge.webp\" -o public/design/websites/apogee/ridge.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/apogee/stars.webp\" -o public/design/websites/apogee/stars.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/apogee/mist-a.webp\" -o public/design/websites/apogee/mist-a.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/apogee/mist-b.webp\" -o public/design/websites/apogee/mist-b.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/apogee/grain.webp\" -o public/design/websites/apogee/grain.webp"
+    ],
+    "inline": false,
+    "characters": 51513,
+    "parts": 3,
+    "prompt": true,
+    "lessons": [],
+    "tastes": [
+      "world-as-metaphor",
+      "dark-one-light",
+      "directed-photographs"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=apogee"
+  },
+  "instructions": "# Apogee · Website from Construct Design\n\nA weekly letter about the night sky, as one living photograph: a ringed planet turns as it sets into a tidal flat at dusk, stars wheel, mist flows, a meteor crosses. Send your email and a point of light rises from the button to join the rings.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=apogee\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=apogee&part=code&key=[REDACTED]\" -o components/design/Apogee.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/apogee/sky.webp\" -o public/design/websites/apogee/sky.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/apogee/flat.webp\" -o public/design/websites/apogee/flat.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/apogee/planet.webp\" -o public/design/websites/apogee/planet.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/apogee/ridge.webp\" -o public/design/websites/apogee/ridge.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/apogee/stars.webp\" -o public/design/websites/apogee/stars.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/apogee/mist-a.webp\" -o public/design/websites/apogee/mist-a.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/apogee/mist-b.webp\" -o public/design/websites/apogee/mist-b.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/apogee/grain.webp\" -o public/design/websites/apogee/grain.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"apogee\" and what \"code\". The file comes inline in 3 parts.\n\n## Use it\nRender `<Apogee />` as the first thing on the page. It fills its container's width and is as tall as the screen (set `--design-h` on a parent to change that).\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** Outfit (geometric, display).\n- **Colour:** dark petrol ground #11475a, ink #ffffff, one accent: peach #ffb07a; neutrals #000000, #f3d8c2, #e2c0aa.\n- **Tuned to take** (its `glow` prop): #ffb07a, #ff8fa8, #a8dcff. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 2px, 99px, pills.\n- **Curves:** `cubic-bezier(.2,.8,.2,1)`, `cubic-bezier(.3,1.7,.5,1)`.\n- **Made of:** canvas, glass, blend, grain, clip, color-mix, sound, pointer.\nFiled under **The idea becomes a place** (`world-as-metaphor`), **Dark, with one source of light** (`dark-one-light`), **Directed photographs, one light** (`directed-photographs`). Those rules are what to keep when you make it theirs: design_taste with taste \"world-as-metaphor\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (51,513 characters of code follow it in the file; read the file after the command has written it):\n\nAPOGEE · website hero\n\nThe first screen of Apogee, one weekly letter about the night sky for people\nwho are busy. The page is one photograph that is alive: a tidal flat at deep\ndusk, the last warm light on a dead-level horizon, and an enormous ringed\nplanet half-set behind it, finished by its own reflection in the wet sand.\nSomeone stands on a dark ridge beside a telescope, looking up.\n\nThe sky turns. The planet is a real sphere drawn on a small canvas: its cloud\nbands wrap round the limb and rotate, with the night side falling into the\ncolour of the sky. Its rings catch the light and carry the planet's shadow,\ntwo moons go round (behind the disc, then in front), the stars wheel slowly\nabout the horizon, a meteor crosses every few seconds, two banks of low mist\nflow along the water, and film grain lives over all of it. The pointer parts\nthe layers in depth; with no pointer the view drifts by itself.\n\nType an email and press the pill: a point of light leaves the button, rises\non an arc and joins the rings, and the reader count goes up by one. Left\nalone, the page shows this by itself every few seconds (silently).\n\nOne file, React only. The typeface comes from Google Fonts (in the CSS).\n\n  <Apogee />\n  <Apogee glow=\"#9fd8ff\" turn={40} cta=\"SUBSCRIBE\" onSubscribe={(email) => save(email)} />\n\nProps\n  brand        the wordmark in the glass panel             \"APOGEE\"\n  line1        the headline, first line                    \"One letter a week.\"\n  line2        the headline, second line                   \"Worth looking up for.\"\n  cta          the pill                                    \"SEND IT TO ME\"\n  readers      the number of readers shown under the field  61204\n  glow         the colour of the light (dot, rim, launch)  \"#ffb07a\"\n  turn         seconds for one turn of the planet          70\n  sky, flat    the photograph, above and below the horizon \"/design/websites/apogee/sky.webp\", \"…/flat.webp\"\n  planet       the planet's cloud map, 2:1, wraps left-right \"…/planet.webp\"\n  ridge        the ridge and the watcher, cut out          \"…/ridge.webp\"\n  stars        the star field, a transparent square        \"…/stars.webp\"\n  mistA, mistB two strips of mist that tile sideways       \"…/mist-a.webp\", \"…/mist-b.webp\"\n  grain        a small tile of film grain                  \"…/grain.webp\"\n  sound        a soft two-note rise when a letter is sent  true\n  onSubscribe  called with the email when a visitor sends it\n\nFills its container's width; height is var(--design-h, 100svh), never under\n640px. Responsive by container query: on a phone the planet takes the upper\nhalf, the headline sits over its limb and the glass panel becomes a bottom\nsheet with one group of links. One 2D canvas (560 px) for the planet and a\ntiny one for its reflection; everything else is transforms. Paused off\nscreen and in a hidden tab. Reduced motion: one finished frame, no drift, no\nself-play; sending still works and shows its result without the flight.\nKeyboard: the field, the pill and every link are real controls.\nSound: silent until the visitor interacts, when `sound` is false, and when\n<html data-cd-mute=\"1\">. The AudioContext is created on the first sound.\nThe sent state resets itself after about 2.6 s so the next visitor can try\n(remove the reset in `send` if you keep people on the page).\n\n## Another stack\nFor SwiftUI, React Native or a different web framework, the full rebuild prompt: get_design with slug \"apogee\" and what \"prompt\", or `curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=apogee&part=prompt&key=[REDACTED]\" -o Apogee.prompt.md`.\n\n## Make it theirs\n\nRender it untouched once. Then change only what makes it the user's.\n\n**Change, through the props first (they are listed at the top of the file):**\n- **The words.** The headline says what their product is, in under 10 words a customer would say. The sub-line adds one fact. The button says what happens (\"Book a table\", not \"Get started\"). Names, prices and numbers shown in the scene become their real ones: uneven and believable. Never invent logos, testimonials, ratings or statistics.\n- **The one colour.** Give the accent prop their colour. Keep it to one. Check text on it still reaches 4.5:1.\n- **Sound.** Pass sound={false} unless the product wants it. It stays silent until the first gesture either way.\n- **The pictures.** Their own photographs through the picture props, at the same crop and aspect, graded like the originals. No stock, no placeholder, no drawing standing in for a photo.\n- **The brand face,** only if they have one: swap the display face, keep the text face, retune the tracking.\n\n- **A site that scrolls** (its file takes a flow prop): on a real page pass flow, so it is a normal document that the browser scrolls, and its tour is off. Without flow it scrolls inside its own box, which is right for a preview, a card or a frame. Its sections are theirs to rewrite, reorder or cut; keep at least the hero, two sections and the closing scene.\n\n**Never change:** the composition (what sits behind what, what crosses what), the spring and timing constants, the reduced-motion branch, the pause when it is off screen, the keyboard handling. Do not wrap it in a card, add a pill badge over the headline, a second headline under it, gradient text or a glow. Do not put a second showpiece beside it.\n\n**Then the rest of the page must hold its level:** four to six sections, each with its own move or image, never three feature cards by habit. design_guide kind \"website\", topic \"layout\".\n\n**Before you say done:**\n1. Look at it at 390, 768, 1280 and 1440 wide, then 320 (nothing scrolls sideways) and 1536x864.\n2. Keyboard only: every control reachable, focus visible.\n3. Reduced motion on: complete and calm.\n4. design_guide kind \"website\", topic \"review\": run the scan and score it."
+}

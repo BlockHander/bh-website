@@ -1,0 +1,72 @@
+{
+  "catalog": {
+    "slug": "cairn",
+    "kind": "app",
+    "category": "Travel"
+  },
+  "design": {
+    "slug": "cairn",
+    "title": "Cairn",
+    "kind": "app",
+    "what": "design",
+    "component": "Cairn",
+    "file": "components/design/Cairn.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=cairn&part=code&key=[REDACTED]",
+    "promptUrl": "https://www.tobiadonadon.com/api/mcp?file=cairn&part=prompt&key=[REDACTED]",
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/apps/cairn/january.webp",
+        "saveTo": "public/design/apps/cairn/january.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/apps/cairn/february.webp",
+        "saveTo": "public/design/apps/cairn/february.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/apps/cairn/march.webp",
+        "saveTo": "public/design/apps/cairn/march.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/apps/cairn/april.webp",
+        "saveTo": "public/design/apps/cairn/april.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/apps/cairn/may.webp",
+        "saveTo": "public/design/apps/cairn/may.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/apps/cairn/june.webp",
+        "saveTo": "public/design/apps/cairn/june.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=cairn&part=code&key=[REDACTED]\" -o components/design/Cairn.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/cairn/january.webp\" -o public/design/apps/cairn/january.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/cairn/february.webp\" -o public/design/apps/cairn/february.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/cairn/march.webp\" -o public/design/apps/cairn/march.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/cairn/april.webp\" -o public/design/apps/cairn/april.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/cairn/may.webp\" -o public/design/apps/cairn/may.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/cairn/june.webp\" -o public/design/apps/cairn/june.webp"
+    ],
+    "inline": false,
+    "characters": 44195,
+    "parts": 3,
+    "prompt": true,
+    "lessons": [
+      "Frosted glass letters need their own photograph behind them: show the same image through the letters, blurred about 12 to 22 pt and brightened, under a light white veil, with a lit rim on the top left. Grey letters on a photo read as chrome, not glass.",
+      "A ghost title (the item just scrolled past, huge, blurred, at 40% of its tint) must stay below the status bar: start it under y 54 with a 12 pt fade at its top edge.",
+      "Set a month name huge at the bottom edge of its card, cut off like a poster title: one word per card is the whole hierarchy, the stats go in a glass menu on demand."
+    ],
+    "tastes": [
+      "glass",
+      "directed-photographs",
+      "object-in-light",
+      "world-as-metaphor",
+      "screen-is-the-thing",
+      "light-as-data",
+      "dark-one-light"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=cairn"
+  },
+  "instructions": "# Cairn · App screen from Construct Design\n\nA walking journal on black: one landscape photograph per month, the month's name huge in frosted glass at the bottom. The list drifts, light slides over the letters, the month you passed hangs blurred behind the header. Tap a card and it opens.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=cairn\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=cairn&part=code&key=[REDACTED]\" -o components/design/Cairn.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/cairn/january.webp\" -o public/design/apps/cairn/january.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/cairn/february.webp\" -o public/design/apps/cairn/february.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/cairn/march.webp\" -o public/design/apps/cairn/march.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/cairn/april.webp\" -o public/design/apps/cairn/april.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/cairn/may.webp\" -o public/design/apps/cairn/may.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/cairn/june.webp\" -o public/design/apps/cairn/june.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"cairn\" and what \"code\". The file comes inline in 3 parts.\n\n## Use it\nIt is one 393×852 iPhone screen. In a React or web project, render `<Cairn />`. For a native app it is the specification: get the rebuild prompt (get_design with what \"prompt\") and build from that, SwiftUI first.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** Archivo (wide grotesk, display) + DM Sans (geometric, text).\n- **Colour:** dark near-black ground #0d0e0f, ink #ffffff, one accent: coral #ffb3a8; neutrals #000000, #b9a6c9, #8796a8.\n- **Shape:** radii 14px, 20px, 25px, 26px, pills.\n- **Curves:** `cubic-bezier(.3,1.25,.5,1)`, `cubic-bezier(.2,.8,.2,1)`.\n- **Made of:** glass, blend, clip, sound.\nFiled under **Glass with something behind it** (`glass`), **Directed photographs, one light** (`directed-photographs`), **One object in the light** (`object-in-light`). Those rules are what to keep when you make it theirs: design_taste with taste \"glass\" has them in full, beside its sibling designs.\n\n## Why it works\nWhat this design taught, the things to keep when you make it theirs:\n- Frosted glass letters need their own photograph behind them: show the same image through the letters, blurred about 12 to 22 pt and brightened, under a light white veil, with a lit rim on the top left. Grey letters on a photo read as chrome, not glass.\n- A ghost title (the item just scrolled past, huge, blurred, at 40% of its tint) must stay below the status bar: start it under y 54 with a 12 pt fade at its top edge.\n- Set a month name huge at the bottom edge of its card, cut off like a poster title: one word per card is the whole hierarchy, the stats go in a glass menu on demand.\n\n## What is in the file\nFrom the comment at its top (44,195 characters of code follow it in the file; read the file after the command has written it):\n\nCAIRN · iPhone app screen (Travel)\n\nA walking journal that hands your year back one month at a time. Dark\nground, a column of landscape photographs, one per month, and on each the\nmonth's name set huge at the bottom in frosted glass: a blurred, brightened\ncopy of the photo seen through the letters, a white lit edge on their top\nleft and a band of light that slides across them as the card moves.\n\n  the header     \"2026 ⌄\" opens a small glass year menu; the calendar jumps\n                 to this month. Behind it, huge and blurred, stands the month\n                 you have just scrolled past\n  a month card   tap it: it grows in place and shows the distance, the\n                 climb, the walks and their names. Tap again, swipe it\n                 sideways or press Escape to close\n  the … button   opens a small glass menu (Share month, Download GPX, Hide)\n  the tab bar    Walks, Map, Year in a floating glass bar; the lit pill\n                 slides to the tab you choose\n\nLeft alone, the list drifts down by itself, the blurred title behind the\nheader changes with it, a card opens and closes, a menu opens and closes;\nall silent, and paused for six seconds after any touch.\n\nOne file, React only; Archivo and DM Sans from Google Fonts; six photographs.\n\n  <Cairn />\n  <Cairn frost={12} pace={0.5} />\n\nProps\n  photos   six pictures, January to June                 \"/design/apps/cairn/<month>.webp\"\n  frost    how frosted the glass letters are, px of blur 9\n  pace     how fast it drifts and plays by itself        1   (0 = still)\n  sound    soft taps on open, close, menus and tabs      true\n\nRoot is the 393×852 screen with its own status bar and home indicator.\nKeyboard: Tab to the year, the calendar, each card, its … button and the\ntabs; Enter or Space opens; Escape closes a menu or an open card; arrows\nmove inside menus and along the tabs. Reduced motion: no drift, no sliding\nlight, no self-play; cards open without the spring.\nDEMO: the self-play and the toasts that undo themselves are for the gallery.\nRemove them in a real app.\n\n## Another stack\nFor SwiftUI, React Native or a different web framework, the full rebuild prompt: get_design with slug \"cairn\" and what \"prompt\", or `curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=cairn&part=prompt&key=[REDACTED]\" -o Cairn.prompt.md`.\n\n## Make it theirs\n\nThis is one 393x852 iPhone screen written in React. In a React or web project it runs as it is. **In a native app it is the specification:** call get_design again with what \"prompt\" and build from that, SwiftUI first (design_guide kind \"app\", topic \"swiftui\").\n\n**Change:**\n- **The content** becomes their real data in a mid-use state: some done, one overdue, one new. Uneven, believable numbers. Names from their world.\n- **The one colour.** Give the tone or accent prop their colour and one role (the action, or \"today\", or \"done\").\n- **Currency, units, language** through the props.\n- **The demo, off.** Some screens show themselves when left alone. In a product that stops: pass autoplay={false} where the file has it, or remove the idle demo.\n- **The words** in their voice. Labels say what the thing is. No greeting header, no cheering.\n\n**Never change:** the interaction the screen is built around (its trigger, its physics, its timing), the one-hero hierarchy, the 44pt targets. Do not add a tab bar with a \"+\" in the middle, a stack of cards, emoji icons or a gradient background.\n\n**In a native build:** delete the drawn status bar and home indicator (the system draws them) and respect the safe areas. Every synthesized tick or click becomes a haptic. Liquid Glass only on the navigation layer.\n\n**Before you say done:**\n1. The smallest phone (375x667): the core object and the primary action are still there.\n2. The largest Dynamic Type size: nothing truncates into nonsense.\n3. Dark mode designed, not inverted. VoiceOver labels on icon-only controls. Reduce Motion: cross-fades, no information lost.\n4. design_guide kind \"app\", topic \"review\": run the scan and score it."
+}

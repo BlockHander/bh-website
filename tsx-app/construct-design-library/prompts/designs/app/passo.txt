@@ -1,0 +1,65 @@
+# Passo: a walking app in three pages, each lit by one colour
+
+Build one iPhone screen (393 x 852 points) for a walking app called Passo. Black ground, one geometric grotesk with wide figures, and three pages in a horizontal pager. Each page owns ONE colour of light and nothing else is coloured: mint for Steps, orange for Plan, blue for Water. The light always has depth: a soft bloom behind glass, a brighter core, and a lit rim on the card it touches.
+
+No pictures. Everything is drawn: bars, glass, the comet, the orb, the bottle.
+
+## Tokens
+
+- Ground `#0d0d0e`. Text white; secondary `rgba(255,255,255,.46)` to `.62`; scale labels `.30`.
+- Mint `#45f0ae` (bar fill goes `#5cf7bc` to `#36e09c`). Orange `#ff5a1c`. Blue `#1458ff` (figures `#1560ff`, seen through glass `#2a7bff`). Yellow `#f3f03a` (the name, the note cards). Note card mint `#a8f6b4`.
+- Type: Space Grotesk, tabular figures. Sizes in points: giant figure 146 / 700 / tracking -0.052em; step count 66 / 600 / -0.035em; time boxes 41 / 500 / -0.03em; temperature 46 / 500; percent on Water 42 / 500; stats 29 / 600 with the unit at 18; greeting and "38% of today's plan" 21.5 / 500; labels 12.5 to 15.5 / 500; scale and day labels 10.5 / 500. The status bar is the system face.
+- Glass: a fill of 3% white, a 1 pt gradient rim (`rgba(255,255,255,.34)` at the top left corner to `.05`, back to `.16`), radius 44 on the two big cards, 24 on the time boxes, full pills for keys.
+- Motion: springs with a small overshoot for things that land (`cubic-bezier(.3,1.25,.4,1)`, 340 to 700 ms), `cubic-bezier(.22,.94,.26,1)` 660 ms for the pager, press = scale .93 to .97.
+
+## The frame
+
+Status bar (9:41, signal, Wi-Fi, battery) at the top, home indicator at the bottom. At bottom 34 pt, centred: a glass pill (5 pt padding, radius 36, dark translucent with a blur behind it, a hairline and a top highlight) holding three tabs, each 56 pt high: a shoe (Steps), a route (Plan), a drop (Water). A tab is 60 pt wide; the chosen one is 144 pt, filled with 10% white, and shows its name at 16 pt beside the icon. The width springs over 500 ms.
+
+Each page has its own place: the one in view at 0, every page before it one screen width to the left, every page after it one width to the right. So any change moves exactly one width, and going from Water back to Steps brings Steps straight in (the page between never crosses the screen). A tab, a swipe (the page and its neighbour follow the finger; 70 pt or a quick flick settles on the next; the ends resist at 28%; it works over the chart too) or the arrow keys on the tabs change page. The page that leaves becomes hidden after the slide. Entrance animations (bars growing, the comet flying in) fill backwards only, so the transitions that follow still run.
+
+## Page 1, Steps (mint)
+
+- Top row at y 70: a grey plus disc with `1,960` and "Steps ahead"; a hairline; a mint arrow disc with `50%` and "Up on yesterday"; at the right a glass key 54 x 36 with a tumbler (it opens Water).
+- The chart: scale labels 10K to 1K down the left from y 126, one every 35.56 pt. Seven bars 31 pt wide with fully round ends, standing on y 452, colour `#222224`, one every 47 pt from x 48. Values Sat to Fri: 6,420 / 4,180 / 5,760 / 8,340 / 7,050 / 3,910 / 5,870. Day labels under them at 10.5 pt. Today (Fri) is filled mint.
+- Tap a bar: the mint moves to it (a 450 ms cross-fade of the fill), its label brightens, and the card reads that day.
+- The light: behind the card, from the left edge, three blurred ellipses (blur 30): a wide green one (`rgba(46,232,160)`), a small yellow one right at the edge (`rgba(236,255,50)`), a teal one further in. They drift over 6 to 9 s, alternating. The card's rim is tinted yellow green at its left.
+- The glass card from y 496 to the bottom: a small pill mark top left, a D / W / M switch top right (a pill of three 35 x 27 keys, the chosen one 20% white). Then the step count, huge, counting up over 1 s; "Steps today"; and three stats: distance (4.3 km), burned (235 kcal), floors (6).
+- D / W / M changes every figure. W: 41,530 steps, 30.4 km, 1,661 kcal, 42 floors, all seven bars lit at 42% and today full. M is the last seven weeks, and says so ("Steps in 7 weeks"): 288,561 steps, 211 km, 11,542 kcal, 294 floors, and the bars become one week each, the daily average (5,120 / 6,480 / 4,790 / 7,310 / 6,050 / 5,540 / 5,933) with week labels, their heights springing over 700 ms with a 55 ms stagger.
+
+## Page 2, Plan (orange)
+
+- A glass key top right with three bars (it opens Steps).
+- "Good morning, Ines." with the name in yellow, then "Your next (shoe) walk starts at".
+- Two time boxes side by side, 70 pt high, radius 24, a hairline, `6:40 PM` and `7:25 PM` with the PM small. Where they meet, a white disc 22 pt with a dark arrow: tap it and the slot moves half an hour (only the digits roll, up 9 pt with a blur, 500 ms; the glass boxes stay).
+- "38% of today's plan" and, at the right, "View plan" with a white arrow disc. Under it "Today so far" and three small stats with icons: 2.6 km, 34 min, 3,480 steps.
+- The comet, 42 pt high, full width inside 24 pt margins: the done share is a solid orange bar with a round head on the right; its left half fades out (a mask) into a tail, a second copy 56 pt high, blurred 15 pt, that starts 44 pt left of the bar; a soft orange bloom sits under it. The rest of the track is fine vertical hatching, one white line every 4 pt at 30%, fading at the far end. It fills over 1.2 s.
+- Three pager dots (the chosen one a 26 pt line). "View plan" or a dot goes from today (38%) to this week (61%, 16.8 km, 221 min, 22,700) to November (84%, 92.4 km, 1,214 min, 124,600); the percent counts and the comet refills.
+- Weather: `14°C` large, "Clear, light wind", a location arrow and the city (Porto), then 72% humidity and UV index 1. To the right the sun orb, 170 pt: a dark glass ball filled by two large blurred lights (orange upper right, blue lower left, each about the size of the ball) with a small yellow white hot core inside the orange, all turning once in 16 s, a ring of 60 fine ticks turning the other way in 40 s (every fifth longer), and a frosted disc 88 pt in the middle with a sunrise glyph, `7:12 AM` and "Sunrise". A highlight on top, a coloured halo outside. Tap it: sunset (`5:14 PM`, the lights become rose and violet, 17°C, "Thin high cloud", 64%, 0).
+- A dashed hairline, then (ending at least 22 pt above the tab pill) note cards 262 x 62 pt, radius 24, yellow and pale mint with near-black text, drifting slowly to the left as an endless row: "You walk 12% further on days that start before eight." / "Three more walks and October is beaten." / "Tuesday was your longest day in five weeks."
+
+## Page 3, Water (blue)
+
+- A round glass key with a cross top right (back to Steps).
+- The blue light is built in layers, back to front: a wide deep blue radial over the lower two thirds, breathing over 6 s; a bloom rising behind the bottle (300 x 330 pt, blurred 26, drifting up and down over 7 s); a bright pale blue core just under the top edge of the glass card (330 x 150 pt, blurred 22, added with plus-lighter, pulsing over 5 s); the card's top rim catching that light (a rim gradient from `rgba(190,220,255,.9)`); and inside the water soft slanted bands of light sliding back and forth (two repeating gradients at 112 and 74 degrees, masked to fade downward).
+- The bottle at x 36, 160 pt wide: a ribbed cap 56 x 26, a short neck, a glass body 346 pt high with small radii, a dark translucent fill, bright hairlines on both sides, a soft inner reflection. Water stands in it up to `(0.12 + 0.74 x share) x 346` pt: a blue gradient, with two sine waves on its surface sliding in opposite directions (5.5 s and 8 s).
+- The day's millilitres (`1320`) in giant blue figures starting 6 pt left of the bottle and running to the right edge. To the right of the bottle they are sharp, with a blue glow. Inside the bottle the same figures are drawn again, clipped to the glass, shifted 13 pt left, 7% wider, blurred 2.6 pt and a little lighter: seen through water. `ml` and "So far today" sit right aligned under them.
+- Right column: the share of the goal in mint (`55%`, "of today"), and `2.4L`, "Goal".
+- A glass card from y 522 (at least 22 pt of air between Add and the tab pill): the size to add (`150 ml`), a small glass key with three waves (next size), a slider with six stops (50 to 300 ml): a thin track, a white fill, a white 34 x 22 thumb with a blue glow, dots under the stops. A hint line. A white pill "Add", 176 x 50.
+- Add: the figure counts up over 1.1 s, the share with it, the water rises with a small overshoot (1.25 s), a pale flash runs over the surface, and all the blue light swells to 114% and 155% brightness, then settles (1.6 s).
+
+## By itself
+
+Left alone it shows each page for about 6.4 s and moves on: on Steps it lights Tuesday, then the week, then today; on Plan it goes to the week, turns the orb to sunset, moves the slot; on Water it slides to 250 ml and adds it. Any touch holds this for 6 s. Off screen, every loop pauses. Each page's figures count again when it comes in. With Reduce Motion: no self-play, no counting, every page finished and still.
+
+## SwiftUI first
+
+- `TabView` with `.tabViewStyle(.page(indexDisplayMode: .never))` for the pager; the tab pill is your own `HStack` in a `.glassEffect()` capsule over it, the chosen tab's width animated with `.spring(response: 0.45, dampingFraction: 0.72)`.
+- Bars: `Capsule()` in an `HStack` with `matchedGeometryEffect` free; animate `frame(height:)` with a spring and a per-bar delay. Counting figures: `.contentTransition(.numericText())` with `.monospacedDigit()`.
+- Aurora, comet tail and the blue light: blurred `Ellipse`/`Capsule` fills in a `Canvas` or plain shapes with `.blur(radius:)`, inside `.drawingGroup()`; drive the drift with `TimelineView(.animation)` or a repeating `withAnimation`.
+- The orb: a `ZStack` in a `Circle` clip: two blurred circles in a rotating group, `ForEach(0..<60)` ticks rotated by 6 degrees each, a `.ultraThinMaterial` disc, a highlight gradient.
+- The bottle: shapes plus a `Shape` for the wave (`animatableData` = phase). The figures seen through the glass: the same `Text` again, `.blur(radius: 2.6)`, `.scaleEffect(x: 1.07, anchor: .leading)`, `.offset(x: -13)`, clipped with the bottle's rounded rectangle; clip the sharp copy to everything right of the bottle.
+- Haptics: `.sensoryFeedback(.selection, trigger:)` on tabs, bars, D / W / M and slider stops; `.impact(weight: .medium)` on Add.
+- Dynamic Type: let labels scale; keep the giant figures fixed and `minimumScaleFactor(0.6)`.
+
+React Native: `react-native-reanimated` for the pager, the springs and the counting; `react-native-skia` for the blurred lights, the comet, the orb and the bottle; `expo-haptics` for the taps.

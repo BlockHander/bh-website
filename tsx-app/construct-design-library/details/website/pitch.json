@@ -1,0 +1,44 @@
+{
+  "catalog": {
+    "slug": "pitch",
+    "kind": "website",
+    "category": "AI"
+  },
+  "design": {
+    "slug": "pitch",
+    "title": "Pitch",
+    "kind": "website",
+    "what": "design",
+    "component": "Pitch",
+    "file": "components/design/Pitch.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=pitch&part=code&key=[REDACTED]",
+    "promptUrl": "https://www.tobiadonadon.com/api/mcp?file=pitch&part=prompt&key=[REDACTED]",
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/pitch/room.webp",
+        "saveTo": "public/design/websites/pitch/room.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/pitch/buyer.webp",
+        "saveTo": "public/design/websites/pitch/buyer.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=pitch&part=code&key=[REDACTED]\" -o components/design/Pitch.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/pitch/room.webp\" -o public/design/websites/pitch/room.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/pitch/buyer.webp\" -o public/design/websites/pitch/buyer.webp"
+    ],
+    "inline": false,
+    "characters": 48439,
+    "parts": 3,
+    "prompt": true,
+    "lessons": [],
+    "tastes": [
+      "world-as-metaphor",
+      "dark-one-light",
+      "directed-photographs"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=pitch"
+  },
+  "instructions": "# Pitch · Website from Construct Design\n\nA sales-call coach for founders: the call runs through a dark office as a wall of light, the buyer's mood with the transcript written on it. The room warms pink as she leans in; moments get flagged, the coach whispers. Drag the line to scrub.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=pitch\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=pitch&part=code&key=[REDACTED]\" -o components/design/Pitch.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/pitch/room.webp\" -o public/design/websites/pitch/room.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/pitch/buyer.webp\" -o public/design/websites/pitch/buyer.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"pitch\" and what \"code\". The file comes inline in 3 parts.\n\n## Use it\nRender `<Pitch />` as the first thing on the page. It fills its container's width and is as tall as the screen (set `--design-h` on a parent to change that).\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** Instrument Sans (neo-grotesk, display).\n- **Colour:** dark white ground #ffffff, ink #000000, one accent: pink #ff4f9a; neutrals #0c0408, #2a0d1d.\n- **Tuned to take** (its `glow` prop): #ff4f9a, #ffb020, #3ddc97. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 8px, 14px, 16px, 99px, pills.\n- **Curves:** `cubic-bezier(.2,.8,.2,1)`, `cubic-bezier(.3,1.5,.5,1)`.\n- **Made of:** canvas, glass, blend, grain, 3d, type-on-path, color-mix, sound, pointer.\nFiled under **The idea becomes a place** (`world-as-metaphor`), **Dark, with one source of light** (`dark-one-light`), **Directed photographs, one light** (`directed-photographs`). Those rules are what to keep when you make it theirs: design_taste with taste \"world-as-metaphor\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (48,439 characters of code follow it in the file; read the file after the command has written it):\n\nPITCH · website hero\n\nA sales-call coach for founders who sell their own product. The scene is a\ndark office at night, out of focus, and the call you are on runs through it\nas one line of light: the buyer's mood, rising and falling, with the live\ntranscript written along it. The line stands in space like a wall of light:\n\"now\" is next to you on the right, and everything already said runs away\ninto the dark on the left, mirrored on the floor. The room is lit by the\ncall: when the buyer cools, the line goes grey and the room dims; when she\nleans in, the line burns pink and the whole room warms.\n\nThe moments that matter (the price objection, the champion, the next step)\nare flagged on the line as they happen, a soft tick sounds, and the coach\ncard under the buyer's video changes what it whispers. Drag the line to\nscrub the call (or focus it and use the arrow keys); press a moment to jump\nto it. The pointer turns the wall a degree or two.\n\nOne file, React only. Instrument Sans from Google Fonts (in the CSS).\n\n  <Pitch />\n  <Pitch glow=\"#ffb020\" speed={120} cta=\"Start free\" />\n\nProps\n  buyer    the buyer's video still            \"/design/websites/pitch/buyer.webp\"\n  room     the out-of-focus room behind       \"/design/websites/pitch/room.webp\"\n  brand    the wordmark                       \"Pitch\"\n  glow     the colour of a warm buyer         \"#ff4f9a\"\n  speed    how fast the call runs (px/s)      88\n  cta      the main button                    \"Coach my next call\"\n  sound    a soft tick as each moment lands (after a gesture, honours the gallery mute)  true\n  onCta    called when the button is pressed\n\nFills its container's width; height is var(--design-h, 100svh), never under\n640px. Container queries recompose it for a phone. The loop pauses off\nscreen. Reduced motion: the call is shown paused on its best moment; the\nmoment buttons and the arrow keys still move it.\n\n## Another stack\nFor SwiftUI, React Native or a different web framework, the full rebuild prompt: get_design with slug \"pitch\" and what \"prompt\", or `curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=pitch&part=prompt&key=[REDACTED]\" -o Pitch.prompt.md`.\n\n## Make it theirs\n\nRender it untouched once. Then change only what makes it the user's.\n\n**Change, through the props first (they are listed at the top of the file):**\n- **The words.** The headline says what their product is, in under 10 words a customer would say. The sub-line adds one fact. The button says what happens (\"Book a table\", not \"Get started\"). Names, prices and numbers shown in the scene become their real ones: uneven and believable. Never invent logos, testimonials, ratings or statistics.\n- **The one colour.** Give the accent prop their colour. Keep it to one. Check text on it still reaches 4.5:1.\n- **Sound.** Pass sound={false} unless the product wants it. It stays silent until the first gesture either way.\n- **The pictures.** Their own photographs through the picture props, at the same crop and aspect, graded like the originals. No stock, no placeholder, no drawing standing in for a photo.\n- **The brand face,** only if they have one: swap the display face, keep the text face, retune the tracking.\n\n- **A site that scrolls** (its file takes a flow prop): on a real page pass flow, so it is a normal document that the browser scrolls, and its tour is off. Without flow it scrolls inside its own box, which is right for a preview, a card or a frame. Its sections are theirs to rewrite, reorder or cut; keep at least the hero, two sections and the closing scene.\n\n**Never change:** the composition (what sits behind what, what crosses what), the spring and timing constants, the reduced-motion branch, the pause when it is off screen, the keyboard handling. Do not wrap it in a card, add a pill badge over the headline, a second headline under it, gradient text or a glow. Do not put a second showpiece beside it.\n\n**Then the rest of the page must hold its level:** four to six sections, each with its own move or image, never three feature cards by habit. design_guide kind \"website\", topic \"layout\".\n\n**Before you say done:**\n1. Look at it at 390, 768, 1280 and 1440 wide, then 320 (nothing scrolls sideways) and 1536x864.\n2. Keyboard only: every control reachable, focus visible.\n3. Reduced motion on: complete and calm.\n4. design_guide kind \"website\", topic \"review\": run the scan and score it."
+}

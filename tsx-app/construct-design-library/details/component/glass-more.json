@@ -1,0 +1,38 @@
+{
+  "catalog": {
+    "slug": "glass-more",
+    "kind": "component",
+    "category": "Press"
+  },
+  "design": {
+    "slug": "glass-more",
+    "title": "Glass more menu",
+    "kind": "component",
+    "what": "design",
+    "component": "GlassMore",
+    "file": "components/design/GlassMore.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=glass-more&part=code&key=[REDACTED]",
+    "promptUrl": null,
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/components/glass-more/beach.webp",
+        "saveTo": "public/design/components/glass-more/beach.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=glass-more&part=code&key=[REDACTED]\" -o components/design/GlassMore.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/glass-more/beach.webp\" -o public/design/components/glass-more/beach.webp"
+    ],
+    "inline": false,
+    "characters": 16802,
+    "parts": 1,
+    "prompt": false,
+    "lessons": [],
+    "tastes": [
+      "glass",
+      "press"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=glass-more"
+  },
+  "instructions": "# Glass more menu · Component from Construct Design\n\nA round glass … button on a photograph. Press it and a small glass menu springs out of it, blurring the photo underneath, with three actions and their icons. Pick one and it folds back while a glass note says what happened. Arrows and Escape work too.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=glass-more\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=glass-more&part=code&key=[REDACTED]\" -o components/design/GlassMore.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/glass-more/beach.webp\" -o public/design/components/glass-more/beach.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"glass-more\" and what \"code\". The file comes inline.\n\n## Use it\nRender `<GlassMore />` where it belongs, in a container with a deliberate width.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** the page's own type.\n- **Colour:** dark near-black ground #0d0e0f, ink #ffffff, one accent: coral #ffb3a8.\n- **Shape:** radii 14px, 17px, 20px, 26px, pills.\n- **Curves:** `cubic-bezier(.3,1.4,.5,1)`, `cubic-bezier(.2,.8,.2,1)`.\n- **Made of:** glass, sound.\nFiled under **Glass with something behind it** (`glass`), **Press: weight, then a new shape** (`press`). Those rules are what to keep when you make it theirs: design_taste with taste \"glass\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (16,802 characters of code follow it in the file; read the file after the command has written it):\n\nGLASS MORE MENU\n\nThe round glass \"…\" button that sits on a photograph, and the small glass\nmenu it opens. The menu grows out of the button with a little spring, blurs\nthe photo under it, and holds three actions with their icons. Pick one: the\nmenu folds back into the button and a glass note says what happened. Left\nalone, it opens, points at an action and closes by itself now and then.\n\nOne file, React only. Inherits your font.\n\n  <GlassMore title=\"May\" meta=\"12 walks · 74 km\" onAction={(i) => run(i)} />\n\nProps\n  src       the photograph                                  \"/design/components/glass-more/beach.webp\"\n  title     the line bottom left                            \"May\"\n  meta      the small line under it                         \"12 walks · 74 km\"\n  actions   three { label, done } (done = the note after)   Share month · Download GPX · Hide month\n  glass     \"dark\" or \"light\" menu glass                    \"dark\"\n  onAction  called with the action's index\n  sound     a tick on open, a soft two-note on an action    true\n  autoplay  opens and closes by itself, silently, while\n            nobody is on it; set false in your app          true\n\nKeyboard: Tab to \"…\", Enter or Space opens it and focuses the first action;\n↑ ↓ move, Home and End jump, Enter picks, Escape or Tab closes and gives\nfocus back. A click anywhere else closes it too.\nReduced motion: the menu appears without the spring; nothing plays by itself.\nDEMO: the note under the menu goes away after 1.7 s.\n\n## Make it theirs\n\nRender it untouched once and use it. Then fit it.\n\n**Change, through the props (listed at the top of the file):**\n- **The labels and values** become real. The label says what happens (\"Pay 49 euros\", not \"Submit\").\n- **The handlers** do the real thing. Loading, success and error come from the real request, never from a timer.\n- **The demo, off.** Left alone, most components play by themselves: that is for the library. In a product pass autoplay={false} (a few files call it idle). A control that presses itself is a bug.\n- **The one colour.** Give the colour prop (accent, tone or ink) the page's colour. One, not a gradient.\n- **Sound.** Pass sound={false} where the product is silent.\n\n**Never change:** the spring and timing constants, the reduced-motion branch, the keyboard handling, the focus ring. Do not wrap it in a card with a shadow, and do not put two showpiece components in one view.\n\n**Before you say done:**\n1. Mouse, then keyboard only, then touch. Interrupt it halfway: it answers from where it is.\n2. Reduced motion on: values still change, the travel does not play.\n3. A 320px container, their dark mode, contrast on their ground.\n4. design_guide kind \"component\", topic \"review\"."
+}

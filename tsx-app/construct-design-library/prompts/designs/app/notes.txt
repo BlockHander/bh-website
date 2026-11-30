@@ -1,0 +1,38 @@
+# Notes: a note made of tiles you throw around (iPhone)
+
+Build one note of a notes app, "Studio move", shared with Inês and Marco. It is NOT a page of text with a keyboard: the note is a small board of chunky tiles, each block its own physical object, and you rearrange it by picking tiles up and throwing them. Monochrome with one highlighter colour. No flat pastel cards with soft shadows, no cream paper, no serif.
+
+Build it in **SwiftUI first** (iOS 26), then notes for React Native.
+
+## Tokens
+- board `#E7E8EB` with a dot every 18 pt (ink 11%) and a soft light at the top; ink `#17181A`, ink-2 `#737477`, ink-3 `#A6A7AB`.
+- Tile: radius 24, a face and a 5 pt side under it (white face / `#C9CBD1` side; black `#17181A` / `#000`; accent face / the accent mixed 32% with ink), a 1.5 pt top highlight inside, a contact shadow `0 16 18 -12 rgba(23,24,26,.32)`.
+- accent `#E4FF3A` (highlighter lime): the countdown tile, ticks, marks, my desk, the van. Alternatives Sky `#9FD8FF`, Peach `#FFC4A8`.
+- Type: SF Pro. Title 34 bold; the countdown digit 88 bold (tracking −6%); times and the box count 38 bold; the fragile line 20 semibold; lists 14.5; metadata 11.5–13; SF Mono for the running clock and the memo time.
+- Spring `cubic-bezier(.3,1.36,.5,1)`; thrown tile: stiffness 250, damping 21.
+
+## Layout (393×852 pt)
+1. Top row at y 56: a 44 pt glass back button; right, two 34 pt pucks "I" (black) and "M" (white). Title **Studio move** under it.
+2. The board at (16, 152), 361 wide: two columns of 175.5 with a 10 pt gap, rows of 103. A tile goes into the shorter column, a wide tile under both; never more than five rows. Seven tiles, in this order:
+   - **Van** (2×1, black): **09:00** Via Ventura 14, a dotted road with a little accent van driving along it (5.2 s loop), **11:30** Via Malaga 6; "Marco drives · keys back to him by **18:00**".
+   - **Days** (1×1, accent): a huge **4**, "days", a running `23:18:52`, "to Sat 22 Nov".
+   - **Before Saturday** (1×2, white): "2/4"; Book the van ✓, Label the boxes ✓, Keys to Marco, Cancel the Wi-Fi.
+   - **Memo** (1×1, white): a 38 pt black play button, "Inês 0:14", 24 waveform bars.
+   - **Plan** (1×1, white on a dot grid): a drawn floor plan (thick walls, a door swing, my desk in the accent), "Via Malaga 6 · 42 m² · desk by the window".
+   - **Boxes** (1×1, black): **23**/30, − and + buttons, a 15×2 grid of squares (packed ones in the accent), "boxes packed".
+   - **Fragile** (2×1, white): "Fragile: ▮the monitors ride in Marco’s car▮, not in the van." with the middle highlighted; "Marco · 08:12".
+3. Floating Liquid Glass bar at bottom 40 (60 pt capsule): a status line ("Flick a block up to pin it" / "Drop it where it belongs" / "Inês is moving a block"), Undo, and a black **Tidy** capsule.
+
+## Motion and sound
+- **Pick up (signature):** after 6 pt of travel the tile lifts 7 pt, scale 1.045, its shadow deepens, and it leans up to 9° with the sideways speed of the finger. As it passes over another place in the note the other tiles part and close with the spring (580 ms): a 12 ms tick at 2.6 kHz each time. Pick-up: a 20 ms tick at 1.9 kHz, `.impact(.light)`.
+- **Throw:** on release the tile keeps its velocity and is pulled to its slot by the spring, so a fast throw overshoots and comes back; when it arrives it squashes (scale 1.03 × 0.955 → 1, 420 ms) with a thock (190 → 80 Hz, louder the faster it flew), `.impact(.medium)`. A flick upward faster than 1050 pt/s sends it to the top of the note (pinned).
+- **Tick:** the circle fills with the accent, the tick draws (300 ms), a line strikes the words left to right (340 ms), the count rolls. When all four are ticked "All done" is stamped across the tile (from scale 2.4, rotated −9°, with a thud); the demo resets after 3.2 s.
+- **Boxes** − / +: the number rolls, a square pops in. **Memo**: the bars darken as it plays and the time counts. **Tidy**: the tiles shuffle between two orders with a 45 ms stagger. **Undo** sends the last move back.
+- Idle: Inês is in the note. Her cursor (a black arrow with her name) glides to a tile, the tile lifts with a black outline, moves to another place while the rest reflow, and drops. Marco packs another box now and then. The countdown runs.
+- Reduce Motion: tiles change places without springs; nothing plays itself.
+
+## SwiftUI notes
+A custom `Layout` (two-column packer) inside a `ZStack`, each tile with `.matchedGeometryEffect` or explicit `.offset` so reorders animate with `.spring(response: 0.5, dampingFraction: 0.62)`. `DragGesture` on each tile: update the order when the tile's centre is nearest another slot; on end use `predictedEndTranslation` for the throw and `withAnimation(.interpolatingSpring(stiffness: 250, damping: 21, initialVelocity:))`. The side of a tile is a second rounded rectangle 5 pt lower. `.contentTransition(.numericText())` on the numbers, `.glassEffect()` on the bar.
+
+## React Native
+Reanimated shared values per tile, `withSpring({ velocity })` on release, Gesture Handler `Pan`, `expo-haptics`.

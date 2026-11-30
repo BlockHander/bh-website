@@ -1,0 +1,38 @@
+{
+  "catalog": {
+    "slug": "mise",
+    "kind": "app",
+    "category": "Food"
+  },
+  "design": {
+    "slug": "mise",
+    "title": "Mise",
+    "kind": "app",
+    "what": "design",
+    "component": "Mise",
+    "file": "components/design/Mise.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=mise&part=code&key=[REDACTED]",
+    "promptUrl": "https://www.tobiadonadon.com/api/mcp?file=mise&part=prompt&key=[REDACTED]",
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/apps/mise/pan.webp",
+        "saveTo": "public/design/apps/mise/pan.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=mise&part=code&key=[REDACTED]\" -o components/design/Mise.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/mise/pan.webp\" -o public/design/apps/mise/pan.webp"
+    ],
+    "inline": false,
+    "characters": 20369,
+    "parts": 2,
+    "prompt": true,
+    "lessons": [],
+    "tastes": [
+      "colour-field",
+      "screen-is-the-thing"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=mise"
+  },
+  "instructions": "# Mise · App screen from Construct Design\n\nA recipe in cooking mode, readable from across the kitchen: the dish steams at the top, the step you're on is set big on a saffron field, its timer ring counts down (tap to pause), ingredients tick off, and Next slides in the following step.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=mise\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=mise&part=code&key=[REDACTED]\" -o components/design/Mise.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/mise/pan.webp\" -o public/design/apps/mise/pan.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"mise\" and what \"code\". The file comes inline in 2 parts.\n\n## Use it\nIt is one 393×852 iPhone screen. In a React or web project, render `<Mise />`. For a native app it is the specification: get the rebuild prompt (get_design with what \"prompt\") and build from that, SwiftUI first.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** Archivo (wide grotesk, display).\n- **Colour:** light saffron ground #f3b92d (the ground is the colour), ink #1b1407; neutrals #ffffff, #3a2a1a.\n- **Tuned to take** (its `ground` prop): #f3b92d, #c5d98c, #f3b9a4. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 2px, 3px, 7px, pills.\n- **Curves:** `cubic-bezier(.3,1.35,.5,1)`.\n- **Made of:** glass, blend.\nFiled under **The ground is the colour** (`colour-field`), **The screen is the thing** (`screen-is-the-thing`). Those rules are what to keep when you make it theirs: design_taste with taste \"colour-field\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (20,369 characters of code follow it in the file; read the file after the command has written it):\n\nMISE · iPhone app screen (Food)\n\nA recipe in cooking mode, made to be read from across the kitchen. The\ndish sits at the top, still steaming; under it a saffron field holds the\none step you are on, set big and heavy, with its timer and the things it\nneeds. The timer is a thick ring that counts down to the second (tap it to\npause or start), the ingredients tick off with a tap, and Next / Back walk\nthe recipe: the step slides in and its timer is ready to start.\n\nOne file, React only. The typeface comes from Google Fonts (loaded in the CSS).\n\n  <Mise />\n  <Mise image=\"/design/apps/mise/pan.webp\" ground=\"#9fc4a9\" />\n\nProps\n  image      the dish, shot from above                 \"/design/apps/mise/pan.webp\"\n  ground     the field colour (ink stays near-black)   \"#f3b92d\"\n  autostart  the timer is already running on step 4   true\n\nThe root is the screen itself: 393 × 852 (iPhone 16/17 Pro points).\nKeyboard: Tab to the ring, Space/Enter starts or pauses; ←/→ go back and\nforward a step. Reduced motion: no steam, steps swap without sliding.\nWhen a timer reaches zero it rings for 2 s and resets itself (demo).\n\n## Another stack\nFor SwiftUI, React Native or a different web framework, the full rebuild prompt: get_design with slug \"mise\" and what \"prompt\", or `curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=mise&part=prompt&key=[REDACTED]\" -o Mise.prompt.md`.\n\n## Make it theirs\n\nThis is one 393x852 iPhone screen written in React. In a React or web project it runs as it is. **In a native app it is the specification:** call get_design again with what \"prompt\" and build from that, SwiftUI first (design_guide kind \"app\", topic \"swiftui\").\n\n**Change:**\n- **The content** becomes their real data in a mid-use state: some done, one overdue, one new. Uneven, believable numbers. Names from their world.\n- **The one colour.** Give the tone or accent prop their colour and one role (the action, or \"today\", or \"done\").\n- **Currency, units, language** through the props.\n- **The demo, off.** Some screens show themselves when left alone. In a product that stops: pass autoplay={false} where the file has it, or remove the idle demo.\n- **The words** in their voice. Labels say what the thing is. No greeting header, no cheering.\n\n**Never change:** the interaction the screen is built around (its trigger, its physics, its timing), the one-hero hierarchy, the 44pt targets. Do not add a tab bar with a \"+\" in the middle, a stack of cards, emoji icons or a gradient background.\n\n**In a native build:** delete the drawn status bar and home indicator (the system draws them) and respect the safe areas. Every synthesized tick or click becomes a haptic. Liquid Glass only on the navigation layer.\n\n**Before you say done:**\n1. The smallest phone (375x667): the core object and the primary action are still there.\n2. The largest Dynamic Type size: nothing truncates into nonsense.\n3. Dark mode designed, not inverted. VoiceOver labels on icon-only controls. Reduce Motion: cross-fades, no information lost.\n4. design_guide kind \"app\", topic \"review\": run the scan and score it."
+}

@@ -1,0 +1,48 @@
+{
+  "catalog": {
+    "slug": "glyph-photo",
+    "kind": "component",
+    "category": "Shader"
+  },
+  "design": {
+    "slug": "glyph-photo",
+    "title": "Glyph photo",
+    "kind": "component",
+    "what": "design",
+    "component": "GlyphPhoto",
+    "file": "components/design/GlyphPhoto.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=glyph-photo&part=code&key=[REDACTED]",
+    "promptUrl": null,
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/components/glyph-photo/peach.webp",
+        "saveTo": "public/design/components/glyph-photo/peach.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/components/glyph-photo/lantern.webp",
+        "saveTo": "public/design/components/glyph-photo/lantern.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/components/glyph-photo/sail.webp",
+        "saveTo": "public/design/components/glyph-photo/sail.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=glyph-photo&part=code&key=[REDACTED]\" -o components/design/GlyphPhoto.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/glyph-photo/peach.webp\" -o public/design/components/glyph-photo/peach.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/glyph-photo/lantern.webp\" -o public/design/components/glyph-photo/lantern.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/glyph-photo/sail.webp\" -o public/design/components/glyph-photo/sail.webp"
+    ],
+    "inline": false,
+    "characters": 17204,
+    "parts": 1,
+    "prompt": false,
+    "lessons": [],
+    "tastes": [
+      "shader",
+      "print-and-dots"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=glyph-photo"
+  },
+  "instructions": "# Glyph photo · Component from Construct Design\n\nA photograph set in type: the bright parts are drawn as small characters over a blurred copy, re-read line by line. Your pointer is a lens that clears the type and shows the real picture. The eye opens it over everything.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=glyph-photo\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=glyph-photo&part=code&key=[REDACTED]\" -o components/design/GlyphPhoto.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/glyph-photo/peach.webp\" -o public/design/components/glyph-photo/peach.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/glyph-photo/lantern.webp\" -o public/design/components/glyph-photo/lantern.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/glyph-photo/sail.webp\" -o public/design/components/glyph-photo/sail.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"glyph-photo\" and what \"code\". The file comes inline.\n\n## Use it\nRender `<GlyphPhoto />` where it belongs, in a container with a deliberate width.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** the page's own type.\n- **Colour:** dark charcoal ground #1b1b1c, ink #ffffff, one accent: peach #f0a65e; neutrals #000000, #3a3331.\n- **Tuned to take** (its `ink` prop): #fffaf2, #ffd49a, #c6ffe0. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 17px, 42px, pills.\n- **Curves:** `cubic-bezier(.3,1.4,.5,1)`.\n- **Made of:** canvas, sound, pointer.\nFiled under **Shader: a live ground with an owner** (`shader`), **Print, dots and grain** (`print-and-dots`). Those rules are what to keep when you make it theirs: design_taste with taste \"shader\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (17,204 characters of code follow it in the file; read the file after the command has written it):\n\nGLYPH PHOTO\n\nA photograph set in type. A soft, blurred copy of the picture is the\nground; over it the bright parts are drawn as small monospace characters,\npicked by brightness, so the subject is made of text and everything else\nstays a haze of colour. A line is always being read: the characters under\nit change as it moves down. The pointer is a lens: inside it the type\nclears and the real photograph shows. The eye opens the lens over the\nwhole picture.\n\nOne file, React only. The picture is a prop (any same-origin image with a\nbright subject on a darker ground; it is read on a canvas, so an image\nfrom another site needs CORS headers, otherwise only the haze shows).\n\n  <GlyphPhoto src=\"/photos/peach.webp\" label=\"Market\" />\n\nProps\n  src      the photograph (square works best, subject in the upper part)   a peach\n  label    the chip in the corner (\"\" hides it)                            \"Market\"\n  lens     the lens radius in px                                           58\n  ink      the colour of the characters                                    \"#fffaf2\"\n  auto     the lens wanders by itself while nobody is there                true\n  sound    a soft tick when the eye opens or closes                        true\n\nKeyboard: Tab to the picture and move the lens with the arrow keys; Tab to\nthe eye and press Space to see the whole photograph. Touch: drag the lens.\nReduced motion: the characters hold still and the lens only moves with you.\nOff screen everything stops.\n\n## Make it theirs\n\nRender it untouched once and use it. Then fit it.\n\n**Change, through the props (listed at the top of the file):**\n- **The labels and values** become real. The label says what happens (\"Pay 49 euros\", not \"Submit\").\n- **The handlers** do the real thing. Loading, success and error come from the real request, never from a timer.\n- **The demo, off.** Left alone, most components play by themselves: that is for the library. In a product pass autoplay={false} (a few files call it idle). A control that presses itself is a bug.\n- **The one colour.** Give the colour prop (accent, tone or ink) the page's colour. One, not a gradient.\n- **Sound.** Pass sound={false} where the product is silent.\n\n**Never change:** the spring and timing constants, the reduced-motion branch, the keyboard handling, the focus ring. Do not wrap it in a card with a shadow, and do not put two showpiece components in one view.\n\n**Before you say done:**\n1. Mouse, then keyboard only, then touch. Interrupt it halfway: it answers from where it is.\n2. Reduced motion on: values still change, the travel does not play.\n3. A 320px container, their dark mode, contrast on their ground.\n4. design_guide kind \"component\", topic \"review\"."
+}

@@ -1,0 +1,62 @@
+{
+  "catalog": {
+    "slug": "gassa",
+    "kind": "website",
+    "category": "Commerce"
+  },
+  "design": {
+    "slug": "gassa",
+    "title": "Gassa",
+    "kind": "website",
+    "what": "design",
+    "component": "Gassa",
+    "file": "components/design/Gassa.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=gassa&part=code&key=[REDACTED]",
+    "promptUrl": "https://www.tobiadonadon.com/api/mcp?file=gassa&part=prompt&key=[REDACTED]",
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/gassa/can.webp",
+        "saveTo": "public/design/websites/gassa/can.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/gassa/friends.webp",
+        "saveTo": "public/design/websites/gassa/friends.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/gassa/dive.webp",
+        "saveTo": "public/design/websites/gassa/dive.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/gassa/citrus.webp",
+        "saveTo": "public/design/websites/gassa/citrus.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/gassa/glass.webp",
+        "saveTo": "public/design/websites/gassa/glass.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=gassa&part=code&key=[REDACTED]\" -o components/design/Gassa.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/gassa/can.webp\" -o public/design/websites/gassa/can.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/gassa/friends.webp\" -o public/design/websites/gassa/friends.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/gassa/dive.webp\" -o public/design/websites/gassa/dive.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/gassa/citrus.webp\" -o public/design/websites/gassa/citrus.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/gassa/glass.webp\" -o public/design/websites/gassa/glass.webp"
+    ],
+    "inline": false,
+    "characters": 51242,
+    "parts": 3,
+    "prompt": true,
+    "lessons": [],
+    "tastes": [
+      "poster-wall",
+      "owned-palette",
+      "self-play",
+      "object-in-light",
+      "product-is-hero",
+      "colour-field"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=gassa"
+  },
+  "instructions": "# Gassa · Website from Construct Design\n\nAn Italian soda shop set as a split-flap poster board: flat colour tiles, the can, slanted bars, photos cropped hard. Tiles flap and trade places on a rhythm; pick a flavour and the whole board flaps over to its palette. Push the bars; add to bag works.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=gassa\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=gassa&part=code&key=[REDACTED]\" -o components/design/Gassa.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/gassa/can.webp\" -o public/design/websites/gassa/can.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/gassa/friends.webp\" -o public/design/websites/gassa/friends.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/gassa/dive.webp\" -o public/design/websites/gassa/dive.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/gassa/citrus.webp\" -o public/design/websites/gassa/citrus.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/gassa/glass.webp\" -o public/design/websites/gassa/glass.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"gassa\" and what \"code\". The file comes inline in 3 parts.\n\n## Use it\nRender `<Gassa />` as the first thing on the page. It fills its container's width and is as tall as the screen (set `--design-h` on a parent to change that).\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** Anton (condensed, display) + Barlow Condensed (condensed, text).\n- **Colour:** dark ink blue ground #16245e (the ground is the colour), ink #ffffff, accents: saffron #ffd21f, vermilion #e8341f; neutrals #000000, #3b0f24, #0e4636.\n- **Curves:** `cubic-bezier(.7,0,.2,1)`, `cubic-bezier(.3,1.7,.5,1)`.\n- **Made of:** blend, clip, sound, pointer.\nFiled under **The poster wall** (`poster-wall`), **Every hue has an owner** (`owned-palette`), **Plays by itself, no still second** (`self-play`). Those rules are what to keep when you make it theirs: design_taste with taste \"poster-wall\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (51,242 characters of code follow it in the file; read the file after the command has written it):\n\nGASSA · website hero\n\nThe shop of an Italian soda, and the first screen IS the campaign: a board\nof flush poster tiles in flat, loud colour. The brand, the can, the flavour\nturned ninety degrees, rows of slanted bars, photographs cropped hard, the\nnumbers, the price, the headline, and the three tiles that sell it (pick a\nflavour, pick a crate, add to bag).\nThe board works like a split-flap display. After a still first five seconds,\non its own rhythm one tile folds over to its next face and, every few beats,\ntwo tiles lift off the board and trade places. Pick a flavour and every tile flaps over to that\nflavour's five colours in a wave that starts at the picker: the can, the\ntwo-colour photographs and the type all follow. Move the pointer across a\ntile of bars and you push them: they slide and coast like beads on a wire.\nA tile under the pointer lifts off the board and throws a hard shadow.\n\nOne photograph of a blank white can is every flavour: the colour is\nmultiplied onto it and cut to the can's own shape. The citrus and the glass\nare grey photographs printed in two inks, so they repaint too.\n\nOne file, React only. Anton and Barlow Condensed come from Google Fonts\n(loaded in the CSS).\n\n  <Gassa />\n  <Gassa flavour={1} onAdd={(line) => cart.add(line)} />\n\nProps\n  can       a blank white can, cut out (alpha, about 1:2)   \"/design/websites/gassa/can.webp\"\n  friends   campaign photograph, portrait                    \"/design/websites/gassa/friends.webp\"\n  dive      campaign photograph, portrait                    \"/design/websites/gassa/dive.webp\"\n  citrus    grey photograph, square (printed in two inks)    \"/design/websites/gassa/citrus.webp\"\n  glass     grey photograph, square (printed in two inks)    \"/design/websites/gassa/glass.webp\"\n  brand     the wordmark                                     \"Gassa\"\n  cta       the words on the buying tile                     \"Add to bag\"\n  flavour   which flavour the board opens in (0–4)           0\n  onAdd     called with { flavour, cans, price }\n  sound     a small clack per flap, a note for the bag       true\n\nKeyboard: flavours and crates are radio buttons, the buying tile is a\nbutton. Sound starts only after a first click or key press and is silent\nwhile the gallery is muted (html[data-cd-mute=\"1\"]).\nFills its container's width; height is var(--design-h, 100svh), never under\n640px. Under 640px wide the board is recomposed in two columns. Paused off\nscreen. Reduced motion: tiles change face at once, nothing moves by itself.\nThe \"In the bag\" face clears itself after 1.9 s so the next visitor can try it.\n\n## Another stack\nFor SwiftUI, React Native or a different web framework, the full rebuild prompt: get_design with slug \"gassa\" and what \"prompt\", or `curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=gassa&part=prompt&key=[REDACTED]\" -o Gassa.prompt.md`.\n\n## Make it theirs\n\nRender it untouched once. Then change only what makes it the user's.\n\n**Change, through the props first (they are listed at the top of the file):**\n- **The words.** The headline says what their product is, in under 10 words a customer would say. The sub-line adds one fact. The button says what happens (\"Book a table\", not \"Get started\"). Names, prices and numbers shown in the scene become their real ones: uneven and believable. Never invent logos, testimonials, ratings or statistics.\n- **The one colour.** Give the accent prop their colour. Keep it to one. Check text on it still reaches 4.5:1.\n- **Sound.** Pass sound={false} unless the product wants it. It stays silent until the first gesture either way.\n- **The pictures.** Their own photographs through the picture props, at the same crop and aspect, graded like the originals. No stock, no placeholder, no drawing standing in for a photo.\n- **The brand face,** only if they have one: swap the display face, keep the text face, retune the tracking.\n\n- **A site that scrolls** (its file takes a flow prop): on a real page pass flow, so it is a normal document that the browser scrolls, and its tour is off. Without flow it scrolls inside its own box, which is right for a preview, a card or a frame. Its sections are theirs to rewrite, reorder or cut; keep at least the hero, two sections and the closing scene.\n\n**Never change:** the composition (what sits behind what, what crosses what), the spring and timing constants, the reduced-motion branch, the pause when it is off screen, the keyboard handling. Do not wrap it in a card, add a pill badge over the headline, a second headline under it, gradient text or a glow. Do not put a second showpiece beside it.\n\n**Then the rest of the page must hold its level:** four to six sections, each with its own move or image, never three feature cards by habit. design_guide kind \"website\", topic \"layout\".\n\n**Before you say done:**\n1. Look at it at 390, 768, 1280 and 1440 wide, then 320 (nothing scrolls sideways) and 1536x864.\n2. Keyboard only: every control reachable, focus visible.\n3. Reduced motion on: complete and calm.\n4. design_guide kind \"website\", topic \"review\": run the scan and score it."
+}

@@ -1,0 +1,44 @@
+# Knead: a budget you build from dough (iPhone)
+
+Build the plan screen of Knead, a monthly budget app. A budget here is not a list of rows with progress bars: every pot of money is a soft piece of dough with its own shape, as big as what is in it, and you assemble the month by dragging pieces together on a dotted canvas. Near-black ground, three flat colours, big lowercase type, one large white disc. No gradients, no shadows, no cards.
+
+Build it in **SwiftUI first** (iOS 26), then notes for React Native.
+
+## Tokens
+- Ground `#0C0C0E`, paper `#F4F4F1`, dim `#8D8D95`. Three flat colours, one per kind: needs **`#E6FF4A`** (lemon, the biggest mass and the brand), wants `#5B7DFF` (cobalt), later `#F4F4F1` (white). Text on any of them is ground-black. Too much: `#FF6A55`.
+- Type: **Parkinsans** (Google Fonts), lowercase. Total 116 pt, weight 500, tracking −5.5%. Month 18/600. Pot name 14.5/600, pot amount 12/500. Small text 13 in dim.
+
+## Layout (393×852 pt)
+1. y 62: a two-lobe glyph in lemon and "december"; right, "**€1,310** still loose" (income − total; in red "too much" when negative).
+2. y 84: the total, "€2,890" (the € at 42%, dim).
+3. y 218: the split, three 30 pt pills in a row (gap 4), each as wide as its kind's share: "75% needs", "8%", "17%" (the word is dropped under 27%).
+4. y 246–650: the canvas, a grid of faint dots every 22 pt, faded at the top and bottom. Pieces stay inside x 8–385, y 258–644.
+5. y 658: "pots you can add", then the waiting pots as 44 pt miniatures in their colour at y 714, 66 pt apart, each with its name and amount under it.
+6. Bottom right: a white disc, 92 pt, with a thin (1.5 pt) tick.
+
+## The pots (name, kind, amount, lobes as x, y, radius at that amount)
+- rent, needs, €1,150: `(−36,−32,42) (−38,22,40) (8,36,40) (48,28,36)`
+- tax pot, needs, €640: `(0,−26,36) (−28,20,36) (28,20,36)`
+- groceries, needs, €380: `(−24,−6,32) (24,8,30)`
+- savings, later, €500: `(−8,6,46) (36,−34,22)`
+- eating out, wants, €220: `(−22,0,25) (22,0,25)`
+- waiting in the row: travel, wants, €300 `(−25,19,25) (2,−2,25) (27,−23,23)`; gifts, wants, €180 `(−11,4,25) (17,−10,19)`; cushion, later, €250, four lobes of 21 at (±15, ±15).
+A piece scales with √(amount ÷ its starting amount).
+
+## The dough (the signature)
+Metaballs: each lobe adds (r²/d²)² to the field of its kind. A point is dough when the three fields together pass 1; it takes the colour of the kind whose field is at least 1.3× any other, which leaves a hairline of ground between two kinds while pieces of the same kind melt into one mass. Sample on a 3 pt grid, find each kind's edge by interpolating `1 − field^(−¼)`, chain the crossings into loops (marching squares), smooth with quadratic curves, fill flat.
+
+## Behaviour
+- **Physics**, every frame, twice: two pieces whose lobes overlap by more than 14% of their radii push apart (300 × the overlap); if they are closer than 30 pt but not touching they pull together (46 × the gap): that is the snap. Damping 7, mass 0.6 + amount ÷ 600. Lobes cannot leave the canvas.
+- **Jelly**: each lobe lags half the piece's change of speed and springs back (stiffness 190, damping 10); a radius wobble (230/9) fires on pick-up, on fusing and on feeding. Lobes breathe ±1.5 pt.
+- **Drag** a waiting pot up: it grows to full size under the finger, the total and the shares count it as soon as it is over the canvas, and on release it is pulled into the nearest piece. A tap makes it fly in by itself. Drag a piece below the row line (the hint reads "let go down here to leave it out") and it shrinks back into the row.
+- **Tap** a piece on the canvas: two 38 pt black discs with a thin ring, − and +, appear under its name. A step is €10 under 300, €20 under 800, else €50. The piece swells or shrinks on a spring and pushes its neighbours.
+- **Numbers**: every digit is a column 0–9 that slides to its place (700 ms, overshoot); the pills change width on the same spring.
+- **The tick**: every piece is drawn towards their common centre for 1.5 s and the lump holds; the dots dim; a lemon bubble (radius 36, bottom-right corner 7) rises: "december is set." / "6 pots · €3,190 · €1,010 loose"; the disc turns black with a thin ring and the word "edit". If the plan is over the income the disc shakes instead.
+- A waiting pot hops every 4 s. Sounds: a rising pop on pick-up, a low blup when two pieces fuse, a tick per step, four rising notes (523, 659, 784, 1046 Hz) when set. Reduce Motion: no breathing, no wobble.
+
+## SwiftUI notes
+A `Canvas` in `TimelineView(.animation)`: step a plain Swift model (pieces, springs) each frame and fill one `Path` per kind from the marching-squares loops. `DragGesture(minimumDistance: 6)` on the canvas with a hit test against the lobes; `.contentTransition(.numericText(value:))` on the total and the shares; `.sensoryFeedback(.impact(weight: .light), trigger: fusedCount)` and `.success` on set. Names and amounts are `Text` views positioned from the model (they are also the accessibility elements, with adjustable actions for + and −).
+
+## React Native
+`@shopify/react-native-skia` (one `Path` per kind, rebuilt in a Reanimated `useFrameCallback`), `react-native-gesture-handler` for the drag and the tap.

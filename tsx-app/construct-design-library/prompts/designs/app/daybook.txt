@@ -1,0 +1,40 @@
+# Daybook: a day you fold and unfold (iPhone)
+
+Build the day view of a planner called Daybook. The day is one strip of paper, folded like a concertina: white outside, colour inside. Every plan is a white slat with its time and name; what the plan holds is folded away under it in two faces, so between the slats you see pleats of colour, grey for what is done. The plan you are in lies open and flat. Tapping unfolds one plan; pulling the strip unfolds the whole day. No hour-grid timeline, no pastel event cards, no week strip.
+
+Build it in **SwiftUI first** (iOS 26), then notes for React Native.
+
+## Tokens
+- Ground `#E8EAED` with a lighter wash at the top (`#F3F4F6`). Paper `#FFFFFF`, shading to `#F4F5F7` at the bottom edge of each slat. Ink `#15171A`, ink-2 `#666C75`, ink-3 `#9DA3AC`.
+- Inside of the folds (the only colour): Fuchsia `#E3175F`, white text. Done folds `#CFD3D9` with ink text. Alternatives: Leaf `#0E9F61`, Ink `#17181A`, Tangerine `#F26A1B`.
+- Type: SF Pro. Day 26 bold ("Tuesday" in ink, "17 Nov" in ink-3). Slat: time 13 tabular, name 16 semibold, length 13 ink-3. Inside: 16 semibold over 13.5; the countdown 38 semibold tabular; checklist 15; rail times 11.
+- The strip is 353pt wide with 14pt corners at its two ends and a soft two-layer shadow under the whole shape (18pt blur 17%, 2pt blur 12%).
+
+## The day (Tuesday 17 November, 9:41)
+07:30 Run, river loop, 45 min (done) · 08:30 Team standup, 15 min (done) · **09:15 Pricing page rewrite, 65 min (now)** · 10:30 Call with Inês Duarte, 30 min · 12:30 Lunch at Mercato Centrale, 60 min · 14:00 Q1 roadmap, deep work, 2 h · 19:30 Dinner at Ada's, 2 h. Foot of the strip: "7 h 35 planned · 2 done" and "pull to unfold the day".
+
+Inside the open one: **38:56** left, "+15" and "Done"; a checklist (Hero headline and the line under it ✓, Plans table three tiers, FAQ: refunds and extra seats); a rail 09:15 ——●—— 10:20. Inside the others, two lines per face: who and how ("Inês Duarte, Marco Bellini · FaceTime, 30 minutes"), what and one action ("Q1 launch dates · Pricing copy sign-off", a white "Join in 49 min" pill).
+
+## Layout (393×852 pt)
+y 58: the day, and a Liquid Glass capsule with search and +. The strip starts at y 122. Slats are 40pt (36 when done). Each fold is two faces of 84pt. Bottom: a glass tab capsule (Day, Week, Inbox with a badge 4) and a separate round glass button with a zigzag icon.
+
+## The fold (the signature)
+- Two faces in 3D with perspective 1100: the top one hinged on its top edge, the bottom one on its bottom edge, meeting in a valley. At fold angle a the pair is 2 × 84 × cos(a) tall, so the layout is the real geometry. The upper face catches light; the lower one sits in shade (black 50% → 20%, scaled by sin a); the print on a face fades out as it closes past 80°.
+- At rest, done folds lie nearly flat (87°). The folds after the open plan fan out, nearest widest: 70°, 77°, 82°, then 84.5°. So the page reads as folded paper, with zigzag edges, before anyone touches it.
+- Every fold is a spring (stiffness 215, damping 19.5, a few degrees of overshoot past flat) and can be caught mid-way.
+
+## Behaviour
+- **Tap a slat:** its fold falls open while the open one shuts; the fan re-forms after it and the strip shifts.
+- **Pull the strip** up or down: all folds stretch with the finger, the one you grabbed first and its neighbours after it. Past about 85pt (or on the round button) the whole day unfolds, one pleat after the other 46ms apart, into a single sheet that scrolls with momentum and a rubber band. Push 56pt past either end and it folds back.
+- **Checklist:** the tick draws itself (280ms), the label strikes itself out left to right. "+15" rolls the countdown up and moves the end time.
+- **Done:** every box ticks, the block folds shut and turns grey, its slat shrinks and is struck through, and the next plan falls open.
+- **Idle:** the countdown runs, the "now" dot pulses, the resting folds breathe by a degree or two in a slow wave; now and then it opens the next plan for a few seconds and folds it back.
+
+## Sound and haptics
+Unfold: a 45ms band-passed noise flap at 1.5 kHz with a small rising thump (`.impact(.light)`); fold: a shorter, brighter one. Unfolding the day: five quick flaps rising in pitch. Tick: 1250 → 1880 Hz. Done: G5 D6 G6 on a triangle (`.notification(.success)`). Peak 0.045; silent before the first touch.
+
+## SwiftUI notes
+A custom `Layout` (or a `VStack` with explicit heights) where each fold's height is `2 * faceHeight * cos(angle)`; each face gets `.rotation3DEffect(.degrees(±angle), axis: (1,0,0), anchor: .top / .bottom, perspective: 0.35)` and a shade overlay driven by `sin(angle)`. Animate `angle` per plan with `.spring(response: 0.42, dampingFraction: 0.66)`; drive it directly from the `DragGesture` while pulling. `ScrollView` once unfolded. `.contentTransition(.numericText(countsDown: true))` for the clock, `.glassEffect()` for the bars. Reduce Motion: folds cut open and shut.
+
+## React Native
+Reanimated shared value per fold; `transform: [{ perspective: 1100 }, { rotateX }]` with `transformOrigin` top/bottom and an animated height; `react-native-gesture-handler` pan for the pull; `expo-haptics`.

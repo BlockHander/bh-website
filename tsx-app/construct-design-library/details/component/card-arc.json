@@ -1,0 +1,56 @@
+{
+  "catalog": {
+    "slug": "card-arc",
+    "kind": "component",
+    "category": "Drag"
+  },
+  "design": {
+    "slug": "card-arc",
+    "title": "Card arc",
+    "kind": "component",
+    "what": "design",
+    "component": "CardArc",
+    "file": "components/design/CardArc.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=card-arc&part=code&key=[REDACTED]",
+    "promptUrl": null,
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/components/card-arc/face-1.webp",
+        "saveTo": "public/design/components/card-arc/face-1.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/components/card-arc/face-2.webp",
+        "saveTo": "public/design/components/card-arc/face-2.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/components/card-arc/face-3.webp",
+        "saveTo": "public/design/components/card-arc/face-3.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=card-arc&part=code&key=[REDACTED]\" -o components/design/CardArc.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/card-arc/face-1.webp\" -o public/design/components/card-arc/face-1.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/card-arc/face-2.webp\" -o public/design/components/card-arc/face-2.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/card-arc/face-3.webp\" -o public/design/components/card-arc/face-3.webp"
+    ],
+    "inline": false,
+    "characters": 26940,
+    "parts": 2,
+    "prompt": false,
+    "lessons": [
+      "Put the cards on the inside of a ring with the perspective origin at their feet, so near cards grow upward, and turn the far ones into frosted glass instead of hiding them."
+    ],
+    "tastes": [
+      "drag",
+      "ring-and-rail",
+      "real-3d",
+      "poster-wall",
+      "dark-one-light",
+      "glass",
+      "print-and-dots",
+      "owned-palette"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=card-arc"
+  },
+  "instructions": "# Card arc · Component from Construct Design\n\nTall portrait bank cards on the inside of a ring, printed as violet, amber and teal halftones, fading into ghost glass at both ends while streaks of light shoot behind. Drag, click a side card, use the arrows or keys: it springs onto the next card.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=card-arc\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=card-arc&part=code&key=[REDACTED]\" -o components/design/CardArc.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/card-arc/face-1.webp\" -o public/design/components/card-arc/face-1.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/card-arc/face-2.webp\" -o public/design/components/card-arc/face-2.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/card-arc/face-3.webp\" -o public/design/components/card-arc/face-3.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"card-arc\" and what \"code\". The file comes inline in 2 parts.\n\n## Use it\nRender `<CardArc />` where it belongs, in a container with a deliberate width.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** the page's own type.\n- **Colour:** dark near-black ground #0d0d12, ink #ffffff, accents: violet #8a63ff, orange #ff9124, mint #17c3b2; neutrals #000000, #1b1b22, #c9c9d2.\n- **Shape:** radii 14px, pills.\n- **Curves:** `cubic-bezier(.3,1.4,.5,1)`, `cubic-bezier(.3,1.3,.5,1)`.\n- **Made of:** canvas, glass, print, color-mix, sound, pointer.\nFiled under **Drag: the finger is the physics** (`drag`), **Many things, one in focus** (`ring-and-rail`), **Real depth, used once** (`real-3d`). Those rules are what to keep when you make it theirs: design_taste with taste \"drag\" has them in full, beside its sibling designs.\n\n## Why it works\nWhat this design taught, the things to keep when you make it theirs:\n- Put the cards on the inside of a ring with the perspective origin at their feet, so near cards grow upward, and turn the far ones into frosted glass instead of hiding them.\n\n## What is in the file\nFrom the comment at its top (26,940 characters of code follow it in the file; read the file after the command has written it):\n\nCARD ARC\n\nA card picker shaped like the inside of a ring: tall bank cards stand on an\narc, the ones at the sides lean in and grow a little, the centre one sits\nhighest, and at both ends the arc fades into ghost cards of frosted glass.\nBehind the cards, horizontal streaks of coloured light shoot sideways.\nEach card is a portrait printed as a halftone dot screen, tinted violet,\namber or teal, with its number and holder in white.\n\nTurn it with the arrows, a drag (it carries your speed), a click on a side\ncard, or the left and right keys; it lands on a card with a small spring\nand says which one is chosen. Left alone it turns by itself every few\nseconds, and a light sweeps across the card in the middle.\n\nOne file, React only. Paste it anywhere in a React 18+ project.\n\n  <CardArc onChange={(card) => setPaymentCard(card.number)} />\n\nProps\n  cards     { face, ink, holder, number, exp, mirror? }[]     six cards\n            face is a photo (set in dots), ink its tint\n  start     the card in the centre at first                    1\n  interval  seconds between turns while left alone             3.6\n  streaks   how much light runs behind, 0–1.4                  1\n  onChange  called with the card that comes to the centre\n  sound     a soft tick as a card lands                        true\n  autoplay  turns by itself, silently, while nobody is on it;\n            set false in your app                              true\n\nKeyboard: Tab to the arc, left and right turn it; the two round buttons do\nthe same. The chosen card is announced.\nReduced motion: the arc changes card at once, no sweep, still streaks.\nSound: silent until the visitor interacts, when `sound` is false, and under\n<html data-cd-mute=\"1\">.\n\n## Make it theirs\n\nRender it untouched once and use it. Then fit it.\n\n**Change, through the props (listed at the top of the file):**\n- **The labels and values** become real. The label says what happens (\"Pay 49 euros\", not \"Submit\").\n- **The handlers** do the real thing. Loading, success and error come from the real request, never from a timer.\n- **The demo, off.** Left alone, most components play by themselves: that is for the library. In a product pass autoplay={false} (a few files call it idle). A control that presses itself is a bug.\n- **The one colour.** Give the colour prop (accent, tone or ink) the page's colour. One, not a gradient.\n- **Sound.** Pass sound={false} where the product is silent.\n\n**Never change:** the spring and timing constants, the reduced-motion branch, the keyboard handling, the focus ring. Do not wrap it in a card with a shadow, and do not put two showpiece components in one view.\n\n**Before you say done:**\n1. Mouse, then keyboard only, then touch. Interrupt it halfway: it answers from where it is.\n2. Reduced motion on: values still change, the travel does not play.\n3. A 320px container, their dark mode, contrast on their ground.\n4. design_guide kind \"component\", topic \"review\"."
+}

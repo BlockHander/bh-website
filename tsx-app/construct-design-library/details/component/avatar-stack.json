@@ -1,0 +1,32 @@
+{
+  "catalog": {
+    "slug": "avatar-stack",
+    "kind": "component",
+    "category": "Hover"
+  },
+  "design": {
+    "slug": "avatar-stack",
+    "title": "Avatar stack",
+    "kind": "component",
+    "what": "design",
+    "component": "AvatarStack",
+    "file": "components/design/AvatarStack.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=avatar-stack&part=code&key=[REDACTED]",
+    "promptUrl": null,
+    "assets": [],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=avatar-stack&part=code&key=[REDACTED]\" -o components/design/AvatarStack.tsx"
+    ],
+    "inline": false,
+    "characters": 17219,
+    "parts": 1,
+    "prompt": false,
+    "lessons": [],
+    "tastes": [
+      "hover",
+      "one-hot"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=avatar-stack"
+  },
+  "instructions": "# Avatar stack · Component from Construct Design\n\nOverlapping faces that fan apart one after another when you reach for them. The face under the pointer lifts, one name tag slides from face to face instead of blinking, and each face you cross ticks a little higher.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=avatar-stack\n\n## Install\nRun this from the project's root. It writes the exact file. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=avatar-stack&part=code&key=[REDACTED]\" -o components/design/AvatarStack.tsx\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"avatar-stack\" and what \"code\". The file comes inline.\n\n## Use it\nRender `<AvatarStack />` where it belongs, in a container with a deliberate width.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** the page's own type.\n- **Colour:** light white ground #ffffff, ink #17181a, one accent: vermilion #ff5f45; neutrals #000000, #6b6e76, #555555.\n- **Tuned to take** (its `tone` prop): #ff5f45, #2f6fed, #0f9d6b, #17181a. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 9px, pills.\n- **Curves:** `cubic-bezier(.3,1.35,.5,1)`, `cubic-bezier(.3,1.3,.5,1)`.\n- **Made of:** grain, color-mix, sound.\nFiled under **Hover: light and material, never a lift** (`hover`), **One hot colour on a calm ground** (`one-hot`). Those rules are what to keep when you make it theirs: design_taste with taste \"hover\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (17,219 characters of code follow it in the file; read the file after the command has written it):\n\nAVATAR STACK\n\nA row of overlapping avatars that opens up when you reach for it. Point at\nthe stack and the faces fan apart one after another; the one under the\npointer lifts, and a name tag slides along above it from face to face\ninstead of blinking in and out. Each face you cross gives a tiny tick, a\nlittle higher each time, like running a finger along a comb. Move away and\nthey tuck back in.\n\nLeft alone it plays by itself: the name tag walks from face to face, then lets go.\nIt stops the moment a pointer or the keyboard arrives.\n\nOne file, React only. Paste it anywhere in a React 18+ project.\n\n  <AvatarStack people={[{ name: \"Maya Chen\", role: \"Design\" }, …]} more={12} />\n\nProps\n  people    up to 5 or so { name, role? }; initials are made from the name\n  more      the count in the last bubble (\"+12\"); 0 hides it         12\n  caption   the line underneath; \"\" hides it     \"Maya, Jonas and 15 others are here\"\n  tone      the lead colour. \"#ff5f45\" gives five mixed gradients;\n            any other colour gives five shades of it                 \"#ff5f45\"\n  size      \"sm\" | \"md\" | \"lg\"                                       \"md\"\n  ring      the colour of the ring around each face (match your\n            background)                                             \"#ffffff\"\n  sound     a soft tick per face as the pointer crosses it          true\n\nKeyboard: Tab through the faces; each one shows its name. Touch: tap a face\nto open the stack and see its name; tap outside to close it. Reduced\nmotion: it fans out without the stagger or the bounce.\n\n## Make it theirs\n\nRender it untouched once and use it. Then fit it.\n\n**Change, through the props (listed at the top of the file):**\n- **The labels and values** become real. The label says what happens (\"Pay 49 euros\", not \"Submit\").\n- **The handlers** do the real thing. Loading, success and error come from the real request, never from a timer.\n- **The demo, off.** Left alone, most components play by themselves: that is for the library. In a product pass autoplay={false} (a few files call it idle). A control that presses itself is a bug.\n- **The one colour.** Give the colour prop (accent, tone or ink) the page's colour. One, not a gradient.\n- **Sound.** Pass sound={false} where the product is silent.\n\n**Never change:** the spring and timing constants, the reduced-motion branch, the keyboard handling, the focus ring. Do not wrap it in a card with a shadow, and do not put two showpiece components in one view.\n\n**Before you say done:**\n1. Mouse, then keyboard only, then touch. Interrupt it halfway: it answers from where it is.\n2. Reduced motion on: values still change, the travel does not play.\n3. A 320px container, their dark mode, contrast on their ground.\n4. design_guide kind \"component\", topic \"review\"."
+}

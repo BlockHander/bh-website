@@ -1,0 +1,33 @@
+{
+  "catalog": {
+    "slug": "wallet-widget",
+    "kind": "component",
+    "category": "Drag"
+  },
+  "design": {
+    "slug": "wallet-widget",
+    "title": "Wallet widget",
+    "kind": "component",
+    "what": "design",
+    "component": "WalletWidget",
+    "file": "components/design/WalletWidget.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=wallet-widget&part=code&key=[REDACTED]",
+    "promptUrl": null,
+    "assets": [],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=wallet-widget&part=code&key=[REDACTED]\" -o components/design/WalletWidget.tsx"
+    ],
+    "inline": false,
+    "characters": 29275,
+    "parts": 2,
+    "prompt": false,
+    "lessons": [],
+    "tastes": [
+      "print-and-dots",
+      "drag",
+      "one-hot"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=wallet-widget"
+  },
+  "instructions": "# Wallet widget · Component from Construct Design\n\nA wallet as a square of dark glass: two cards stand behind a black sheet that carries the balance in dots. Drag the sheet down and the cards rise and fan out. Tap the one behind and it climbs to the front. The plus tops it up. Left alone, the sheet dips.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=wallet-widget\n\n## Install\nRun this from the project's root. It writes the exact file. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=wallet-widget&part=code&key=[REDACTED]\" -o components/design/WalletWidget.tsx\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"wallet-widget\" and what \"code\". The file comes inline in 2 parts.\n\n## Use it\nRender `<WalletWidget />` where it belongs, in a container with a deliberate width.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** the page's own type.\n- **Colour:** light white ground #ffffff, ink #08090a, one accent: pink #f58fbb; neutrals #45484e, #25272b, #16171a.\n- **Shape:** radii 28px, 36px, 41px, 54px, pills.\n- **Curves:** `cubic-bezier(.3,1.4,.5,1)`, `cubic-bezier(.2,.8,.2,1)`.\n- **Made of:** blend, grain, clip, sound, pointer.\nFiled under **Print, dots and grain** (`print-and-dots`), **Drag: the finger is the physics** (`drag`), **One hot colour on a calm ground** (`one-hot`). Those rules are what to keep when you make it theirs: design_taste with taste \"print-and-dots\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (29,275 characters of code follow it in the file; read the file after the command has written it):\n\nWALLET WIDGET\n\nA wallet as a square of dark glass. Two cards stand behind a black sheet\nthat carries the balance, set in dots. Drag the sheet down (or press its\ngrabber) and the cards rise and fan out, with their names and numbers; let\ngo past halfway and it stays open, otherwise it springs back. Tap the card\nbehind and it climbs over the other one to the front. The round plus tops\nthe wallet up: the dots of the balance travel to the new amount. Left\nalone, the sheet dips now and then to show the cards.\n\nOne file, React only. Paste it anywhere in a React 18+ project.\n\n  <WalletWidget balance={2430} cards={[{ name: \"Everyday\", last4: \"8790\" }, { name: \"Travel\", last4: \"6503\" }]} />\n\nProps\n  balance    the amount on the sheet                             2430\n  currency   the sign in front                                   \"€\"  (\"€\" | \"$\" | \"£\")\n  title      the line over the amount                            \"Your wallet\"\n  caption    the small line under it                             \"Total balance\"\n  cards      two cards: a name and the last four digits          Everyday 8790, Travel 6503\n  topUp      what the plus adds                                  50\n  onOpen     called with true/false when the sheet opens or closes\n  onFront    called with the index of the card that came to the front\n  sound      a soft knock as the sheet lands, ticks for the rest true\n  autoplay   dips and opens by itself while nobody is on it;\n             set false in your app                               true\n\nKeyboard: Tab to the grabber, Enter or Space opens and closes, the down and\nup arrows do the same. Tab on to the cards (Enter brings one to the front)\nand to the plus.\nReduced motion: everything changes place at once, nothing plays by itself.\n\n## Make it theirs\n\nRender it untouched once and use it. Then fit it.\n\n**Change, through the props (listed at the top of the file):**\n- **The labels and values** become real. The label says what happens (\"Pay 49 euros\", not \"Submit\").\n- **The handlers** do the real thing. Loading, success and error come from the real request, never from a timer.\n- **The demo, off.** Left alone, most components play by themselves: that is for the library. In a product pass autoplay={false} (a few files call it idle). A control that presses itself is a bug.\n- **The one colour.** Give the colour prop (accent, tone or ink) the page's colour. One, not a gradient.\n- **Sound.** Pass sound={false} where the product is silent.\n\n**Never change:** the spring and timing constants, the reduced-motion branch, the keyboard handling, the focus ring. Do not wrap it in a card with a shadow, and do not put two showpiece components in one view.\n\n**Before you say done:**\n1. Mouse, then keyboard only, then touch. Interrupt it halfway: it answers from where it is.\n2. Reduced motion on: values still change, the travel does not play.\n3. A 320px container, their dark mode, contrast on their ground.\n4. design_guide kind \"component\", topic \"review\"."
+}

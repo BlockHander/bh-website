@@ -1,0 +1,83 @@
+# Gather · the "today" feed of an app for small local circles (iPhone, 393×852 pt)
+
+Build one screen: today's feed in **Gather**, an app for small local circles (suppers, runs, studios). Dark, quiet, three tall picture cards with glass chips and one white pill. It never navigates away; it scrolls, and things change state in place. Build it in SwiftUI first; notes for React Native are at the end.
+
+## The picture (generate it, do not use stock)
+
+One photograph, portrait 2:3, used at the top of the first card:
+
+> Editorial 35mm film photograph, seen from directly above: a long wooden supper table being set at dusk, two pairs of hands placing handmade stoneware bowls and a linen napkin, a few sprigs of olive and a lit taper candle, muted sage green and grey-green tones, soft window light from the left, heavy fine film grain, shallow contrast, quiet and calm. The main subject sits in the upper half of the frame; the lower half is calm, darker, out-of-focus sage linen tablecloth with almost nothing on it. No text, no logos, natural correct hands with five fingers.
+
+Crop the top 1024×1120 of it. Four faces (square crops, 120 px): three people going (a woman with dark curls on teal, a bearded man with round glasses on ochre, a woman with a shaved head on dusty rose) and one for the Profile tab (a man with short twists in an olive overshirt on slate). Soft daylight, film grain, looking at the camera.
+
+## Ground and type
+
+- Ground `#0d0e10`, with two hazes: a warm one `rgba(128,74,40,.36)` as a wide ellipse off the left edge at 38% height, and a cool one `rgba(54,72,98,.38)` off the top right corner.
+- One face: **Inter Tight** (SF Pro is a fine stand-in). White text; secondary text white at 76% (88% on the colour cards).
+- Heading: "Today, Thursday 19", 30/39, weight 500, tracking −2.8%, 17 pt from the left, top at 76 pt.
+- Card title 28/33 semibold, tracking −2.5%. Body 16/21 regular. Chip 14 medium. Pill 16 medium. Tab label 11/13 medium.
+- Springs land with `cubic-bezier(.3,1.4,.5,1)`; everything else eases out with `cubic-bezier(.2,.9,.3,1)`.
+
+## Layout (top to bottom)
+
+1. Status bar (9:41, signal, Wi-Fi, battery). Under it a 74 pt strip that blurs and darkens whatever scrolls beneath, fading out at its lower edge.
+2. Heading.
+3. Three cards, each 359×336 pt, corner radius 40 (continuous), 16 pt apart, 17 pt side margins. The first starts at y = 131, so the second is cut off by the tab bar just under its title: the feed reads as scrolling.
+4. Tab bar, 92 pt including the home indicator: `rgba(17,18,20,.8)` over a 26 pt blur, a half-point white 10% line on top. Five tabs: Home, Discover, Chats, Inbox, Profile (the face, 26 pt round).
+
+### Card 1 · the supper (photograph)
+
+- The photograph fills the card from the top (aspect fill, top aligned) and moves at 7% of the scroll distance, so it slides a little slower than its card.
+- Over it, a blur (18 pt) masked from 0 at 34% of the height to full at 60%; then a gradient of the card's own colour `#3a4231` (moss): clear at 30%, 62% at 52%, 94% at 76%, solid at the bottom. The type sits on colour, never on a black gradient. A fine film grain over everything (fractal noise, overlay, 34%).
+- Top left: a glass chip, 32 pt tall, radius 16, white at 20% over a 16 pt blur: a solid white clock glyph (18 pt, dark hands) and "Today, 18:30".
+- Top right: a round glass key, 32 pt, three white dots.
+- Bottom block, 17 pt margins, 16 pt from the bottom: three faces (28 pt, overlapping by 8, ringed 1.5 pt in the darkened card colour) and "11 going" (13 medium, 76%); title "Long table supper"; body "One pot, twelve seats, bring your own bowl. Ines hosts above the Leith bakery."; then the pill.
+- The pill: full width, 50 pt tall, radius 25, white, label "Add to calendar" in `#0c0d0c`.
+
+### Card 2 · the river ("Insight")
+
+- Filled with a slow river of blurred colour (see below). A soft shade at the bottom: `rgba(24,14,8,0)` at 40% to `rgba(24,14,8,.4)`. The same grain.
+- Chip: a solid white disc with three small bars cut out, "Insight" (no blur needed over the river: the white 20% veil alone). The same round key.
+- Bottom block, 24 pt from the bottom: "Three in a row" / "You have shown up three Thursdays running. Regulars get the seat by the window."
+
+### Card 3 · a second river ("New circle")
+
+- The "rose" river. Chip: a white disc with a ring cut out, "New circle".
+- "Sunday slow run" / "Eight kilometres along the Water of Leith at talking pace. Coffee after, always." / pill "Join the circle", which becomes "You're in · Sun 9:00".
+
+## The river
+
+Draw it on a tiny buffer (52×50 pixels), scale it up to 114% of the card and blur it 9 pt. In SwiftUI: a `TimelineView(.animation(minimumInterval: 1/30))` driving a `Canvas`, or a Metal `colorEffect` shader with the same maths. For each pixel, with u across (0…1), v down (0…1 × height/width) and t in seconds:
+
+```
+qx = u + 0.17·sin(2.1·v + 0.21·t) + 0.07·sin(4.3·u − 0.13·t)
+qy = v + 0.15·sin(1.7·u − 0.17·t) + 0.06·sin(3.9·v + 0.11·t)
+f  = 0.62·qx − 0.84·qy + 0.2·sin(2.4·qx + 1.3·qy + 0.09·t) + 0.03·t
+colour = palette(fract(f))
+```
+
+The palette is a loop, smooth-stepped between its stops:
+
+- **dusk** (card 2): 0 `#f39c39` · .15 `#ee7a2b` · .29 `#dd6a4e` · .39 `#a37f83` · .50 `#2f7091` · .61 `#153f66` · .72 `#2a6c8d` · .81 `#93a39a` · .91 `#f5b250` · 1 `#f39c39`
+- **rose** (card 3): 0 `#f5aa80` · .17 `#ee7459` · .33 `#c9486a` · .50 `#6d2a55` · .62 `#391a40` · .74 `#7c3561` · .88 `#e98a70` · 1 `#f5aa80`
+- **moss** (an option): 0 `#d9d49b` · .18 `#a9b85c` · .36 `#5d8a4a` · .52 `#1f4a3a` · .64 `#12322c` · .76 `#2f6a4c` · .90 `#c4c97e` · 1 `#d9d49b`
+
+Touch: while a finger (or pointer) is on the card the bands open round it: before the maths above, pull each pixel toward the finger by `0.8·exp(−d²/0.045)` of its distance (ease the strength in and out, about 0.09 a frame). A press starts one ring: add `0.2·exp(−(d − 0.5·age)²/0.005)·exp(−1.3·age)` to f, for three seconds.
+
+## Motion
+
+- **Feed.** A plain vertical scroll with momentum (deceleration 0.998 per millisecond) and rubber-banding at both ends (42% of the pull, springing back: stiffness 240, damping 30). The whole content travels 427 pt.
+- **Add to calendar.** On press: the pill is clipped from both sides down to a 46 pt circle in 0.23 s (ease-in), holds 0.12 s with a tick drawn in its centre, then opens again with the spring (0.42 s). While it is shut its fill changes from white to glass (white 20% over a blur) and its label from "Add to calendar" to a small tick and "Added · Thu 18:30" in white; the old label is gone before it shuts, the new one rises in as it opens. At the same time the chip's minute hand turns once (0.9 s) and its words roll up from "Today, 18:30" to "In 8 h 49 min", and "11 going" becomes "12 going, with you". Press again: the same squeeze without the tick, back to white. Light haptic on add.
+- **Tabs.** The chosen icon's outline fills (0.16 s) and the icon springs from 72% to full size (0.5 s); its label goes from `rgba(235,235,245,.55)` to white; the Profile face gains a white ring. The heading rolls over (new one rises 14 pt out of a 4 pt blur, 0.5 s): Home "Today, Thursday 19", Discover "Near you this week", Chats "Your circles", Inbox "New for you", Profile "Your Thursday". The feed returns to the top and the three cards come up again in that tab's order (rise 34 pt from 97% and no opacity, 0.62 s, 70 ms apart).
+- **The dot.** A 9 pt red `#ff453a` dot with a 2 pt dark ring lands on the bell with an overshoot to 135% (0.56 s) when something arrives; opening Inbox shrinks it away in 0.18 s.
+- **The "…" keys** dip to 90% and their dots hop one after another.
+- **Left alone** (a demo, not for a shipped app): every 16 s the supper is added (3.4 s in), the feed glides to the second card (5.4 s, 1.4 s long), then to the end (8.2 s), a dot lands on Inbox (9.7 s), the feed glides home (11.3 s), the supper is undone (13.3 s) and the dot clears (14.8 s). No sound. It waits six seconds after any touch. Everything stops off screen.
+- **Reduce Motion:** the rivers hold one frame, the feed jumps, the pill and tabs change without the squeeze and the spring, nothing plays itself.
+
+## SwiftUI notes
+
+`ScrollView` with a `LazyVStack(spacing: 16)`; cards are `ZStack`s clipped with `RoundedRectangle(cornerRadius: 40, style: .continuous)`. The melt is the photograph again, blurred, under a `LinearGradient` mask. Chips and keys use `.ultraThinMaterial` tinted white 20% (or `glassEffect` on iOS 26). The pill's squeeze is an animatable inset on a `Capsule().inset(by:)` mask, driven by a `PhaseAnimator` with three phases (open, shut, open). The label swap is `.contentTransition(.numericText())` or two labels with `.transition(.push(from: .bottom))`. The tab bar is a custom `HStack` over `.bar` material, not `TabView`, so the icons can spring; use `.symbolEffect(.bounce)` with SF Symbols `house`, `safari`, `bubble.left`, `bell` and their `.fill` variants. The parallax reads the scroll offset with `onScrollGeometryChange`.
+
+## React Native
+
+Reanimated 3 + Gesture Handler: the feed is an `Animated.ScrollView`; the river is a Skia `RuntimeShader` with the formula above (pass time, the touch point and the palette as uniforms); the melt and the glass use `expo-blur`; the squeeze animates a Skia `rrect` clip or the width of an absolutely positioned pill with `withSequence(withTiming, withDelay, withSpring)`.

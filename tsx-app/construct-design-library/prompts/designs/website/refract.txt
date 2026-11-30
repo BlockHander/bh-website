@@ -1,0 +1,59 @@
+# Refract: a colour-grading and finishing house
+
+A one-page site for a colour-grading and finishing house in Soho that grades features, series and commercials. The client is a producer or a director choosing where their film gets its look. The whole page is about light, so the light is the hero: a living prismatic ribbon in a dark rounded panel, under two giant words on a cool off-white ground. Everything else is quiet, precise type with a lot of space.
+
+## Layout at 1440x900
+
+- **Top band (0 to 24% of the height).** A thin nav row 64px tall with a 1px hairline under it (ink at 10%), inset 40px left and right. Left: the brand "Refract®" (18px, 700, -0.04em), a tiny barcode (24 black bars, 38x15px) and a two-line mono label "COLOUR & FINISHING" (9px, 500, uppercase, +0.06em). Right: Studio, Work, Suites, Journal, Contact (13px, 500) and a two-line burger. "Work" carries a red count badge (15px circle, #f0381e, white 9px number, raised 5px).
+- **Two giant words** at the far left and far right edges, on one baseline, top at 73px: "Refract®" and "Colour". 10.8cqi (155px at 1440), weight 600, tracking -0.06em, line height 0.86. The ® is 36% of the size, set at the cap line.
+- **The panel**: inset 20px left, right and bottom, top at 15.6cqi (225px), radius 30px, near black #07080a, a 1px inner hairline in white at 7% and a soft shadow under it. Across its top, four equal tabs (Grade, Finish, Restore, HDR) with 16px gaps, 49px tall, 13px labels at 62% white (active 100%), each with a white 16% hairline under it. One 2px indicator slides under the active tab, a spectral gradient (violet, blue, the accent, lime, amber, red), spring easing 600ms.
+- Under the tabs, a mono row at 10px uppercase: left a blinking red dot and a running timecode "TC 01:00:12:08" at 24 fps; right the active tab's technical readout ("ACES 1.3 · Resolve · Suite 2", "Conform · Online · 4K DCP", "35 mm scan · Dust · Deflicker", "Dolby Vision · 1000 nits · PQ") which rolls up when the tab changes.
+- Bottom left in the panel: mono kicker "WE ARE REFRACT®" and the statement in three lines, 2.75cqi (40px), 500, -0.045em, line height 1.02, white: "We find the light / that was always / in the shot." A soft radial scrim in the panel's bottom-left corner keeps it readable over the light.
+- Bottom centre: a 240px-wide masked mono ticker "- SCROLL TO REVEAL -" sliding left forever.
+- Bottom right: the contact pill. A 66px square portrait (radius 13px) beside a frosted card 200x66px ("Contact Jonah" 14px 600 / "Lead colourist at Refract®" 10px at 62%), a red live dot in its corner. On hover or focus the portrait scales 2.05x from its bottom-right corner (showing more of him at the monitor) and the role line rolls up into "Book a session →".
+
+## Fonts
+
+Schibsted Grotesk (400 to 700, variable) for everything set large and for text, because it is a precise newspaper grotesk that stays crisp at 155px and at 13px. IBM Plex Mono (400, 500) for every label, timecode and spec, because a grading suite speaks in timecodes and node lists. Load both from Google Fonts with display=swap; the fallback stack is system-ui, Segoe UI, Roboto, Arial.
+
+## Colour tokens
+
+- ground #eceeea (a cool, slightly green off-white, like a grey card under daylight), ink #0d0e10, ink-2 #7c8079, rule rgba(13,14,16,.1)
+- night #07080a (the panel, the work section)
+- red #f0381e (badges, the live dot, the kicker dots, focus rings): one hot colour, small things only
+- light: the accent the ribbon leans toward, teal #2fd4d0 by default (violet #8a6cff, ember #ff6b3a and rose #ff4f8b are offered)
+
+## The light (WebGL, one quad)
+
+A fragment shader on one full-panel quad, devicePixelRatio capped at 1.5 and about two million pixels, paused off screen and when the tab is hidden, the context lost on unmount.
+
+- A centre curve rises from the bottom-left and arches to the right (a parabola, morphing to a sine hump per tab), drifting with two slow sines.
+- The ribbon is **one white band split into seven wavelengths**: seven copies of a Gaussian band, each offset across the curve by (wavelength - 0.5) x spread, each coloured by a smooth spectrum (violet, blue, cyan, green, yellow, red). Where they overlap they sum to white; at the edges they fan into a rainbow. The spread grows from left to right, so the light disperses as it travels. The inner side falls off faster than the outer, leaving a dark "hill" under the arc.
+- A thinner second strand rises through the arc like a wisp. A faint haze of the accent sits high in the frame.
+- Tone map with 1 - exp(-c x gain), saturation 1.28, a vignette, and film grain re-drawn at 24 fps.
+- The pointer pulls the curve toward it with a Gaussian bump (eases in 180ms); with no pointer, the pull point wanders in a slow Lissajous so it never stands still.
+- Per tab the parameters ease over ~400ms: Grade (balanced), Finish (narrow band, white-hot core), Restore (wide, warm amber, heavy grain, slow), HDR (bright gain 2.7, strong core, fast). The tabs advance by themselves every 3.4 s and pause for 6 s after any input.
+- Before the shader is ready, or without WebGL, the panel shows a CSS still: layered radial gradients forming the same arc, with SVG grain.
+
+## Sections
+
+1. **Partners** (off-white): a red-dot mono label at left; at 28.6cqi, the statement 40px in two tones: "We grade for the studios, streamers and agencies" in ink, "who care how the last frame looks." in grey. Under it a slow marquee (56 s a loop, paused off screen and on hover) of white tiles 196x187px, radius 17px, each with an invented word mark in SVG (Northgate, kestrel., Oxbow Films, Paper Moon, SILT, Margo & Wren, 10:50 Ten Fifty, Field House) and a caption under it (name 13px 600, line 11px grey). The row fades out at both edges.
+2. **Selected work** (night, arriving as a sheet with 37px rounded top corners): the giant word "Graded" with a red "04" badge, and at right a grey paragraph plus a mono line "2026 · 41 titles · 4 suites". Four stills in a 12-column grid (7+5, 5+7), 360px tall, radius 20px. The stills are the same shader rendered once each with other settings and tints (teal feature, violet series, rose commercial, amber restoration). Mono corner label "R01 · FEATURE", title 23px, client at right; on hover the still pushes in 3.5% and a "Look: Grade · 2.39:1 · Dolby Vision" label appears.
+3. **The grade** (off-white): label, the two-tone line "Same frame. Ninety minutes in the suite.", and a five-row node list (01 Balance 5600 K → 4300 K, 02 Contrast, 03 Hue vs hue, 04 Roll-off, 05 Grain). Below, a 547px tall before/after: the "before" is the same frame through a flat log transform (lifted blacks, low contrast, 30% saturation, a slight green cast), the "after" is graded. Drag the white line (a 52px round knob with two chevrons) or use the arrow keys; left alone, the line sweeps gently. The reveal is two counter-translated layers, never an animated clip.
+4. **Closing scene**: a dark rounded panel 605px tall carrying an HDR still that breathes (scale 1 to 1.07 over 16 s). "Bring us the flat file." at 104px 600 (the last two words in grey), a white pill "Book a session" with a black arrow disc, the email underlined, and the address in mono at bottom right. A thin footer row, then the brand again, huge and cut by the page's end.
+
+## Motion
+
+Entrances fade up 32px over 0.9 s with cubic-bezier(.2,.8,.2,1), armed only after mount and only for what is off screen. One requestAnimationFrame loop drives the shader, the timecode, the still renders (one per frame), the slider sweep and the tour. The tour rests 6.4 s on the hero, glides 1.1 to 1.6 s to each section and rests 4.4 s; any wheel, touch, press or key holds it 8 s. Reduced motion: one still frame of the light, no ticker, marquee or tour.
+
+## Phone (390x844)
+
+The two words stack: "Refract®" flush left, "Colour" flush right on the next line, 80px. The panel starts under them and fills the rest; the four tabs stay in a row at 13px; the readout keeps only the timecode; the statement sits above the contact pill, which spans the bottom-left with a 66px portrait. Sections stack; tiles 172px; stills one per row; the compare becomes tall (437px); the closing panel stacks its button and email.
+
+## Imagery
+
+One portrait: a man in his late thirties in a dark navy sweater, seated in a dark grading room, lit softly from the left by a monitor, shallow depth, calm half-smile, square 800x800, graded cool with warm skin. Everything else is light drawn in code.
+
+## Copy and access
+
+All copy is above. Tabs are a real tablist (arrow keys move and select), the compare knob is a slider with aria-valuenow, every button has a visible red focus ring, the pill's label names the person, the role and the action.

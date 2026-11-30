@@ -1,0 +1,99 @@
+{
+  "catalog": {
+    "slug": "kino",
+    "kind": "app",
+    "category": "Social"
+  },
+  "design": {
+    "slug": "kino",
+    "title": "Kino",
+    "kind": "app",
+    "what": "design",
+    "component": "Kino",
+    "file": "components/design/Kino.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=kino&part=code&key=[REDACTED]",
+    "promptUrl": "https://www.tobiadonadon.com/api/mcp?file=kino&part=prompt&key=[REDACTED]",
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/apps/kino/eye.webp",
+        "saveTo": "public/design/apps/kino/eye.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/apps/kino/dancer.webp",
+        "saveTo": "public/design/apps/kino/dancer.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/apps/kino/street.webp",
+        "saveTo": "public/design/apps/kino/street.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/apps/kino/portrait.webp",
+        "saveTo": "public/design/apps/kino/portrait.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/apps/kino/hands.webp",
+        "saveTo": "public/design/apps/kino/hands.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/apps/kino/sea.webp",
+        "saveTo": "public/design/apps/kino/sea.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/apps/kino/max.webp",
+        "saveTo": "public/design/apps/kino/max.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/apps/kino/juno.webp",
+        "saveTo": "public/design/apps/kino/juno.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/apps/kino/aurel.webp",
+        "saveTo": "public/design/apps/kino/aurel.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/apps/kino/mika.webp",
+        "saveTo": "public/design/apps/kino/mika.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/apps/kino/ines.webp",
+        "saveTo": "public/design/apps/kino/ines.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/apps/kino/teo.webp",
+        "saveTo": "public/design/apps/kino/teo.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=kino&part=code&key=[REDACTED]\" -o components/design/Kino.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/kino/eye.webp\" -o public/design/apps/kino/eye.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/kino/dancer.webp\" -o public/design/apps/kino/dancer.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/kino/street.webp\" -o public/design/apps/kino/street.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/kino/portrait.webp\" -o public/design/apps/kino/portrait.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/kino/hands.webp\" -o public/design/apps/kino/hands.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/kino/sea.webp\" -o public/design/apps/kino/sea.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/kino/max.webp\" -o public/design/apps/kino/max.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/kino/juno.webp\" -o public/design/apps/kino/juno.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/kino/aurel.webp\" -o public/design/apps/kino/aurel.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/kino/mika.webp\" -o public/design/apps/kino/mika.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/kino/ines.webp\" -o public/design/apps/kino/ines.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/kino/teo.webp\" -o public/design/apps/kino/teo.webp"
+    ],
+    "inline": false,
+    "characters": 66776,
+    "parts": 4,
+    "prompt": true,
+    "lessons": [
+      "One signal colour on near-black (badges, the active ring, the start of one gradient) and every other colour comes from the photographs; a follow gradient goes red to amber, never to purple.",
+      "Open each state out of the thing tapped: a card grows into its thread over its own photograph, a face opens the profile as a circle from that face. Three screens then feel like one place.",
+      "Tight heavy grotesk titles at line height near 1 and tracking around -0.05 em sit over cinematic stills; keep bubbles and tiles off the title zone so text never crosses a face."
+    ],
+    "tastes": [
+      "warm-dark",
+      "colour-field",
+      "screen-is-the-thing",
+      "directed-photographs"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=kino"
+  },
+  "instructions": "# Kino · App screen from Construct Design\n\nA dark chat app for people who talk about films and photographs. Tap a photo card and it grows into the thread, huge title on the still. Tap a face and the profile opens as a circle, numbers rolling up. Left alone, it walks the loop itself.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=kino\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=kino&part=code&key=[REDACTED]\" -o components/design/Kino.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/kino/eye.webp\" -o public/design/apps/kino/eye.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/kino/dancer.webp\" -o public/design/apps/kino/dancer.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/kino/street.webp\" -o public/design/apps/kino/street.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/kino/portrait.webp\" -o public/design/apps/kino/portrait.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/kino/hands.webp\" -o public/design/apps/kino/hands.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/kino/sea.webp\" -o public/design/apps/kino/sea.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/kino/max.webp\" -o public/design/apps/kino/max.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/kino/juno.webp\" -o public/design/apps/kino/juno.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/kino/aurel.webp\" -o public/design/apps/kino/aurel.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/kino/mika.webp\" -o public/design/apps/kino/mika.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/kino/ines.webp\" -o public/design/apps/kino/ines.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/kino/teo.webp\" -o public/design/apps/kino/teo.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"kino\" and what \"code\". The file comes inline in 4 parts.\n\n## Use it\nIt is one 393×852 iPhone screen. In a React or web project, render `<Kino />`. For a native app it is the specification: get the rebuild prompt (get_design with what \"prompt\") and build from that, SwiftUI first.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** Inter Tight (neo-grotesk, display).\n- **Colour:** dark oxblood ground #5e0d10 (the ground is the colour), ink #ffffff, accents: vermilion #ff3b2f, lime #34d058; neutrals #111111, #5f5f62, #000000.\n- **Tuned to take** (its `accent` prop): #ff3b2f, #ffb21e, #56c8ff, #c4f23a. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 3px, 16px, 20px, 26px, pills.\n- **Curves:** `cubic-bezier(.3,1.35,.5,1)`, `cubic-bezier(.2,.8,.2,1)`.\n- **Made of:** glass, grain, clip, color-mix, sound.\nFiled under **Warm dark** (`warm-dark`), **The ground is the colour** (`colour-field`), **The screen is the thing** (`screen-is-the-thing`). Those rules are what to keep when you make it theirs: design_taste with taste \"warm-dark\" has them in full, beside its sibling designs.\n\n## Why it works\nWhat this design taught, the things to keep when you make it theirs:\n- One signal colour on near-black (badges, the active ring, the start of one gradient) and every other colour comes from the photographs; a follow gradient goes red to amber, never to purple.\n- Open each state out of the thing tapped: a card grows into its thread over its own photograph, a face opens the profile as a circle from that face. Three screens then feel like one place.\n- Tight heavy grotesk titles at line height near 1 and tracking around -0.05 em sit over cinematic stills; keep bubbles and tiles off the title zone so text never crosses a face.\n\n## What is in the file\nFrom the comment at its top (66,776 characters of code follow it in the file; read the file after the command has written it):\n\nKINO · iPhone app screen (Social)\n\nA chat app for people who talk about films and photographs. Dark, tight,\nand full of pictures. One screen that moves between three states:\n\n  Chats     the large title, filter tabs (All, Personal, Groups, Unread)\n            and a white plus; a row of capsule pills, each holding two\n            overlapping faces and a red unread badge; \"People\" as tall\n            photo cards with a follow pill and a big caption;\n            \"Communities\" as clusters of four rounds; a floating bar\n  the thread tap a People card and the card itself opens into the thread:\n            its photograph grows from the card to the whole screen (the\n            clip and the picture move together, so nothing jumps), with a\n            huge tight title on it, a #tag, the counts, and the chat on a\n            blurred sheet: dark glass bubbles for others, white for you.\n            The reply field really sends, and the host answers\n  the profile tap any face in the thread: the profile opens as a circle\n            from that face. Black-and-white portrait, the name huge and\n            tight, a stats row with hairline dividers whose numbers roll\n            up, a quote, tags, the person's threads, and a wide gradient\n            FOLLOW button that turns into Following (followers +1)\n\nLeft alone, it walks that loop slowly by itself (a badge pops, a card\nopens, messages arrive with typing dots, a face opens the profile, the\ncounts roll, Follow is pressed, back, back), silently. Any touch stops it\nfor six seconds; nothing runs while the screen is off screen.\n\nOne file, React only; Inter Tight from Google Fonts; pictures from `base`.\n\n  <Kino />\n  <Kino accent=\"#ffb21e\" pace={0} />\n\nProps\n  accent  badges, the active ring and the start of the follow gradient  \"#ff3b2f\"\n  base    the folder that holds the pictures              \"/design/apps/kino\"\n  pace    speed of the self-play; 0 switches it off       1\n  sound   tiny ticks on open, back, send and follow       true\n\nRoot is the 393×852 screen with its own status bar and home indicator.\nKeyboard: Tab reaches every tab, pill, card, face and button; Enter or\nSpace presses; Escape goes back one step. Reduced motion: states change in\nplace with a short fade, counts appear without rolling, nothing plays by\nitself.\nDEMO: badges come back, the thread resets and Follow undoes itself when\nthe loop returns home, so the next visitor sees it fresh. Remove in a real app.\n\n## Another stack\nFor SwiftUI, React Native or a different web framework, the full rebuild prompt: get_design with slug \"kino\" and what \"prompt\", or `curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=kino&part=prompt&key=[REDACTED]\" -o Kino.prompt.md`.\n\n## Make it theirs\n\nThis is one 393x852 iPhone screen written in React. In a React or web project it runs as it is. **In a native app it is the specification:** call get_design again with what \"prompt\" and build from that, SwiftUI first (design_guide kind \"app\", topic \"swiftui\").\n\n**Change:**\n- **The content** becomes their real data in a mid-use state: some done, one overdue, one new. Uneven, believable numbers. Names from their world.\n- **The one colour.** Give the tone or accent prop their colour and one role (the action, or \"today\", or \"done\").\n- **Currency, units, language** through the props.\n- **The demo, off.** Some screens show themselves when left alone. In a product that stops: pass autoplay={false} where the file has it, or remove the idle demo.\n- **The words** in their voice. Labels say what the thing is. No greeting header, no cheering.\n\n**Never change:** the interaction the screen is built around (its trigger, its physics, its timing), the one-hero hierarchy, the 44pt targets. Do not add a tab bar with a \"+\" in the middle, a stack of cards, emoji icons or a gradient background.\n\n**In a native build:** delete the drawn status bar and home indicator (the system draws them) and respect the safe areas. Every synthesized tick or click becomes a haptic. Liquid Glass only on the navigation layer.\n\n**Before you say done:**\n1. The smallest phone (375x667): the core object and the primary action are still there.\n2. The largest Dynamic Type size: nothing truncates into nonsense.\n3. Dark mode designed, not inverted. VoiceOver labels on icon-only controls. Reduce Motion: cross-fades, no information lost.\n4. design_guide kind \"app\", topic \"review\": run the scan and score it."
+}

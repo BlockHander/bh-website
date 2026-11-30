@@ -1,0 +1,42 @@
+# Tessel · workflow automation hero
+
+The first screen of a workflow automation platform for operations teams. A real photograph at dusk: rolling hills covered in blossoming trees under a dim violet-brown sky. A light, tight, high-contrast serif headline is centred in the sky. Below it the product's own app window rises out of the landscape: it stands in front of the far hills and BEHIND the near treeline, which is a separate transparent cut-out, so the software looks planted in the land. The workflow on its canvas runs itself.
+
+## Images (two)
+
+1. `hills.webp` (1536×1024). Prompt: "Real landscape photograph at dusk, shot on a full-frame camera with a 35mm lens from a hilltop, wide and calm. Gently rolling hills recede into the distance in layered ridges, every hill covered in dense rounded crowns of blossoming trees in soft lilac, mauve and pale peach bloom; the far ridges fade into a violet-grey haze. The sky fills the top half of the frame: a dim, smooth, cloudless dusk gradient from deep plum-brown at the very top to a faint warm peach glow just above the horizon… first ridge line at about 50% of the frame height… fine natural film grain. No people, no buildings, no text." Then graded so it is not orange: desaturate 38% on the land rising to 63% in the sky, multiply by (.92,.88,1) on the land and (.78,.70,.92) at the top, darken ×.80 (×.58 at the top), gamma 1.06.
+2. `treeline.webp` (1536×1024, alpha). Prompt, with a transparent background: "a dense, continuous band of blossoming tree crowns seen from a hilltop at dusk, running edge to edge and filling the lower 55%; everything above is transparent. Rounded bumpy crowns forming an irregular rolling top edge that rises toward the left and right sides and dips in the middle. Soft lilac, mauve and pale peach blossom, back-lit: a thin peach rim on the crown tops, deep plum shadow below." Graded: desaturate 18%, ×.9, and darkened toward the bottom (×(1 − .62·smoothstep from 55% to 100% of the height)). In CSS `filter: hue-rotate(-8deg) saturate(.92)` pulls it a little more lilac.
+
+## Layers (back to front)
+
+1. Sky: `hills.webp`, cover, `object-position: 50% 58%`, inset −3% for parallax. Over it a peach glow `radial-gradient(34% 16% at 50% 56%, rgba(255,196,170,.16), transparent)` and a top shade `linear-gradient(180deg, rgba(20,12,22,.5), rgba(20,12,22,.12) 34%, transparent 52%)` for the headline.
+2. The app window (z 2): 932×540, centred, top 458 px (of 900), radius 14, frame `#141114` with 5 px padding, `0 0 0 1px rgba(255,255,255,.1), 0 40px 90px -30px rgba(8,2,10,.7)` and a faint peach halo.
+   - Sidebar 172 px, dark: logo, a white search field "Search ⌘K", OVERVIEW (Home, Workflows, Credentials, Data tables, Analytics), PROJECTS + (People Ops active with a 2 px white bar, Payroll, Sales Ops, Billing with colour squares).
+   - Main (radius 10, `#f6f5f4`): a white top bar 38 px "Projects / People Ops / **All workflows**", two icon buttons, "Run history" pill, avatar. The editor bar: a white floating strip 42 px, "← Employee onboarding  DRAFT", then "⟳ Saved just now" in `#1f9256`, three initial avatars, "Save draft" (outlined) and "Publish" (`#18161a`).
+   - Canvas: dots `rgba(0,0,0,.09)` every 16 px; undo/redo pill and "− 80% +" pill. Nodes are white cards (radius 9, 1 px hairline, 11.5 px semibold title + 10 px grey line, a 17 px glyph square): Trigger "New hire added in HRIS" (ink), Validate "Check employee data" + chips name/email/role/start (amber `#f29a3e` circle), If / else "Employment type" (violet `#6e6ae8`), Create accounts "Full-time · 6 apps" and Send contract "Contractor · e-sign" (blue `#3f7cf0`), a pill "Stop and notify People team" on the dashed "invalid" branch (rose `#e5566b`), and "Log to audit trail" sinking into the trees. Connectors 1.3 px `#d3cfcf` with rounded elbows (6 px radius) and small labels in pills ("invalid", "full-time", "contractor").
+   - Inspector card on the right (178 px): glyph + node title + ×, a field with the node's line, "Next step / Define what happens next", a select with the next node, "True ● if valid", "Runs 1,284 today".
+   - A collaborator's cursor (ink arrow, white edge) with a green pill "Looks good".
+3. Treeline (z 3): width max(104% of the hero, 1500 px), centred, its top 236 px above the window's top, so the crowns cover the window from about 70% of the hero at the sides and 82% in the dip. Then a floor gradient over the bottom 30% (`rgba(16,9,15,.86)` to transparent).
+4. Copy and nav (z 4–5), centred.
+
+## Copy and type
+
+Fraunces 300 at optical size 144 (`"opsz" 144, "SOFT" 0, "WONK" 0`), upright, never italic, for the headline only; Inter Tight 400/500/600 for everything else.
+- Nav (top 26): mark (four rhombi in a diamond) + "Tessel" 19/600; links Product, Use cases, Integrations, Pricing, Docs 14/500 at 86% white, 34 px apart; "Log in" white pill and "Get started" smoked pill (`rgba(22,15,20,.72)`, 1 px inner line, 10 px blur), both 38 px tall.
+- Pill (top 84): "Workflow automation for operations teams" 13 px, 31 px tall, 1 px line at 15% white.
+- Headline 66 px, line-height 1, tracking −0.045em, white: "Turn messy handoffs into / flows that run themselves".
+- Line 16/1.42 at `rgba(236,226,236,.64)`, 520 px: "Build, run and watch the workflows behind your operations, with every step logged and every failure caught before it reaches a person."
+- "Start building" white pill 48 px, 15/500, and a rating: gold star `#f7c14b` "4.9" 17/500, "from 640+ reviews" 11.5 px.
+- Bottom (32 px up): left "Running 2.4M automations a week / for 1,900 operations teams" 14 px; right "**99.98%** runs on time · **340** integrations · **SOC 2** Type II" 13 px.
+
+## Motion (one idea: the workflow runs itself)
+
+A run is a list of steps at speed 1: Trigger 650 ms → connector 420 → Validate 950 → connector 420 → If / else 700 → connector 780 → one action 950 → save 950 → rest 1500; the branch alternates each run. On a connector a 3.6 px accent dot (9 px halo at 28%) rides the path with ease-in-out and a second copy of the path in the accent (`pathLength=1`, dash 1 1) fills behind it. The node reached gets a 2 px accent ring + 6 px halo and its glyph beats (scale 1.12, 1 s); when it is left a green tick springs in (.38 s, `cubic-bezier(.3,1.6,.5,1)`). Save: the sync icon spins and the status reads "Saving…", then "Saved just now". In the rest the lit connectors fade (.45 s) and the run starts over. The inspector follows the running node; a click on a node selects it (accent outline at 70%, 5% tint) and pins it for 6 s. Publish: "Publishing" with a spinner (950 ms) → green "Published" with a tick and the tag flips to LIVE (2 s) → back. The collaborator cursor drifts on two sines (±18, ±10 px). Parallax: sky −5/−3 px, window −11/−6, trees −20/−9 at full pointer; drifts slowly on its own; mouse only. Sounds: a 1320 Hz tick on select, three notes on publish, under 4% gain.
+
+## Phone (390×844)
+
+Scale unit = width/390. Nav: mark + name, "Get started" and a round menu button. Pill at 80, headline 40 px (sized by the width so each line holds), line 14.5 px, button + rating. The window starts at 384, 14 px from each side, 560 tall, cropped to the editor bar ("← Employee onboarding DRAFT ⟳ Saved  Publish") and the canvas at 74% scale; sidebar, breadcrumb, inspector, avatars and Save draft go. The treeline is 980 px wide, its top 110 px above the window. Bottom line centred.
+
+## Reduced motion
+
+One finished frame: Validate running, Trigger ticked, the first connector lit; no parallax, no drift, no beat. Selecting and publishing still work.

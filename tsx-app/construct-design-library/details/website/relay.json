@@ -1,0 +1,54 @@
+{
+  "catalog": {
+    "slug": "relay",
+    "kind": "website",
+    "category": "AI"
+  },
+  "design": {
+    "slug": "relay",
+    "title": "Relay",
+    "kind": "website",
+    "what": "design",
+    "component": "Relay",
+    "file": "components/design/Relay.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=relay&part=code&key=[REDACTED]",
+    "promptUrl": "https://www.tobiadonadon.com/api/mcp?file=relay&part=prompt&key=[REDACTED]",
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/relay/sky.webp",
+        "saveTo": "public/design/websites/relay/sky.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/relay/cloud.webp",
+        "saveTo": "public/design/websites/relay/cloud.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/relay/kettle.webp",
+        "saveTo": "public/design/websites/relay/kettle.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/relay/grinder.webp",
+        "saveTo": "public/design/websites/relay/grinder.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=relay&part=code&key=[REDACTED]\" -o components/design/Relay.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/relay/sky.webp\" -o public/design/websites/relay/sky.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/relay/cloud.webp\" -o public/design/websites/relay/cloud.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/relay/kettle.webp\" -o public/design/websites/relay/kettle.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/relay/grinder.webp\" -o public/design/websites/relay/grinder.webp"
+    ],
+    "inline": false,
+    "characters": 47734,
+    "parts": 3,
+    "prompt": true,
+    "lessons": [],
+    "tastes": [
+      "world-as-metaphor",
+      "routed-line",
+      "product-is-hero"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=relay"
+  },
+  "instructions": "# Relay · Website from Construct Design\n\nAn AI support agent above the clouds: the queue floats in depth, waiting tickets come out of the sun, the one in focus is read, checked and answered in seconds, then flies past the lens. Pick a waiting ticket to answer it now.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=relay\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=relay&part=code&key=[REDACTED]\" -o components/design/Relay.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/relay/sky.webp\" -o public/design/websites/relay/sky.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/relay/cloud.webp\" -o public/design/websites/relay/cloud.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/relay/kettle.webp\" -o public/design/websites/relay/kettle.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/relay/grinder.webp\" -o public/design/websites/relay/grinder.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"relay\" and what \"code\". The file comes inline in 3 parts.\n\n## Use it\nRender `<Relay />` as the first thing on the page. It fills its container's width and is as tall as the screen (set `--design-h` on a parent to change that).\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** Onest (neo-grotesk, display) + Geist Mono (mono, figures and labels).\n- **Colour:** dark white ground #ffffff, ink #000000, accents: cobalt #1b6fe8, green #0b9f63; neutrals #d9e7ff, #ffedc4, #0b1b33.\n- **Tuned to take** (its `accent` prop): #0b9f63, #1b6fe8, #f2542d. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 2px, 14px, 22px, 99px, pills.\n- **Curves:** `cubic-bezier(.2,.8,.2,1)`, `cubic-bezier(.3,1.4,.5,1)`.\n- **Made of:** glass, blend, grain, color-mix, sound, pointer.\nFiled under **The idea becomes a place** (`world-as-metaphor`), **The process is the picture** (`routed-line`), **The product runs the first screen** (`product-is-hero`). Those rules are what to keep when you make it theirs: design_taste with taste \"world-as-metaphor\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (47,734 characters of code follow it in the file; read the file after the command has written it):\n\nRELAY · website hero\n\nThe first screen of an AI support agent for online shops. The promise is\n\"every customer answered in under a minute\", and the page lets you watch it\nhappen: above a sea of morning cloud, the support queue floats in the air in\ndepth. Waiting tickets come out of the sunlight far away, small and hazy;\nthe one in focus opens and the agent works it in front of you (it reads the\norder, checks the policy, writes the reply, a thin meter fills toward the\none-minute mark and stops well short of it); the answered ticket then\nspeeds past the lens and out of frame, and the whole queue moves one place\ncloser.\n\nClick any waiting ticket to have the agent answer it now: a soft click when\nyou pick it, two small rising notes when it is resolved. The sky, the\nclouds and the tickets sit on different planes and part a little under the\npointer.\n\nOne file, React only. The typeface comes from Google Fonts (loaded in the CSS).\n\n  <Relay />\n  <Relay accent=\"#ff5a3c\" speed={1.5} cta=\"Start free\" />\n\nProps\n  accent     the \"resolved\" colour                  \"#0b9f63\"\n  speed      how fast the agent works (1 = as shown) 1\n  brand      the wordmark                           \"Relay\"\n  cta        the main button                        \"Connect your inbox\"\n  sky        the background plate                   \"/design/websites/relay/sky.webp\"\n  cloud      a cloud cut-out (transparent)          \"/design/websites/relay/cloud.webp\"\n  kettle     product photo, kettle orders           \"/design/websites/relay/kettle.webp\"\n  grinder    product photo, grinder orders          \"/design/websites/relay/grinder.webp\"\n  sound      tiny synthesized clicks on interaction true\n  onCta      called when the button is pressed\n\nFills its container's width; height is var(--design-h, 100svh), never under\n640px. Responsive by container query: on a phone the ticket takes the full\nwidth and the queue peeks in above it. The loop pauses off screen and in a\nhidden tab. Reduced motion: the first ticket is shown resolved and nothing\nmoves (picking a waiting ticket shows it resolved).\nSound: silent until the visitor interacts, when `sound` is false, and when\n<html data-cd-mute=\"1\">. The AudioContext is created on the first sound.\n\n## Another stack\nFor SwiftUI, React Native or a different web framework, the full rebuild prompt: get_design with slug \"relay\" and what \"prompt\", or `curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=relay&part=prompt&key=[REDACTED]\" -o Relay.prompt.md`.\n\n## Make it theirs\n\nRender it untouched once. Then change only what makes it the user's.\n\n**Change, through the props first (they are listed at the top of the file):**\n- **The words.** The headline says what their product is, in under 10 words a customer would say. The sub-line adds one fact. The button says what happens (\"Book a table\", not \"Get started\"). Names, prices and numbers shown in the scene become their real ones: uneven and believable. Never invent logos, testimonials, ratings or statistics.\n- **The one colour.** Give the accent prop their colour. Keep it to one. Check text on it still reaches 4.5:1.\n- **Sound.** Pass sound={false} unless the product wants it. It stays silent until the first gesture either way.\n- **The pictures.** Their own photographs through the picture props, at the same crop and aspect, graded like the originals. No stock, no placeholder, no drawing standing in for a photo.\n- **The brand face,** only if they have one: swap the display face, keep the text face, retune the tracking.\n\n- **A site that scrolls** (its file takes a flow prop): on a real page pass flow, so it is a normal document that the browser scrolls, and its tour is off. Without flow it scrolls inside its own box, which is right for a preview, a card or a frame. Its sections are theirs to rewrite, reorder or cut; keep at least the hero, two sections and the closing scene.\n\n**Never change:** the composition (what sits behind what, what crosses what), the spring and timing constants, the reduced-motion branch, the pause when it is off screen, the keyboard handling. Do not wrap it in a card, add a pill badge over the headline, a second headline under it, gradient text or a glow. Do not put a second showpiece beside it.\n\n**Then the rest of the page must hold its level:** four to six sections, each with its own move or image, never three feature cards by habit. design_guide kind \"website\", topic \"layout\".\n\n**Before you say done:**\n1. Look at it at 390, 768, 1280 and 1440 wide, then 320 (nothing scrolls sideways) and 1536x864.\n2. Keyboard only: every control reachable, focus visible.\n3. Reduced motion on: complete and calm.\n4. design_guide kind \"website\", topic \"review\": run the scan and score it."
+}

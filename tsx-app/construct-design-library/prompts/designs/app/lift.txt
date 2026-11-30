@@ -1,0 +1,38 @@
+# Lift: workout logger with rest takeover (iPhone)
+
+Build the in-workout logger of a strength app. White, black and one signal red; the exercise name huge in a condensed gym-poster face; the sets as a plain table rather than cards. Ticking a set makes the rest timer take over the whole screen: a red circle grows out of the tick button. Beating your best opens the rest with a "New PR" seal. No neon-on-black fitness look, no gradient rings, no motivational copy.
+
+Build it in **SwiftUI first** (iOS 26), then notes for React Native.
+
+## Tokens
+- Ground `#FFFFFF`, ink `#0D0D0E`, ink-2 `#6B6B70`, ink-3 `#A1A1A6`, tile `#F2F2F3`, rule `rgba(13,13,14,.08)`. Accent (open tick, rest screen, PR) `#FF2A1F`.
+- Display: **Big Shoulders Display** (Google Fonts): exercise name 60 pt weight 800 uppercase, line height .9; numbers in the table 22–24 bold; stepper values 34 extra-bold; the rest countdown 168 pt extra-bold, tabular. Everything else SF Pro 12–17.
+- Spring `cubic-bezier(.3,1.3,.45,1)`.
+
+## Layout (393×852 pt)
+1. Top row at y 58: a 44 pt grey circle with a chevron-down (minimise), centred "Push day" over the running workout clock "38:12" (13, ink-2, tabular), a black "Finish" capsule.
+2. Exercise at y 116: "Exercise 2 of 5 · Barbell" (13, ink-2), **BENCH PRESS**, then a tile (radius 14): "Best est. 1RM" + "96.3 kg" and, right, a 108×36 sparkline of the last eight sessions' best e1RM (88.0, 89.3, 90.7, 90.7, 92.0, 93.3, 94.5, 96.3) with a red end dot.
+3. Table at y 298, columns 34 / flex / 64 / 52 / 52: header "Set · Last time · kg · Reps" (12, ink-3) on a rule. Rows 54 pt with hairlines:
+   - 1 · 80 × 6 · 80 · 6 · black tick (done)
+   - 2 · 82.5 × 5 · 82.5 · 5 · black tick (done)
+   - 3 (open): a tile 12 pt wider than the table, "82.5 × 5" in the last-time column, a red hint "PR if you get it" when the entered set beats the best, two white steppers (58 pt, radius 14, hairline): − **85** + (2.5 kg steps) and − **5** + (1 rep), and a 50 pt red tick (8 pt from the steppers) that breathes (scale 1→1.06, 2.4 s).
+   - 4 · 82.5 × 4 · 85 · 5 in ink-3 · grey tick.
+   Then "+ Add set" (15 semibold, ink-2).
+4. "Up next" at the bottom: Incline dumbbell press · 3 × 10 · 30 kg, Cable fly · 3 × 12 · 15 kg.
+
+## The rest takeover (the signature)
+- Tick: the set turns done, and a full-screen red layer opens with `clip-path: circle()` from the tick's centre (0 → 1000 pt, 700 ms, `cubic-bezier(.5,0,.2,1)`). Status bar and home indicator turn white.
+- Content, centred: either "Set 3 logged · 85 kg × 5" or, on a PR, a black seal "NEW PR" (Big Shoulders 30, rotated −4°, springs from 0.2 scale at 400 ms) with twelve white rays drawn out and away (800 ms), and "85 kg × 5 · est. 1RM 99.2 kg" · "Rest" · the countdown **1:30** · a 6 pt bar draining linearly to the left · the four sets as 54 pt tiles (white 14 %, done ones full opacity, the PR one black) · "Next: set 4 · 85 kg × 5". At the bottom: "−15 s", "+15 s" (white 18 %) and a white "Skip rest" capsule (56 pt).
+- Last three seconds: the number pulses (1.06 → 1). At zero, or on Skip/Escape, the circle closes into the next set's tick (600 ms) and that set opens.
+- PR rule: Epley e1RM = kg × (1 + reps / 30) above the best so far. The sparkline gains the new point.
+
+## Sound and haptics
+- Tick: a 30 ms band-passed noise clack at 2.4 kHz with a 140→90 Hz thump (`.impact(.heavy)`).
+- PR: three triangle notes C5 E5 G5, 80 ms apart (`.notification(.success)`).
+- Countdown: 880 Hz beeps on 3, 2, 1; end: 1320 + 1760 Hz. Steppers: 15 ms ticks. Peak ≤ 0.06; silent before the first tap and when muted.
+
+## SwiftUI notes
+Rest layer: a `Circle` mask whose frame animates from the tick's anchor (`anchorPreference`) — or a `matchedGeometryEffect` from the button. Countdown with `Text(timerInterval:)` and `.contentTransition(.numericText(countsDown: true))`. Start a Live Activity for the rest.
+
+## React Native
+Reanimated `useAnimatedProps` on an SVG circle mask, `expo-haptics`.

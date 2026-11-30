@@ -1,0 +1,35 @@
+# Kron · a designer's hero with a 3D chrome form that plays with the type
+
+Build the first screen of an independent designer's site (Ida Kron, identity and motion direction) as a single React component with one raw WebGL canvas and no library. Flat vivid orange, four rows of giant black capitals set edge to edge, and one chrome object that is truly three-dimensional: it tumbles over the words, mirrors them, casts a shadow that changes with its height, and the letters lean out of its way.
+
+## Layers (back to front)
+1. Ground `#ff5a0a`, flat. No texture, no gradient.
+2. Nav, 16 px at 1440 wide (1.14cqi, never under 13 px), Inter Tight 600, tracking −0.012em, black `#0b0b0b`, 17 px from the top, 23 px from the sides: "Ida Kron" left; "Work", "Studio", "Contact" right, 52 px apart, each with a hairline that draws under it on hover.
+3. Headline, an `h1` at the foot of the screen, 22 px from the sides, 15 px from the bottom: Inter Tight 700, all capitals, tracking −0.045em, row height 0.8em, four rows:
+   - `IDA` far left, `KRON` far right (space-between)
+   - `IDENTITY` left
+   - `&` far left, `MOTION` far right
+   - `DIRECTION` right
+   The size is fitted in JS once the font is in: the largest size at which the widest row fits the width AND the four rows fit between the nav and the foot (about 223 px at 1440×776, 262 px at 1440×900). Every letter is its own inline-block (so it can move); the kerning lost by splitting them is put back by measuring each pair in a canvas (`width(AB) − width(A) − width(B)`) and setting it as a left margin in em.
+4. A small paragraph, 15 px/1.24, Inter Tight 500, 223 px wide, in the gap left of DIRECTION at the bottom left: "Identity systems and title sequences for museums, labels and festivals. Booking from March 2027." When the type leaves no gap there it moves to the gap right of IDENTITY, or under the nav on a tall screen.
+5. One transparent WebGL canvas over everything (pointer-events none, device pixel ratio capped at 1.5): the chrome form and its shadow.
+
+## The chrome form (fragment shader, raymarched)
+- Shape, a signed-distance model in a unit sphere: six petals 60° apart around a small flattened hub (a sphere of 0.13, smooth union 0.13). One petal is a spindle (a vesica revolved about its long axis: half-length 0.51, half-width 0.11, centred 0.49 out, so the tips meet at the hub) made of two lobes 0.062 either side of the midline that close into one point at each tip, which leaves a soft crease along the petal on both faces. Each petal is pitched 0.24 rad about its own axis, like a propeller blade. Six-fold symmetry is folded with `atan`; the folded petal and its two neighbours are smooth-unioned (k 0.045). Step factor 0.8, up to 120 steps, hit at 0.0012; rays that only graze get a one-and-a-half-pixel soft edge, shaded at their closest point.
+- Camera: straight above the form, 5 radii away, slight perspective. Radius on screen 0.95 × the type size (about 210 px at 1440 wide), growing 10% per radius of height.
+- Chrome: pure mirror, colour = environment along the reflected ray, times a soft occlusion term (one extra distance sample 0.09 along the normal, darkest 0.42) so the hub and creases read as depth. Environment above the page: a studio, pale grey (0.52) at the horizon to near white overhead, a white softbox upper left (+0.55), two black flags and two thin black seams (these make the hard black streaks that say "chrome"), a dark band at the horizon. Environment below: the page itself. The headline is drawn into a 2D canvas at the measured letter positions (orange ground, black letters), uploaded as a texture, and the reflected ray is intersected with the page plane and looked up there, darkened to 42% directly under the form (its own shade). So every down-facing surface carries the real orange and the real letters.
+- Shadow, in the same shader: for every page pixel the form does not cover, march from the page point towards the light (upper left, direction −0.27, −0.36, 0.89) through the same distance field with the classic soft-shadow estimate `min(k·d/t)`. k runs from 11 (form low) to 4.5 (form high), strength from 0.70 to 0.40, plus a contact term `0.3·exp(−3.2·d)` only when it is low. Colour a burnt brown `rgb(41,7,0)`, premultiplied. The result: close to the page the shadow is tight, dark and near; lifted, it slides down-right and goes wide and soft.
+- Cost: clear the canvas, then scissor to the bounding box of the form and its shadow; pixels outside both bounding circles exit at once. 60 fps at 2160×1164 on an M-series laptop.
+
+## Motion
+- Turn: the form leans 9°–42° towards the viewer (0.45 + 0.29·sin(1.7t) rad), the direction of the lean walks round (0.8 rad/s), it spins on its own axis (1.9 rad/s), and every 4.6 s it flips right over in 0.95 s (the only moment it is seen edge on). The lean stays under 45° because beyond that its faces would mirror the page instead of the studio and stop reading as chrome.
+- Flight: a closed Catmull-Rom loop of seven points, 10.4 s a lap, measured from the type: into the gap between IDA and KRON (height 0.86 radii) → up over KRON (2.05) → into the gap right of IDENTITY (0.9) → over the middle between rows 2 and 3 (2.3) → into the gap between & and MOTION (0.86) → down to the gap left of DIRECTION (1.2) → up over IDENTITY (2.45) → back. Low in the gaps, high over the letters, never still, never cut by the screen edge. Its position follows the loop through a 90 ms low-pass.
+- The letters make room: each letter has a spring (stiffness 170, damping 15, so it overshoots once). Target for a letter at distance d from the form: `f = (1 − d / (2.05·R))^1.5 × closeness`, where closeness is 1 at height 0.9 and 0 at 2.5; the letter slides `0.07em·f` along its row away from the form and leans `17°·f` away (`skewX`, pivot at the baseline). So when the form dips into a gap the words on both sides part and lean like grass, and swing back as it lifts.
+- Pointer (desktop): the form follows the hand, low over the page (height 1.05, 160 ms lag); a press spins it hard; 2.2 s after the hand stops it goes back to its loop.
+- Everything pauses off screen and in a hidden tab. Reduced motion: one finished frame, the form at rest over the type with its shadow, letters in place. No WebGL: the canvas stays hidden and the page is the type alone.
+
+## Colours and type
+Orange `#ff5a0a`, ink `#0b0b0b`, chrome from white to `#090706`, shadow `rgb(41,7,0)`. One family, Inter Tight (500, 600, 700) from Google Fonts.
+
+## Phone (container under 640 px)
+Nav at 16 px, the paragraph under it at 14 px, the headline fitted to the width (about 70 px at 390 wide) standing at the foot of the screen, the form 0.95 × the type size flying the same loop over it.

@@ -1,0 +1,58 @@
+{
+  "catalog": {
+    "slug": "wayside",
+    "kind": "website",
+    "category": "SaaS"
+  },
+  "design": {
+    "slug": "wayside",
+    "title": "Wayside",
+    "kind": "website",
+    "what": "design",
+    "component": "Wayside",
+    "file": "components/design/Wayside.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=wayside&part=code&key=[REDACTED]",
+    "promptUrl": "https://www.tobiadonadon.com/api/mcp?file=wayside&part=prompt&key=[REDACTED]",
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/wayside/railcar.webp",
+        "saveTo": "public/design/websites/wayside/railcar.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/wayside/railcar-tall.webp",
+        "saveTo": "public/design/websites/wayside/railcar-tall.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/wayside/coast.webp",
+        "saveTo": "public/design/websites/wayside/coast.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/wayside/dunes.webp",
+        "saveTo": "public/design/websites/wayside/dunes.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/wayside/verge.webp",
+        "saveTo": "public/design/websites/wayside/verge.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=wayside&part=code&key=[REDACTED]\" -o components/design/Wayside.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/wayside/railcar.webp\" -o public/design/websites/wayside/railcar.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/wayside/railcar-tall.webp\" -o public/design/websites/wayside/railcar-tall.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/wayside/coast.webp\" -o public/design/websites/wayside/coast.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/wayside/dunes.webp\" -o public/design/websites/wayside/dunes.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/wayside/verge.webp\" -o public/design/websites/wayside/verge.webp"
+    ],
+    "inline": false,
+    "characters": 38326,
+    "parts": 2,
+    "prompt": true,
+    "lessons": [],
+    "tastes": [
+      "world-as-metaphor",
+      "one-hot"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=wayside"
+  },
+  "instructions": "# Wayside · Website from Construct Design\n\nA focus timer seen through the window of an old cream and green railcar. Outside, the coast goes by at four speeds: sea and lighthouse, dunes, telegraph poles, a blur of grass. The carriage ticks over the rails and darkens under a bridge. Lean to look around.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=wayside\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=wayside&part=code&key=[REDACTED]\" -o components/design/Wayside.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/wayside/railcar.webp\" -o public/design/websites/wayside/railcar.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/wayside/railcar-tall.webp\" -o public/design/websites/wayside/railcar-tall.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/wayside/coast.webp\" -o public/design/websites/wayside/coast.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/wayside/dunes.webp\" -o public/design/websites/wayside/dunes.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/wayside/verge.webp\" -o public/design/websites/wayside/verge.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"wayside\" and what \"code\". The file comes inline in 2 parts.\n\n## Use it\nRender `<Wayside />` as the first thing on the page. It fills its container's width and is as tall as the screen (set `--design-h` on a parent to change that).\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** Onest (neo-grotesk, display).\n- **Colour:** light cream ground #e9e2cb, ink #10231c, one accent: lime #c8f27a; neutrals #fbf6e6, #9cc7e6.\n- **Shape:** radii 9px, 99px, pills.\n- **Curves:** `cubic-bezier(0.2,0.8,0.2,1)`, `cubic-bezier(0.2,0.9,0.2,1)`.\n- **Made of:** blend, clip, color-mix, sound, pointer.\nFiled under **The idea becomes a place** (`world-as-metaphor`), **One hot colour on a calm ground** (`one-hot`). Those rules are what to keep when you make it theirs: design_taste with taste \"world-as-metaphor\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (38,326 characters of code follow it in the file; read the file after the command has written it):\n\nWAYSIDE · website hero\n\nThe first screen of a focus timer that works in stretches between stations.\nThe whole page is the window of an old cream-and-green railcar: enamel wall,\na brass frame, a leather strap under it, and the coast going by outside.\nThe page's words are written on the glass.\n\nThe train is moving. Behind the frame the view is four pictures at four\ndistances, each sliding past at its own speed: the sea and a far headland\nwith a lighthouse (slow), the dunes (faster), telegraph poles with their\nwires rising and falling (fast) and the trackside grass as a blur (fastest).\nThe carriage ticks over a rail joint about once a second, a faint reflection\nof the carriage lies on the glass, and every few seconds the train goes\nunder a bridge: the glass goes dark for half a second, the reflection comes\nup, the words turn to lamp light, and the day comes back. A band of light\nkeeps travelling through the headline's letters.\n\nLean left or right (move the pointer) and the frame slides against the view,\nthe way it does when you move your head at a window. \"Get a seat\" punches a\nticket.\n\nOne file, React only. The typeface comes from Google Fonts (loaded in the CSS).\n\n  <Wayside />\n  <Wayside light=\"gold\" speed={1.4} onJoin={(email) => addToList(email)} />\n\nProps\n  brand      the wordmark                               \"Wayside\"\n  headline   the sentence (\"\\n\" breaks it)              \"One thing done\\nbefore the next station.\"\n  line       the lines under it                         (see below)\n  badge      the small line above it                    \"12,400 people on board today\"\n  cta        the button in the email field              \"Get a seat\"\n  railcar    the carriage wall, its window cut out      \"/design/websites/wayside/railcar.webp\"\n  railcarTall the same wall with one tall window (phone) \"/design/websites/wayside/railcar-tall.webp\"\n  coast      sea, sky and headland, made to repeat      \"/design/websites/wayside/coast.webp\"\n  dunes      the dunes, cut out, made to repeat         \"/design/websites/wayside/dunes.webp\"\n  verge      the trackside grass, cut out and blurred   \"/design/websites/wayside/verge.webp\"\n  light      the time of day: \"noon\" | \"gold\" | \"dusk\"  \"noon\"\n  speed      how fast the train goes, 1 is its own pace 1\n  autoplay   the bridge, the lean and the clock run by themselves   true\n  sound      two small clicks when a ticket is punched  true\n  onJoin     called with the email when the button is pressed\n\nFills its container's width; height is var(--design-h, 100svh), never under\n640px. Responsive by container query: on a phone the wall has one tall\nwindow that fills the screen, with the words inside it.\nEverything pauses off screen and in a hidden tab.\nKeyboard: the links, the email field and the button are real ones (Tab,\nEnter).\nReduced motion: the train stands in the same view, finished and still. The\nbutton still punches the ticket, without travel.\nSound: silent until the visitor interacts, when `sound` is false, and when\n<html data-cd-mute=\"1\">. The train itself never makes a sound.\n\n## Another stack\nFor SwiftUI, React Native or a different web framework, the full rebuild prompt: get_design with slug \"wayside\" and what \"prompt\", or `curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=wayside&part=prompt&key=[REDACTED]\" -o Wayside.prompt.md`.\n\n## Make it theirs\n\nRender it untouched once. Then change only what makes it the user's.\n\n**Change, through the props first (they are listed at the top of the file):**\n- **The words.** The headline says what their product is, in under 10 words a customer would say. The sub-line adds one fact. The button says what happens (\"Book a table\", not \"Get started\"). Names, prices and numbers shown in the scene become their real ones: uneven and believable. Never invent logos, testimonials, ratings or statistics.\n- **The one colour.** Give the accent prop their colour. Keep it to one. Check text on it still reaches 4.5:1.\n- **Sound.** Pass sound={false} unless the product wants it. It stays silent until the first gesture either way.\n- **The pictures.** Their own photographs through the picture props, at the same crop and aspect, graded like the originals. No stock, no placeholder, no drawing standing in for a photo.\n- **The brand face,** only if they have one: swap the display face, keep the text face, retune the tracking.\n\n- **A site that scrolls** (its file takes a flow prop): on a real page pass flow, so it is a normal document that the browser scrolls, and its tour is off. Without flow it scrolls inside its own box, which is right for a preview, a card or a frame. Its sections are theirs to rewrite, reorder or cut; keep at least the hero, two sections and the closing scene.\n\n**Never change:** the composition (what sits behind what, what crosses what), the spring and timing constants, the reduced-motion branch, the pause when it is off screen, the keyboard handling. Do not wrap it in a card, add a pill badge over the headline, a second headline under it, gradient text or a glow. Do not put a second showpiece beside it.\n\n**Then the rest of the page must hold its level:** four to six sections, each with its own move or image, never three feature cards by habit. design_guide kind \"website\", topic \"layout\".\n\n**Before you say done:**\n1. Look at it at 390, 768, 1280 and 1440 wide, then 320 (nothing scrolls sideways) and 1536x864.\n2. Keyboard only: every control reachable, focus visible.\n3. Reduced motion on: complete and calm.\n4. design_guide kind \"website\", topic \"review\": run the scan and score it."
+}

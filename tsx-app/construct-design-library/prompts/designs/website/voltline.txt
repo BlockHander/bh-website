@@ -1,0 +1,53 @@
+# Voltline Electric: rebuild brief
+
+## What it is, for whom
+
+The homepage of **Voltline Electric**, licensed master electricians in Austin, Texas (TECL #31884, 14 electricians, since 2008). Two visitors: someone with a problem right now (sparking outlet, half the house dark) and someone planning a job (an EV charger, a panel upgrade) who fears the bill. The page gives the first a phone number and a callback form on the first screen, and the second a working estimator. Tone: plain, exact, a little proud. Numbers over adjectives.
+
+## Type
+
+- **Archivo** (Google Fonts, variable: weight 300 to 900, width 62 to 125%; load the `wdth` axis or every headline sets too wide). Display: weight 800, width 72%, uppercase, line height 0.88. Hero "Power, done right." at 12.4 cqi (179 px at 1440, capped by 18.5% of the height), line height 0.83. Section heads 5.6 cqi (80 px). Card titles 34 px at width 75%. Body 17 px, 400, line height 1.55.
+- **DM Mono** (400, 500) for labels: 13 px, uppercase, tracked +0.06 to +0.08em. Section labels read "01 SERVICES" with a 28 px orange rule before them and the number in orange.
+
+## Colour
+
+Night `#0a0e13` (ground), steel `#141b23` (cards, the process band), panel `#1c252f`, white text, muted `rgba(255,255,255,.7)`, hairlines `rgba(255,255,255,.12)`. **Arc orange `#ff5a1f`** is the one accent and it means "live": buttons, the circuit, lit nodes, the emergency card, the SOS band. Amber `#ffb54a` for live dots, prices and warnings. Text on orange is night. Alternates: volt yellow `#f2c200`, cobalt `#2f6bff`; derive glows from the accent.
+
+## Layout at 1440 x 900
+
+Side padding 72 px. A fixed 76 px nav: square bolt logo, "VOLTLINE / ELECTRIC", centred links, a mono phone number with a pulsing amber dot, an orange "Book a call-out". It darkens with a blur past 40 px.
+
+1. **Hero**, full height, the photo shaded dark from the left and bottom. Bottom left: a crew line (three round crops, "+11", "14 master electricians / TECL #31884 · AUSTIN, TX"), the headline with an orange square full stop, buttons "Price an EV charger →" (orange) and "Call 24/7" (outline). Bottom right: a 372 px glass card (blur 22 px, radius 18) "Send a request · 15-MIN CALLBACK": six job chips, name, phone, orange "Send request". Under it a strip: Licensed masters, Same-day call-outs, Lifetime warranty.
+2. **Services**: "Every circuit, from meter to switch." A 4-column grid with crop-mark corners: Panel upgrades (wide, photo left), Rewiring, Inspections, EV chargers, Lighting design, Generators, and Emergency call-outs on solid orange. Each has a mono number and an amber "FROM $2,450".
+3. **Numbers**: 18 YRS, 6,400+, 40 MIN, 99.2% at 128 px in a ruled row.
+4. **Process**, a steel band 170% of the screen tall, pinned: "From call to switched on.", a huge outlined step number (01 / 04), a rail that fills as you scroll and four steps (T+00:00 Call to T+03:10 Live) that light in turn.
+5. **EV estimator**, 5:7 columns (below).
+6. **Recent work**: five 500 px cards (photo, "2026 · LIGHTING · 78703", title, one line) on a track that slides left with the scroll.
+7. **Certified**: a marquee of certifications.
+8. **Reviews**: "4.9/5", stars, "From 1,180 verified Austin reviews", three quotes.
+9. **SOS**: an orange band with diagonal hatching, "Outage? We're 40 minutes away." and a night "Live dispatch" card.
+10. **Footer** with "VOLTLINE ELECTRIC" in huge outlined letters.
+
+**The circuit**: a glowing orange line in the left gutter that crosses to the right gutter at the process band and back at the projects (18 px chamfers). It draws with the scroll (tip at 84% of the screen, 200 px of scroll per crossing), an amber head, a node lit at each section label.
+
+## The EV estimator (the widget)
+
+Left: Home type (House, Townhouse +$220, Condo +$480), Main panel (100A, 150A, 200A), distance to parking spot (5 to 100 ft slider), Charger (40A, 48A). Right: a single-line diagram (panel, cable, charger, car on a hatched floor, a dimension in ft) where the charger and car slide right as the run grows and current dashes flow along the cable; the price range and install time; a panel check (green "Your panel can take it.", amber "Tight, but no upgrade" with a $420 load module, or orange "Panel upgrade needed. +$2,650"); "Show itemised quote" lays a sheet over the diagram (circuit, cable per ft, home type, permit $185, upgrade in amber).
+
+**Demo**, once, when it is 30 to 60% on screen: a cursor appears, clicks House, clicks 150A, drags the slider to 45 ft over 1.3 s, clicks 48A (the check flashes orange), then opens the itemised quote. Moves ease in-out over 560 ms; each click shows a ring and presses the control. Any real pointer, key or wheel stops it. It never plays with autoplay off or reduced motion.
+
+## Imagery
+
+Documentary editorial, never stock: 35mm grain, tungsten work light against blue night, unposed people looking at the work. Hero: a bearded electrician reading a voltage tester under a bare bulb, three-quarter profile, right of frame. Hands tightening a breaker in a crowded panel. Cable coiled beside a garage wall charger at dusk. A pendant fitted over a kitchen island from a ladder. Hands terminating cables in a commercial cabinet.
+
+## Motion
+
+The hero photo settles from scale 1.16 and 25% brightness over 2.3 s (cubic out); headline letters rise from masks, 34 ms apart; the strip items rise 34 px from 1.15 s, 110 ms apart (expo out). Reveals and counters run once on entry. Easing `cubic-bezier(.16,1,.3,1)`. Only transform, opacity and the line's dash offset animate.
+
+## Phone (390)
+
+The photo becomes a 640 px top block, the headline 25 cqi, the request card full width under it. Services one column, stats two by two, the process shows only the current step, the estimator stacks; the circuit and nav phone hide.
+
+## Access
+
+One h1. Chips are checkboxes, the estimator is radios and a range, so keys work. Form errors are written in a live line. Reduced motion shows everything finished and still.

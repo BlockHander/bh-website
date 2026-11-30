@@ -1,0 +1,57 @@
+> For a component, "copy" is covered by the website guide "copy". Here it is.
+
+# Website: the words
+
+Write them before any layout. The layout follows the content, never the reverse.
+
+## Budgets
+
+| What | Limit |
+|---|---|
+| Headline | under 10 words |
+| Sub-line | under 25 words, and it adds a fact, not a second slogan |
+| Section intro | under 40 |
+| Card | under 20 |
+| Paragraph on a selling page | three sentences |
+
+Longer means the layout is explaining badly.
+
+## Headlines
+
+- Say the specific thing a happy customer would tell a friend. "Invoices that send their own reminders", not "Get paid. Forget the chasing."
+- No two-beat aphorism ("Send the invoice. Get paid."). Every generated hero is one.
+- No italic accent word, no gradient word.
+- Sometimes the best headline is the name and what it is.
+
+## Buttons
+
+- The button says what happens: "Send your first invoice", "See the menu", "Book a table". Never "Get started", "Learn more", "Submit".
+- One primary action per screen. A second action is a text link, not a ghost pill.
+- The same action keeps the same words everywhere on the page.
+
+## A page that converts
+
+1. **The ten-second read.** A stranger reads the headline and sub-line aloud and can say: what it is, who it is for, the one result, the action.
+2. **Proof beside the claim.** Every promise sits next to its evidence: the product doing it, a real number, a real customer. No proof: make the claim smaller. Never invent one.
+3. **The three objections.** Write the three reasons a visitor would not act (price, effort, trust, "is it for me") and answer each in one sentence where it comes up, not in an FAQ at the bottom.
+4. **The price, plainly,** where the decision happens: what it costs, what is included, what happens after a trial, how to stop.
+5. **One action, repeated** after the proof, after the price and at the end.
+6. **No dark patterns:** no fake scarcity, no countdown that resets, no pre-ticked box, no "No thanks, I hate saving money".
+
+## Data and names
+
+- Specific, uneven, believable: 1,284.37, a 23-day streak, 11 days sooner, 3,104 reviews. Round numbers (10,000+, 99.9%, 4.9/5) read as fake. A business's real rating is proof when it carries its count and its source ("4.8 from 212 Google reviews").
+- Real names from the user's world. If you must invent, invent like a novelist (Holbeck Bike Works), never Acme, Northwind, John Doe, Sarah Johnson.
+
+## Sentences
+
+- Short. Concrete nouns. Numbers with units. The customer's own words.
+- Cut every sentence that would be true of a competitor.
+- Sentence case everywhere. Full stops, not exclamation marks. No em dashes: a full stop, a colon or a comma. No emoji, and no sparkles beside an AI feature: name what it does.
+- Banned: supercharge, seamless, effortless, unlock, elevate, all-in-one, "built for modern teams", "say goodbye to", "not just X, it's Y", three-beat lists ("Plan. Track. Grow.").
+- Empty state: what will be here and the action that fills it. Error: what happened and what to do, no blame, no "Oops".
+
+Read the page aloud. Anything you would not say to a person, rewrite.
+
+---
+More for a component: design_guide with kind "component" and topic "process", "platforms", "library", "review".

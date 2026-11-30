@@ -1,0 +1,19 @@
+# Website: the order of work
+
+You are placing a Construct Design hero in someone's project and building the page around it. Work in this order. Each step names the guide to read.
+
+1. **Brief, in one message.** Skip what you already know. What is it and who is it for. The one thing a visitor should understand and do in ten seconds. Three words for how it should feel, and any site they love. What exists: name, logo, colours, fonts, photos, real copy, the stack. Their own photos always win, so ask for them. If they say "just do it", answer the questions yourself and say so in your report. If they show a site or a picture they want it to look like, topic "reference".
+2. **Name the default you refuse.** One line: what the top three competitors share (structure, palette, type) and the category colour (green for money, blue for SaaS, violet for AI, sage for wellness, navy for finance). The page must not be that. Topic "slop".
+3. **Choose the taste, then the hero.** design_taste with query and the brief: it names the header archetype and the styles that fit, each beside the designs that carry it and their real faces and colours. Take one header and at most two styles. Then search_designs with kind "website", read three candidates, open their previews. Take the one whose idea fits this product ("the market is a landscape", "the queue floats above the clouds"), even from another category. A local business (a trade, a practice, a salon, a restaurant) starts from its industry template instead (category Local; design_taste names the nearest): it is the whole page, so keep its sections and its widget and change the facts. Its get_design result has a "Why it works" section: keep those things when you adapt it. Topic "library" has the same rules from every recent design.
+4. **Content before layout.** Write every string first: the headline, the sub-line, the one action, the proof, the price. Topic "copy".
+5. **Place it.** get_design, run its install commands, render it untouched once, then adapt it through its props ("Make it theirs", at the end of that result).
+6. **Build the rest of the page.** Four to six sections, each answering the visitor's next question, each with its own move or image. For the working parts (pricing, a demo, a form, a chart) search the library again instead of drawing three feature cards. Topics "layout", "type", "color", "imagery", "motion". Then, if FEEL is installed, run /feel: it adds press, sheets, toasts, page changes and drag across the site, and leaves the library designs' own motion alone.
+7. **Check the render, not your memory of it.** 390, 768, 1280 and 1440 wide, then 320 and 1536x864. Keyboard only. Reduced motion. The phone is half the visitors: topic "phone". Every computer: topic "platforms".
+8. **Review.** Topic "review": run the scan, score the rubric, fix, repeat. Two rounds at least, four at most. Report the honest scores and what you could not verify.
+
+## What never ships
+
+Placeholder images, lorem, Acme, John Doe. Invented logos, testimonials, ratings or round statistics for a real business. Emoji as icons. Content that is invisible until JavaScript reveals it. A second hero. A glow on a button.
+
+---
+More for a website: design_guide with kind "website" and topic "reference", "slop", "copy", "type", "color", "imagery", "layout", "motion", "phone", "platforms", "library", "review".

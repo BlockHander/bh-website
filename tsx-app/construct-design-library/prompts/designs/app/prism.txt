@@ -1,0 +1,57 @@
+# Prism: a paywall in the dark (iPhone)
+
+Build the paywall of an AI photo and video studio called **Prism**. It is black, with one photograph, one live light and very little to read: a hero picture that melts into the screen, a serif title, one band of perk chips, two plan cards, one white button, one line of small print. The chosen plan wears a rim whose gradient turns slowly. No feature list with check marks, no three-column table, no confetti, no countdown.
+
+Build it in **SwiftUI first** (iOS 26), then notes for React Native.
+
+## Image (generated, 2:3 portrait, 1024×1536; used at 786 px wide)
+`beam.webp` — "Dark studio photograph, vertical. A single faceted clear glass prism obelisk standing on wet black volcanic stone, slightly right of centre in the upper half of the frame. One hard white beam of light enters from the upper left, blooms white-hot where it hits the glass, and leaves as a wide rainbow spectrum caustic smeared across the wet stone toward the lower right, with long-exposure light streaks. Thin haze in the beam. Everything else falls to pure deep black, especially the bottom third and the edges, so the picture melts into black. Fine 35mm film grain, shallow depth of field, moody, cinematic, no text, no logo, no people."
+Reject it if the glass has warped edges, or if the black is grey: the bottom third must be true black.
+
+## Tokens
+- Ground `#0B0B0C`. Ink `#F6F6F7`, second ink `#8D8D92`. Chip `#19191B`. Chosen card face `#131314`. Plate of a card that is not chosen `#2A2A2C`. Button `#F7F7F8` with ink `#0E0E10`.
+- Rim gradient "sunset" (angular, starting at 300°): `#FF7A2F → #FF3B6B → #B65CFF → #6F8BFF → #B65CFF → #FF3B6B → #FF7A2F`. Tab ink white. Under-glow `#FF4A5E` at 34 %, blur 20.
+  Other rims: "aurora" `#3DFFB5 → #24C8FF → #6F6BFF → #C7FF5E → #3DFFB5` (tab ink `#06130F`), "silver" `#FFFFFF → #8D8D92 → #E9E9EE → #5C5C63 → #FFFFFF` (tab ink `#0B0B0C`).
+- Perk colours: pink `#FF4D7E`, amber `#FFB020`, violet `#8F7BFF`, sky `#38D6FF`, orange `#FF7A3C`, green `#5EE68A`. Glyph on a well `#17110A`.
+- Face: **Source Serif 4** (Google Fonts; New York is the system stand-in) for everything except the status bar. Title 33 pt semibold, tracking −1.2 %, optical size 40. Italic line 18.5 pt regular italic at 90 % white. Chip title 15.5 semibold, chip line 12.5. Plan name 17 regular, price 22 bold with tabular lining figures, "/mo" 15.5 at 62 % white. Tab 9.5 bold, caps, tracking 10 %. Button 17.5 medium. Small print 12.5.
+- Spring for everything that lands: `cubic-bezier(.3,1.35,.45,1)` (SwiftUI `.spring(response: 0.5, dampingFraction: 0.68)`).
+
+## Layout (393×852 pt)
+- **Hero**, y 0–452, full width. The photograph is drawn 393×590 from y 30 (so the tip of the glass clears the Dynamic Island) and masked top to bottom: clear at 5 %, full from 13 % to 50 %, 55 % at 70 %, gone at 95 %. It scales 1 → 1.07 and back over 18 s around the point where the light lands (50.3 % across, 37.6 % down the hero).
+- **Live light** over the photograph, same box, blended with screen (see Motion).
+- A film grain over the whole screen: fractal noise, overlay, 22 %.
+- Status bar (white). Two glass chips at y 68, 32 pt tall, radius 16, white at 13 % with a background blur and a 1 pt white 10 % edge: "Restore" 20 pt from the left, "Skip" 20 pt from the right, 14.5 pt.
+- **Title** centred at y 372: "Prism Pro". 9 pt under it, in italic: "Try it free for 7 days". Both carry a soft black shadow so they hold over the tail of the spectrum.
+- **Perk band**, y 468, 66 pt tall, full width, both edges fading out over 11 %. Chips are 66 pt tall, radius 22, 12 pt apart, padding 13 left and 22 right: a 40 pt round well with a 20 pt glyph, then the title over one grey line.
+  - 4K video, no watermark / Clean files, ready to post (pink, a film frame)
+  - Front of the queue / Your renders start at once (amber, a bolt)
+  - Prism 3 engine / Our sharpest model yet (violet, a triangle)
+  - Unlimited styles / Train it on your own shots (sky, layers)
+  - 200 GB studio / Every project, every device (orange, a cloud)
+  - Batches of 40 / Queue a whole shoot at once (green, a grid)
+- **Plans**, y 574, 24 pt margins, 124 pt tall, two columns 12 pt apart. The chosen card is the rim: radius 28, a 22 pt band on top that holds the tab, 3 pt at the sides and bottom, and a dark face inside (radius 23). A card that is not chosen is a flat plate, radius 24, that starts 19 pt lower, so it is the shorter of the two.
+  - Monthly · €12.99 /mo · tab "Most popular"
+  - Yearly · €89.99 /year · tab "Save 42%"
+- **Button**, y 716, 24 pt margins, 54 pt tall, a full pill: "Start 7 days free". A pale spectrum sheen crosses it every 6.5 s.
+- **Small print**, y 786, centred, one line: "7 days free, then €12.99 a month. Cancel anytime." / "7 days free, then €89.99 a year. Cancel anytime."
+- Home indicator, white.
+
+## Motion
+- **The light.** Drawn on a canvas at half size and stretched, 30 frames a second, additive ("lighter"). From the point where the beam lands: a thin white ray back along the photograph's beam (210° from the x axis); seven coloured rays forward (38° ± a slow sway of 2°), red `255,48,36`, orange `255,138,30`, yellow `255,224,70`, green `84,255,128`, cyan `40,204,255`, blue `72,104,255`, violet `176,74,255`, each a long soft ellipse whose near tip sits on the source, each 3° further round than the last, so they are white where they overlap and a spectrum where they part; a white bloom at the source falling off fast; one faint horizontal lens line. The whole light breathes on a 7 s sine (74 % to 100 %). A finger on the hero leans the spectrum toward it by up to 19°; a press flares it (brightness +90 %, bloom +65 %, decaying over about a second). In SwiftUI: a `Canvas` inside a `TimelineView(.animation(minimumInterval: 1/30))` with `.blendMode(.screen)`.
+- **The band** drifts left at 24 pt a second and loops (the chips are laid out twice). Under a pointer it slows to 22 %. Dragged, it follows the finger; let go, it keeps the finger's speed and eases back to the drift. Each chip knows how near the middle it is (1 at the centre, 0 at 150 pt away, smoothstepped): its well, always filled with its colour under a dark glyph, goes from 60 % brightness and 92 % size to full, and a blurred halo of the colour comes up behind it.
+- **The rim** turns once every 9 s. Choosing the other plan slides the one rim across (640 ms, spring); the plate of the card it arrives on fades and shrinks to 94 % at once, the plate of the card it left fades back in after 140 ms; the tab's words drop out and the new ones rise 7 pt (450 ms, 160 ms late); the chosen card's text pops from 93 %. The small print swaps with a 5 pt rise.
+- **The button.** Press: scale 97.5 %. Its label leaves upward and three dots bounce in from below for 0.9 s; then a check draws itself (400 ms) beside "You're in" and the light flares.
+- **Left alone** the screen plays itself: after 2.6 s the choice crosses to Yearly, 2.4 s later the trial starts, 4.2 s later the choice comes back, and round again. Any touch stops that for six seconds. Nothing in this makes a sound.
+- Reduce Motion: nothing drifts, turns or breathes; the rim changes place at once; no self-play.
+
+## Sound and haptics
+- Plan chosen: a 50 ms triangle rising 660 → 990 Hz (Monthly) or 880 → 1320 Hz (Yearly); `.selection`.
+- A chip crossing the middle while the band is dragged or thrown: an 18 ms triangle at 1900 Hz, very quiet.
+- Light pressed: a 50 ms sine 1480 → 2200 Hz. Button: 40 ms 420 → 300 Hz, then on "You're in" three notes 784, 1175, 1568 Hz, 70 ms apart; `.success`.
+- Peak gain 0.06 or less, silent before the first touch and when muted.
+
+## SwiftUI notes
+`ZStack` on `Color(hex: 0x0B0B0C)`. The hero is an `Image` with a `.mask(LinearGradient)`. The band is a `ScrollView(.horizontal)` replaced by a manual offset in a `TimelineView` (so the drift, the throw and the glow share one clock); read each chip's distance from the centre with `GeometryReader` and `.visualEffect`. The rim is one view moved with `matchedGeometryEffect`; its fill is an `AngularGradient` inside a `RoundedRectangle(cornerRadius: 28, style: .continuous)` rotated with `.rotationEffect` in a `TimelineView`, with the dark face inset on top. Prices come from StoreKit 2 (`Product.displayPrice`); "Restore" calls `AppStore.sync()`.
+
+## React Native
+Reanimated for the band (a shared value for the offset, `withDecay` on release, then `withTiming` back to the drift) and for the rim (`withSpring`). The light is a Skia `Canvas` with `BlendMode.plus` rays (ovals with a radial gradient shader) and `blendMode="screen"` over the image. `expo-haptics` for the taps; RevenueCat for the plans.

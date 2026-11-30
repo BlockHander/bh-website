@@ -1,0 +1,32 @@
+{
+  "catalog": {
+    "slug": "trail",
+    "kind": "app",
+    "category": "Health"
+  },
+  "design": {
+    "slug": "trail",
+    "title": "Trail",
+    "kind": "app",
+    "what": "design",
+    "component": "Trail",
+    "file": "components/design/Trail.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=trail&part=code&key=[REDACTED]",
+    "promptUrl": "https://www.tobiadonadon.com/api/mcp?file=trail&part=prompt&key=[REDACTED]",
+    "assets": [],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=trail&part=code&key=[REDACTED]\" -o components/design/Trail.tsx"
+    ],
+    "inline": false,
+    "characters": 30074,
+    "parts": 2,
+    "prompt": true,
+    "lessons": [],
+    "tastes": [
+      "drawn-in-code",
+      "light-as-data"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=trail"
+  },
+  "instructions": "# Trail · App screen from Construct Design\n\nA run tracker mid-run: a night map drawn in code with the loop you've run burning behind a moving dot, and a black slab of live numbers. Pass a kilometre or tap Lap and the split drops in from the top with a chime.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=trail\n\n## Install\nRun this from the project's root. It writes the exact file. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=trail&part=code&key=[REDACTED]\" -o components/design/Trail.tsx\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"trail\" and what \"code\". The file comes inline in 2 parts.\n\n## Use it\nIt is one 393×852 iPhone screen. In a React or web project, render `<Trail />`. For a native app it is the specification: get the rebuild prompt (get_design with what \"prompt\") and build from that, SwiftUI first.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** Anybody (wide grotesk, display).\n- **Colour:** dark near-black ground #0b0c0e, ink #ffffff, one accent: vermilion #ff3d2e; neutrals #5d6066, #142019, #2a2d32.\n- **Tuned to take** (its `tone` prop): #ff3d2e, #2fd0ff, #d6ff3d. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 3px, 10px, 18px, 28px, pills.\n- **Curves:** `cubic-bezier(.3,1.35,.5,1)`, `cubic-bezier(.4,0,.6,1)`.\n- **Made of:** glass, grain, color-mix, sound.\nFiled under **Drawn in code, when drawing is the idea** (`drawn-in-code`), **The condition is the light** (`light-as-data`). Those rules are what to keep when you make it theirs: design_taste with taste \"drawn-in-code\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (30,074 characters of code follow it in the file; read the file after the command has written it):\n\nTRAIL · iPhone app screen (Health)\n\nA run tracker in the middle of a run. The whole screen is a night map drawn\nin code (streets, a river, a park, two bridges) with the planned loop dotted\nin white and the part you've run burning in one colour behind a moving dot.\nA black instrument slab at the bottom holds the moving time, distance, pace,\nheart rate and a bar per kilometre.\n\nIt runs on its own: the clock ticks, the dot moves, the heart rate drifts.\nEach time you pass a kilometre (or tap Lap) the split slides down from the\ntop like a Live Activity, with a two-note chime, and its bar grows in.\nPause freezes everything and greys the route; Resume picks it up again.\n\nOne file, React only. Anybody (variable width, italic) from Google Fonts.\n\n  <Trail />\n  <Trail tone=\"#2fd0ff\" unit=\"mi\" />\n\nProps\n  tone    the colour of the route, the dot and the newest split      \"#ff3d2e\"\n  unit    \"km\" | \"mi\"                                                \"km\"\n  sound   chime on a split, clicks on the controls                   true\n\nRoot is the 393×852 screen with its own status bar and home indicator.\nKeyboard: Tab to Lap, Pause/Resume and Lock; Space or Enter presses.\nReduced motion: the clock still counts, but nothing slides or pulses.\n\n## Another stack\nFor SwiftUI, React Native or a different web framework, the full rebuild prompt: get_design with slug \"trail\" and what \"prompt\", or `curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=trail&part=prompt&key=[REDACTED]\" -o Trail.prompt.md`.\n\n## Make it theirs\n\nThis is one 393x852 iPhone screen written in React. In a React or web project it runs as it is. **In a native app it is the specification:** call get_design again with what \"prompt\" and build from that, SwiftUI first (design_guide kind \"app\", topic \"swiftui\").\n\n**Change:**\n- **The content** becomes their real data in a mid-use state: some done, one overdue, one new. Uneven, believable numbers. Names from their world.\n- **The one colour.** Give the tone or accent prop their colour and one role (the action, or \"today\", or \"done\").\n- **Currency, units, language** through the props.\n- **The demo, off.** Some screens show themselves when left alone. In a product that stops: pass autoplay={false} where the file has it, or remove the idle demo.\n- **The words** in their voice. Labels say what the thing is. No greeting header, no cheering.\n\n**Never change:** the interaction the screen is built around (its trigger, its physics, its timing), the one-hero hierarchy, the 44pt targets. Do not add a tab bar with a \"+\" in the middle, a stack of cards, emoji icons or a gradient background.\n\n**In a native build:** delete the drawn status bar and home indicator (the system draws them) and respect the safe areas. Every synthesized tick or click becomes a haptic. Liquid Glass only on the navigation layer.\n\n**Before you say done:**\n1. The smallest phone (375x667): the core object and the primary action are still there.\n2. The largest Dynamic Type size: nothing truncates into nonsense.\n3. Dark mode designed, not inverted. VoiceOver labels on icon-only controls. Reduce Motion: cross-fades, no information lost.\n4. design_guide kind \"app\", topic \"review\": run the scan and score it."
+}

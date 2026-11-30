@@ -1,0 +1,32 @@
+{
+  "catalog": {
+    "slug": "focus-mode",
+    "kind": "component",
+    "category": "Press"
+  },
+  "design": {
+    "slug": "focus-mode",
+    "title": "Focus",
+    "kind": "component",
+    "what": "design",
+    "component": "FocusMode",
+    "file": "components/design/FocusMode.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=focus-mode&part=code&key=[REDACTED]",
+    "promptUrl": null,
+    "assets": [],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=focus-mode&part=code&key=[REDACTED]\" -o components/design/FocusMode.tsx"
+    ],
+    "inline": false,
+    "characters": 18682,
+    "parts": 1,
+    "prompt": false,
+    "lessons": [],
+    "tastes": [
+      "press",
+      "self-play"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=focus-mode"
+  },
+  "instructions": "# Focus · Component from Construct Design\n\nA dark, grained Focus widget with a moon and a switch. Turn it on and moonlight rises in the corner, breathing and drifting; the moon lights up from inside, the words roll from Off to On, with a soft two-step click. Left alone, it flips by itself.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=focus-mode\n\n## Install\nRun this from the project's root. It writes the exact file. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=focus-mode&part=code&key=[REDACTED]\" -o components/design/FocusMode.tsx\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"focus-mode\" and what \"code\". The file comes inline.\n\n## Use it\nRender `<FocusMode />` where it belongs, in a container with a deliberate width.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** the page's own type.\n- **Colour:** light white ground #ffffff, ink #0c0c0d; neutrals #7d8a96, #4a4a4d, #1c1c1e.\n- **Tuned to take** (its `accent` prop): #e8ecef, #ffb020, #2ecf8f. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 28px, 99px, pills.\n- **Curves:** `cubic-bezier(.4,0,.2,1)`, `cubic-bezier(.3,1.45,.5,1)`.\n- **Made of:** blend, grain, color-mix, sound.\nFiled under **Press: weight, then a new shape** (`press`), **Plays by itself, no still second** (`self-play`). Those rules are what to keep when you make it theirs: design_taste with taste \"press\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (18,682 characters of code follow it in the file; read the file after the command has written it):\n\nFOCUS\n\nThe Focus widget: a dark, finely grained card with a moon, a big \"On\",\nand a switch. Turn it on and moonlight rises in the corner, breathing and\ndrifting slowly; the moon wakes with a soft light inside it, the switch\nfills, the words roll over (\"Off\" to \"On\") and it makes a small two-step\nclick. Turn it off and it all settles back into the dark.\n\nLeft alone it plays by itself, flipping on and off every few seconds.\nA pointer over it (or focus inside) stops the demo where it is; it picks\nup again 1.5s after you leave.\n\nOne file, React only. Paste it anywhere in a React 18+ project.\n\n  <FocusMode />\n  <FocusMode until=\"18:30\" quiet={4} onChange={(on) => setFocus(on)} />\n\nProps\n  label           the label at the top                         \"Focus\"\n  until           when it ends, shown under \"On\"               \"12:00\"\n  quiet           how many apps it silences                    6\n  defaultOn       starts on                                    true\n  accent          the main light, the moon and the switch      \"#e8ecef\"\n  second          the glow's second, cooler light              \"#7d8a96\"\n  autoplay        play the demo on its own when nobody's on it true\n  onChange(on)    called when the person flips it\n  sound           a soft click when the person flips it        true\n\nKeyboard: Tab to the switch, Space or Enter flips it (role=\"switch\").\nReduced motion: no autoplay, no breathing or drifting; it changes with a quick fade.\n\n## Make it theirs\n\nRender it untouched once and use it. Then fit it.\n\n**Change, through the props (listed at the top of the file):**\n- **The labels and values** become real. The label says what happens (\"Pay 49 euros\", not \"Submit\").\n- **The handlers** do the real thing. Loading, success and error come from the real request, never from a timer.\n- **The demo, off.** Left alone, most components play by themselves: that is for the library. In a product pass autoplay={false} (a few files call it idle). A control that presses itself is a bug.\n- **The one colour.** Give the colour prop (accent, tone or ink) the page's colour. One, not a gradient.\n- **Sound.** Pass sound={false} where the product is silent.\n\n**Never change:** the spring and timing constants, the reduced-motion branch, the keyboard handling, the focus ring. Do not wrap it in a card with a shadow, and do not put two showpiece components in one view.\n\n**Before you say done:**\n1. Mouse, then keyboard only, then touch. Interrupt it halfway: it answers from where it is.\n2. Reduced motion on: values still change, the travel does not play.\n3. A 320px container, their dark mode, contrast on their ground.\n4. design_guide kind \"component\", topic \"review\"."
+}

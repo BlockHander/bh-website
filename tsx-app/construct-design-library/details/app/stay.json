@@ -1,0 +1,48 @@
+{
+  "catalog": {
+    "slug": "stay",
+    "kind": "app",
+    "category": "Travel"
+  },
+  "design": {
+    "slug": "stay",
+    "title": "Stay",
+    "kind": "app",
+    "what": "design",
+    "component": "Stay",
+    "file": "components/design/Stay.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=stay&part=code&key=[REDACTED]",
+    "promptUrl": "https://www.tobiadonadon.com/api/mcp?file=stay&part=prompt&key=[REDACTED]",
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/apps/stay/room.webp",
+        "saveTo": "public/design/apps/stay/room.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/apps/stay/terrace.webp",
+        "saveTo": "public/design/apps/stay/terrace.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/apps/stay/bath.webp",
+        "saveTo": "public/design/apps/stay/bath.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=stay&part=code&key=[REDACTED]\" -o components/design/Stay.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/stay/room.webp\" -o public/design/apps/stay/room.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/stay/terrace.webp\" -o public/design/apps/stay/terrace.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/stay/bath.webp\" -o public/design/apps/stay/bath.webp"
+    ],
+    "inline": false,
+    "characters": 31073,
+    "parts": 2,
+    "prompt": true,
+    "lessons": [],
+    "tastes": [
+      "directed-photographs",
+      "world-as-metaphor"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=stay"
+  },
+  "instructions": "# Stay · App screen from Construct Design\n\nA small hotel on Hydra booked from one screen: swipe the room's photos (they advance like stories), then tap your dates and the sheet grows into a calendar with a price on every night. Pick a range and the total rolls.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=stay\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=stay&part=code&key=[REDACTED]\" -o components/design/Stay.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/stay/room.webp\" -o public/design/apps/stay/room.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/stay/terrace.webp\" -o public/design/apps/stay/terrace.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/stay/bath.webp\" -o public/design/apps/stay/bath.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"stay\" and what \"code\". The file comes inline in 2 parts.\n\n## Use it\nIt is one 393×852 iPhone screen. In a React or web project, render `<Stay />`. For a native app it is the specification: get the rebuild prompt (get_design with what \"prompt\") and build from that, SwiftUI first.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** Onest (neo-grotesk, display).\n- **Colour:** dark near-black ground #0d0f12, ink #ffffff, one accent: green #12855a; neutrals #c9cbcf, #6a6d73, #a2a5aa.\n- **Tuned to take** (its `accent` prop): #123fa8, #0f6b4f, #121417. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 2px, 3px, 12px, 32px, pills.\n- **Curves:** `cubic-bezier(.3,1.25,.45,1)`.\n- **Made of:** glass, grain, color-mix, sound, pointer.\nFiled under **Directed photographs, one light** (`directed-photographs`), **The idea becomes a place** (`world-as-metaphor`). Those rules are what to keep when you make it theirs: design_taste with taste \"directed-photographs\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (31,073 characters of code follow it in the file; read the file after the command has written it):\n\nSTAY · iPhone app screen (Travel)\n\nA small hotel on Hydra, booked from one screen. The room's photos fill the\nphone and you swipe through them (they also advance on their own, with a\nprogress bar per photo, like stories). A sheet sits low over the pictures:\nthe hotel, your dates and the total. Tap the dates and the same sheet grows\nto a calendar where every night shows its own price; pick a check-in and a\ncheck-out, the range fills, and the total rolls to the new amount.\n\nOne file, React only. Onest from Google Fonts.\n\n  <Stay />\n  <Stay accent=\"#0f6b4f\" currency=\"$\" />\n\nProps\n  photos    three pictures of the room                     [\"/design/apps/stay/room.webp\", …terrace, …bath]\n  accent    the selected range and the Reserve button      \"#123fa8\"\n  currency  the currency sign                              \"€\"\n  sound     ticks on dates, a chime when the range closes, a pop on save   true\n\nRoot is the 393×852 screen. Keyboard: ←/→ on the gallery; every date is a\nbutton (sold-out nights are disabled); Esc closes the calendar.\nReduced motion: photos don't advance on their own; the sheet doesn't spring.\n\n## Another stack\nFor SwiftUI, React Native or a different web framework, the full rebuild prompt: get_design with slug \"stay\" and what \"prompt\", or `curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=stay&part=prompt&key=[REDACTED]\" -o Stay.prompt.md`.\n\n## Make it theirs\n\nThis is one 393x852 iPhone screen written in React. In a React or web project it runs as it is. **In a native app it is the specification:** call get_design again with what \"prompt\" and build from that, SwiftUI first (design_guide kind \"app\", topic \"swiftui\").\n\n**Change:**\n- **The content** becomes their real data in a mid-use state: some done, one overdue, one new. Uneven, believable numbers. Names from their world.\n- **The one colour.** Give the tone or accent prop their colour and one role (the action, or \"today\", or \"done\").\n- **Currency, units, language** through the props.\n- **The demo, off.** Some screens show themselves when left alone. In a product that stops: pass autoplay={false} where the file has it, or remove the idle demo.\n- **The words** in their voice. Labels say what the thing is. No greeting header, no cheering.\n\n**Never change:** the interaction the screen is built around (its trigger, its physics, its timing), the one-hero hierarchy, the 44pt targets. Do not add a tab bar with a \"+\" in the middle, a stack of cards, emoji icons or a gradient background.\n\n**In a native build:** delete the drawn status bar and home indicator (the system draws them) and respect the safe areas. Every synthesized tick or click becomes a haptic. Liquid Glass only on the navigation layer.\n\n**Before you say done:**\n1. The smallest phone (375x667): the core object and the primary action are still there.\n2. The largest Dynamic Type size: nothing truncates into nonsense.\n3. Dark mode designed, not inverted. VoiceOver labels on icon-only controls. Reduce Motion: cross-fades, no information lost.\n4. design_guide kind \"app\", topic \"review\": run the scan and score it."
+}

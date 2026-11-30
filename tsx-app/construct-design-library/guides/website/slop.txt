@@ -1,0 +1,55 @@
+# Website: what generated pages look like, and what to do instead
+
+Slop is not ugly. It is the average: every decision left at its most likely value. A visitor spots it in a second. Learn the faces by name. If the page shares more than three features with one of them, go back to the idea.
+
+## The four faces
+
+1. **The paper edition** (every marketing site). Warm paper ground, near-black ink, a serif or geometric headline at 80 to 96px with one word in italic and in the accent colour, a pill badge above it ("New: ..."), a grey paragraph, a black pill button beside a ghost pill, small print under them, a floating white product card with a toast on its corner, a four-number stats strip, mono uppercase eyebrows over every section, a bento grid, three pricing cards with "Most popular", an FAQ, a dark footer.
+2. **The launch page.** Near-black ground, centred headline with its last words in an indigo-to-violet gradient, a purple glow behind it, a tilted screenshot with a glowing border, a grey logo strip, three cards with icons in tinted squares, a dot grid, "Ready to get started?".
+3. **The dashboard.** A 260px sidebar, a top bar with search and a bell, then a row of three or four KPI cards with sparklines, then a chart card and a list card. Everything a white rounded box on grey, boxes inside boxes, six hues doing six jobs.
+4. **The dark dev tool.** The same skeleton on #0B0B0C with zinc greys, mono keys, green toggles, grey text that fails contrast.
+
+## The generated look, never
+
+These survive every other rule, and people name them on sight:
+
+- **The white receipt:** a white card of label and value rows ("Model ... PX 125") sitting on a colour or a photo.
+- **Tilted cards** to look casual. Rotation is for real photographs in a pile, never for interface.
+- **Drawn stand-ins for photographs:** sunset gradients, pastel landscapes, dots, simple SVG objects.
+- **A soft white card holding a slice of a dashboard** as the only picture on the page.
+- **Cream, terracotta and a serif** because the product is "calm".
+- **The default poster:** a big grotesque headline beside a picture with a card over a colour block.
+
+## Tell by tell
+
+| Tell | Instead |
+|---|---|
+| The template sequence: pill, hero, logos, features, bento, testimonials, pricing, FAQ, CTA band | The visitor's questions in the order they have them. Usually five sections |
+| A centred hero: pill, headline, sub, two buttons over a product shot | The product's strongest evidence, composed for this product |
+| Three or six identical cards of icon, heading, sentence | The feature working: a real list, a demo, one big example |
+| A stats strip of four round numbers | One specific number in a sentence |
+| Logo strip, testimonial wall | Real customers only. One long quote with a name beats nine cards. None yet: say nothing |
+| Three tiers with "Most popular" | As many plans as the business has. One price: say it in the hero |
+| "Ready to get started?" band | End on the last useful thing, with the action in it |
+| Inter, Geist, Poppins, Manrope, DM Sans, Space Grotesk, Instrument Serif, Fraunces, Playfair with no reason | A face whose voice is the idea's voice, with the reason written down |
+| One headline word in italic and the accent colour | Emphasis earned by the sentence |
+| Mono uppercase eyebrows on every section, numbered "01" | At most one label per screen, only when it carries information |
+| Indigo-to-violet gradients, gradient text, a blurred orb behind the headline | Light that belongs to an object: a lit card, a glass orb, a sky |
+| One radius and one shadow on everything | A radius family that nests. Shadows only on what floats |
+| Fade-up on scroll for every block, hover lift on every card, marquees | Motion where state changes, and one signature |
+
+## The overcorrection
+
+Told "not generic", models make the studio portfolio: off-white, a giant headline, numbered mono labels, coordinates and a clock in the header, hairlines everywhere, one rust accent, no photographs. Subtraction ends at a wireframe with good fonts. Great sites are not austere. Specific is the goal. Restraint is one tool.
+
+## Six tests
+
+1. **Swap:** put a competitor's logo on it. Does anything look wrong? If not, the idea has not reached the page.
+2. **Squint:** blur your eyes. One thing lands first on every screen, and it is the right thing.
+3. **Faces:** count features shared with the four faces. Three or more: rework.
+4. **Specific:** point at any colour, size, gap or word. Can you say why it is that and not the default?
+5. **Screenshot:** would a designer save this? What would they say about it?
+6. **Subtract:** remove a section. If the page is no worse, leave it out.
+
+---
+More for a website: design_guide with kind "website" and topic "process", "reference", "copy", "type", "color", "imagery", "layout", "motion", "phone", "platforms", "library", "review".

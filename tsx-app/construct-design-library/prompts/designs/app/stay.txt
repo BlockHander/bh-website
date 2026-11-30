@@ -1,0 +1,31 @@
+# Stay: book a small hotel from one screen (iPhone)
+
+Build the booking screen of a boutique hotel app, on a sea room at Kallisti House on Hydra. The room's photos fill the phone and you swipe them; a low sheet holds the hotel, your dates and the total; tap the dates and the same sheet grows into a calendar with a price on every night. Pick a range, the total rolls. Not the travel default (no carousel card in a list, no coral "Reserve", no map pin hero).
+
+Build it in **SwiftUI first** (iOS 26), then notes for React Native.
+
+## The images (portrait, full-bleed 393×640)
+- `room.webp`: "Architectural interior photograph of a small boutique hotel room on Hydra: whitewashed thick stone walls, a low linen bed with white sheets and one deep blue throw, a tall open wooden window with blue shutters framing the Aegean sea and the island coast, morning sun casting a window-shaped patch of light across floor and bed. Calm, airy, travel magazine, 24mm, no people, no text."
+- `terrace.webp`: "Private stone terrace with a small plunge pool cut into white limestone, two teak loungers, a whitewashed wall, the deep blue Aegean and other islands at golden hour, a bougainvillea branch in the corner."
+- `bath.webp`: "Carved white stone washbasin on a limestone ledge, a round brass mirror, a small arched window with a blue shutter, a folded white towel and an olive sprig, lime-plaster walls, soft daylight."
+
+## Tokens
+- sheet `#FFFFFF`, ink `#121417`, ink-2 `#6A6D73`, ink-3 `#A2A5AA`, tile `#F2F3F5`, rule `rgba(18,20,23,.08)`, deal green `#12855A`.
+- accent `#123FA8` (the shutters' Aegean blue): the selected dates, the range band (accent 10% on white), the Reserve button, the calendar glyph. Alternatives Pine `#0F6B4F`, Ink.
+- **Onest** for the hotel name (27pt 650, −3.5%), the calendar title (24) and the total (28pt 700, tabular); SF Pro for the rest (17 / 16 / 14 / 13 / 12.5 / 12 / 10.5).
+
+## Layout (393×852 pt)
+1. Gallery full width, 640pt tall, a track of three photos. Dark gradients top (130pt) and bottom (160pt). Top: a 44pt glass back button; share and heart glass buttons on the right (heart fills white with a red heart and a beat when saved). At y 458: "Sea room" and "1/3"; at y 488 three story bars (3pt, white 35%), the current one filling over 5s.
+2. Sheet (338pt, 32pt top radius, grabber): **Kallisti House**, "Hydra, Greece · 4 min from the port", a star "4.92" with "318 stays"; outlined fact pills "28 m²", "Sea view", "Queen bed", "Roof breakfast"; a dates row between two hairlines (no card): a blue calendar glyph, **Fri 4 – Mon 7 Dec**, "3 nights · Sea room · 2 guests", a chevron. Pay row over a hairline: **€681**, "3 nights · €215 a night, all in", and a 54pt flat accent capsule **Reserve** (no glow). "Free cancellation until 27 Nov" in deal green.
+3. Calendar state (sheet 690pt): "When are you staying?" + close; "December 2026" with ‹ › (November and January too); M–S; a 7-column grid of 54pt days, each with its date (16 semibold) and that night's price (10.5, green when under €180). Today is 17 Nov (earlier days disabled). Sold out: 19, 20, 24 Dec (struck through, "full"). Weekends +€46, 24–31 Dec +€72. Check-in/out tiles: "Fri 4 Dec · from 15:00", "Mon 7 Dec · by 11:00". The button reads **Save dates**.
+
+## Motion and sound (the signature is the sheet that becomes the calendar)
+- Photos advance every 5s (paused while you hold or the calendar is open); each slide eases from scale 1.06 to 1 over 6s. Drag with rubber banding at the ends; release past 60pt to change, spring (0.3,1.25,.45,1, 600ms). A tick per slide pitched by its index.
+- **Dates:** tap the row: the sheet's height springs 338 → 690 (600ms), the small content lifts away and the calendar rises in; the photos dim under a 42% scrim. Tap a check-in: a blue rounded square springs in (scale 0.6 → 1) with a 1100 Hz tick; tap a check-out: the band fills between, a two-note 1100/1650 Hz chime, haptic `.selection` then `.success`; the total rolls (600ms, quartic out) to the new amount (€769 for 14–18 Dec). A range across a sold-out night restarts from the tapped day. Save dates: the sheet springs back down with an 880/1320 Hz chime.
+- Reduce Motion: photos don't advance, the sheet doesn't spring.
+
+## SwiftUI notes
+`TabView(.page)` or a paging `ScrollView` for the gallery; a `.sheet` with `presentationDetents([.height(338), .large])` and `presentationBackgroundInteraction`; `LazyVGrid` for the month; `.contentTransition(.numericText())` for the total.
+
+## React Native
+`react-native-pager-view`, `@gorhom/bottom-sheet` with two snap points, Reanimated for the range band, `expo-haptics`.

@@ -1,0 +1,94 @@
+# Maison Sel · fragrance shop hero
+
+The first screen of a fragrance house's shop. Three scents of one shore: noon, dusk, midnight. The bottle is the hero, shot on wet black basalt crusted with salt, in the water, and it is its own layer over the sea, so the two slide apart under the pointer. The headline sells the scent ("Wear the sea at noon."), never the brand name. The signature is the light: water caustics computed live and pooled where the pointer is, as if you were holding the sun, and running again inside the glass. The three notes are pinned to what they are in the picture (salt, juice, stone) and take turns like a dry-down. Pick another scent and its whole world opens from the bottle outward: sea, juice, light, headline, notes, price. Pick a size, add to bag (the bag counts it). A struck-glass sound on scent, size and add.
+
+## Images (3 generated scenes, each split in two files)
+
+One prompt, three times, changing only the light, the juice and the water. The bottle sentence is identical in all three so the flacon matches:
+
+BOTTLE = "A single heavy clear crystal perfume flacon - a tall rounded-rectangle block of thick glass with softly rounded corners and a deep solid glass base, with a large smooth matte black porous basalt-stone cap shaped like a rounded pebble, wider than the neck"
+
+1. **Marin (noon):** "Luxury fragrance campaign photograph, shot on medium format, hard Mediterranean noon sun from the upper left. BOTTLE, filled with pale clear aqua-blue liquid - stands upright on a flat slab of wet black volcanic rock crusted with bright white sea-salt crystals. The rock sits in shallow, glassy, deep ultramarine sea water; bright rippling caustic light patterns dance over the rock and through the bottle onto the salt. The bottle stands at 64 percent from the left of the frame, centred vertically, filling about 62 percent of the frame height, sharp and perfectly upright, seen from slightly above eye level. The left 45 percent of the frame and the top are calm deep ultramarine and cobalt water with soft sun sparkles, darker toward the edges, as clean negative space for type. Palette strictly: deep ultramarine, cobalt, black basalt, cool salt white, a touch of aqua in the glass. No warm tones, no orange, no beige, no sand, no plants, no sky, no horizon. Crisp hard shadows, high contrast, subtle film grain, editorial, minimal. Absolutely no text, no logo, no label on the bottle, no people."
+2. **Rose (dusk):** same, with "low hard sun at dusk", "pale clear rose-pink liquid", "bright white and pale pink sea-salt crystals", "the shallow, glassy, vivid rose-pink brine of a pink salt lake", negative space "calm rose-pink and deep raspberry water", palette "saturated rose pink, deep raspberry and magenta in the shadows, black basalt, cool salt white", "no orange, no beige, no sand, no brown".
+3. **Noir (midnight):** same, with "at night under a bright full moon, cold hard moonlight from the upper left", "pale smoky silver-grey liquid", "coarse black lava-salt crystals and a scatter of bright white sea-salt crystals", "shallow, glassy, near-black sea water; thin cold silver caustic light lines", palette "black, graphite, cold silver, a faint steel blue in the highlights", "no moon in frame".
+
+Each 1536×1024 scene becomes two files of the same frame:
+- `<scent>-bottle.webp`: the bottle cut out (Apple Vision subject lift, or any matting tool), alpha eroded 1px and feathered 1px, the rest transparent.
+- `<scent>.webp`: the scene WITHOUT the bottle: grow the bottle's mask by 9px, fill the hole from its surroundings (push-pull or any inpaint) and blur the fill 10px. Nobody sees the fill, it sits behind the cut-out; it only has to be right for the few pixels the parallax uncovers. Retouch out any sun glint that lands right beside the wordmark or the nav.
+
+## Layers (back to front)
+
+The picture is laid out like `background-size: cover` but with real lengths, so other layers can be pinned to places in it. A full-size layer with `container-type: size` gives `cqw`/`cqh`; the 3:2 picture box is `--ch: clamp(100cqh, 66.667cqw, 112cqh)` tall, `--cw: 1.5 × --ch` wide, top-aligned (`--cy: 0`, the cap stays under the nav), `--cx: max(100cqw − --cw, min(0px, 97cqw − .8 × --cw))` (slid so the bottle keeps to the right when the picture is wider than the hero, pushed to the right edge when narrower, where its left 20% fades into the ground by a mask).
+
+1. **Ground:** the scent's deepest colour (transition 1s).
+2. **Scenes** (three, stacked in the picture box; only the one on show and the one before it are visible). In each:
+   - FAR: the scene plate, `scale(1.035)` from the top of the cap (`transform-origin: 65.5% 4%`), sliding −9px × pointer-x, −3px × pointer-y.
+   - MIDDLE: the bottle cut-out, same scale and origin, sliding +5px × pointer-x, +2px × pointer-y (so 14px of parallax against the sea).
+   - NEAR: a corner of the same plate again (bottom right, 40% × 36% of the box, `background-size: 330%` at 97% 96%), blurred 1.3cqi, 72% brightness, masked to a soft ellipse: stone close to the lens, out of focus; +30px × pointer-x.
+   - **Opening:** the scene coming on animates `clip-path: circle(0% → 130% at 65.5% 42%)` in 1.25s `cubic-bezier(.62,0,.2,1)`: its world grows out of the bottle over the old one. Also on first load.
+3. **Light through the glass:** the caustic canvas again, laid over the hero like the main one but `scale(1.3)` from the bottle's middle, `screen` 60%, masked by the bottle cut-out ∩ everything below 27–30% of the box (the glass, not the cap). Then a glint: a 1%-wide white band (102°), masked the same way, sweeping `background-position` 58% → 16% during the first half of an 8s loop, the first time after 5s.
+4. **Caustic canvas** (`screen`, 90%), masked `radial-gradient(30cqi 26cqi at var(--lx) var(--ly), #000, rgba(0,0,0,.5) 40%, rgba(0,0,0,.05))`: the light is pooled around a point. Over it a sun pool: `radial-gradient(22cqi 20cqi at the same point, accent, transparent 70%)`, `soft-light`, 70%.
+5. **The caps again**, above the light (the stone is matt, caustics on it read as fog): the same three cut-outs clipped to their top 24.5%, opening with the same circle; the cap that is leaving fades out .3s after.
+6. **Lens:** a second canvas at half resolution, `screen`: 15 soft discs of light (10–60px radius, 10–26% alpha, brighter rim) kept to the open water top left, the top right corner and the bottom corners, never over the bottle or the type; and 36 specks of salt that drift up and twinkle. Discs slide up to 34px × their depth with the pointer.
+7. **Shade** (neutral near-black `rgb(3,5,12)`, so it suits all three worlds): 62% → 0 from the left over 52%, 50% → 0 from the top over 15%, 55% → 0 from the bottom over 30%. Plus a soft dark radial out of the bottom-left corner (46cqi × 40cqi, 62% → 0) under the copy, so no line of it sits on bright salt. Grain: SVG fractal noise, 13%, `overlay`.
+8. **Notes, nav, copy.**
+
+## The caustics
+
+The "water turbulence" iteration, five steps, on a canvas of about 41,000 cells whatever the hero's shape (256 × 160 on a desktop, 138 × 298 on a phone), at 24 fps, scaled up by CSS: `p = mod(uv × 2.2 × τ, τ) − 250` (y × 1.3), `i = p + (cos(t − i.x) + sin(t + i.y), sin(t − i.y) + cos(t + i.x))` with `t = time × (1 − 3.5/(n+1))`, `c += 1/|(p.x × .005 / sin(i.x + t), p.y × .005 / cos(i.y + t))|`, `c = 1.17 − (c/5)^1.4`, alpha `= clamp(c^8 × 1.3 − .05)`. The ^8 matters: lower powers leave a milky field between the lines and the picture looks fogged. Keep the sines and cosines of `i` between steps and build the next angles from them (4 trig calls a step instead of 6). Colour: the scent's light. Time advances .42/s.
+
+The pointer is the sun: the pool eases to the pointer (lerp .07 a frame). When nobody points it drifts (lerp .03) to the pin of the note that is playing.
+
+## Copy
+
+- Nav: "MAISON SEL" · Parfums · Discovery set · Refills · The house · Bag (count in a 24px ring; it fills white and bumps when something is added).
+- Eyebrow: "SEL MARIN N° 03 — EAU DE PARFUM — ES CALÓ, FORMENTERA · 12:00".
+- Headline (two lines, the second in the scent's light colour) / line / notes (top, heart, base) / price 50 ml, 100 ml:
+  - **Sel Marin N° 03**, 12:00, Es Caló: "Wear the sea / at noon." · "Sea salt, fig leaf and wet basalt: the swim off the rocks at Es Caló, kept on skin for nine hours." · Sea salt, Fig leaf, Wet basalt · €98, €148.
+  - **Sel Rose N° 05**, 19:40, Ses Salines: "Wear the salt flats / at dusk." · "Pink pepper, fleur de sel and warm driftwood: the salt pans of Ses Salines at the hour the water turns rose." · Pink pepper, Fleur de sel, Driftwood · €104, €156.
+  - **Sel Noir N° 07**, 00:30, Cap de Barbaria: "Wear the shore / after midnight." · "Black salt, vetiver and cold stone: the rocks at Cap de Barbaria under a full moon, with nobody else there." · Black salt, Vetiver, Cold stone · €112, €168.
+- Note labels: "TOP · 0–20 MIN", "HEART · 20 MIN–3 H", "BASE · 3–9 H", then the note's name.
+- Buttons: 50 ml / 100 ml; "Add to bag | €148" → "✓ Sel Marin, 100 ml" (back after 1.8s).
+- Proof: "★ 4.8 from 2,140 reviews" · "Free EU shipping, 30-day returns".
+
+## The notes (small living details)
+
+Each note is a 9px white dot pinned to a point of the picture (x, y as fractions of the picture box; per scent: top on the salt right of the bottle, heart on the juice at the bottle's right edge, base on the stone left of the bottle), a 30px hairline, and a small dark glass chip (rgba(3,5,12,.4), blur 14px, 1px inner line at 14% white, radius 12): the stage and its time in 10px caps, the name at 17px. The base note's chip sits on the LEFT of its pin. Every 3.6s the next note plays: its dot grows, a ring pings out of it (1.8s loop), its chip goes to full opacity and a 1.5px line in the scent's light fills along the chip's bottom edge in 3.6s. Hovering a note makes it the one playing and holds the cycle. When the scent changes, the pins travel to their new places (.9s) and the names rise in.
+
+## Type
+
+One family: **Jost** (Google Fonts, 400 and 500), a geometric grotesque in the Futura line.
+- Headline 400, `clamp(40px, 5.3cqi, 88px)` (76px at 1440), line-height .98, tracking −.028em, no wrap. Each line rises .34em out of a 10px blur in 1s, 90ms apart, every time the scent changes.
+- Wordmark 500 15px caps, tracking .34em. Nav links 14px at 74%. Eyebrow 12px caps, tracking .16em, 70% (the name in full white), parts joined by 14px hairlines.
+- Line 16.5px/1.5 at 84%, no wider than 25.5em (it wraps before the rock). Scent names 14.5px/500, hours 11px tracking .1em. Buttons 15px/500, sizes 14px/500. Proof 13px.
+
+## Colour
+
+Text salt `#f4f8ff`. Per scent, deep (ground, ink on the white button) / light (second headline line, focus rings, progress, star) / caustic colour: Marin `#031247` / `#a5f0ff` / rgb(214,248,255); Rose `#3b0518` / `#ffc9d8` / rgb(255,220,230); Noir `#05070c` / `#d5deeb` / rgb(226,236,248). No warm neutrals anywhere.
+
+## Layout (1440×900)
+
+Bottle large on the right (cap top 39px under the top edge, base about 770px; centre at 65% across). Nav at 30px: wordmark and links on the left, Bag on the right, so nothing crosses the cap. Copy column bottom-left (3.2cqi in, 38px up, up to 560px wide), stacked from the bottom: eyebrow, headline, line, 34px gap, scents, buy row, proof. Note chips right of the bottle (heart, top) and left of it (base).
+
+- **Scents:** three pill radios in a row, each a 30px round swatch that is a real crop of its sea (the scene at `background-size: 1100%`, position 22% 46%), the name and the hour. The chosen one: 10% white fill, the swatch grows 8% and gets a double ring.
+- **Buy row:** a dark glass segmented switch (54px tall, a white pill springs under the chosen size, .5s `cubic-bezier(.3,1.5,.5,1)`), then a white pill button 54px × 232px: "Add to bag", a hairline, the price (rolls up from 70% when scent or size changes). Pressed: scale .97; added: the label slides up and "✓ Sel Marin, 100 ml" slides in.
+
+## Motion on add and on scent
+
+- Add: the caustics brighten (×1.45, decaying over about 1.1s), the sun pool flares (brightness 1.8, 1.4s), the bag ring fills and bumps to 1.28.
+- Scent: the circle opens, the caustics brighten ×1.36, ground and accents ease in 1s.
+- Everything pauses off screen (IntersectionObserver). Reduced motion: one still frame of light, scenes change with a .3s fade, no glint, nothing cycles.
+
+## Sound
+
+WebAudio, created inside the first click only, silent when `document.documentElement.dataset.cdMute === "1"`, `sound` prop (default true). A struck glass: a sine at f and one at 2.76 × f (weight .28) through one gain, 3ms attack, exponential decay to silence by 55ms. Scent: 1568 Hz × the scent's pitch (Marin 1, Rose .89, Noir .75), peak .04. Size: 2300 Hz for 50 ml, 1760 Hz for 100 ml (× pitch), peak .032. Add: 1318 Hz × pitch, peak .05.
+
+## Responsive (container queries)
+
+- ≤1280px: the chips and their hairlines go (the dots stay) and one line above the scents says the playing note instead ("HEART 20 MIN–3 H · FIG LEAF"); the place and hour leave the eyebrow; the picture, now wider than the hero, is slid so the bottle keeps to the right (`--cx: max(100cqw − --cw, min(0px, 97cqw − .8 × --cw))`, the same rule at every width), and the stone that runs under the copy is put in shade: a near-black block from the left (80% → 70% at 44cqi → 0 at 64cqi), masked to the lower 44–68% of the hero. No line of copy may sit on bright salt.
+- ≤1100px: nav links go; the copy column is up to 48cqi wide.
+- ≤560px (phone, recomposed around the bottle): the picture is a band, `--ch: 68cqh`, starting 20.5cqh down, panned so the bottle is centred (`--cx: 50cqw − .655 × --cw`), fading into the ground over its top 15% and bottom 20%. Headline 9.2cqi over the sea above the cap (the line is dropped); at the bottom the playing note, the three scents across the width, the buy row (switch, then the button takes the rest, both 52px) and the proof. No near-lens stone.
+
+## Keyboard
+
+Scents and sizes are radio groups: arrows move and choose. Enter/Space adds. Focus rings 1.5px in the scent's light.

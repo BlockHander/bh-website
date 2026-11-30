@@ -1,0 +1,51 @@
+# Bloom: online-therapy website hero
+
+Build the first screen of a therapy service that matches you with a licensed therapist who has a free slot this week. Calm, cool and luminous (sea-glass, never beige). The page breathes: a soft glass flower floats over still water in morning mist, opens and closes on a slow breath, lights the water under it and sends a ring across the surface with every breath out, and a small guide can count you through it.
+
+## Images (4)
+1. **water.webp** (landscape, the far plate): "A calm shallow lagoon at dawn in thick pale mist, photographed from about one metre above the surface looking toward a horizon that is completely dissolved in luminous mist. Pale sea-glass aqua and soft mint, never beige, never grey. The upper 45 percent is bright soft mist with a diffuse sun glow in the upper left. The lower 55 percent is still, glassy water with very gentle long ripples and faint light caustics, a little deeper teal toward the two bottom corners. Completely empty: no objects, no plants, no text. Minimal, high-key, fine film grain." The horizon sits at 49% of the height.
+2. **form.webp** (square, transparent cut-out): "A single soft sculptural flower made of frosted translucent glass and silicone, many rounded petals curling outward in layers, seafoam-mint in the outer petals and pale coral-peach at its core, glowing from within, seen from the front and slightly above, floating. Soft diffuse light from the upper left, white highlights on the petal rims. Isolated on a transparent background, no shadow, no stem." Erode the alpha 1–2px.
+3. **petals.webp** (square, transparent cut-out): "Three separate loose flower petals made of frosted translucent glass, each a different curl and size, one seafoam-mint (upper left), one pale coral-peach (centre right), one milky white with a mint edge (lower left), far apart with clear space between them. Same light. Transparent background." Each petal is cropped out of the one file with `background-size` / `background-position`.
+4. **therapist.webp**: a natural-light head-and-shoulders portrait of a psychotherapist in her early forties, short dark curly hair, sage knit sweater, a real smile, window light, an out-of-focus pale room. Cropped to a 64px squircle (radius 16).
+
+## The scene, far to near
+Light comes from the upper left. Every layer reads the breath `b` (0..1) and the pointer `px, py` (−1..1, eased).
+- **Far**: water.webp, `cover`, in a box 6% bigger than the hero; slides −12/−5px with the pointer. A soft warm-white sun disc (62cqi, at 20% / 14%), opacity .5 + b·.4. A band of mist on the horizon (three white radial blobs, blur 14px, 24% tall) drifting ±6% over 52s.
+- **The water plane** (slides −5/−2px): a canvas, clipped below the horizon. *Glints*: 110 seeded short ellipses, denser toward the horizon, each twinkling (`sin³`), strongest in the sun's column at x = 20%; near the point under the flower they turn coral (#ffc2ad) in proportion to b. *Rings*: ellipses flattened by the low camera (ry = rx · (.1 + nearness·.1)), a white stroke that is brighter on the near arc, a thin teal trough just outside it, alpha (1 − age)^1.7. Every breath out sends three rings from under the flower, 0.9s apart, each living 8.2s and reaching ~0.6 of the width; the breath in sends one faint ring; moving the pointer over the water drops small rings (every 46px, 3.2s). On load the wake of a breath is already there.
+- **What the flower puts on the water** (at 50% / 86%): a teal shadow ellipse (82% of the flower's width) that fades and shrinks as it opens (opacity .95 − b·.5); a coral pool of light (150% wide, `screen`, opacity .1 + b·.9, scale .62 + b·.46); and its reflection, the same cut-out flipped and squashed to 30%, blurred 5px, faded downward, opacity .34 + b·.22.
+- **Falloff** (multiply): a teal radial that leaves the upper left clean and deepens the far corners (.5), plus teal up from the bottom edge (.42).
+- **The flower**: 42cqi (max 680px), centred at 50% / 47%, with a warm halo behind it (170% of its size, opacity .3 + b·.7), a white light-wrap and a soft teal drop shadow, and a coral core that only shows through the glass (a radial gradient masked by the cut-out, `screen`, opacity b·.55).
+- **Mist in front**: a thinner wisp across the flower's foot (blur 16px, a little coral in the middle, opacity .5 + b·.3), drifting the other way over 38s, sliding +20px with the pointer.
+- **Near the lens**: the coral petal top-right, cut by the frame (25cqi, blur .42cqi, slides 50px); the white petal at the left edge (19cqi, blur .24cqi, 32px); the mint petal small and nearly sharp over the water right of the flower (7.5cqi, 18px). Each floats 1–2cqi and turns 6–12° over 14–21s and brightens a touch with b.
+- A fine soft-light grain (.2) over the whole scene.
+
+## Colour
+Ink **#0c3736** (deep teal) for all text (body at .86), secondary **#2f5957**, coral **#ff8a7a** only on tiny things (the guide dot, the logo's centre), green #1fae7a for "available". The frosted pieces (guide, therapist card, nav button) are white at .5–.55 with a 14–16px backdrop blur. Never beige.
+
+## Type
+Instrument Sans. Headline 500, clamp(42px, 5.9cqi, 96px), line-height .98, tracking -0.045em. Body 16.5px/1.5. UI 13.5–16px.
+
+## Layout (1440×900)
+- **Nav**: a five-petal teal mark with a coral centre + "Bloom"; links How it works · Therapists · Insurance · For teams; "Log in" and a frosted pill "Get matched".
+- **The flower** centred at 50%/47%, min(42cqi, 680px) square, over the water scene and under the text.
+- **The headline wraps around it**: "A therapist this week," top-left (15% down), "not in three months." right-aligned at 59% so it crosses the flower's right petals.
+- Bottom-left: "Tell us what's going on. Within a day we match you with a licensed therapist who has a free slot this week. Video or in person, from $65 a session, or covered by your insurer." + a teal pill "Get matched →" and "Takes 3 minutes".
+- Bottom-centre: **the breathing guide**, a frosted pill: coral dot, "Breathe with us", a teal count chip "1 min".
+- Bottom-right: **a therapist card** (frosted, radius 22): portrait, "Dr. Leila Haddad", "Anxiety, burnout · CBT", "● Next opening **Thu 18:30**".
+
+## The breath (the signature)
+One rAF clock drives a CSS variable `--bl-b` from 0 to 1: **4s in** (cosine ease), **2s hold**, **6s out** (prop `pace`). Everything reads from it:
+- flower `scale(.9 + b·.12) rotate(b·5deg − 2deg)`, rising 1.2cqi as it fills, slightly more saturated and brighter when full;
+- the coral core in the glass, the halo behind it, the pool of light and the shadow on the water, the reflection, the sun and the mist (all listed in the scene above);
+- the rings on the water, sent as the breath turns;
+- the guide's coral dot `scale(.7 + b·.7)`.
+Press the guide: it restarts on "Breathe in" and shows the phase word (Breathe in / Hold / Breathe out, `aria-live`) and the seconds left; a soft two-sine chime (C5/E5/G4 with a fifth above, 60ms, gain ≤ .05) marks each change. Press again to stop. The pointer moves the flower up to 12px and parts the planes (far −12px, water −5px, near petals up to +50px), eased slowly (lerp .04), and leaves small rings where it crosses the water. Entrance: the flower resolves from blur(20px) over 2.2s; the lines rise 22px from blur(10px), staggered.
+
+## Responsive
+Under 1180px: no links. Under 900px: both headline lines stack top-left (7.4cqi), the flower grows to 58cqi at 47%, the water point and the guide move up to 76%, the card spans the width above the button, the body copy hides. Under 560px: headline 10cqi under the nav, flower 90cqi at 45.5%, the guide on the pool of light at 71.5%, the coral petal cut by the right edge beside the flower (50cqi), the white one low on the left (40cqi), card and a full-width "Get matched" at the bottom.
+
+## Reduced motion
+The flower rests open (b = .8) over one held moment of the water (two rings on their way out, the glints lit); mist and petals hold still; the guide still counts in words.
+
+## Feel
+Quiet, warm without being beige, a page that slows your breathing down before you read a word.

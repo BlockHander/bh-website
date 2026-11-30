@@ -1,0 +1,41 @@
+{
+  "catalog": {
+    "slug": "face-card",
+    "kind": "component",
+    "category": "Hover"
+  },
+  "design": {
+    "slug": "face-card",
+    "title": "Face card",
+    "kind": "component",
+    "what": "design",
+    "component": "FaceCard",
+    "file": "components/design/FaceCard.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=face-card&part=code&key=[REDACTED]",
+    "promptUrl": null,
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/components/face-card/face.webp",
+        "saveTo": "public/design/components/face-card/face.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=face-card&part=code&key=[REDACTED]\" -o components/design/FaceCard.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/face-card/face.webp\" -o public/design/components/face-card/face.webp"
+    ],
+    "inline": false,
+    "characters": 21598,
+    "parts": 2,
+    "prompt": false,
+    "lessons": [
+      "A portrait printed on a card reads as print only as a duotone base with a dot screen on top at partial alpha, the dot radius following luminance; let the dots swell under the pointer like a lens."
+    ],
+    "tastes": [
+      "print-and-dots",
+      "hover",
+      "poster-wall"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=face-card"
+  },
+  "instructions": "# Face card · Component from Construct Design\n\nA bank card printed from the holder's portrait as a halftone dot screen in violet, amber or teal. Point at it: it tilts, a sheen slides, the dots under your pointer swell. The eye rolls the hidden digits open; copy turns into a tick.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=face-card\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=face-card&part=code&key=[REDACTED]\" -o components/design/FaceCard.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/face-card/face.webp\" -o public/design/components/face-card/face.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"face-card\" and what \"code\". The file comes inline in 2 parts.\n\n## Use it\nRender `<FaceCard />` where it belongs, in a container with a deliberate width.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** the page's own type.\n- **Colour:** dark near-black ground #0d0d12, ink #ffffff, one accent: violet #8a63ff.\n- **Tuned to take** (its `ink` prop): #8a63ff, #ff9124, #17c3b2. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 15px, pills.\n- **Curves:** `cubic-bezier(.3,1.3,.5,1)`, `cubic-bezier(.3,1.4,.5,1)`.\n- **Made of:** canvas, glass, blend, print, 3d, clip, color-mix, sound, pointer.\nFiled under **Print, dots and grain** (`print-and-dots`), **Hover: light and material, never a lift** (`hover`), **The poster wall** (`poster-wall`). Those rules are what to keep when you make it theirs: design_taste with taste \"print-and-dots\" has them in full, beside its sibling designs.\n\n## Why it works\nWhat this design taught, the things to keep when you make it theirs:\n- A portrait printed on a card reads as print only as a duotone base with a dot screen on top at partial alpha, the dot radius following luminance; let the dots swell under the pointer like a lens.\n\n## What is in the file\nFrom the comment at its top (21,598 characters of code follow it in the file; read the file after the command has written it):\n\nFACE CARD\n\nA bank card that carries the holder's portrait, printed as a halftone dot\nscreen: a soft duotone of the photo underneath and a 45° screen of dots on\ntop, each dot sized by the brightness under it, tinted violet, amber or\nteal. Over it, in white: the mark, the card number with a copy button, the\nholder, the expiry and the CVV with an eye button.\n\nPoint at it and it tilts toward you, a sheen slides across, and the dots\nunder your pointer swell like a lens. The eye rolls the hidden digits open\n(and shut); the copy button copies the number and turns into a tick. Left\nalone, a light sweeps across the print every few seconds, the dots breathe,\nthe card sways a little, and now and then it shows its digits for a moment.\n\nOne file, React only. Paste it anywhere in a React 18+ project.\n\n  <FaceCard face=\"/me.jpg\" ink=\"#17c3b2\" holder=\"Ines M. Carver\" number=\"4920 5530 2291 1554\" />\n\nProps\n  face       the portrait photograph (any photo; it is set in dots)  \"/design/components/face-card/face.webp\"\n  ink        the duotone tint                                         \"#8a63ff\"\n  label      the small line beside the mark (\"\\n\" breaks it)          \"Portrait\\nCard\"\n  holder     the name on the card                                     \"Ines M. Carver\"\n  number     the card number (the first and last four always show)    \"4920 5530 2291 1554\"\n  exp        the expiry                                               \"07/28\"\n  cvv        the security code (its first figure shows)               \"205\"\n  onReveal   called with true/false when the digits open or close\n  onCopy     called with the number when it is copied\n  sound      a soft click on the eye, a tick on copy                  true\n  autoplay   shows the digits by itself now and then, silently,\n             while nobody is on it; set false in your app             true\n\nKeyboard: Tab to the copy button and the eye; Enter or Space presses them.\nReduced motion: no sway, no sweep, no breathing; the digits change at once.\nSelf-demo: the copied tick turns back after 1.6 s, the autoplay reveal hides\nitself after 1.8 s (delete those timers in your app).\nSound: silent until the visitor interacts, when `sound` is false, and under\n<html data-cd-mute=\"1\">.\n\n## Make it theirs\n\nRender it untouched once and use it. Then fit it.\n\n**Change, through the props (listed at the top of the file):**\n- **The labels and values** become real. The label says what happens (\"Pay 49 euros\", not \"Submit\").\n- **The handlers** do the real thing. Loading, success and error come from the real request, never from a timer.\n- **The demo, off.** Left alone, most components play by themselves: that is for the library. In a product pass autoplay={false} (a few files call it idle). A control that presses itself is a bug.\n- **The one colour.** Give the colour prop (accent, tone or ink) the page's colour. One, not a gradient.\n- **Sound.** Pass sound={false} where the product is silent.\n\n**Never change:** the spring and timing constants, the reduced-motion branch, the keyboard handling, the focus ring. Do not wrap it in a card with a shadow, and do not put two showpiece components in one view.\n\n**Before you say done:**\n1. Mouse, then keyboard only, then touch. Interrupt it halfway: it answers from where it is.\n2. Reduced motion on: values still change, the travel does not play.\n3. A 320px container, their dark mode, contrast on their ground.\n4. design_guide kind \"component\", topic \"review\"."
+}

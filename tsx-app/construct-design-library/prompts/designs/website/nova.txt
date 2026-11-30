@@ -1,0 +1,51 @@
+# Nova: image and video model launch hero
+
+Build the launch screen of a generative image and video model where the whole first screen IS the model's output being made. No wordmark headline, no grid of cards: one full-bleed picture that resolves out of noise step by step behind a calm benefit headline and a real prompt bar. The idea you feel: **the page is generating the picture you are looking at, and a click asks for another take.**
+
+## The pictures (4, generated, 1536×1024 each, webp q84)
+Two prompts, two takes of each, so "another take" is honest. Every picture keeps its subject right of centre and upper, with a dark quiet lower third and left third (that is where the words sit), and a real foreground at the bottom (it moves more under the pointer). All end with: "Photoreal cinematic still, anamorphic 35mm film look, fine film grain, rich natural colour, deep blacks, shallow haze for depth, no text, no letters, no watermark, no logo, no border, no people."
+
+1. `fox-1.webp` (Image, focus 0.72, air snow): "A red fox asleep, curled up in fresh snow, at blue hour. Wide cinematic landscape frame. The fox lies on a small snowdrift placed right of centre (about 65% across, 45% down the frame), tail wrapped over its nose, snowflakes resting on its orange fur, the only warm colour in the picture. Behind it a snowy pine forest fades into deep blue haze, far mountains, a thin band of last warm light on the horizon at the right. Large soft snowflakes falling. The bottom third and the whole left third of the frame are quiet, dark blue untouched snow in shadow with gentle drifts receding into the distance."
+2. `light-1.webp` (Video, focus 0.78, air rain): "A lighthouse on black rock in a violent storm at night. Wide cinematic frame. The white lighthouse stands right of centre (about 66% across), its lamp glowing warm amber and throwing one visible beam to the left through rain and sea spray. A huge wave explodes white against the black rocks at its base, spray rising as high as the gallery. Heavy teal-black storm clouds, a faint cold break of light at the far horizon. The bottom third and the left third of the frame are dark heaving teal-black sea with long swells receding to the horizon. Rain streaks."
+3. `fox-2.webp` (Image, focus 0.70, air snow): "Close portrait of a red fox asleep in fresh snow at blue hour, a different take of the same scene. The fox's sleeping face fills the right half of the wide frame (its closed eye about 66% across, 42% down), chin resting on its paws and tail, individual snowflakes on its whiskers and orange fur, tack sharp. Very shallow depth of field: the left half and the bottom of the frame are soft out-of-focus deep blue snow and dark pines with a few round cold bokeh lights. A hint of warm dusk light rims the fur from the right. Snow falling."
+4. `light-2.webp` (Video, focus 0.73, air rain): "A lighthouse on black rock in a storm at night, seen from low over the water, a different take of the same scene. Camera just above the waves looking up: a dark glassy swell in the near foreground at the bottom, out of focus, then black rocks and the white lighthouse tower rising right of centre (about 64% across), its warm amber lamp at about 30% down the frame, a beam cutting right to left through driving rain. A wave bursts into white spray against the rocks behind. Storm clouds lit faintly from within by distant lightning, teal and black. The left third of the frame is dark sea and cloud."
+
+Prompts shown in the bar: "a red fox asleep in fresh snow, 35mm film, blue hour" and "a lighthouse on black rock in a storm at night, waves exploding, slow push in". Order of the demo: fox-1, light-1, fox-2, light-2.
+
+## Layers (back to front)
+1. **The picture** (a full-bleed canvas inside one full-bleed `<button>`: clicking the picture asks for another take). Cover-fit, anchored on the shot's `focus` across (so the subject stays in frame on a phone) and 47% down. It is painted into an off-screen buffer 2.4% larger on every side, then copied to the screen in two zones: the top half as one piece shifted by `pointer × margin × 0.3`, the bottom half in 64 thin strips whose shift grows from 0.3 to 1.0 of the margin toward the bottom (smoothstep). So the far part of the scene moves a little and the foreground more. Pointer eased at 0.06 per frame.
+2. **Air near the lens** (a second canvas): for `snow`, 70 soft white discs, depth z = random^1.8, size `2.2 + z³ × 44` px, opacity `0.62 − 0.5z`, falling at `0.012 + z² × 0.05` of the height per second with a slow sideways sway, shifted by `pointer × (8 + 58z)` px; for `rain`, 150 streaks leaning 10° left, length `16 + 90z` px, speed `0.9 + 1.5z` heights per second, three opacities (.10/.17/.24), colour #dff3f0. The air fades in once the shot is 72% resolved.
+3. **Shade**: top `rgba(6,7,10,.62)` → 0 at 17%; bottom `.9` → `.72` at 20% → `.3` at 40% → 0 at 58%; plus a soft dark corner bottom-left. Then film grain (SVG fractal noise, overlay, 16%).
+4. **UI**: nav, a small mono reading top-left, the words and the prompt bar along the bottom.
+
+## The signature: it resolves from noise, in steps
+One generation is 2,600 ms and moves in `steps` (28) discrete jumps, like a sampler's preview, not a fade. At progress p:
+- Coarse to fine: draw the picture at a tiny width `4 × (W/4)^(p^1.25)` and climb back up ×3 at a time with smoothing (soft, no blocks). At p = 1 draw it straight.
+- Noise over it, re-seeded on every step: a 256 px tile made of two octaves (a 64 px random tile drawn ×4 with smoothing, under 55% per-pixel grain, slightly blue). Laid twice at scales that never line up (`cell = 1.1 + (1 − p) × 2.6`, then ×1.618 rotated 31°). Opaque pass at `(1 − 1.8p)^1.1`, then an overlay pass at `(1 − p)^1.15 × 0.9` so the last steps only add grain.
+- Before a new shot starts, the old one falls back into noise for 280 ms; the picture underneath swaps when it is all noise.
+- A finished **Video** shot pushes in: scale 1 → 1.07 over 10 s (smoothstep) while the timecode counts 0:00 → 0:10.
+- On load the screen is noise and the first shot grows out of it at once.
+
+## Copy
+- Nav: half-filled circle mark + "Nova" (600, 19px), Gallery · Video · API · Pricing, "Sign in" right.
+- Reading (top-left, 86px down, Geist Mono 12px, 70% white): "2048×1365 · 28 steps · upscaled to 4K" for an image; for video a dot (grey while generating, red and blinking when done) + "0:04 / 0:10 · 1920×1080 · 24 fps". Second line at 50%: "Click the picture for another take".
+- H1 (bottom-left): "From one sentence" / "to a finished shot."
+- Side (bottom-right, 410px): "Nova 2 makes 4K stills and ten-second shots with sound, and it finally gets hands right. The picture behind this line was made on this page, from the prompt below." Button "Start creating" (white pill, 46px), link "Read the model card".
+- Prompt bar (full width, 64px, radius 20, glass `rgba(16,17,21,.58)` + 26px blur, 1px ring white 12%): Image | Video switch (real buttons: picks the next shot of that kind) · the prompt, a real input in Geist Mono 15px (Enter generates) · the step ruler · a seed chip "seed 48211 ⟳" (click = another take) · a white "Generate ↑" button.
+- The step ruler: one 2 px tick per step, 8 px tall at 22% white, growing to 14 px white as each step lands (spring `cubic-bezier(.3,1.6,.5,1)`, 250 ms); to its left "17/28" while running, then "2.7 s".
+
+## Type and colour
+Geist 500 for the headline, `clamp(36px, 4.7cqi, 76px)`, line-height 1, tracking −.045em; body 15.5px/1.5 at 74% white; Geist Mono for every number. Ink #f5f5f2 on #0b0c10; the picture is the only colour, the only accent is the red recording dot #ff4a3d.
+
+## The loop
+Finished shot holds 5.2 s; then the prompt erases four characters at a time and the next one types (22–50 ms a character), 380 ms pause, Generate. If the next shot shares the prompt it just re-rolls. The loop waits while someone is typing or has just asked for a take, and off screen.
+"Another take" (click the picture or the seed): the next shot with the same prompt. Typing your own prompt and pressing Enter generates the shot whose prompt shares the most words with it.
+
+## Sound
+WebAudio, created on the first click or key press, silent while `html[data-cd-mute="1"]`: Generate = a sine sweeping 420 → 980 Hz in 55 ms (peak gain .05); shot finished = a 25 ms triangle tick at 1760 Hz (gain .03).
+
+## Phone (container ≤ 640px)
+The same full-bleed picture, cropped around `focus`. Reading under the brand (11px, one line). Bottom stack: headline 9.6cqi on two lines, one sentence of copy (14.5px), the button and link, then the prompt bar on two rows: the prompt and a 44px square Generate button; under them the ruler and the seed. The shade reaches higher (to 62%).
+
+## Reduced motion
+The first shot is shown finished, the prompt written out, air drawn still, nothing loops. The buttons still swap the shot (no noise).

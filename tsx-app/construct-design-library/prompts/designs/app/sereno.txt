@@ -1,0 +1,72 @@
+# Sereno: a weather app for people who go out for the light (iPhone, 393×852 pt)
+
+Build one screen with two pages of the same sky. The picture is not a photograph and not a flat gradient: it is one soft sun, painted every frame, under film grain, on a warm white screen. Mostly white; the only colour is the light. Build it in SwiftUI first (notes for React Native at the end).
+
+## The sky (the whole idea)
+
+The sky is modelled in a 393×600 pt box at the top of the screen, but it is painted over the WHOLE screen (393×852), at a third of its size and stretched (web: a 131×284 canvas; SwiftUI: a `Canvas` or a small Metal shader, `colorEffect`). Low on the screen it always ends in the page's own colour `#FDFCFA`, whatever the hour, so there is never an edge or a seam under the figure, and during the page turn the light can flood down to the bottom before the sheet covers it.
+
+For every pixel: `k = distance from the sun's centre / R`, with the outline made soft and alive: `R × (1 + 0.10·sin(2·angle + 0.6 + 0.21t) + 0.05·sin(3·angle − 0.13t))`. The colour is a ramp read by `k`:
+
+- `k` 0 to 0.34: core to bloom, 0.34 to 0.70: bloom to rim, 0.70 to 1: rim to the ground (smoothstep in each band)
+- light with depth: lift the colour toward warm white `#FFEECC` by `(1 − smoothstep(0, 0.2, k)) × 0.16` (the hot centre) plus `exp(−((k − 0.84) / 0.07)²) × 0.12` (a paler ring where the bloom ends)
+- on the day page fade everything to the page colour `#FDFCFA` (not to the ramp's ground) from 76% to 99% of the 600 pt box, so the temperature sits on white; below that the canvas is the page colour
+
+The hour picks the ramp (blend between neighbours) and the place of the sun:
+
+| hour | core | bloom | rim | ground |
+|---|---|---|---|---|
+| 07:00 | #FF9670 | #FFC688 | #FBE0D6 | #FDFCFA |
+| 12:00 | #FFF4C4 | #FFD05C | #FFEAB0 | #FDFCFA |
+| 16:00 | #F05232 | #F88A2C | #FCD098 | #FDFCFA |
+| 19:30 | #EC5262 | #F7966E | #D6BEEC | #FDFCFA |
+| 21:00 | #EE7870 | #9670BE | #5456A2 | #303476 |
+
+With `p = (hour − 7) / 14`: centre x = `0.26 + 0.66p`, centre y = `0.60 − 0.34·sin(πp)` (fractions of the 393×600 box), `R` = 0.80 of the width. The centre drifts by about 1% (`sin 0.5t`, `cos 0.37t`) and `R` breathes ±3% (`sin 0.9t`).
+
+The two ends of the day are designed, not left over. Dawn (07:00): the sun is low on the left with a real pink and gold core. Night: with `n = smoothstep(19.5, 21, hour)` the sun sinks (`y + 0.30n`), moves toward x 0.62 and flattens (horizontal distances × `1 − 0.5n`), so by 21:00 its last coral and violet lie wide along the horizon inside the fade; the sky above goes deep indigo `#303476`, and a small pale moon comes up at (0.66, 0.30): mix toward `#F6F3FF` by `(1 − smoothstep(0, 1, k₂))² × 0.5 + (1 − smoothstep(0.05, 0.15, k₂)) × 0.5`, `k₂` = distance / 0.30, times `smoothstep(20, 21, hour)`. At 21:00 the status bar, the time, the place and the key turn pale (`#FBFAFF`, 0.5 s); the figure stays ink on the pale lower half.
+
+The sunset page is the same sun, moved: centre (0.5, 0.71), `R` 1.02, horizontal distances × 0.42 so the glow lies wide along the horizon, the wobble at a quarter, no fade to white, and its own ramp: core `#F77E24`, bloom `#F7C696`, rim `#A0A8DA`, ground `#8895D0`. One value `dusk` (0 to 1) blends every one of these numbers, so day becomes dusk without a cut.
+
+Grain: one image of mid grey noise (128 ± 64, one sample per point), laid over the sky with blend mode overlay at 36% opacity, shifted by a few points eight times a second. In overlay, white stays white, so the grain lives only in the colour.
+
+## Page 1, Now
+
+- Status bar 9:41 (ink `#1B1A19`). Keep the Dynamic Island clear.
+- x 28, y 86: `16:00, now · Sat 13 June` 13.5 pt, ink at 62%; under it `Otranto, Puglia` 15.5 pt semibold, tracking −1.5%.
+- Top right (48 pt target at x 329, y 80): two 24×2 pt lines, 7 pt apart. It turns the page; on the sunset page the lines fold into a chevron pointing down.
+- The temperature: `30` at 128 pt, semibold, tracking −5.5%, tabular, baseline at y 608; beside it `°C` 34 pt light, ink 60%. Right column, 13.5 pt, ink 62%: `↑ 31°C` and `↓ 19°C`, 34 pt apart.
+- A rule: 2 pt, ink, x 28 to 365, y 626.
+- `Clear, long light` 31 pt light, tracking −2.8%, ink 64%, y 640.
+- The hours, y 706, 100 pt tall: fifteen columns of 52 pt (07:00 to 21:00), seven in view, the right edge fading out. Each: temperature 12.5 pt semibold, a 28 pt glyph drawn with a 1.35 pt line (sun with eight rays, cloud, half sun on a horizon, half sun on two lines, moon), the hour 11 pt. Unchosen: ink 42%. Chosen: full ink, lifted 7 pt with a small overshoot. The current hour's time is underlined.
+- Temperatures 07:00 to 21:00: 19 20 22 24 26 28 29 31 31 30 29 27 25 23 21. Words: before 10 "Cool and clear", before 13 "Clear and bright", before 15 "High, thin cloud", before 18 "Clear, long light", before 20 "The golden hour", 20 "Last light", 21 "A clear night".
+- Home indicator 134×5 pt, ink.
+
+Face: Inter Tight (300 to 600) for everything on this page.
+
+## Page 2, Sunset
+
+The sheet: `#F3F1EE`, square top edge, from y 392 to the bottom, padding 22/28. Mono is Geist Mono, 10 pt, tracking +9%, capitals, ink 60%.
+
+1. `TONIGHT'S SUNSET` with three 5 pt dots (`#F58638`, `#F6C696`, `#A0A8DA`); right `13.06.26`. Under it `FROM THE HARBOUR WALL` 8.5 pt, ink 40%.
+2. `8:21` Inter Tight 62 pt medium, tracking −5%, with `pm` 21 pt light, ink 38%. Right: a half sun (a 14 pt arc on a 64 pt horizon line, seven rays), 1.5 pt line.
+3. Two columns: `GOLDEN HOUR IN` over `42:18` (31 pt, tabular, counting down every second) and `WALK TO THE WALL` over `0.4 km`.
+4. A 2×2 grid of readings, value 21 pt: Sky tonight Vivid (8 of 9), Air 24° (6), Cloud base High (7), Humidity 41% (4). Beside each, a gauge: nine ticks 11×2.5 pt, 2 pt apart, bottom to top `#A9C2EA #C3D2E6 #F1DFAE #F7D184 #F8BF66 #F8AA50 #F7943F #F47D34 #F0652E`; unlit ticks are ink 13% at 55% width.
+5. `VISIBILITY, KM`, then a strip 337×48 pt, radius 11: gradient `#F6E2A0, #F3DFB0 32%, #A9C6EE 78%, #CFDFF5` at 34% for the whole strip and at full strength up to the value (2 to 40, shown 23), a 3 pt ink handle at the edge, the number 22 pt medium inside at the left (it steps out to the right of the handle below 10).
+
+Over the sky, at x 28, y 362: `FACING WEST · 271°` in the mono, ink 70%.
+
+## Motion
+
+- Running a finger along the hours chooses the hour under it (the row stays put while the finger is down, then slides so the choice is in view). The hour eases to its target (time constant about 0.2 s; 0.11 s under a finger), the sun and its colours follow, and the temperature eases after it (0.14 s) and is rounded for display. `.sensoryFeedback(.selection)` on each hour.
+- Turning the page (swipe up or down more than 36 pt, or the key): `dusk` eases 0 to 1 with a time constant of 0.3 s, the Now content drops 46 pt and fades in 0.32 s, the sheet rises in 0.95 s with `cubic-bezier(.62,.02,.2,1)` (SwiftUI: `.spring(response: 0.7, dampingFraction: 0.9)`).
+- When the sheet arrives: the seven rays draw one after another (70 ms apart, from 380 ms), each gauge fills tick by tick from the bottom (55 ms a tick, gauges 130 ms apart, from 520 ms, each tick with a small overshoot), the strip's lit part grows from the left in 0.9 s.
+- The first painted frame is the finished screen at 16:00 with its figure; the figure rolls only when the hour changes.
+- Idle (the gallery demo): after 1 s the day runs back from 16:00 to noon (2.2 s), then on through the afternoon to 20:00 (4.8 s); at 9 s the page turns to the sunset, 6.4 s later it turns back while the day winds back to 16:00. Any touch pauses it for 6 s.
+- Reduce Motion: no drift, no grain flicker, no self-play; the sky is repainted once per change and everything is in its final state.
+
+## SwiftUI
+
+Tokens first: `ink #1B1A19`, `paper #FDFCFA`, `sheet #F3F1EE`, the five day ramps and the dusk ramp as `[SIMD3<Float>]`. The sky is a `TimelineView(.animation(minimumInterval: 1/30))` around a `Rectangle().colorEffect(ShaderLibrary.sky(.float(hour), .float(dusk), .float(t)))` (Metal: the ramp lookup above), with the grain as an `Image` in `.blendMode(.overlay)`. The hours are an `HStack` in a `ScrollView(.horizontal)` with a `DragGesture(minimumDistance: 0)` that maps x to an index. The page is a `@State var sunset: Bool` driven by a vertical `DragGesture`; the sheet uses `.offset(y:)`. Figures use `.monospacedDigit()` and `.contentTransition(.numericText())`. The countdown is a `TimelineView(.periodic(from: .now, by: 1))`. The gauges are `VStack(spacing: 2)` of `Capsule`s with `.animation(.spring(duration: 0.4, bounce: 0.35).delay(...))`. The strip is a custom control with `accessibilityAdjustableAction`.
+
+React Native: draw the sky with `@shopify/react-native-skia` (a `RuntimeEffect` with the same ramp), the grain as a Skia `Image` with `blendMode="overlay"`, and drive hour and dusk with Reanimated shared values.

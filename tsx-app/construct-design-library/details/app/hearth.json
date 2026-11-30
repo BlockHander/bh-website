@@ -1,0 +1,50 @@
+{
+  "catalog": {
+    "slug": "hearth",
+    "kind": "app",
+    "category": "Home"
+  },
+  "design": {
+    "slug": "hearth",
+    "title": "Hearth",
+    "kind": "app",
+    "what": "design",
+    "component": "Hearth",
+    "file": "components/design/Hearth.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=hearth&part=code&key=[REDACTED]",
+    "promptUrl": "https://www.tobiadonadon.com/api/mcp?file=hearth&part=prompt&key=[REDACTED]",
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/apps/hearth/living-room.webp",
+        "saveTo": "public/design/apps/hearth/living-room.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/apps/hearth/kitchen.webp",
+        "saveTo": "public/design/apps/hearth/kitchen.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/apps/hearth/bedroom.webp",
+        "saveTo": "public/design/apps/hearth/bedroom.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=hearth&part=code&key=[REDACTED]\" -o components/design/Hearth.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/hearth/living-room.webp\" -o public/design/apps/hearth/living-room.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/hearth/kitchen.webp\" -o public/design/apps/hearth/kitchen.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/hearth/bedroom.webp\" -o public/design/apps/hearth/bedroom.webp"
+    ],
+    "inline": false,
+    "characters": 29463,
+    "parts": 2,
+    "prompt": true,
+    "lessons": [],
+    "tastes": [
+      "screen-is-the-thing",
+      "light-as-data",
+      "dark-one-light",
+      "directed-photographs"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=hearth"
+  },
+  "instructions": "# Hearth · App screen from Construct Design\n\nA smart-home panel that feels like hardware: drag the light fader and the room in the photo brightens and warms, turn the brushed-metal thermostat dial and its ticks light amber or blue, switch rooms, and watch today's energy line tick live.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=hearth\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=hearth&part=code&key=[REDACTED]\" -o components/design/Hearth.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/hearth/living-room.webp\" -o public/design/apps/hearth/living-room.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/hearth/kitchen.webp\" -o public/design/apps/hearth/kitchen.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/hearth/bedroom.webp\" -o public/design/apps/hearth/bedroom.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"hearth\" and what \"code\". The file comes inline in 2 parts.\n\n## Use it\nIt is one 393×852 iPhone screen. In a React or web project, render `<Hearth />`. For a native app it is the specification: get the rebuild prompt (get_design with what \"prompt\") and build from that, SwiftUI first.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** Hanken Grotesk (neo-grotesk, display).\n- **Colour:** dark near-black ground #0b0b0c, ink #f2efe9, one accent: orange #ffad5c; neutrals #1b1c1f, #2b2c2f, #d9d4cb.\n- **Tuned to take** (its `glow` prop): #ffad5c, #ff8a3d, #ffe2b0. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 2px, 3px, 20px, 30px, pills.\n- **Curves:** `cubic-bezier(.3,1.3,.5,1)`.\n- **Made of:** glass, blend, clip, color-mix, pointer.\nFiled under **The screen is the thing** (`screen-is-the-thing`), **The condition is the light** (`light-as-data`), **Dark, with one source of light** (`dark-one-light`). Those rules are what to keep when you make it theirs: design_taste with taste \"screen-is-the-thing\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (29,463 characters of code follow it in the file; read the file after the command has written it):\n\nHEARTH · iPhone app screen (Home)\n\nA smart-home panel that feels like a piece of hardware: graphite, machined\nedges, thin numerals. The room you pick fills the top as a photograph at\nnight, and it is lit by your finger: drag the light fader and the room in\nthe photo brightens, the lamp's pool of light grows and warms. Below, a\nbrushed-metal thermostat dial turns under your finger (the ticks between\nthe room's temperature and the target light up amber for heating, blue for\ncooling), and today's energy draws as a line with a live reading.\n\nOne file, React only. The typeface comes from Google Fonts (loaded in the CSS).\n\n  <Hearth />\n  <Hearth home=\"Flat 12\" glow=\"#ffd27a\" />\n\nProps\n  home     the home's name in the toolbar                 \"Casa Lago\"\n  glow     the colour of the light (fader, ticks, lamp)   \"#ffad5c\"\n  rooms    three night photos: [living, kitchen, bedroom] \"/design/apps/hearth/*.webp\"\n\nThe root is the screen itself: 393 × 852 (iPhone 16/17 Pro points).\nKeyboard: the fader and the dial are sliders: ←/→ (or ↑/↓) change them,\nHome/End jump to the ends. Reduced motion: no live energy wobble.\n\n## Another stack\nFor SwiftUI, React Native or a different web framework, the full rebuild prompt: get_design with slug \"hearth\" and what \"prompt\", or `curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=hearth&part=prompt&key=[REDACTED]\" -o Hearth.prompt.md`.\n\n## Make it theirs\n\nThis is one 393x852 iPhone screen written in React. In a React or web project it runs as it is. **In a native app it is the specification:** call get_design again with what \"prompt\" and build from that, SwiftUI first (design_guide kind \"app\", topic \"swiftui\").\n\n**Change:**\n- **The content** becomes their real data in a mid-use state: some done, one overdue, one new. Uneven, believable numbers. Names from their world.\n- **The one colour.** Give the tone or accent prop their colour and one role (the action, or \"today\", or \"done\").\n- **Currency, units, language** through the props.\n- **The demo, off.** Some screens show themselves when left alone. In a product that stops: pass autoplay={false} where the file has it, or remove the idle demo.\n- **The words** in their voice. Labels say what the thing is. No greeting header, no cheering.\n\n**Never change:** the interaction the screen is built around (its trigger, its physics, its timing), the one-hero hierarchy, the 44pt targets. Do not add a tab bar with a \"+\" in the middle, a stack of cards, emoji icons or a gradient background.\n\n**In a native build:** delete the drawn status bar and home indicator (the system draws them) and respect the safe areas. Every synthesized tick or click becomes a haptic. Liquid Glass only on the navigation layer.\n\n**Before you say done:**\n1. The smallest phone (375x667): the core object and the primary action are still there.\n2. The largest Dynamic Type size: nothing truncates into nonsense.\n3. Dark mode designed, not inverted. VoiceOver labels on icon-only controls. Reduce Motion: cross-fades, no information lost.\n4. design_guide kind \"app\", topic \"review\": run the scan and score it."
+}

@@ -1,0 +1,41 @@
+{
+  "catalog": {
+    "slug": "ember",
+    "kind": "app",
+    "category": "Finance"
+  },
+  "design": {
+    "slug": "ember",
+    "title": "Ember",
+    "kind": "app",
+    "what": "design",
+    "component": "Ember",
+    "file": "components/design/Ember.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=ember&part=code&key=[REDACTED]",
+    "promptUrl": "https://www.tobiadonadon.com/api/mcp?file=ember&part=prompt&key=[REDACTED]",
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/apps/ember/portrait.webp",
+        "saveTo": "public/design/apps/ember/portrait.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=ember&part=code&key=[REDACTED]\" -o components/design/Ember.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/ember/portrait.webp\" -o public/design/apps/ember/portrait.webp"
+    ],
+    "inline": false,
+    "characters": 34537,
+    "parts": 2,
+    "prompt": true,
+    "lessons": [],
+    "tastes": [
+      "dark-one-light",
+      "light-as-data",
+      "screen-is-the-thing",
+      "print-and-dots",
+      "self-play"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=ember"
+  },
+  "instructions": "# Ember · App screen from Construct Design\n\nA payout wallet in black with one point of light: a panel of hot, grainy glow that drifts, and a frosted glass card over its corner. Tap the card and its digits roll open. Press a tile and its arrow flies. Left alone, it plays itself.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=ember\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=ember&part=code&key=[REDACTED]\" -o components/design/Ember.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/ember/portrait.webp\" -o public/design/apps/ember/portrait.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"ember\" and what \"code\". The file comes inline in 2 parts.\n\n## Use it\nIt is one 393×852 iPhone screen. In a React or web project, render `<Ember />`. For a native app it is the specification: get the rebuild prompt (get_design with what \"prompt\") and build from that, SwiftUI first.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** Urbanist (geometric, display).\n- **Colour:** dark near-black ground #000000, ink #ffffff, accents: vermilion #ff3b30, orange #ff7a14; neutrals #222222, #141414, #8a8a8a.\n- **Tuned to take** (its `tone` prop): #ff7a14, #a8e61d, #2f6bff, #ff3d7f. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 3px, 17px, 18px, 46px, pills.\n- **Curves:** `cubic-bezier(.5,0,.9,.4)`, `cubic-bezier(.2,1.5,.4,1)`.\n- **Made of:** blend, grain, 3d, clip, color-mix, sound, pointer.\nFiled under **Dark, with one source of light** (`dark-one-light`), **The condition is the light** (`light-as-data`), **The screen is the thing** (`screen-is-the-thing`). Those rules are what to keep when you make it theirs: design_taste with taste \"dark-one-light\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (34,537 characters of code follow it in the file; read the file after the command has written it):\n\nEMBER · iPhone app screen (Finance)\n\nThe home screen of a payout wallet for freelancers. Black, with one point\nof light: a big panel filled with a hot, grainy glow that never sits\nstill, and a frosted glass card floating over its corner.\n\n  the panel      a mesh of soft light drawn in CSS (five soft lobes on a\n                 flat ground, drifting), the balance in its dark corner and\n                 the card's name on its pale one\n  the glass card carries a blurred copy of the glow behind it, so it frosts\n                 the same in every browser. It leans toward the pointer\n                 and the glow slides the other way. Tap it and the hidden\n                 digits roll open, one after another; tap again to hide\n  the two tiles  Request and Withdraw. Press one: it dips, its arrow shoots\n                 off along its own direction and a new one comes in from\n                 the opposite corner. Withdraw takes the money off the\n                 balance, digit by digit\n  the avatar     a spectral ring means something new came in. Press it: the\n                 ring breaks into dashes and spins, then closes grey\n  the rate       ticks by itself; tap it to turn the pair around\n\nLeft alone, the screen plays itself (silently), and stops for six seconds\nwhenever someone touches it.\n\nOne file, React only; Urbanist from Google Fonts; one picture (the face).\n\n  <Ember />\n  <Ember tone=\"#2f6bff\" name=\"Imani\" />\n\nProps\n  tone      the colour of the glow                         \"#ff7a14\"\n  portrait  the face in the ring                           \"/design/apps/ember/portrait.webp\"\n  blur      how thick the glass is, in px of blur          22\n  sound     a tap on the tiles, ticks on the digits        true\n\nRoot is the 393×852 screen with its own status bar and home indicator.\nKeyboard: Tab through the rate, the avatar, the card, the tiles and the\nrows; Enter or Space presses each. Reduced motion: the glow and the card\nhold still, digits change without rolling far, nothing plays by itself.\nDEMO: a tile's confirmation and the withdrawn amount reset after two\nseconds, and the ring lights again, so the next visitor can try. Remove\nthose timers in a real app.\n\n## Another stack\nFor SwiftUI, React Native or a different web framework, the full rebuild prompt: get_design with slug \"ember\" and what \"prompt\", or `curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=ember&part=prompt&key=[REDACTED]\" -o Ember.prompt.md`.\n\n## Make it theirs\n\nThis is one 393x852 iPhone screen written in React. In a React or web project it runs as it is. **In a native app it is the specification:** call get_design again with what \"prompt\" and build from that, SwiftUI first (design_guide kind \"app\", topic \"swiftui\").\n\n**Change:**\n- **The content** becomes their real data in a mid-use state: some done, one overdue, one new. Uneven, believable numbers. Names from their world.\n- **The one colour.** Give the tone or accent prop their colour and one role (the action, or \"today\", or \"done\").\n- **Currency, units, language** through the props.\n- **The demo, off.** Some screens show themselves when left alone. In a product that stops: pass autoplay={false} where the file has it, or remove the idle demo.\n- **The words** in their voice. Labels say what the thing is. No greeting header, no cheering.\n\n**Never change:** the interaction the screen is built around (its trigger, its physics, its timing), the one-hero hierarchy, the 44pt targets. Do not add a tab bar with a \"+\" in the middle, a stack of cards, emoji icons or a gradient background.\n\n**In a native build:** delete the drawn status bar and home indicator (the system draws them) and respect the safe areas. Every synthesized tick or click becomes a haptic. Liquid Glass only on the navigation layer.\n\n**Before you say done:**\n1. The smallest phone (375x667): the core object and the primary action are still there.\n2. The largest Dynamic Type size: nothing truncates into nonsense.\n3. Dark mode designed, not inverted. VoiceOver labels on icon-only controls. Reduce Motion: cross-fades, no information lost.\n4. design_guide kind \"app\", topic \"review\": run the scan and score it."
+}

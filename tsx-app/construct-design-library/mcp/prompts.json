@@ -1,0 +1,45 @@
+{
+  "prompts": [
+    {
+      "name": "design_website",
+      "title": "Design a website with Construct Design",
+      "description": "Design and build a website or landing page around a Construct Design hero, at the level of the library: brief, the right hero, their real copy, the rest of the page, checked on every screen and scored.",
+      "arguments": [
+        {
+          "name": "brief",
+          "description": "What the site is for and who it is for, in a sentence or two. Leave empty to be asked.",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "design_app_screen",
+      "title": "Design an iPhone app screen with Construct Design",
+      "description": "Design an iPhone app screen from a Construct Design app screen: brief, the right screen, their real content, SwiftUI when the app is native, checked on a small phone and at large text, and scored.",
+      "arguments": [
+        {
+          "name": "brief",
+          "description": "What the app does and the screen you need, in a sentence or two. Leave empty to be asked.",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "review_design",
+      "title": "Review what was built",
+      "description": "Review a page, an app screen or a component that was just built: the slop scan, the tests and the scored rubric from Construct Design, with what to fix first.",
+      "arguments": [
+        {
+          "name": "what",
+          "description": "What to review: a URL, a route, a file or a screen. Leave empty for what was just built in this conversation.",
+          "required": false
+        },
+        {
+          "name": "kind",
+          "description": "website, app or component. Leave empty to decide from what it is.",
+          "required": false
+        }
+      ]
+    }
+  ]
+}

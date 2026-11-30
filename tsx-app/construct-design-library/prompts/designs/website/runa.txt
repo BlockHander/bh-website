@@ -1,0 +1,61 @@
+# Rūna · daily functional shot hero
+
+The first screen of a daily functional shot: one 25 ml white vial a day for a clear head. The whole screen is a photograph of a person seen through thick coloured fog, deliberately out of focus, backlit, only a soft dark silhouette. In front of them a plain white plastic vial floats in the middle of the frame, leaning 14°, with RŪNA printed in red down its side. A thin barcode of ticks runs along the very top edge. Small mono notes float left and right, four glass pills name the product's pillars, and a heavy two-line title on the left with 01/04 and one sentence on the right says which pillar you are on. The pillars change by themselves every 4 s and the whole atmosphere changes colour with them: orange, sage green, dusk blue, rose.
+
+## Pictures
+
+1. **Four fog photographs** (1536 × 1024, webp q80, ~40–80 KB each), the same shoot in four colours. Shared prompt: "Editorial photograph on 35mm film, shot through very thick coloured fog. Deliberately and completely out of focus, extreme shallow focus, the person is only a soft dark silhouette dissolving into the haze, no facial features visible, no sharp edges anywhere. One light source behind the person so the fog glows around them. Heavy fine film grain, calm, minimal, cinematic, wide landscape frame with the figure centred and lots of empty glowing haze around. No text, no logos, no objects." Then one line each:
+   - `haze-orange.webp`: "An adult man seen from the chest up, facing the camera, shoulders square, centred low in the frame. The whole frame is saturated tangerine orange: glowing pale orange around his head, deepening to vermilion red-orange at the edges and corners."
+   - `haze-sage.webp`: "An adult woman seen from behind and slightly to the side, the back of her head and her ear very large and close to the camera… muted sage green and grey-green, like dawn fog over a forest, cooler grey-violet at the bottom corners."
+   - `haze-dusk.webp`: "An adult person in profile, head slightly lowered, seen from the shoulders up, centred… dusk blue: deep slate and cobalt-blue haze with a paler cold blue glow behind the head, almost violet at the top corners."
+   - `haze-rose.webp`: "An adult woman from the chest up, head tilted slightly back, eyes closed, centred, long hair falling… dusty rose and soft coral pink, glowing blush around the head, deepening to raspberry at the edges."
+2. **The vial** (`vial.webp`, transparent, 236 × 1100): "Product photograph, studio, a single plain white plastic shot vial for a functional drink, a slim tall cylinder about 9 cm long with a ribbed white screw cap, matte satin white plastic with soft highlights and gentle shading, standing perfectly upright, seen straight on at eye level, centred. Completely blank: no label, no text. Isolated on a transparent background, no shadow." Trimmed to the bottle and narrowed about 15 % so it reads as a slim shot. The name is NOT in the picture: it is type laid over the body (so it never garbles and can turn).
+
+## Layers (back to front)
+
+1. Ground: the pillar's deep colour (`#b8270c`, `#3f5446`, `#1f2f72`, `#9c1c3c`), behind everything while pictures load.
+2. Fog: the four photographs stacked, `object-fit: cover`, `object-position: 50% 56%`, in a box 4 % bigger than the screen on every side (room for parallax). The chosen one has opacity 1 and scale 1.03; the others opacity 0 and scale 1.1. Opacity crossfades in 1.5 s `cubic-bezier(.4,0,.2,1)`, scale settles in 5 s, so a new colour breathes in.
+3. Shade: a radial darkening of the deep colour behind the title (bottom left, 34 %) and a faint top/bottom gradient (8 % / 14 % black).
+4. Grain: SVG fractal noise (baseFrequency .85), 180 px tile, opacity .16, `mix-blend-mode: overlay`.
+5. The tick barcode: full width, 13 px tall at the top edge, a repeating 15 px pattern of 1–2 px white ticks (1, 1, 2, 1 px with 3/2/3/2 px gaps) at 42 % white. A second copy at 100 % white on top grows with `scaleX(0 → 1)` from the left: it is the clock to the next pillar.
+6. The vial: centred, top 24.5 %, height 60 % of the screen, behind it a soft glow (white 34 % → tone 30 % → nothing, blurred 18 px, 5× the vial's width). The bottle has a drop shadow `0 26px 34px rgba(0,0,0,.28)`. The print sits in a box over the body (6 % in from each side, 26 % from the top, 5 % from the bottom) with its edges masked soft (transparent → black 22 % … 78 % → transparent), so it bends away at the sides. Front print: "RŪNA" in Archivo 900 wdth 125, 50 % of the body width, reading bottom to top, in `#e1251b`, and beside it in mono "DAILY SHOT · 25 ML". Back print: "LION'S MANE 500 MG / RHODIOLA 200 MG / L-THEANINE 100 MG".
+7. Copy and nav (white).
+
+## Copy (exact)
+
+- Nav left: a globe glyph (circle, two meridian ellipses, equator, two latitudes, 1.2 px strokes) + "RŪNA®" (Archivo 450, 21 px).
+- Nav centre: "RŪNA" (Archivo 900, wdth 125, 31 px, tracking −.035em), "↓", "THE DAILY SHOT" (mono 10 px).
+- Nav right: a white square box, 158 × 40, radius 2, "JOIN WAITLIST →" (mono 10.5 px, black).
+- Pills (centred, top 17.5 %): "MENTAL FOCUS", "STAMINA STRENGTH", "INNER BALANCE", "IMMUNE BOOST".
+- Note left (left 23 %, top 34 %): "A VIAL A DAY FOR A / CLEAR HEAD. 25 ML, / NO SUGAR, NO CRASH".
+- Note right (right 22 %, top 46 %, right-aligned): "LION'S MANE, RHODIOLA / AND L-THEANINE, COLD / PRESSED IN SMALL BATCHES".
+- Edge links at the vertical middle, underlined: "JOURNAL" (left 20 px), "STOCKISTS" (right 20 px).
+- Foot, centred 30 px from the bottom: "FIRST 2,500 ON THE LIST GET THE STARTER BOX / SHIPPING MARCH 2027".
+- Title (left 7 %, top 61 %) and sentence (left 62 %, top 61.5 %, max 340 px), per pillar:
+  1. MENTAL / FOCUS · 01/04 · "A vial of quiet. Lion's mane and L-theanine for a clear head that lasts well past lunch."
+  2. STAMINA / STRENGTH · 02/04 · "Rhodiola for the long days, so you keep going without the coffee shake at four."
+  3. INNER / BALANCE · 03/04 · "Magnesium and ashwagandha take the edge off: calm enough to think, awake enough to act."
+  4. IMMUNE / BOOST · 04/04 · "Zinc, vitamin D3 and elderberry in every shot, for the months when everyone else is sneezing."
+
+## Type
+
+- **Archivo** variable (Google Fonts, wdth 62–125, wght 300–900). Title: 4.5cqi (65 px at 1440), line-height .84. First line wdth 66 weight 800 (condensed), second line wdth 125 weight 900 (extended), tracking −.035em: the mix of a narrow and a wide line is the look. Sentence: Archivo 400, wdth 100, 16.5 px / 1.32.
+- **Space Mono** 400 for everything small: 10–11 px, uppercase, tracking .02em.
+
+## Pills (glass)
+
+Mono 11 px uppercase, padding 10 × 15, fully round, white 7 % fill, 1 px white 20 % border, inner top highlight, `backdrop-filter: blur(14px) saturate(1.2)`, text 72 % white. Chosen: white 24 % fill, 50 % border, white text, soft shadow. All changes ease over .45 s; press scales to .97.
+
+## Motion
+
+- **The cycle**: every 4 s (prop `every`) the next pillar comes. The fog crossfades (1.5 s), the root and glow colours follow (1.4 s), the barcode clock empties and fills again.
+- **Scramble**: each title line runs random glyphs (A–Z without the round ones, digits, # and /) changing every 42 ms; letter i lands at 18 % + 72 % × i/(n−1) of 560 ms, so the word resolves left to right. The sentence fades up 6 px from a 4 px blur in .7 s.
+- **The vial**: bob `sin(t·0.9)` × 9.6 px, lean 14° + `sin(t·0.5)` × 3.2°, and a slow turn about its axis `sin(t·0.37)` × 0.62 rad. The turn is drawn by moving the print: `translateX(sin a × 44 % of the body)` and `scaleX(cos a)`, opacity `clamp(cos a × 2.4 − .15)`; the back print uses a + π. On every pillar change it makes one full turn (2π) in 1.25 s with an ease-in-out cubic: the name sweeps round the back and the dosage comes past.
+- **Parallax**: the pointer (−1…1 across the screen) moves the vial 26 px × x and 18 px × y and leans it 6° more; the fog moves the other way (1.6 % × x, 1.4 % × y); both follow with a 6 % per frame lag. With no pointer a slow drift (sin .23 t, cos .17 t) stands in.
+- **Click a pill** to jump to it (a short glass tick: sine 1650 → 1180 Hz, 40 ms, gain .028). The cycle waits 6 s after any touch.
+- **Waitlist**: the white box widens to 300 px (.42 s, `cubic-bezier(.3,1.25,.5,1)`) into an email field with an arrow key. A bad address turns the text red, shakes the box (±5 px, .34 s) and shows "CHECK THE ADDRESS" under it; a good one shows "YOU'RE IN · Nº 2,418" (two soft notes) and the box closes again after 2 s.
+- Paused off screen (IntersectionObserver) and in a hidden tab. Reduced motion: no cycling, no scramble, no bob or turn, colours change at once.
+
+## Phone (390 × 844)
+
+Recomposed by container query (≤ 640 px): the small brand name hides (globe only, 28 px), wordmark 23 px, the box shrinks to "WAITLIST →" (98 × 34; when it opens to 250 px the wordmark fades out). Pills shorten to FOCUS / STAMINA / BALANCE / IMMUNE (9.5 px) at top 15 %. The vial stands at top 21 %, 46 % of the height. The title moves to the foot (12.2cqi, 168 px from the bottom), the counter and sentence sit side by side under it (14 px), JOURNAL and STOCKISTS drop to the bottom corners with the starter-box line between them; the floating notes hide.

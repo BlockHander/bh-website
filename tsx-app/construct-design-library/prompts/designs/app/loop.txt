@@ -1,0 +1,38 @@
+# Loop: a photo journal you leaf through as a pile (iPhone)
+
+Build the main screen of a private photo journal for six close friends ("Sunday lot"), one print each a day. It is NOT a feed: today's prints lie in a pile in the middle of the screen, the whole screen takes its colour from the print on top, and who took it, where and what they wrote is set large on that colour. You flick prints off the pile. No stories row, no cards with avatars and like counts, no cream paper.
+
+Build it in **SwiftUI first** (iOS 26), then notes for React Native.
+
+## The images (portrait 2:3, cropped to the print)
+- `clementine.webp`: "Candid phone photo from above a wooden kitchen table in low afternoon sun: two hands peeling a clementine, a blue-and-white striped bowl of clementines with leaves, a curl of peel, a mug at the edge. Warm, unstaged, no face, no text."
+- `ferry.webp`: "Phone photo from the stern of a small ferry at pink dusk: the white wake, a red-and-white life ring on the rail, hills on the far shore. No people, no text."
+- `dog.webp`: "Phone photo of a scruffy terrier asleep on a white unmade bed beside an open book, soft morning window light. No people, no text."
+
+## Tokens
+- Each print owns the screen while it is on top (field / text): Marta `#F0641A` / white · Jonas `#0F4C68` / white · Teo `#E5335B` / white · Inês `#E3A92B` / `#1C1405` · You `#16171A` / white. Over the field: a soft white light from the top left (20%) and a dark corner bottom right (26%).
+- Print: `#FDFDFB`, 10 pt white border, 7 pt corner radius (2 pt on the picture), a 2 pt paper edge under it (`#E9E9E6`, `#D2D2CE`) and a contact shadow `0 20 28 -16 rgba(0,0,0,.5)`.
+- accent `#FF2D55`: the heart stickers (white 3 pt outline, drop shadow) and the heart in the button. Alternatives Cobalt `#1F6BFF`, Ink `#17181A`.
+- Type: SF Pro. Name 52 bold (tracking −4.5%), caption 18 medium (line height 1.34), meta 14 semibold, header 17/13, the words print 50 bold (−5%).
+- Spring `cubic-bezier(.3,1.36,.5,1)` ≈ `.spring(response: 0.55, dampingFraction: 0.62)`.
+
+## Layout (393×852 pt)
+1. Header at y 64: "Sunday lot" / "Monday 17 November"; right, six 5×12 pips (four lit) and "4 of 6".
+2. The pile: prints 303×396 at (45, 118). The top one lies at −0.4°; the ones under it peek out at 4.5°, −5°, 6.5°, −7.5°, each 7 pt lower, 3.5% smaller and 9% darker. Under the pile a blurred shadow on the field.
+3. Five prints: Marta's clementines (Bologna, 16:40: "Nonna’s tree finally gave us clementines. Saving each of you a bag."), Jonas's ferry (Cacilhas ferry, 18:12: "Last boat back. The whole river went pink for about four minutes."), Teo's print of words, black with "Missed the 18:10." and "Again." in the accent (Cais do Sodré, 18:31), Inês's dog (Porto, 08:05: "Otto has decided it is still Sunday. I’m not going to argue with him."), and your own blank print: dark, viewfinder corners, "Your Monday", **14h 18m** counting down, "left to add today’s print", a 64 pt shutter.
+4. On the field at y 562: the name, right of it the place over the time, then the caption.
+5. Floating Liquid Glass at bottom 44: a 54 pt round fan button, a white capsule with the accent heart and the rolling count, a 54 pt round camera button.
+
+## Motion and sound
+- **Flick (signature):** the top print follows the finger 1:1, turns 0.055° per point of sideways travel, lifts (scale 1.035, deeper shadow) while the next print rises to meet it. Let go faster than 450 pt/s, or more than 120 pt away, and it keeps its direction and speed: 470 pt further in 300 ms with up to 34° of spin, then it tucks under the pile (620 ms spring) while the field's colour flows to the next print (700 ms) and the name and caption rise in from 22 pt below. Slower: it springs back. Sound: 60 ms of band-passed noise whose pitch rises with the speed (700 Hz to 2.4 kHz). Haptic `.impact(.light)`.
+- **Heart:** double-tap the print, or press the heart: a sticker is slapped on where you tapped (from scale 2.5 and −18° to 0.84 to 1, 420 ms), stays on that print wherever it goes in the pile; the count rolls. A 190 → 90 Hz thud with a click.
+- **Fan:** the pile opens like a hand of cards around a point 370 pt below (11.5° apart, scale 0.62, 38 ms stagger), each print labelled with its name; tap one and it comes to the top while the rest gather. Five quick paper ticks.
+- **Camera** pulls your blank print to the top; its shutter flashes white and the print reads "In the loop · Posted at 9:41 · 5 of 6" (resets after 3.6 s in the demo).
+- Idle: it leafs itself every five seconds and a friend's heart lands now and then, silently.
+- Reduce Motion: prints change places without flying; nothing plays itself.
+
+## SwiftUI notes
+`ZStack` of prints with `.offset`, `.rotationEffect`, `.scaleEffect` from the index in an `order` array; `DragGesture` with `predictedEndTranslation` for the throw, then move the id to the end of `order` inside `withAnimation(.spring)`. Field colour: `.background(print.field).animation(.easeOut(duration: 0.7))`. Stickers are children of the print, so they travel with it. `.contentTransition(.numericText())` for the counts, `.glassEffect()` for the buttons.
+
+## React Native
+Reanimated + Gesture Handler `Pan` with `withDecay` then `withSpring`; `interpolateColor` for the field; `expo-haptics`.

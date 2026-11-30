@@ -1,0 +1,72 @@
+# Ember: a payout wallet with one point of light (iPhone)
+
+Build the home screen of Ember, a payout wallet for freelancers. Everything is pure black except one thing: a big rounded panel filled with a hot, grainy glow that never sits still, with a frosted glass card floating over its top right corner. Under it, two big near-black tiles (Request, Withdraw) and four plain rows. No tab bar, no shadows on the tiles, no second accent colour. The glow is the brand.
+
+Build it in **SwiftUI first** (iOS 26), then notes for React Native and the web.
+
+## Tokens
+- Ground `#000000`. Tile `#141414` (pressed `#1B1B1B`). Icon well `#171717` (pressed `#222222`). Text `#FFFFFF`, dim `#8A8A8A`, row note `#6F6F6F`. Text on the pale part of the panel `#17110B` (the second line at 60%).
+- Glow `tone` = **`#FF7A14`** (also sold as Lime `#A8E61D`, Cobalt `#2F6BFF`, Rose `#FF3D7F`). Everything in the panel is derived from it.
+- Type: **Urbanist** (Google Fonts), weights 500 / 600 / 700. Status bar in SF.
+- Radii: panel 46, glass card 24, tiles 42, icon wells 17, avatar 36% of its side (a rounded square).
+- Curves: spring `cubic-bezier(.3, 1.4, .5, 1)` for things that land (SwiftUI `.spring(response: 0.45, dampingFraction: 0.62)`), ease-out `cubic-bezier(.2, .8, .2, 1)` for things that follow the finger.
+
+## Layout (393×852 pt, 16 pt side margins)
+1. **Status bar** 0–54: 9:41, signal, Wi-Fi, battery, white.
+2. **Header** y 62, 52 high.
+   - Left, the rate: a 48×48 well with "€" (19/500), then two lines: "EUR / USD" (12.5, dim) and the rate "1.0842" (17/600). Tapping it turns the pair around: the well's "€" leaves upward as "$" comes up from below (460 ms spring), the label reads "USD / EUR" and the figure rolls to 1 ÷ rate.
+   - Right, the avatar: 52×52 rounded square inside a spectral ring (see The ring).
+3. **The panel** x 16, y 152, 361×240, radius 46, clipped. See The glow. A 1 pt inner hairline, white at 7%.
+   - Top left (28, 26): "Available" (13, white 62%), then "€8,214" (31/600) with ".60" at 17/600 and 62% opacity, baseline-aligned.
+   - Bottom left (28 from the left, 26 from the bottom): "Ember card" (23/700, `#17110B`), then two lines in 14.5/500 at 60%: "Spend what you earn" / "the day it lands."
+4. **The glass card** 206×130, radius 24. It overhangs the panel: its right edge is 8 pt outside the panel's right edge and its top is 26 pt above the panel's top (so it sits at x 179–385, y 126–256). Inside: "Ember" top right (13.5/600, inset 20 / 17), a chip glyph at (20, 46) drawn as a 28×22 rounded rectangle (radius 6, 1.3 pt white stroke, 10% white fill) with two vertical and four short horizontal lines, and the card number bottom left (13.5/600, tracking 9%, every digit in a cell 0.62 em wide): "•••• •••• •••• 4417".
+5. **Tiles** y 402: two tiles side by side, 9 pt gap, each 176×136, radius 42, `#141414`. Centred in each: a thin arrow (30 pt, 1.45 pt stroke, round caps) in a 44 pt round window, then the word (20/600). Left: ↘ "Request". Right: ↗ "Withdraw".
+6. **Rows** y 554, each 62 high: a 48×48 well with a 24 pt line icon (1.5 pt stroke), 16 pt gap, the label (18/500), and a right-aligned note (14.5, `#6F6F6F`):
+   - Convert currency · 0.4% (two curved arrows)
+   - Pay another Ember · Free (two opposite arrows)
+   - To a bank account · 1 day (a small temple)
+   - Send an invoice · 2 unpaid (a receipt)
+7. Home indicator, white, 134×5, 8 pt from the bottom.
+
+## The glow (the signature)
+The panel is a flat fill of `tone` with five soft lobes over it. Each lobe is a radial gradient from a solid core to transparent at its edge (no blur filter needed), and each drifts between two positions on its own clock, easing in and out, back and forth forever. Positions are the lobe's box inside the 361×240 panel.
+
+| lobe | colour | box (x, y, w, h) | core | drift (from → to), time |
+|---|---|---|---|---|
+| deep | tone 62% + `#300A00` | 196, 96, 300×300 | solid to 30% | (−6, 10) → (−78, −42), scale 1 → 1.2, 9 s |
+| pale | tone 45% + `#FFF3D6` | 150, −130, 260×260 | solid to 25% | (0, 0) → (50, 46), scale 1 → 1.26, 10.5 s |
+| hot | tone 80% + `#FFD884` | 196, 10, 210×210 | solid to 16% | (−34, 30) → (52, 96), scale .9 → 1.25, 7.5 s |
+| cream | `#FFF8EF` to 46%, then tone 18% + `#FFF3E4` at 62% | −150, 44, 400×400 | | (0, 0) → (26, −16), scale 1 → 1.06, 12 s |
+| smoke | `#050403` to 54%, 62% alpha at 74% | −260, −250, 560×420 (an ellipse) | | (0, 0) → (22, 18), scale 1 → 1.08, 15 s |
+
+Drawn in that order, so the smoke is on top: the top left stays dark enough for white type, the bottom left stays pale enough for dark type, and the right side is where the colour burns. Over all of it, a fine film grain (fractal noise, frequency .85, two octaves, grey, blended as overlay at 50%).
+
+In SwiftUI: a `TimelineView(.animation)` driving a `Canvas` that fills five radial gradients, or five `Circle()`s with `RadialGradient` fills animated with `.easeInOut(duration:).repeatForever(autoreverses: true)`, clipped by `RoundedRectangle(cornerRadius: 46, style: .continuous)`. `MeshGradient` (iOS 18+) with animated control points is a fine alternative: keep black in the top left corner, cream bottom left, tone on the right.
+
+## The glass
+The card frosts the glow behind it. In SwiftUI use `.background(.ultraThinMaterial)` tinted with a white gradient (27% → 10% → 17% at 140°), or do what the web version does so it looks the same everywhere: put a second copy of the panel inside the card, at the panel's own position (offset −163, +26 from the card's corner), scaled 1.05 around the card's centre, blurred 22 pt and dimmed to 90% brightness. Over it the white gradient, a 1 pt rim (white 24%) with a brighter top edge (white 34%), and a soft shadow below (y 22, blur 44, black 60%, pulled in 22).
+
+It floats: over 7 s, back and forth, it moves (−3, +6) and turns from −0.6° to +1.1°. With a pointer (iPad, Mac, web) it leans toward it, up to 9° on x and 11° on y with a 640 pt perspective, a sheen (a 112° white band, 20%) slides across it, and the whole glow slides up to 14 pt the other way.
+
+## Behaviour
+- **Card number.** Tap the glass card: the twelve hidden digits roll open from the left, 34 ms apart. Every digit is a vertical strip (a dot, then 0–9) behind a one-line window; changing it slides the strip (620 ms, spring). Tap again: they roll shut, 14 ms apart.
+- **Tiles.** Press: the tile dips to 95.5% (100 ms) and springs back; its arrow shoots off along its own direction (34 pt in 235 ms, accelerating), reappears on the opposite side and springs back to the centre (385 ms, overshoot). A line grows in under the word: "**€640** link copied" or "**€1,200** on its way" (13, dim, the amount in `tone`), and the word rises to make room. Withdraw also takes €1,200 off the balance, digit by digit. After 2.1 s the line folds away (and, in the demo, the balance comes back).
+- **The ring.** A conic gradient `#FF3B30, #FF9500, #FFD60A, #30D158, #0A84FF, #5E5CE6, #FF3B30` seen only through a 2.5 pt rounded-square band, with a 3 pt black gap before the photo. It turns once every 9 s. Press: the photo dips to 94%, the colours break into twelve dashes (15° on, 15° off) and spin once every 0.95 s for 1.35 s, then the band turns solid `#3A3A3C` and the photo dims a little (seen). In the demo it lights again 2.6 s later.
+- **The rate** moves a few ten-thousandths every 2.4 s; only the digits that change roll.
+- **Rows.** Press: the well shrinks to 92% and lightens; the convert icon also turns half a circle.
+- **Left alone**, every 3.6 s the screen does one of these by itself, in order, silently: Withdraw, open the card number (and close it 2.3 s later), Request, open the ring. Any touch stops that for 6 s. Nothing runs while the screen is off screen.
+- **Sounds** (tiny, synthesized, ≤ 60 ms): tile, a low triangle tap (180 → 120 Hz) then a sine sweep up (520 → 1180) for Withdraw or down (940 → 460) for Request; digits opening, six short ticks rising from 1.5 kHz; closing, one falling note (700 → 420); ring, 880 Hz on press, then 1320 and 1760 when it closes.
+- **Reduce Motion:** the glow and the card hold still, digits change without the roll, the arrow swaps without flying, nothing plays by itself.
+
+## The picture
+One portrait for the avatar, 288×288 WebP. Prompt: "Studio portrait photograph of a woman in her early thirties with short dark curly hair and warm brown skin, three-quarter view looking slightly off camera with a relaxed half smile, wearing a plain charcoal crew-neck sweater. Soft key light from the left with a faint warm orange rim light on the right side of her hair, plain smooth pale grey seamless background. Head and shoulders, face centred, shot on an 85mm lens at f/2.8, natural skin texture, sharp eyes, editorial magazine quality. No text, no logo, no jewellery, no hands in frame." Crop square on the head.
+
+## SwiftUI notes
+- One `ZStack(alignment: .topLeading)` on black with absolute offsets, or a `VStack(spacing:)` with the paddings above; the glass card is an `.overlay(alignment: .topTrailing)` on the panel with `.offset(x: 8, y: -26)`.
+- Digits: a `Text` with `.contentTransition(.numericText(value:))` inside `withAnimation(.spring(response: 0.5, dampingFraction: 0.65))` gets close; for the dot-to-digit reveal build the strip yourself (a `VStack` of glyphs, `.offset(y:)`, `.clipped()`).
+- Arrow: `.keyframeAnimator` on the offset, with the jump to the opposite side as a `.linear(duration: 0)` keyframe.
+- Ring: `AngularGradient` in a `RoundedRectangle(cornerRadius: 0.36 * side, style: .continuous).strokeBorder(lineWidth: 2.5)`, rotated by a `TimelineView`; the dashes are a `StrokeStyle(dash:)` on the same shape.
+- Haptics: `.sensoryFeedback(.impact(weight: .light), trigger:)` on tiles and the card, `.success` when the ring closes.
+
+## React Native notes
+`react-native-skia` for the glow (five `RadialGradient` circles in a clipped `Group`, a `BackdropBlur` or a blurred second group for the card), `react-native-reanimated` for the float, the lean (`interpolate` to `rotateX` / `rotateY` with `perspective: 640`), the digit strips (`translateY`) and the arrow (`withSequence`). `expo-haptics` in place of the sounds.

@@ -1,0 +1,31 @@
+{
+  "catalog": {
+    "slug": "flow-index",
+    "kind": "component",
+    "category": "Scroll"
+  },
+  "design": {
+    "slug": "flow-index",
+    "title": "Flow index",
+    "kind": "component",
+    "what": "design",
+    "component": "FlowIndex",
+    "file": "components/design/FlowIndex.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=flow-index&part=code&key=[REDACTED]",
+    "promptUrl": null,
+    "assets": [],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=flow-index&part=code&key=[REDACTED]\" -o components/design/FlowIndex.tsx"
+    ],
+    "inline": false,
+    "characters": 25754,
+    "parts": 2,
+    "prompt": false,
+    "lessons": [],
+    "tastes": [
+      "scroll"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=flow-index"
+  },
+  "instructions": "# Flow index · Component from Construct Design\n\nA table of contents with a liquid marker. Scroll the docs and the dark pill pours from one entry into the next, front edge first and tail a beat later, turning each label white exactly where it covers it. Press an entry and the page glides there.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=flow-index\n\n## Install\nRun this from the project's root. It writes the exact file. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=flow-index&part=code&key=[REDACTED]\" -o components/design/FlowIndex.tsx\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"flow-index\" and what \"code\". The file comes inline in 2 parts.\n\n## Use it\nRender `<FlowIndex />` where it belongs, in a container with a deliberate width.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** the page's own type.\n- **Colour:** dark charcoal ground #17181a, ink #ffffff; neutrals #000000, #a3a29f, #8b8a87.\n- **Tuned to take** (its `accent` prop): #17181a, #1f6bff, #0a7d4f. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 7px, 9px.\n- **Made of:** grain, clip, sound.\nFiled under **Scroll: the page is the timeline** (`scroll`). Those rules are what to keep when you make it theirs: design_taste with taste \"scroll\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (25,754 characters of code follow it in the file; read the file after the command has written it):\n\nFLOW INDEX\n\nA table of contents whose marker is liquid. The page scrolls on the right;\non the left one dark pill marks where you are. It does not jump from entry\nto entry: as a section runs out the pill pours into the next one, its\nleading edge going first and its tail catching up a beat later, so for a\nmoment it is stretched across both. Where the pill covers a label the\nlabel turns white, exactly at the pill's edge. Press an entry and the page\nglides there, the pill stretching the whole way.\n\nIt owns its scroll: the right-hand column is a real scroll area (wheel,\ntouch and keys all work) and nothing listens to the page. Left alone it\nreads itself, down and back, and stops the moment a pointer, a finger or a\nkey arrives.\n\nOne file, React only. It fills its parent: give the parent a size.\n\n  <div style={{ height: 420 }}>\n    <FlowIndex sections={[{ title: \"Quickstart\", body: \"…\", code: \"npm i @tally/node\" }]} />\n  </div>\n\nProps\n  sections  the page: { title, body, code }[]                 five sections of an API's docs\n  label     the name above the index                          \"Tally API\"\n  accent    the pill                                           \"#17181a\"\n  stretch   how far the tail lags behind the leading edge, 0–100   60\n  autoplay  read itself while nobody is there                 true\n  onSection called with the index of the section being read\n  sound     a soft tick when the pill lands on a new entry (silent under <html data-cd-mute=\"1\">)  true\n\nKeyboard: Tab to an entry and press Enter to go there; focus the page and\nuse ↑/↓, Space/PageDown, Home/End.\nReduced motion: no autoplay and no stretch; the pill still follows your scroll.\n\n## Make it theirs\n\nRender it untouched once and use it. Then fit it.\n\n**Change, through the props (listed at the top of the file):**\n- **The labels and values** become real. The label says what happens (\"Pay 49 euros\", not \"Submit\").\n- **The handlers** do the real thing. Loading, success and error come from the real request, never from a timer.\n- **The demo, off.** Left alone, most components play by themselves: that is for the library. In a product pass autoplay={false} (a few files call it idle). A control that presses itself is a bug.\n- **The one colour.** Give the colour prop (accent, tone or ink) the page's colour. One, not a gradient.\n- **Sound.** Pass sound={false} where the product is silent.\n\n**Never change:** the spring and timing constants, the reduced-motion branch, the keyboard handling, the focus ring. Do not wrap it in a card with a shadow, and do not put two showpiece components in one view.\n\n**Before you say done:**\n1. Mouse, then keyboard only, then touch. Interrupt it halfway: it answers from where it is.\n2. Reduced motion on: values still change, the travel does not play.\n3. A 320px container, their dark mode, contrast on their ground.\n4. design_guide kind \"component\", topic \"review\"."
+}

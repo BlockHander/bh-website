@@ -1,0 +1,56 @@
+# Torus: a smart ring's morning read as a deck of aura cards (iPhone)
+
+Build the home screen of Torus, the app of a smart ring. It is 09:41 and the ring has the night to report. Six readings are six cards, and a card is not a white tile with a chart: it is a glow of its own colours seen through frosted glass, with ONE figure set in round dots like an LED panel, on a near-black screen. The cards lie in a loose pile, fan out into a hand, and one of them can grow until its glow is the whole screen. Refuse the health-app default: no rings-in-a-row, no white cards, no line charts.
+
+Build it in **SwiftUI first** (iOS 26), then notes for React Native.
+
+## Tokens
+- Ground `#050506`. Text white; secondary white 62 to 78%. Type: **Albert Sans** 300 for the title ("Today", 38, tracking -3.5%), 500 for card names (21), 400 for the rest (13 to 15). No other face.
+- One card = five colours: core, mid, far, edge, second hue. Plus the colour the pill takes while that card is in front.
+
+| Card | Figure | Line over it | Core | Mid | Far | Edge | Second hue | Pill |
+|---|---|---|---|---|---|---|---|---|
+| Sleep, "Long and deep" | `7:42` | hours asleep | `#E3ECFF` | `#2F55FF` | `#1E0F80` | `#04030F` | `#B23CFF` | `#B9CCFF` |
+| Recovery, "Primed" | `78` | out of 100 | `#E8FF6A` | `#24DC7C` | `#0A6F62` | `#021310` | `#18A8FF` | `#8EFFA6` |
+| Strain, "Light so far" | `4.6` | out of 21 | `#FFD23A` | `#FF3B1F` | `#8A0C44` | `#0D0206` | `#FF2E93` | `#FFB43C` |
+| Skin temp, "A touch warm" | `+0.3` | °C off your baseline | `#FFE1F3` | `#FF3D9A` | `#5C14AD` | `#090312` | `#FF9A3C` | `#FF9BD6` |
+| Heart, "Calm" | `58` | beats a minute | `#E2FFF9` | `#00CBC4` | `#0A3F86` | `#01080F` | `#5A6BFF` | `#84F5E8` |
+| Breath, "Steady" | `14.2` | breaths a minute | `#FFFFFF` | `#B3BDD0` | `#454C66` | `#07080B` | `#8FA3FF` | `#FFFFFF` |
+
+## The aura (drawn, never an image)
+A card is 329×396, radius 46, filled with the edge colour. Inside, a layer 12% larger than the card under a 24 pt blur (50 pt when the card is open) holds five plain shapes, percentages of that layer:
+1. far colour, a rounded rectangle inset 12%, corner radius 26%;
+2. second hue, an ellipse at left 10%, top 10%, 44×30%, opacity 0.62;
+3. mid colour, an ellipse at left 30%, top 19%, 58×54%;
+4. core, an ellipse at left 52%, top 33%, 33×24%;
+5. (only when open) far colour again, an ellipse at 22%/28%, 56×30%, behind the big figure so white dots stay readable.
+Over it a grain (fractal noise, base frequency 0.85, two octaves, as a 200 pt tile in overlay blend at 50%), then an inner shadow of the edge colour (34 pt), a 1 pt white 10% inner line and a 1.5 pt white 26% top highlight. On the front card only, the shapes drift: mid ±5% over 9 s, core ±10% and 0.9 to 1.14 scale over 6 s, second hue 22% across over 14 s. Behind the deck, a 433×560 ellipse of the pill colour at 15% under an 80 pt blur lights the black.
+
+## The dot figures
+A 5×7 map, dot 11 pt on a 15 pt pitch, one empty column between glyphs. Rows top to bottom, 1 = lit:
+- 0 `01110 10001 10001 10001 10001 10001 01110` · 1 `00100 01100 00100 00100 00100 00100 01110` · 2 `01110 10001 00001 00010 00100 01000 11111`
+- 3 `11110 00001 00001 01110 00001 00001 11110` · 4 `00010 00110 01010 10010 11111 00010 00010` · 5 `11111 10000 11110 00001 00001 10001 01110`
+- 6 `00110 01000 10000 11110 10001 10001 01110` · 7 `11111 00001 00010 00100 01000 01000 01000` · 8 `01110 10001 10001 01110 10001 10001 01110`
+- 9 `01110 10001 10001 01111 00001 00010 01100` · `:` one column, rows 3 and 5 · `.` one column, row 7 · `+` three columns `010 111 010` on rows 3 to 5 · `-` three columns on row 4.
+When a figure changes, each dot that must switch scales 0.2 → 1 on a spring (400 ms, overshoot) and fades in 160 ms, delayed by (row + column) × 17 ms, so the change runs through the number as a diagonal wave. While scrubbing the delay drops to 3 ms.
+
+## Layout (393×852 pt)
+1. Top (y 66): "Wed 18 Nov" (14, white 50%), "Today" (38 light). Right: a glass capsule "Ring 82%" with a small ring whose arc is the battery.
+2. The deck, front card centred at (196, 438). On a card: name and state top left (24, 24); a small tick ring top right (88 pt, 96 ticks, the ones up to now bright); the line and the dot figure bottom left.
+3. Under it (y 660): six hairline ticks as a pager (the current one taller, in the pill colour) with "01 / 06", then one sentence about the card in front, e.g. "Asleep at 23:18, up at 07:00. Deep sleep ran 1 h 52, your best this week."
+4. Bottom (38 pt from the edge): a 54 pt round glass button left (fan / gather / close), a bright pill in the middle (150×54, the pill colour, "Live" and a 12×5 strip of dark dots where a pulse wave scrolls 7 columns a second), a 54 pt round glass button right (sync the ring).
+
+## What you can do
+- **The pile.** Card n steps behind sits 66n − 5n² pt higher, 7.5% smaller per step, tilted by its own 2 to 3.4°, 17% darker per step; two show behind the front one. Drag the front card down: it follows (250 pt = one card), falls away with a 9° turn and the next comes forward. Let go and it keeps the speed of the flick: target = round(position + velocity × 0.2), then a spring (stiffness 150, damping 19). A tick per card. Tap a card behind to bring it up.
+- **The fan.** The left button spreads the pile into a hand: every card turns round a pivot at (196, 748), 14° apart, 330 pt out, at 68% size; the middle one is lifted 34 pt further and 80%. Drag sideways (104 pt = one card) and the fan turns as a wheel with the same momentum and snap. The spread itself is a spring (170 / 19).
+- **Open a card.** Tap the front card: it grows from 329×396 to the full 393×852 (spring 190 / 22), corner radius to 0, and everything on it travels: the name scales 1.4× to (30, 70); the figure moves to the centre (y 378); the small tick ring grows from 88 to 400 pt round the figure and is now the instrument: 96 ticks, one per quarter-hour, their length the reading at that time (5 to 24 pt), "00" at the top and "12" at the bottom, a white marker at now. The core of the aura slides down behind a glass panel (361×158 at y 582) that holds a shallow arc with tick marks, a thick band for your normal range and a dot for today, and three numbers (Sleep: Deep 1 h 52 · REM 1 h 38 · Awake 9 min).
+- **Scrub the ring.** Drag round the open ring: the marker follows your finger (only through the hours that have happened), the dot figure reads that moment ("At 04:30": heart 47) and each tick clicks. Let go and after 1.7 s it springs back to now.
+- **Live.** The pill takes a heart reading: the deck turns to Heart, its figure blanks to a row of dots for 2.3 s while the wave in the pill runs faster and two low beats sound, then the new number lands dot by dot and the pill reads "57 bpm".
+- Sounds are tiny and synthesized (under 60 ms, quiet): a noise tick per card, a rising tone when a card opens (220 → 470 Hz), a falling one when it closes, ring ticks that rise with the hour, 880 + 1320 Hz when a reading lands.
+- Reduce Motion: cards change places without springs, the glows stand still, dots switch at once.
+
+## SwiftUI notes
+Each aura: a `ZStack` of `Ellipse`/`RoundedRectangle` fills inside `.blur(radius:)`, clipped to the card, with a noise `Image` in `.blendMode(.overlay)`; drift with `TimelineView(.animation)` or `phaseAnimator`. The deck: one `@Observable` model holding `position`, `spread` and `open`, each stepped by its own spring from a `DragGesture` (use `predictedEndTranslation` for the flick), and a pure function from (index, position, spread, open) to offset, rotation, scale and size, exactly as above. Opening: `matchedGeometryEffect` for the name, the figure and the ring, or drive all three from the one `open` value. Dots: a `Canvas` or a `Grid` of `Circle`s with `.animation(.spring.delay(Double(row + col) * 0.017), value: lit)`. Ring: a `Canvas` of 96 strokes; scrubbing is a `DragGesture` turned into an angle with `atan2`. Glass: `.glassEffect()` on the two round buttons and the panel. Haptics: `.sensoryFeedback(.selection, trigger: frontCard)`, `.impact(.soft)` on open, `.success` when a reading lands. Data: HealthKit and the ring's SDK.
+
+## React Native
+`react-native-reanimated` shared values for position, spread and open with `withSpring` / `withDecay`, `react-native-gesture-handler` pans, and `@shopify/react-native-skia` for the auras (blurred shapes plus a noise shader), the dots and the ring.

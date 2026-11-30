@@ -1,0 +1,32 @@
+# Trail: a run tracker mid-run (iPhone)
+
+Build the live screen of a running app called Trail, 43 minutes into an easy 12 km loop in Turin. The screen is a night map drawn in code with the route burning in one colour, and a black instrument slab of huge italic numbers. When you pass a kilometre, the split drops from the top like a Live Activity with a two-note chime. Nothing like the category default (no volt-on-black card stack, no rings, no stat tiles over Apple Maps).
+
+Build it in **SwiftUI first** (iOS 26), then notes for React Native.
+
+## Tokens
+- slab `#0B0C0E`, tile `#1B1D21`, ink `#F4F5F6`, ink-2 `#8D9096`, ink-3 `#5D6066`.
+- Map: land `#17191D`, minor streets `#202328` (3pt), major `#292D33` (6pt), avenues `#30343B` (9pt), park `#142019` with a 6pt dot texture `#2A3C2F`, park paths dotted `#23352A`, river `#0D1923` (36pt) on a bank `#1A2B38` (46pt), bridges `#353A42`, labels white 30% 8.5pt semibold tracked 16%.
+- tone `#FF3D2E` (signal red): the run route, the dot, the newest split, the main button, the "Fastest yet" tag. Alternatives Ice `#2FD0FF`, Volt `#D6FF3D`.
+- Display: **Anybody**, italic, width 68–78, weight 750–800, tabular, for the time (84pt), the metrics (30pt) and the split (36pt). Everything else SF Pro: 17 / 14 / 13 / 12.5 / 11.
+
+## Layout (393×852 pt)
+1. The map fills the top (viewBox −20 −14 433 617 drawn into 393×560, so the whole loop sits below the split banner; the park has rounded edges): a street grid rotated −17°, two avenues, Parco del Valentino on the left with a pond, the river Po curving down the middle, two bridges. Labels "FIUME PO" along the river, "PARCO DEL VALENTINO", "CORSO VITTORIO EMANUELE II". A radial vignette darkens the edges.
+2. The planned 12 km loop as round 2.4pt white dots (42%) every 7pt; the part you've run (9.00 km, 75%) as a 5pt tone line over a 12pt blurred glow of itself. Kilometre markers 1–9: 7.5pt black circles with a tone ring and a white number. A white rounded square marks the start. The runner: 8.5pt white rim, 5.5pt tone core, a tone halo pulsing out every 1.6s.
+3. Top: a dark glass chip "● Easy run · Valentino loop" (dot blinking in tone) and a 44pt glass layers button.
+4. The slab (382pt, 32pt top radius): "Moving time" + a GPS signal glyph, the time **43:46** (the colon blinks), a hairline, three metrics **9.00 km / Distance**, **4:52 /km / Avg pace**, **158 bpm / Zone 3** with five little zone blocks, a row of split bars (one per km, taller = faster; the newest in tone, the fastest a lighter grey; an outlined bar growing for the current km), then the controls: **Lap** and **Lock** as 64pt tile circles, **Pause** as an 84pt tone circle with a 6pt tone-18% ring.
+
+Splits (s/km): 301, 296, 292, 289, 294, 298, 287, 291, then **281** (4:41, the fastest).
+
+## Motion and sound
+- It runs on its own: +1 s a second, +1/287 km a second (the dot travels along the path, the route's dash grows with a linear 0.95s transition), heart rate drifts 151–166.
+- **The split (signature):** crossing a km, a black 76pt capsule (28pt radius) springs down from under the status bar, scaling from (0.6, 0.4) at the top edge to full in 620ms with overshoot: "Kilometre 9" in tone, **4:41**/km, a "Fastest yet" tone tag and "−13 s vs avg". The chip under it fades away. Chime: 880 Hz then 1318 Hz, 60ms each, 90ms apart (peak 0.045). Haptic `.success`. It leaves after 5.2s with a quicker ease-in. The newest split bar grows from 0 with a spring.
+- **Lap:** the same banner shows "Lap 3 · 7:01 · 1.44 km" and that lap's pace; 988 → 1480 Hz.
+- **Pause:** the map goes greyscale, the time turns ink-3, the halo stops, Pause becomes a white Play and Lap is disabled; a falling 420 → 240 Hz blip. Lock dims the controls.
+- Reduce Motion: the clock still counts; nothing slides, pulses or grows.
+
+## SwiftUI notes
+`Canvas` for the map (or MapKit with a custom dark style and an `MapPolyline` with a trimmed overlay); `trim(from:to:)` on the route path; `.contentTransition(.numericText())` on the numbers; the banner as an overlay with `.transition(.move(edge: .top).combined(with: .scale(0.6, anchor: .top)))`.
+
+## React Native
+`react-native-svg` paths with `strokeDasharray` for progress, Reanimated for the banner spring, `expo-av` for the chime; or `react-native-maps` with a custom style JSON.

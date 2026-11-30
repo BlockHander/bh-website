@@ -1,0 +1,52 @@
+# Vigil · festival hero
+
+The first screen of a three-night music festival on a harbour pier, 12–14 June 2027, Maashaven Pier, Rotterdam. A dark crowd photographed at night with one hard flash fills the whole screen; across its full width runs the wordmark VIGIL27 in a heavy, wide grotesk, solid signal red, letters almost touching. A thin red bar along the top holds "Buy tickets" in the middle and "Close" on the right in tiny black type; tiny red links sit in the top corners and tiny red lines at the bottom, like a poster's small print. Nothing else: no cards, no buttons in the picture, no gradient blobs.
+
+The festival is on: the letters of the wordmark pump to the beat like the bands of a meter, the photograph cuts on every bar behind a short strobe, and the pointer pushes the letters away.
+
+## Images (three, one shoot)
+
+All three share one light (a single hard on-camera flash from above-left), one grade (warm amber skin, crushed blacks) and the same lens. Landscape 1536×1024, graded darker before export (`v' = 255 · 0.86 · (v/255)^1.35` per channel), cwebp q80 (50–70 KB each).
+
+Shared prompt tail: "Shot with a single hard on-camera flash from above-left at a slow 1/15 s shutter, so the people near the lens are crisp but arms and hair at the edges of the frame trail into warm motion blur. Warm amber skin under the one hard light, glossy sweat highlights, deep crushed black shadows, the far crowd falls into pure black darkness. Pushed 35mm colour film grain, slightly warm grade, no coloured stage lights, no lasers, no smoke colour. Adults only, everyday festival clothes, no logos, no text, no phones, no signs, no stage visible. Landscape frame filled edge to edge with the crowd, the subject's face in the middle third, the whole picture dark and moody, around 70% of the frame in near-black shadow."
+
+1. `crowd-1.webp`: "Editorial documentary photograph from inside a packed dancing crowd at a night-time music festival. In the centre a man in his late twenties in a grey t-shirt, eyes closed, head tilted back, mid-dance, surrounded by raised arms and hands." + tail
+2. `crowd-2.webp`: "… In the centre a woman in her early thirties with dark curly hair flying sideways, laughing with her eyes shut, one arm up, shoulders bare in a black vest, people pressed close around her." + tail
+3. `crowd-3.webp`: "… seen slightly from above. Many adults jumping at once with arms raised high, hands open, in the middle a tall man with a shaved head and an open white shirt mid-jump, faces turned up toward the light." + tail
+
+## Layers (back to front)
+
+1. **Photos**: three `<img>` stacked, `object-fit: cover`, `object-position: 50% 40%`. Only one is visible (opacity 1, the others 0: a cut, never a cross-fade). The visible one pushes in slowly across each bar, `scale(1.075 → 1.03)`.
+2. **Shade**: `linear-gradient(180deg, rgba(10,6,5,.5) 0%, transparent 16%, transparent 76%, rgba(10,6,5,.55) 100%)` + `radial-gradient(80% 65% at 50% 48%, transparent, rgba(10,6,5,.32))`, so the corners' small print reads and the middle keeps the skin.
+3. **Strobe**: a full-screen `#fff4ea` layer, `mix-blend-mode: screen`, opacity driven per frame.
+4. **Wordmark** (h1): one span per letter, `display: inline-block; transform-origin: 50% 96%` (the baseline). Archivo, weight 900, width 125 (`font-stretch: 125%`), `letter-spacing: -.055em`, `line-height: .74`, colour `#ff2b1f`. Fitted in JS so it runs edge to edge: set the line to 100 px, measure `offsetWidth`, then `font-size = 100 × 0.986 × containerWidth / measured` (≈ 224 px at 1440); refit on resize and when the font loads. CSS fallback before JS: `calc(98.6cqi / letters / .86)`. Vertically centred (`top: 50%; translateY(-46%)`).
+5. **Meta line** under the wordmark (at `50% + 11.4cqi`), 11/600, red, three parts spread across: "12–14 June 2027" · "Three nights on the water · 41 artists · 4 stages" · "Maashaven Pier, Rotterdam".
+6. **Top bar**: 22 px tall, solid `#ff2b1f`, ink `#0a0605`; "Buy tickets" centred and "Close" 4 px from the right edge, both 11/700 Inter Tight.
+7. **Nav** at 30 px from the top, 12 px from the sides, 11/600 red: left "Vigil 27" (700), "Tickets", "Lineup", "Map", "Info" (14 px gaps); right "Radio", "Archive", "Volunteer", "Subscribe".
+8. **Footer** 12 px from the bottom, 11/600/1.35 red with a soft dark text-shadow: left (max 560 px) "Vigil is held on Maashaven Pier. We thank the harbour pilots, the dock crews and the people of Katendrecht, who lend us their water for three nights."; right "Photographs by the Vigil crew · © Vigil 2027".
+
+## The ticket panel
+
+"Buy tickets" (aria-expanded) drops a red panel out of the bar: the panel lives in an `overflow: hidden` strip under the bar and moves from `translateY(-101%)` to 0 in 520 ms `cubic-bezier(.22,1.25,.36,1)` (a small overshoot); it folds in 320 ms `cubic-bezier(.5,0,.75,0)`. Padding 18/12/14, a 1 px ink hairline on top. Grid `3fr 1.15fr`:
+- Three passes as a radio group (arrow keys, roving tabindex), each a column with a 2 px ink rule on top, min-height 148: name 13/700, note 11/500 at 75%, price at the bottom in Archivo 900/125, 54 px, `-.04em`, tabular. Selected = ink fill, red type. "One night · Fri, Sat or Sun · 18:00–04:00 · €69", "Weekend · All three nights + the night ferry · €165", "Late · Any night, doors after 01:00 · €35".
+- Checkout column: "Tickets" with a − / + stepper (30 px circles, 1.5 px ink ring, fill ink on hover, 1–8), "Total" with the amount in Archivo 30 px that replays a little tick (`translateY(-30%) scaleY(1.25) → none`, 320 ms spring) on every change, and a 42 px ink button "Pay €330". Paying turns it `#fff4ea` with "Paid · see you on the pier", then the panel folds after 2 s.
+- "Close" folds the panel; with the panel folded it tucks the bar up out of view (the nav slides up 22 px) and the nav's "Tickets" link brings bar and panel back. Escape folds.
+
+## Motion (one rAF loop, paused off screen with IntersectionObserver)
+
+- **Beat**: `beat = t × bpm / 60` (120 BPM). Drum envelopes, `env(x, k) = x < .04 ? x/.04 : e^(−k(x−.04))`: kick `env(beat mod 1, 5.2)`; snare on beats 2 and 4, `env(((beat+1)/2) mod 1, 6.5)` (×.25 on the others); hats on the off-beat eighths, `env(((2·beat+1) mod 2)/2, 9)`.
+- **Letters as a meter**: for letter i of n, `b = i/(n−1)`; target = `((1−b)^1.4·kick + (1−2|b−.5|)·snare·.95 + b^1.4·hat·.8) × (.72 + .28·hash(i, floor(beat))) + .05·sin(2.3t + 1.7i)`. The level jumps up at once and falls back at 2.6/s (a VU needle). Transform: `scale(1 − .05·lvl, 1 + .30·lvl)` from the baseline.
+- **Pointer push**: for each letter, `f = e^(−(dx/0.2W)²) · e^(−((py − wordCentreY)/0.42H)²)`, `side = tanh(dx / 0.035W)`; the letter leans `skewX(−14° · side · f)` and slides `0.16em · side · f` away, eased with `1 − e^(−9dt)`.
+- **Cut**: on every bar (4 beats, 2 s) the next photo shows at once and the strobe fires twice: `max(.62·e^(−t/.045), .34·e^(−(t−.1)/.05))`.
+- **Drop**: press anywhere on the picture: every letter jumps `−0.16em · sin(π·t/.42)` while stretching `+.5`, lands with a squash (`scaleY −.22`, `scaleX +.08`, 90 ms decay), the strobe flashes at .85, and a 120→40 Hz thump plays.
+- **Self-play** (only when nobody has touched the page for 6 s; a 16 s loop): at 2.6–5.6 s an invisible pointer sweeps across the wordmark (the letters part around it); at 8 s the ticket panel drops, 9.3 s the next pass is picked, 10.3 s one more ticket, 12.6 s it folds. Silent.
+- Sounds (WebAudio, ≤ 0.06 gain, silent before a gesture and under `html[data-cd-mute="1"]`): open = 140→48 Hz thump; fold = 520→260 Hz triangle; pass = 980 Hz square tick; stepper = 1180/860 Hz ticks; pay = two triangle notes 660 then 990 Hz.
+
+## Responsive
+
+- ≤ 900 px: the middle meta line and all right-hand links but "Subscribe" hide; prices 40 px.
+- ≤ 640 px (phone, 390×844): the wordmark breaks into two lines, letters over digits (VIGIL / 27), each fitted to the width separately (VIGIL ≈ 86 px, 27 ≈ 250 px), stacked tight and centred at 47% of the height over the dancer's face; the meta lines stack above the acknowledgement at the bottom; right links and the credit hide. The panel becomes rows: each pass one line (name and note left, price 34 px right), then the stepper, total and a full-width Pay.
+
+## Reduced motion
+
+No meter, no cuts, no strobe, no push, no drop, no self-play: the first photograph with the wordmark standing still. The panel opens and folds without sliding.

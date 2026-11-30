@@ -1,0 +1,54 @@
+{
+  "catalog": {
+    "slug": "nocturne",
+    "kind": "website",
+    "category": "Studio"
+  },
+  "design": {
+    "slug": "nocturne",
+    "title": "Nocturne",
+    "kind": "website",
+    "what": "design",
+    "component": "Nocturne",
+    "file": "components/design/Nocturne.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=nocturne&part=code&key=[REDACTED]",
+    "promptUrl": "https://www.tobiadonadon.com/api/mcp?file=nocturne&part=prompt&key=[REDACTED]",
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/nocturne/salt.webp",
+        "saveTo": "public/design/websites/nocturne/salt.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/nocturne/sisters.webp",
+        "saveTo": "public/design/websites/nocturne/sisters.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/nocturne/tide.webp",
+        "saveTo": "public/design/websites/nocturne/tide.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/nocturne/north.webp",
+        "saveTo": "public/design/websites/nocturne/north.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=nocturne&part=code&key=[REDACTED]\" -o components/design/Nocturne.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/nocturne/salt.webp\" -o public/design/websites/nocturne/salt.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/nocturne/sisters.webp\" -o public/design/websites/nocturne/sisters.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/nocturne/tide.webp\" -o public/design/websites/nocturne/tide.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/nocturne/north.webp\" -o public/design/websites/nocturne/north.webp"
+    ],
+    "inline": false,
+    "characters": 44473,
+    "parts": 3,
+    "prompt": true,
+    "lessons": [],
+    "tastes": [
+      "dark-one-light",
+      "product-is-hero",
+      "directed-photographs"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=nocturne"
+  },
+  "instructions": "# Nocturne · Website from Construct Design\n\nA streaming service whose first screen is a film already playing: the picture pushes in like a dolly shot, haze drifts, a line fills, and the page cuts to the next film behind a light leak while the title's letters roll.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=nocturne\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=nocturne&part=code&key=[REDACTED]\" -o components/design/Nocturne.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/nocturne/salt.webp\" -o public/design/websites/nocturne/salt.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/nocturne/sisters.webp\" -o public/design/websites/nocturne/sisters.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/nocturne/tide.webp\" -o public/design/websites/nocturne/tide.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/nocturne/north.webp\" -o public/design/websites/nocturne/north.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"nocturne\" and what \"code\". The file comes inline in 3 parts.\n\n## Use it\nRender `<Nocturne />` as the first thing on the page. It fills its container's width and is as tall as the screen (set `--design-h` on a parent to change that).\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** Hanken Grotesk (neo-grotesk, display).\n- **Colour:** dark blue-black ground #0b101c, ink #ffffff, one accent: orange #ffb561; neutrals #000000.\n- **Tuned to take** (its `accent` prop): #ffb561, #9fd4ff, #ff9db8, #d6ff7a. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 2px, 13px, 16px, pills.\n- **Curves:** `cubic-bezier(.16,1,.3,1)`, `cubic-bezier(.62,0,.2,1)`.\n- **Made of:** glass, blend, grain, clip, sound, pointer.\nFiled under **Dark, with one source of light** (`dark-one-light`), **The product runs the first screen** (`product-is-hero`), **Directed photographs, one light** (`directed-photographs`). Those rules are what to keep when you make it theirs: design_taste with taste \"dark-one-light\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (44,473 characters of code follow it in the file; read the file after the command has written it):\n\nNOCTURNE · website hero\n\nThe first screen of a streaming service for slow, beautiful films, and the\nfilm is already playing. One picture fills the page and moves like a dolly\nshot: the landscape pushes in, the two women in the foreground come nearer\na little faster, haze drifts over the horizon, a few birds cross, dust\nhangs in the last light and the grain never sits still. Under the title a\nthin line fills; when it is full the page cuts to the next film: the new\npicture wipes in behind a soft light leak, the title's letters roll up and\nthe new ones roll in, the rating and the minutes count to their new values\nand the trailer thumbnail swaps.\n\nPrevious and Next do the same by hand (arrow keys too). The pointer parts\nthe planes. Point at the trailer thumbnail and it plays. \"Play film\" draws\nthe cinema bars in for a moment, then gives the page back.\n\nOne file, React only. The typeface comes from Google Fonts (loaded in the CSS).\n\n  <Nocturne />\n  <Nocturne accent=\"#9fd4ff\" pace={6} onPlay={(title) => player.open(title)} />\n\nProps\n  brand    the wordmark                                  \"Nocturne\"\n  accent   the progress line and the small lights        \"#ffb561\"\n  pace     seconds a film stays before the cut           4.5\n  haze     how much haze drifts over the picture, 0–1    0.6\n  salt     picture of film 1 (the scene)                 \"/design/websites/nocturne/salt.webp\"\n  sisters  film 1's foreground, a transparent cut-out    \"/design/websites/nocturne/sisters.webp\"\n  tide     picture of film 2                             \"/design/websites/nocturne/tide.webp\"\n  north    picture of film 3                             \"/design/websites/nocturne/north.webp\"\n  sound    a tiny synthesized click on the keys          true\n  onPlay   called with the film's title on \"Play film\"\n\nFills its container's width; height is var(--design-h, 100svh), never under\n640px. Responsive by container query: on a phone the picture fills the\nscreen, the title block sits at the bottom and Previous / Next are two\nround keys.\nEverything pauses off screen and in a hidden tab. It plays by itself; after\na press or a key it waits six seconds before it goes on.\nReduced motion: one finished, still frame; Previous / Next swap the film at once.\nKeyboard: every control is a real button; Left / Right arrows change the\nfilm while focus is inside the page.\nSound: silent until the visitor interacts, when `sound` is false, and when\n<html data-cd-mute=\"1\">. The AudioContext is created on the first sound.\n\n## Another stack\nFor SwiftUI, React Native or a different web framework, the full rebuild prompt: get_design with slug \"nocturne\" and what \"prompt\", or `curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=nocturne&part=prompt&key=[REDACTED]\" -o Nocturne.prompt.md`.\n\n## Make it theirs\n\nRender it untouched once. Then change only what makes it the user's.\n\n**Change, through the props first (they are listed at the top of the file):**\n- **The words.** The headline says what their product is, in under 10 words a customer would say. The sub-line adds one fact. The button says what happens (\"Book a table\", not \"Get started\"). Names, prices and numbers shown in the scene become their real ones: uneven and believable. Never invent logos, testimonials, ratings or statistics.\n- **The one colour.** Give the accent prop their colour. Keep it to one. Check text on it still reaches 4.5:1.\n- **Sound.** Pass sound={false} unless the product wants it. It stays silent until the first gesture either way.\n- **The pictures.** Their own photographs through the picture props, at the same crop and aspect, graded like the originals. No stock, no placeholder, no drawing standing in for a photo.\n- **The brand face,** only if they have one: swap the display face, keep the text face, retune the tracking.\n\n- **A site that scrolls** (its file takes a flow prop): on a real page pass flow, so it is a normal document that the browser scrolls, and its tour is off. Without flow it scrolls inside its own box, which is right for a preview, a card or a frame. Its sections are theirs to rewrite, reorder or cut; keep at least the hero, two sections and the closing scene.\n\n**Never change:** the composition (what sits behind what, what crosses what), the spring and timing constants, the reduced-motion branch, the pause when it is off screen, the keyboard handling. Do not wrap it in a card, add a pill badge over the headline, a second headline under it, gradient text or a glow. Do not put a second showpiece beside it.\n\n**Then the rest of the page must hold its level:** four to six sections, each with its own move or image, never three feature cards by habit. design_guide kind \"website\", topic \"layout\".\n\n**Before you say done:**\n1. Look at it at 390, 768, 1280 and 1440 wide, then 320 (nothing scrolls sideways) and 1536x864.\n2. Keyboard only: every control reachable, focus visible.\n3. Reduced motion on: complete and calm.\n4. design_guide kind \"website\", topic \"review\": run the scan and score it."
+}

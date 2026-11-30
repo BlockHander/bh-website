@@ -1,0 +1,32 @@
+{
+  "catalog": {
+    "slug": "agent-run",
+    "kind": "component",
+    "category": "Loading"
+  },
+  "design": {
+    "slug": "agent-run",
+    "title": "Agent run",
+    "kind": "component",
+    "what": "design",
+    "component": "AgentRun",
+    "file": "components/design/AgentRun.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=agent-run&part=code&key=[REDACTED]",
+    "promptUrl": null,
+    "assets": [],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=agent-run&part=code&key=[REDACTED]\" -o components/design/AgentRun.tsx"
+    ],
+    "inline": false,
+    "characters": 29371,
+    "parts": 2,
+    "prompt": false,
+    "lessons": [],
+    "tastes": [
+      "loading",
+      "routed-line"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=agent-run"
+  },
+  "instructions": "# Agent run · Component from Construct Design\n\nA coding agent at work: steps stream in, each spinner closes into a check and the verb turns past tense. The latest tool call ticks by underneath; open the log and it slides up over the steps. It ends on a diff summary, then replays.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=agent-run\n\n## Install\nRun this from the project's root. It writes the exact file. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=agent-run&part=code&key=[REDACTED]\" -o components/design/AgentRun.tsx\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"agent-run\" and what \"code\". The file comes inline in 2 parts.\n\n## Use it\nRender `<AgentRun />` where it belongs, in a container with a deliberate width.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** the page's own type.\n- **Colour:** dark near-black ground #111112, ink #b9b9bf, one accent: lime #c5f23e; neutrals #000000, #ededec, #8d8d93.\n- **Tuned to take** (its `accent` prop): #c5f23e, #ff7a2f, #5cc8ff. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 8px, 9px, 12px, 99px.\n- **Curves:** `cubic-bezier(.3,1.4,.5,1)`, `cubic-bezier(.4,0,1,1)`.\n- **Made of:** grain, clip, color-mix, sound.\nFiled under **Loading: honest progress** (`loading`), **The process is the picture** (`routed-line`). Those rules are what to keep when you make it theirs: design_taste with taste \"loading\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (29,371 characters of code follow it in the file; read the file after the command has written it):\n\nAGENT RUN\n\nA coding agent at work, the way it should feel in your product. Steps\nstream in one at a time (\"Reading\", \"Running tests\", \"Editing\"), each with\na spinner that closes into a ring, fills, and draws a check; the verb turns\nto the past tense as it finishes (\"Read\", \"Ran tests\", \"Edited\"). Under the\nsteps the latest tool output ticks by in one quiet line; open it and the\nfull tool log slides up over the steps. When the run ends, a diff summary\nrises into its place: files changed, lines added and removed, and the five\nlittle blocks. Then it replays.\n\nOne file, React only. Paste it anywhere in a React 18+ project.\n\n  <AgentRun task=\"Fix the flaky coupon test\" accent=\"#c5f23e\" />\n\nProps\n  task      what the agent was asked to do                \"Fix the flaky coupon test\"\n  accent    the checks, the live dot and the additions    \"#c5f23e\"\n  pace      speed of the run (1 = real-ish, 2 = twice)    1\n  autoplay  replay by itself while it's on screen         true\n  sound    a soft click when the log opens or closes, a rising note on Replay (the\n           run itself stays quiet; silent under <html data-cd-mute=\"1\">)   true\n\nThe steps and their log lines are fixed data at the top (STEPS); swap them\nfor your agent's real events. Replay: the finished run holds for 3.6s (and\nfor as long as a pointer rests on it, so the diff can be read), then plays\nagain. Remove that with autoplay={false}; the Replay button still works.\n\nKeyboard: Tab to \"Tool log\" (Enter opens and closes it) and to Replay.\nEach finished step is announced to screen readers. Reduced motion: the run\nstill plays (it's the content), but spinners don't spin and nothing slides.\n\n## Make it theirs\n\nRender it untouched once and use it. Then fit it.\n\n**Change, through the props (listed at the top of the file):**\n- **The labels and values** become real. The label says what happens (\"Pay 49 euros\", not \"Submit\").\n- **The handlers** do the real thing. Loading, success and error come from the real request, never from a timer.\n- **The demo, off.** Left alone, most components play by themselves: that is for the library. In a product pass autoplay={false} (a few files call it idle). A control that presses itself is a bug.\n- **The one colour.** Give the colour prop (accent, tone or ink) the page's colour. One, not a gradient.\n- **Sound.** Pass sound={false} where the product is silent.\n\n**Never change:** the spring and timing constants, the reduced-motion branch, the keyboard handling, the focus ring. Do not wrap it in a card with a shadow, and do not put two showpiece components in one view.\n\n**Before you say done:**\n1. Mouse, then keyboard only, then touch. Interrupt it halfway: it answers from where it is.\n2. Reduced motion on: values still change, the travel does not play.\n3. A 320px container, their dark mode, contrast on their ground.\n4. design_guide kind \"component\", topic \"review\"."
+}

@@ -1,0 +1,53 @@
+{
+  "catalog": {
+    "slug": "event-card",
+    "kind": "component",
+    "category": "Press"
+  },
+  "design": {
+    "slug": "event-card",
+    "title": "Event card",
+    "kind": "component",
+    "what": "design",
+    "component": "EventCard",
+    "file": "components/design/EventCard.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=event-card&part=code&key=[REDACTED]",
+    "promptUrl": null,
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/components/event-card/table.webp",
+        "saveTo": "public/design/components/event-card/table.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/components/event-card/face-1.webp",
+        "saveTo": "public/design/components/event-card/face-1.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/components/event-card/face-2.webp",
+        "saveTo": "public/design/components/event-card/face-2.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/components/event-card/face-3.webp",
+        "saveTo": "public/design/components/event-card/face-3.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=event-card&part=code&key=[REDACTED]\" -o components/design/EventCard.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/event-card/table.webp\" -o public/design/components/event-card/table.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/event-card/face-1.webp\" -o public/design/components/event-card/face-1.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/event-card/face-2.webp\" -o public/design/components/event-card/face-2.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/event-card/face-3.webp\" -o public/design/components/event-card/face-3.webp"
+    ],
+    "inline": false,
+    "characters": 17089,
+    "parts": 1,
+    "prompt": false,
+    "lessons": [],
+    "tastes": [
+      "glass",
+      "press"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=event-card"
+  },
+  "instructions": "# Event card · Component from Construct Design\n\nAn event as one photograph that fades into its own colour. Press the white pill: it squeezes into a tick and opens again as glass that says Added, the chip's clock spins and its words roll to how long is left. Press again to undo.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=event-card\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=event-card&part=code&key=[REDACTED]\" -o components/design/EventCard.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/event-card/table.webp\" -o public/design/components/event-card/table.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/event-card/face-1.webp\" -o public/design/components/event-card/face-1.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/event-card/face-2.webp\" -o public/design/components/event-card/face-2.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/event-card/face-3.webp\" -o public/design/components/event-card/face-3.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"event-card\" and what \"code\". The file comes inline.\n\n## Use it\nRender `<EventCard />` where it belongs, in a container with a deliberate width.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** the page's own type.\n- **Colour:** dark near-black ground #0d0e10, ink #ffffff; neutrals #000000, #3a4231.\n- **Tuned to take** (its `tint` prop): #3a4231, #2f3a44, #4a3a30. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 16px, 25px, 40px, pills.\n- **Curves:** `cubic-bezier(.5,0,.8,.4)`, `cubic-bezier(.3,1.4,.5,1)`.\n- **Made of:** glass, blend, grain, clip, color-mix, sound, pointer.\nFiled under **Glass with something behind it** (`glass`), **Press: weight, then a new shape** (`press`). Those rules are what to keep when you make it theirs: design_taste with taste \"glass\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (17,089 characters of code follow it in the file; read the file after the command has written it):\n\nEVENT CARD\n\nOne event as one photograph. The picture fills a big rounded card and fades\ninto its own colour, so the title sits on colour and not on a black gradient.\nA glass chip says when, three faces say who, and a white pill adds it to your\ncalendar: pressed, the pill squeezes into a tick and opens again as a glass\npill that says \"Added\", while the chip's clock spins and its words roll from\nthe hour to how long is left. Press again to undo.\n\n  <EventCard />\n  <EventCard title=\"Sunday slow run\" time=\"Sun, 9:00\" left=\"In 3 days\" tint=\"#2f3a44\" onChange={(added) => save(added)} />\n\nProps\n  title      the event                                        \"Long table supper\"\n  text       two lines about it                               \"One pot, twelve seats, …\"\n  time       the chip, before                                 \"Today, 18:30\"\n  left       the chip, once added                             \"In 8 h 49 min\"\n  action     the pill                                         \"Add to calendar\"\n  done       the pill, once added                             \"Added · Thu 18:30\"\n  going      how many are going (you make one more)           11\n  tint       the colour the photograph fades into             \"#3a4231\"\n  photo      the photograph (its subject in the top third)    \"/design/components/event-card/table.webp\"\n  faces      three faces                                      [\"/design/components/event-card/face-1.webp\", …]\n  autoplay   show itself when left alone                      true\n  sound      two notes when added, one when undone            true\n  onChange   (added: boolean) => void\n\nThe photograph and faces live in /design/components/event-card/: swap them\nfor your own (any photograph whose subject sits in the top third works).\nKeyboard: Tab to the pill and the \"more\" key, Enter or Space to press.\nReduced motion: the state changes without the squeeze and nothing plays itself.\nDEMO: left alone, the card adds and undoes itself every few seconds, in\nsilence; it stops for six seconds after a real press. Pass autoplay={false}\nin a real product.\n\n## Make it theirs\n\nRender it untouched once and use it. Then fit it.\n\n**Change, through the props (listed at the top of the file):**\n- **The labels and values** become real. The label says what happens (\"Pay 49 euros\", not \"Submit\").\n- **The handlers** do the real thing. Loading, success and error come from the real request, never from a timer.\n- **The demo, off.** Left alone, most components play by themselves: that is for the library. In a product pass autoplay={false} (a few files call it idle). A control that presses itself is a bug.\n- **The one colour.** Give the colour prop (accent, tone or ink) the page's colour. One, not a gradient.\n- **Sound.** Pass sound={false} where the product is silent.\n\n**Never change:** the spring and timing constants, the reduced-motion branch, the keyboard handling, the focus ring. Do not wrap it in a card with a shadow, and do not put two showpiece components in one view.\n\n**Before you say done:**\n1. Mouse, then keyboard only, then touch. Interrupt it halfway: it answers from where it is.\n2. Reduced motion on: values still change, the travel does not play.\n3. A 320px container, their dark mode, contrast on their ground.\n4. design_guide kind \"component\", topic \"review\"."
+}

@@ -1,0 +1,37 @@
+{
+  "catalog": {
+    "slug": "torus",
+    "kind": "app",
+    "category": "Health"
+  },
+  "design": {
+    "slug": "torus",
+    "title": "Torus",
+    "kind": "app",
+    "what": "design",
+    "component": "Torus",
+    "file": "components/design/Torus.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=torus&part=code&key=[REDACTED]",
+    "promptUrl": "https://www.tobiadonadon.com/api/mcp?file=torus&part=prompt&key=[REDACTED]",
+    "assets": [],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=torus&part=code&key=[REDACTED]\" -o components/design/Torus.tsx"
+    ],
+    "inline": false,
+    "characters": 50846,
+    "parts": 3,
+    "prompt": true,
+    "lessons": [],
+    "tastes": [
+      "light-as-data",
+      "print-and-dots",
+      "owned-palette",
+      "ring-and-rail",
+      "person-in-light",
+      "screen-is-the-thing",
+      "dark-one-light"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=torus"
+  },
+  "instructions": "# Torus · App screen from Construct Design\n\nA smart ring's morning read as a deck of aura cards, each a glow with one figure in dots. Flick the pile, fan it into a hand and spin it, tap a card and its aura fills the screen while a tick ring lets you scrub the night.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=torus\n\n## Install\nRun this from the project's root. It writes the exact file. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=torus&part=code&key=[REDACTED]\" -o components/design/Torus.tsx\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"torus\" and what \"code\". The file comes inline in 3 parts.\n\n## Use it\nIt is one 393×852 iPhone screen. In a React or web project, render `<Torus />`. For a native app it is the specification: get the rebuild prompt (get_design with what \"prompt\") and build from that, SwiftUI first.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** Albert Sans (neo-grotesk, display).\n- **Colour:** dark near-black ground #050506, ink #ffffff, one accent: cobalt #2f55ff; neutrals #e3ecff, #b9ccff, #0a6f62.\n- **Shape:** radii 1px, 18px, 34px, 50px, pills.\n- **Curves:** `cubic-bezier(.3,1.45,.5,1)`.\n- **Made of:** canvas, glass, blend, grain, sound, pointer.\nFiled under **The condition is the light** (`light-as-data`), **Print, dots and grain** (`print-and-dots`), **Every hue has an owner** (`owned-palette`). Those rules are what to keep when you make it theirs: design_taste with taste \"light-as-data\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (50,846 characters of code follow it in the file; read the file after the command has written it):\n\nTORUS · iPhone app screen (Health)\n\nThe morning read of a smart ring. Six readings (recovery, sleep, strain,\nskin temperature, heart, breath) are six aura cards: each one a soft glow\nof its own colours seen through frosted glass, with one figure set in\nround dots, like an LED panel. Near-black everywhere else.\n\n  the deck        the cards lie in a loose pile. Drag the top one down and\n                  let go: it drops away and the next one comes forward, with\n                  the momentum of your flick. Tap one behind to bring it up.\n  fan it          the left glass button spreads the pile into a hand of\n                  cards around a pivot. Flick sideways and the whole fan\n                  turns like a wheel and settles on a card.\n  open one        tap the front card: it grows until its aura IS the screen.\n                  The little tick ring in its corner becomes the instrument:\n                  one tick per quarter of an hour since midnight. Drag round\n                  the ring and the dot figure reads the night back to you.\n  live            the bright pill takes a heart reading now: the deck turns\n                  to Heart, the dots blank, and the new number lands dot by\n                  dot.\n\nOne file, React only; Albert Sans from Google Fonts; no pictures (the glows\nare blurred shapes with a grain, the digits a 5×7 dot map).\n\n  <Torus />\n  <Torus layout=\"fan\" grain={0.3} />\n\nProps\n  layout   how the cards lie when it opens: \"stack\" or \"fan\"        \"stack\"\n  grain    how much grain sits on the glows (0 to 1)                0.5\n  sound    a tick per card, a rise when one opens, ring ticks       true\n\nRoot is the 393×852 screen with its own status bar and home indicator.\nKeyboard: Tab to the deck, arrows turn it, Enter opens the front card,\nEscape closes it; when it is open the arrows walk the ring. The three\nbuttons at the bottom are real buttons.\nReduced motion: the cards change places without the springs and the glows\nstand still.\nAfter you let go of the ring the marker goes back to \"now\" by itself, and\nthe pill goes back to \"Live\" after a reading: remove those two timers if\nyour app wants them to stay.\n\n## Another stack\nFor SwiftUI, React Native or a different web framework, the full rebuild prompt: get_design with slug \"torus\" and what \"prompt\", or `curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=torus&part=prompt&key=[REDACTED]\" -o Torus.prompt.md`.\n\n## Make it theirs\n\nThis is one 393x852 iPhone screen written in React. In a React or web project it runs as it is. **In a native app it is the specification:** call get_design again with what \"prompt\" and build from that, SwiftUI first (design_guide kind \"app\", topic \"swiftui\").\n\n**Change:**\n- **The content** becomes their real data in a mid-use state: some done, one overdue, one new. Uneven, believable numbers. Names from their world.\n- **The one colour.** Give the tone or accent prop their colour and one role (the action, or \"today\", or \"done\").\n- **Currency, units, language** through the props.\n- **The demo, off.** Some screens show themselves when left alone. In a product that stops: pass autoplay={false} where the file has it, or remove the idle demo.\n- **The words** in their voice. Labels say what the thing is. No greeting header, no cheering.\n\n**Never change:** the interaction the screen is built around (its trigger, its physics, its timing), the one-hero hierarchy, the 44pt targets. Do not add a tab bar with a \"+\" in the middle, a stack of cards, emoji icons or a gradient background.\n\n**In a native build:** delete the drawn status bar and home indicator (the system draws them) and respect the safe areas. Every synthesized tick or click becomes a haptic. Liquid Glass only on the navigation layer.\n\n**Before you say done:**\n1. The smallest phone (375x667): the core object and the primary action are still there.\n2. The largest Dynamic Type size: nothing truncates into nonsense.\n3. Dark mode designed, not inverted. VoiceOver labels on icon-only controls. Reduce Motion: cross-fades, no information lost.\n4. design_guide kind \"app\", topic \"review\": run the scan and score it."
+}

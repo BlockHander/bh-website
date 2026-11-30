@@ -1,0 +1,32 @@
+{
+  "catalog": {
+    "slug": "async-button",
+    "kind": "component",
+    "category": "Press"
+  },
+  "design": {
+    "slug": "async-button",
+    "title": "Async button",
+    "kind": "component",
+    "what": "design",
+    "component": "AsyncButton",
+    "file": "components/design/AsyncButton.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=async-button&part=code&key=[REDACTED]",
+    "promptUrl": null,
+    "assets": [],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=async-button&part=code&key=[REDACTED]\" -o components/design/AsyncButton.tsx"
+    ],
+    "inline": false,
+    "characters": 19063,
+    "parts": 1,
+    "prompt": false,
+    "lessons": [],
+    "tastes": [
+      "press",
+      "one-hot"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=async-button"
+  },
+  "instructions": "# Async button · Component from Construct Design\n\nOne big save button that folds into its own spinner. Saved: the ring closes into a check and it springs open green. Failed: it turns red, shakes no with a dying spring, offers Retry and says why underneath. Presses itself when idle.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=async-button\n\n## Install\nRun this from the project's root. It writes the exact file. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=async-button&part=code&key=[REDACTED]\" -o components/design/AsyncButton.tsx\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"async-button\" and what \"code\". The file comes inline.\n\n## Use it\nRender `<AsyncButton />` where it belongs, in a container with a deliberate width.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** the page's own type.\n- **Colour:** light white ground #efefef, ink #17181a, one accent: green #12a150; neutrals #737270, #c9c8c4.\n- **Tuned to take** (its `tone` prop): #17181a, #2f6bff, #6e56cf. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 6px, 99px.\n- **Curves:** `cubic-bezier(.3,1.5,.5,1)`, `cubic-bezier(.3,.7,.3,1)`.\n- **Made of:** clip, color-mix, sound.\nFiled under **Press: weight, then a new shape** (`press`), **One hot colour on a calm ground** (`one-hot`). Those rules are what to keep when you make it theirs: design_taste with taste \"press\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (19,063 characters of code follow it in the file; read the file after the command has written it):\n\nASYNC BUTTON\n\nOne button, nothing around it, that tells the truth about the request.\nPress it and it folds into a circle whose ring is the spinner. If the save\nlands, that same ring closes and turns into a check while the button\nsprings open to \"Saved\" in green. If it fails, the circle turns red and\nshakes like a head saying no (a real spring: hard at first, dying out),\nopens into \"Retry\", and the line under it becomes the reason. The width\nalways springs to the exact width of its next label: nothing jumps.\n\nAs a demo, it fails every other try so both endings show, goes back to\n\"Save changes\" 1.8s after a success, and presses itself when nobody is\ntouching it (the idle loop stops the moment a pointer arrives). Pass\n`action` and it does none of that: it waits on your promise (resolve =\nsaved, reject = error).\n\nOne file, React only. Paste it anywhere in a React 18+ project.\n\n  <AsyncButton action={() => fetch(\"/api/workspace\", { method: \"PATCH\", body })} />\n\nProps\n  action    () => Promise. Resolve = success, reject(error) = failure     simulated\n  label     the idle label                                               \"Save changes\"\n  tone      the idle colour                                              \"#17181a\"\n  fail      demo only: \"alternate\", \"never\" or \"always\"                 \"alternate\"\n  duration  demo only: how long the fake request takes, in ms           1100\n  sound     a click, a rising pair when saved, a low buzz on error      true\n\nKeyboard: Space/Enter on the button. The result is\nannounced (aria-live). Reduced motion: no shake and no width spring; the\ncolours and icons still change.\n\n## Make it theirs\n\nRender it untouched once and use it. Then fit it.\n\n**Change, through the props (listed at the top of the file):**\n- **The labels and values** become real. The label says what happens (\"Pay 49 euros\", not \"Submit\").\n- **The handlers** do the real thing. Loading, success and error come from the real request, never from a timer.\n- **The demo, off.** Left alone, most components play by themselves: that is for the library. In a product pass autoplay={false} (a few files call it idle). A control that presses itself is a bug.\n- **The one colour.** Give the colour prop (accent, tone or ink) the page's colour. One, not a gradient.\n- **Sound.** Pass sound={false} where the product is silent.\n\n**Never change:** the spring and timing constants, the reduced-motion branch, the keyboard handling, the focus ring. Do not wrap it in a card with a shadow, and do not put two showpiece components in one view.\n\n**Before you say done:**\n1. Mouse, then keyboard only, then touch. Interrupt it halfway: it answers from where it is.\n2. Reduced motion on: values still change, the travel does not play.\n3. A 320px container, their dark mode, contrast on their ground.\n4. design_guide kind \"component\", topic \"review\"."
+}

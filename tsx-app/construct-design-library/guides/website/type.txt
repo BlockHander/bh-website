@@ -1,0 +1,63 @@
+# Website: type
+
+Type is most of a website. Cast it like a voice, then set it like a printer.
+
+## Choosing
+
+- Ask what the idea sounds like and find a face with that voice. Write one sentence: "<Face>, because <reason tied to the idea>". "Clean and modern" is not a reason.
+- The design you took already carries its faces (named at the top of its file). Keep them unless the user has a brand face. Then swap the display face only, and retune the tracking.
+- Default-reach faces need a real reason: Inter, Geist, Poppins, Manrope, DM Sans, Plus Jakarta Sans, Space Grotesk, Outfit, Sora, Instrument Serif, Fraunces, Playfair, Roboto, JetBrains Mono.
+- Two families at most, a third only for code or data. One superfamily with width and weight axes is often enough. Never a serif word dropped into a sans headline.
+
+## Faces with a voice (free to ship; recheck the licence)
+
+- Precise: Schibsted Grotesk, Familjen Grotesk, Switzer, Hanken Grotesk.
+- Wide and confident: Archivo (width axis), Mona Sans, Unbounded.
+- Condensed, signage: Big Shoulders Display, Barlow Condensed, Antonio.
+- Warm: Bricolage Grotesque, General Sans, Onest.
+- Literary serif: Newsreader, Source Serif 4, Literata.
+- Display serif: Gloock, Young Serif, Zodiak, Bodoni Moda.
+- Rounded: Fredoka, Chillax. Mono with character: Martian Mono, Commit Mono, IBM Plex Mono.
+
+## The scale
+
+Six to eight steps as tokens. Display steps fluid, text steps fixed.
+
+- Display at least 3x the body. Aim near 20:1 between the largest type and the smallest label.
+- Body 16 to 18px. 13px is the floor for anything that must be read, 12px for metadata. In a dense app, 13 to 14px body is normal.
+- Weight contrast of two steps: 400 beside 700, never 500 beside 600.
+- Line height 1.45 to 1.65 for body, 1.0 to 1.15 for display, tighter as the size grows.
+- Measure 45 to 75 characters (max-width: 65ch).
+
+## Setting
+
+- Tighten display type: -1% to -4% at 48px and up, more for heavy weights. Never track lowercase body. Open uppercase labels by 4 to 8%.
+- font-variant-numeric: tabular-nums wherever numbers align or change.
+- Sentence case for headings, buttons and labels.
+- text-wrap: balance on headings, pretty on paragraphs. Never hyphenate a headline.
+- Real punctuation: curly quotes, en dashes in ranges, the multiplication sign, a non-breaking space before a unit.
+- The display face is for display only. Body, labels and controls in the text face.
+
+## Type as the main character
+
+The pages people stop on let the words do the composing. Pick one of these on purpose and commit to it; a page that half-does two reads as unsure.
+
+- **One face carries a simple page.** A real full-bleed photograph, a centred two-line headline in one distinctive bold grotesk (rounded or humanist, chosen for its shapes at 80px), then warm empty ground, a centred title, a short paragraph and one small accent link. A mono may set the smallest labels as the third family the type rules allow for data, never the paragraphs. Nothing decorative competes, but the space only works around a real picture and real products: without them it is a wireframe (topic "slop"). If you removed the font and the page fell apart, you did it right.
+- **Words split around the subject.** One huge uppercase line broken across a photo: two words stacked on the left, one on the right, the subject (a tree, a person) standing in the gap. Tiny 11 to 13px text blocks pinned beside the words like captions. The gap is measured from the photo, not centred by default.
+- **The far edges.** Two giant words at the extreme left and right of the top band, the middle left empty, a small mark or barcode beside the first. The void between them is the luxury; never fill it with a nav.
+- **Poster typography.** A huge high-contrast serif word with small mono captions running on arcs above and below it (SVG textPath), rows of tiny uppercase labels with triangle markers, a numbered rail down the side, four-point sparkles. Small type in many places, one big word in one place.
+- **Mixed numerals.** A figure that matters is set with its units lighter or in the other family ("7h 42m" with h and m in the light sans, "76" large with "/100" small and grey). Two families inside one number, never inside one word.
+- **Mono caps as stages.** Steps of a process in 10 to 11px mono caps inside hairline pills along a routed line read as a machine at work; the big headline under them stays a plain tight grotesk. Every small label carries information (a stage, a count, a coordinate, a time); a mono eyebrow on every section saying only its name is the generated look (topic "slop").
+- **Many small working parts.** A page can be dense and still calm when every part is doing something: a list that types, a score bar that fills, a pill that lights, a card that finishes. Density of live detail around one big plain headline reads as fun and capable; density of static decoration reads as clutter.
+
+The type moves the way it is set: split words drift apart a little with the scroll and the pointer, one word of a headline swaps behind a clean mask every few seconds, arc captions run along their curve. One typographic motion per screen.
+
+## Loading, the same on every computer
+
+- Self-host or use the framework's loader (next/font). Subset. Variable files when you use three or more weights.
+- Preload the one or two files the first screen needs. font-display: swap for text, optional for decoration.
+- A metric-matched fallback (size-adjust, ascent-override) so the swap does not move the page. next/font does it for you.
+- Stacks for every system, not only the Mac: "Your Face", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif. ui-monospace, ui-serif and -apple-system exist only on Apple devices.
+
+---
+More for a website: design_guide with kind "website" and topic "process", "reference", "slop", "copy", "color", "imagery", "layout", "motion", "phone", "platforms", "library", "review".

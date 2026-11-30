@@ -1,0 +1,38 @@
+# Chat: a group chat arranged around the plan (iPhone)
+
+Build the main screen of a group chat for six friends ("Sunday lot") who are fixing a dinner: Saturday, Sal Grosso, Alfama, Lisbon. It is NOT a list of bubbles. The plan is a round café table seen from above in the middle of the screen; each friend is a seat around it; the table turns like a lazy Susan to change the time; what is being said is set as large type under the table. No chat bubbles anywhere, no white cards, no pastel.
+
+Build it in **SwiftUI first** (iOS 26), then notes for React Native.
+
+## The images
+`table.webp` (square, transparent, drawn 232×232 pt inside a circle). Prompt: "Photograph looking exactly straight down (true top-down, orthographic) at a round white Carrara marble café table top with a thin brushed-steel rim, perfectly circular and centred, filling most of the frame. In the middle, grouped close to the centre and leaving the outer third of the marble empty: an oval white plate of five grilled sardines with two lemon halves, a small wicker basket of bread, a glass carafe of white wine, a small blue-and-white ceramic bowl of green olives, a folded dark-blue linen napkin. Soft even overhead daylight, only short soft shadows, no directional sun. No glasses at the rim, no cutlery, no chairs, no people, no text. Photorealistic. Transparent background."
+
+`floor.webp` (square, 4×4 tiles, repeated every 224 pt so one tile is 56 pt). Prompt: "Seamless tileable texture: a true top-down, flat photograph of a floor of traditional Portuguese azulejo tiles, a grid of exactly 4 by 4 identical square tiles edge to edge, each hand-painted with a four-petal flower inside a circle with quarter-circles in the corners, deep cobalt blue on a medium cobalt-blue glaze, tone on tone, no white, thin lighter grout lines, glossy glaze with fine crazing, even shadowless daylight, no objects, no text."
+
+## Tokens
+- field `#1848C6` (the floor's own blue), deep `#0A1F5C` (tokens, text on white and on the accent), white text; secondary text is white at 78%.
+- accent `#FFD83D` (lemon): you, the time, the lit rim, send. Alternatives Coral `#FF7A66`, Mint `#8DF0C8`.
+- The floor: the tile photograph at full strength behind the table, fading to 12% under the text; over it a deep-blue scrim at the top (`#0A1F6E` 62% → 0 by 24% of the height) so the header reads, and a diagonal light, white 20% top left to `#041046` 34% bottom right.
+- Type: SF Pro. Day and time 40 bold (tracking −4.5%), the current line 23 semibold (−3%), older lines 14.5, kickers 13.5 semibold, time tokens 12 bold, tabular figures.
+- Spring `cubic-bezier(.3,1.4,.5,1)` ≈ `.spring(response: 0.5, dampingFraction: 0.6)`.
+
+## Layout (393×852 pt)
+1. Header at y 62, 24 pt margins. Left: "Sunday lot · dinner" / **Saturday** / "Sal Grosso, Alfama". Right: "**4** of 6 in" / the time **20:30** in the accent. Both numbers roll digit by digit.
+2. The table: centre (196.5, 322), 232 pt across, a 2.5 pt steel rim, a hard shadow of `#04104A` 70% offset (19, 27) blurred 9, a light gloss on top. Around it a ring (radius 127) of six 40° arcs, one in front of each seat: white 22% and 4.5 pt, or the accent and 6 pt when that seat is taken.
+3. Four time tokens ride on the marble 96 pt from the centre, a quarter turn apart (deep capsules 46×24, white text, always upright): 20:30 facing you, then clockwise as you turn 21:00, 19:30, 20:00. The one at the bottom is the plan: accent fill, scale 1.2.
+4. Six seats, 48 pt glossy white pucks with a deep initial, clockwise from the top: Jonas, Teo, Bea, You (bottom, accent, labelled "You"), Inês, Marta. In: 150 pt from the centre, full size. Not in: 183 pt, scale 0.78, 62% opacity, drifting 5 pt on a 4.2 s loop. Who can make it: 19:30 Marta, Inês · 20:00 Marta, Teo, Inês · 20:30 Marta, Jonas, Teo, Inês · 21:00 Marta, Jonas, Teo, Bea.
+5. The line at y 534: a 26 pt puck of the speaker, the name (13.5), the sentence (23 semibold, two lines at most). Under it the two lines before, 14.5 pt, 70% and 50%, one line each.
+6. Floating, Liquid Glass: chips at bottom 108 (**I’m in** in the accent, "Running late", "Order for me"; 40 pt) and the field at bottom 42 (54 pt capsule, "Say something to the table", a 40 pt send circle that turns accent when there is text).
+
+## Motion and sound
+- **Turn the table (signature):** drag around its centre; it follows the finger, grows 2.5%, and on release goes to the quarter that your speed would carry it to (angle + velocity × 0.22 s) on a spring (stiffness 95, damping 13), so it overshoots and settles. Each quarter passed: a tick (2.1 kHz noise, 14 ms) with a low knock (240 → 150 Hz), `.selection` haptic; the time rolls; seats spring in or out (700 ms); rim arcs light.
+- **I’m in:** your puck springs from 183 to 150 pt and to full size, the count rolls, the chip turns white with a tick drawn in; C5 E5 G5, 70 ms apart. Jonas answers after 1.9 s.
+- **A line lands:** the speaker's puck flies from the seat to the start of the line (620 ms, scale 1.7 → 1), the sentence drops in 160 ms later, the older lines sink. Before a friend speaks, three dots pop over their seat for a second. Tap a seat to hear that friend's last line again.
+- Idle: every four seconds a friend speaks; twice in the loop one of them turns the table (to 21:00 so Bea can come, then back to 20:30).
+- Reduce Motion: the table jumps to the time; nothing flies, drifts or plays itself.
+
+## SwiftUI notes
+Table: `Image` in a `Circle` clip with `.rotationEffect(angle)`; a `DragGesture` that converts the location to an angle around the centre, `predictedEndLocation` for the throw; `sensoryFeedback(.selection, trigger: quarter)`. Seats: `ForEach` with `.offset` from polar coordinates and `.animation(.spring)`. The flying puck: `matchedGeometryEffect` between the seat and the line. Numbers: `.contentTransition(.numericText())`. Glass: `.glassEffect()` on the chips and the field.
+
+## React Native
+Reanimated shared value for the angle with `withSpring({ velocity })`, `react-native-gesture-handler` Pan for the turn, `expo-haptics` on each quarter.

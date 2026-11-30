@@ -1,0 +1,166 @@
+# Indaco: an art director's portfolio that scrolls
+
+Build the website of an invented independent art director called **Indaco** (Italian for indigo). A hero where a woman
+seen from behind turns her head toward the camera (a three-quarter turn), then a short scroll of four more sections. About 3.7 screens in all at
+1440 × 900. Give the root its own `line-height` (1.21), `box-sizing` and button reset, so it looks the same with
+or without a CSS reset on the page. Everything is sized from the page width (1 unit = 1% of the width, written `u` below), so it scales.
+
+## Pictures
+
+1. **figure.webp** (1024 × 1536, transparent cut-out). Prompt: "Studio fashion editorial photograph of an invented
+   adult woman, about thirty, seen from behind and slightly from her right side (a three-quarter back view), framed
+   from above her head down to the middle of her back. Her head is turned a little to her right, so the camera sees her
+   right ear, the line of her jaw and cheekbone and the outer edge of her eyewear, but not her eyes or mouth. Very dark
+   brown hair combed tight and glossy against the skull into a long, straight, low ponytail held by a narrow
+   brushed-steel cuff at the nape; the tail falls straight down the middle of her back. Slim wraparound shield
+   sunglasses with a thin chrome arm and a smoke-blue lens, a matte midnight-navy wool coat with a tall funnel collar.
+   A cool blue-white key light from high on the left rakes over the hair so every strand shines; the coat falls into
+   deep shadow; one small saturated red light far off to the right puts a thin red edge on her cheek and on the front
+   edge of the lens. Medium format, 110 mm, f/8, real skin. Both shoulders inside the frame, space above the head, the
+   coat runs out of the bottom edge. Isolated on a fully transparent background."
+2. **depth.webp** (512 × 768, lossless), three maps in one file:
+   - **R, the relief of the turn.** Run a monocular depth model (Depth Anything V2 small) on the cut-out, white = near.
+     Take the value at the back of the skull (0.66 here) and at the lens (0.32); their middle is the axis of the turn:
+     `relief = (depth − 0.49) / 0.34`, about −0.5 (lens) to +0.5 (back of the skull), stored as `relief + 0.5`.
+     Depth values on the rim of an object are mixed with the background, so take every value from at least 18 px
+     inside the outline and carry it outwards (nearest inside pixel). Blur by 13 px. Then pin the coat: multiply by a
+     mask that is 1 above the nape and 0 at the top of the collar (a smooth 66 px ramp, blurred 5 px). In the column
+     of the cuff only, the ramp starts under the cuff, and the relief there is capped at the cuff's own value (0.41),
+     so what is behind the cuff travels exactly as far as the cuff.
+   - **G, the ponytail and its cuff, as a matte:** the brown hair below the cuff against the navy coat (red minus
+     blue, thresholded, holes filled), plus the cuff, edges blurred 1.3 px.
+   - **B, the head mask** (1 above the nape, 0 at the collar), blurred 8 px, for the small roll.
+3. **plate.webp** (1024 × 1536): the same picture with the ponytail and cuff painted out, which is what shows where
+   the ponytail was once it has moved. Fill each row of the hole from its own neighbours, mirrored across the edge
+   of the hole (the left half from the left, the right half from the right, folding back when the run of cloth is
+   short), using only pixels of the figure, never the background. A blurred inpaint shows as a flat dark ribbon on
+   the lit side of the collar; mirrored cloth keeps its weave and its light. Everything outside the hole can be flat.
+4. **release-a/b/c.webp** (1100 wide, landscape), same cool blue haze and one small red light in each: a gloved hand
+   holding chrome wraparound sunglasses into a beam of blue light; a chrome cantilever chair alone on a dark glossy
+   floor; a model in strict profile in a black coat with a tall collar, rim lit.
+
+## Type and colour
+
+- Inter Tight 300/400/500 for almost everything, tracking −0.05 to −0.06em on big sizes.
+- Instrument Serif italic for one word in the headline and in the closing line (1.13× the size of its neighbours).
+- Archivo, width 125, weight 800 for the wordmark. Outfit 300/400 for the role names, tag pills and the pill button.
+  Geist Mono for years and numbers.
+- Ink `#04070a` (page), night `#0b1630` (dark buttons), pale `#b6c8da` (panel, pale buttons, bursts), haze `#5f82aa`,
+  glint `#ff2a1c`, band `#0a0d1e`, role cards `#0f1113` (open `#131518`).
+
+## Section 1, the hero (one screen)
+
+Layers, back to front:
+1. Sky: `#02040a` at the top to a pale mix of the haze at the foot, a large soft haze-coloured glow right of centre,
+   a second glow bottom left, and a pale patch behind her face whose opacity follows the turn. Film grain over it all
+   (fractal noise, overlay, 20%).
+2. A soft red glow on the right edge (38u wide), opacity `0.3 + glint × 0.5`.
+3. The wordmark **INDACO**: 19.6u, line height 0.8, sitting 4.6u below the bottom edge so the foot of the letters is
+   cut. Each letter is a vertical gradient from near white to a transparent pale blue; its resting opacity falls from
+   0.92 (I) by 0.2 a letter to 0.16.
+4. The figure: centred on 53.4% of the width, top at 4.5% of the height, as tall as the hero + 13u, so the coat runs
+   out of the foot. Drawn in WebGL (below).
+5. Nav (top, 2.3u padding): a mark of two slanted bars + "Indaco"; Work, About, Films, Journal; a pale square-cornered
+   button "• Say hello" with a small night-blue square holding an arrow.
+6. Copy, left edge 1.9u, top 20.6%: "- ART DIRECTION SINCE 2014" (0.86u, caps, tracked 0.09em); headline, 5.7u,
+   weight 300, line height 0.97 (it must end 1.5u short of her head at full turn): **Work that makes / people *turn.*** ; the line "Identity, art direction and film for
+   brands that would rather be remembered than noticed." (1.22u, 62% white, max 27u); two square-cornered buttons 4.1u
+   tall: "See the work" (night blue) and "• Book a call" (pale, with the arrow square).
+7. Card, right edge 1.8u, top 21.4%, 27.4u wide: "Just released" (0.9u), the title (1.46u), a pale pill with the year;
+   under it a frame with ratio 1.8, radius 1.15u, a 2 px pale glass rim, the picture, the kind in small caps top left,
+   a round dark button with an arrow at 72% / 38%, and a hairline at the foot that fills in 5 s. Then the next release
+   fades in (picture 0.9 s, from scale 1.07 to 1 over 6 s; title and kind rise 0.5u): Ferro eyewear · Campaign · 2026,
+   Otto chair · Launch film · 2026, Nebbia coats · Identity · 2025.
+8. Partners, right aligned, top 60%: "Partners", then seven invented wordmarks set in type with small drawn marks
+   (norda, Halvar, meridia, Otto&Co, kasa, Vento, lumo); the first is white and larger, the rest 44% pale.
+
+### The turn (the signature)
+
+One angle `a` from −1 (looking away) to +1 (turned toward the camera, a three-quarter profile) drives everything. By itself, in a 9 s loop: rest at −1 for
+0.8 s, turn to +1 over 2.7 s (ease in and out, cubic), hold 2.5 s with a breath of 0.035, turn back over 2.5 s, rest
+0.5 s. The drawn angle follows its target with a time constant of 70 ms (190 ms when the pointer leads). The pointer's
+x over the hero, −1 to 1 × 1.25, steers it; 6 s after the pointer last moved the loop takes over again.
+
+In the fragment shader, for each pixel:
+- a small roll of the head about the neck: `a × 0.02` rad × the head mask (B), about the point (0.5, 0.43);
+- the turn: sample the relief there, `d`; shift the lookup sideways by `d × a × 0.07` of the width (two passes, so the
+  pull uses the depth of where it lands);
+- the ponytail is its own layer. Under it: where the matte (G, widened by 1% of the width) says the ponytail was,
+  show the plate instead of the photograph. Over it: sample the photograph and the matte at `uv + shift`, where the
+  shift is `mix(top, end, g)`: `top` is the travel of the nape just above the cuff (`0.41 × 0.07 × a`), `g` runs
+  from 0 at the foot of the cuff (y 0.423) to 1 at the foot of the picture, and `end` follows `top` on a spring
+  (stiffness 34, damping 4.2), so the tail swings after the head and settles. Mix colour AND alpha by the matte (a
+  layer mixed in colour only glows where it crosses the outline). Never bend the cloth beside the hair with a soft
+  displacement mask: it smears the collar;
+- light the slopes: `1 + (depth right − depth left) × a × 1.9`;
+- a cool rim (0.46, 0.68, 1.0) on the right-hand edge of the face (where alpha drops within 0.4 to 0.9% of the
+  width), strength `smoothstep(0.05, 0.95, a)`, strongest in a band that travels down from y 0.16 to 0.38;
+- the glint on the lens, added even outside her outline: a white core, a bloom in the glint colour and a thin
+  horizontal streak, at a point that slides along the front rim of the lens from (0.80, 0.256) to (0.774, 0.302) as
+  `(a + 0.25) / 1.25`, with strength `exp(−((a − 0.42) / 0.4)²)`: it flares as the lens passes the light and almost
+  goes out when she holds.
+
+The wordmark follows a slow copy of the turn (`smoothstep(−0.15, 0.9, a)`, time constant 420 ms), `L`. For letter
+`i` of `n`: `x = L × (n + 1.6) − i`; its light is `clamp(x) × 0.72 + exp(−((x − 0.9) / 0.7)²) × 0.5`: the letters
+come up left to right, each one peaking as the light passes, and go down in the other order when she turns back.
+
+Without WebGL show the photograph. Under reduced motion draw one frame at `a = 1`, lit.
+When the page scrolls, the figure sinks 9u, the wordmark rises 7u and the sky dims by half over the hero's height.
+
+## Section 2, about (black)
+
+A 9.6u bar: "• 11 years in practice", a small globe mark + "Working with teams / in nine time zones", "• Scroll".
+Then two columns (47.4u, rest), 10u lower. Left: "RECOGNITION" (0.62u caps, 42% white) and a seal 14.6u wide: a
+hairline circle, the text "INDACO · ART DIRECTION · SINCE 2014 ·" set on a circle (Outfit, tracked 0.2em), turning
+once in 26 s; in the middle five thin ellipses, each tilted 3° more than the last, whose width breathes in a wave
+(3.4 s, 0.5 s apart), the group turning the other way in 18 s. Right: the statement, 2.86u, weight 300, first line
+indented 5.6u: "I give young brands the calm of old ones. <40% white>One designer and one line of thought, from the
+first sketch to the last frame.</>" and a pill button 4.25u tall, hairline border: "Read the long version" with a grey
+round chevron that slides on hover.
+
+## Section 3, roles
+
+Three dark cards in a row (6.2u side margins, 0.7u gap, 15.4u tall, radius 0.7u): years in mono, the role in Outfit
+1.86u. The open card is 2.05× as wide and also shows where it was, two outlined tag pills at the foot and a
+twelve-ray burst turning in the corner; a closed card shows its number at the foot. Under each card, 1.7u lower, a
+hairline; the open card's fills in 2.6 s, then the next card opens (width eases over 0.7 s). Hover or click opens a
+card and stops the turns for 6 s; the arrows move between them. Art director · 2021 – Now · Independent, in Milan and
+wherever the shoot is · Identity, Film. Design lead, Norda · 2018 – 2021 · Copenhagen · Product, Systems. Designer,
+Halvar · 2014 – 2018 · Oslo · Editorial, Type.
+
+## Section 4, the band
+
+13u lower, a band 9.4u tall in `#0a0d1e`: IDENTITY ✺ ART DIRECTION ✺ FILM & MOTION ✺ PACKAGING ✺ TYPE DESIGN ✺ in
+capitals, 2.72u, weight 500, running left at 6.2u a second, a pale twelve-ray burst (3.1u, one turn in 6 s) between
+the words. It slows to 16% under the pointer. Both ends fade into the band colour.
+
+## Section 5, services, closing, footer
+
+A pale panel (`#b6c8da`, dark text) with 6.2u top corners, 3.1u from each side, rising 3u into place when it comes
+into view. "SERVICES" left; right, 27u wide, 1.5u: "I take on six projects a year, so each one gets all of me: the
+thinking, the making and the last pixel." Three rows 8.2u tall between hairlines: number in mono, the name at 3.5u, a
+line at 1.14u, a round outlined arrow. On hover a night-blue block fills the row, the text turns white, the name
+slides 1.1u, the arrow turns 45°. Identity: "Name, mark, voice, and the rules that keep them yours." Art direction:
+"Campaigns, shoots and film, directed on set." Digital: "Sites and products, designed to the last state."
+Closing: **Have something worth *turning for?*** (5.5u, weight 300) and a night-blue "Book a call" button. Footer
+inside the panel, over a hairline: "© 2026 Indaco", "Milan · 45.46° N, 9.19° E", Email, Instagram, Vimeo.
+
+## The scroll and the tour
+
+In a box (a gallery, a preview) the site scrolls inside itself: root `overflow: hidden`, an inner scroller with
+`overflow-y: auto`, the hero exactly as tall as the box. With no touch it tours: 6.4 s on the hero (one turn toward
+the camera), then to the top of the about section, then to the roles (20% from the top of the view, so the cards, the
+band and the lip of the panel show), then the panel, then the end, 3.4 s each (3.6 s on the last), each move 1.35 s
+with a cubic ease in and out on `scrollTop` (requestAnimationFrame, never `scroll-behavior`), and back to the top in
+1.7 s, where the turn starts over. Any wheel, touch, press or key pauses the tour for 8 s; it then goes on from the
+stop nearest above where the visitor left the page. No tour under reduced motion or off screen.
+As a real page: let the document scroll, make the hero 100svh, drop the tour, and watch the viewport for the reveals.
+What is below the fold at load waits 3u lower and transparent and rises in 0.9 to 1.1 s when 8% of the view is past
+it; anything above the fold, and everything when there is no observer, is simply there.
+
+## Phone (under 640 px wide)
+
+One column. Hero: nav with the mark and "Say hello"; the copy at the top (headline 12.4u, line 3.7u, buttons 11.6u
+tall); the figure 112u wide, centred on 60%, running 34u out of the foot; no wordmark (her head would cut the letters into pieces); the card, 50u wide, bottom left over her coat; partners hidden.
+About: the seal (40u) above the statement (7.5u). Roles: stacked, 22.6u tall, the open one 44u. Band 21u tall, 7u
+type. Panel: 10u corners, rows become name over line with the arrow on the right; closing 12u; footer wraps.

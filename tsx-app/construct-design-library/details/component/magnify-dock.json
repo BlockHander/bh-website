@@ -1,0 +1,31 @@
+{
+  "catalog": {
+    "slug": "magnify-dock",
+    "kind": "component",
+    "category": "Hover"
+  },
+  "design": {
+    "slug": "magnify-dock",
+    "title": "Dock",
+    "kind": "component",
+    "what": "design",
+    "component": "MagnifyDock",
+    "file": "components/design/MagnifyDock.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=magnify-dock&part=code&key=[REDACTED]",
+    "promptUrl": null,
+    "assets": [],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=magnify-dock&part=code&key=[REDACTED]\" -o components/design/MagnifyDock.tsx"
+    ],
+    "inline": false,
+    "characters": 31857,
+    "parts": 2,
+    "prompt": false,
+    "lessons": [],
+    "tastes": [
+      "hover"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=magnify-dock"
+  },
+  "instructions": "# Dock · Component from Construct Design\n\nA desktop dock that swells under your pointer. Click an app and it bounces open. Left alone, an unseen pointer glides along it.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=magnify-dock\n\n## Install\nRun this from the project's root. It writes the exact file. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=magnify-dock&part=code&key=[REDACTED]\" -o components/design/MagnifyDock.tsx\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"magnify-dock\" and what \"code\". The file comes inline in 2 parts.\n\n## Use it\nRender `<MagnifyDock />` where it belongs, in a container with a deliberate width.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** the page's own type.\n- **Colour:** light white ground #ffffff, ink #1d1d1f, accents: saffron #ffd23f, green #3ef08a; neutrals #fff1c2, #3a0e18, #04545c.\n- **Shape:** radii 7px, 16px, 18px, pills.\n- **Curves:** `cubic-bezier(.5,0,.8,.4)`, `cubic-bezier(.3,1.3,.5,1)`.\n- **Made of:** glass, grain, clip, sound, pointer.\nFiled under **Hover: light and material, never a lift** (`hover`). Those rules are what to keep when you make it theirs: design_taste with taste \"hover\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (31,857 characters of code follow it in the file; read the file after the command has written it):\n\nMAGNIFY DOCK\n\nA desktop dock that swells under your pointer. Move along it: the icon\nunder you grows, its neighbours grow a little less, the falloff smooth\nlike the real thing, and the bar widens around them without a twitch.\nA label floats over the one you're on. Click an app: it bounces twice\nwhile it \"opens\", a running dot lights under it and its name takes the\nmenu bar. Click a running app to quit it, so the demo can be played again.\n\nOne file, React only. Paste it anywhere in a React 18+ project.\n\n  <MagnifyDock magnify={60} onLaunch={(app) => open(app.id)} />\n\nProps\n  apps        the icons: { id, name, icon }             seven apps, drawn\n              icon is one of \"files\" | \"calendar\" | \"music\" | \"maps\" |\n              \"weather\" | \"notes\" | \"terminal\"\n  running     ids running at first                      [\"files\", \"music\"]\n  magnify     the size of the icon under the pointer    60 (px; rest is 38)\n  wallpaper   \"dusk\" | \"lagoon\" | \"graphite\"            \"lagoon\"\n  onLaunch    called with the app when it is opened\n  sound       a faint tick as you pass each icon, a click and\n              two soft landings when an app bounces open      true\n  autoplay    while nobody is on it, an unseen pointer glides\n              along the dock and opens or quits an app each pass,\n              silently (it never calls onLaunch)                 true\n\nKeyboard: Tab into the dock, ← → (Home, End) move along it with the same\nmagnification, Enter or Space opens or quits. Reduced motion: no swelling,\nno bounce and no autoplay; the label and the running dot still show.\n\n## Make it theirs\n\nRender it untouched once and use it. Then fit it.\n\n**Change, through the props (listed at the top of the file):**\n- **The labels and values** become real. The label says what happens (\"Pay 49 euros\", not \"Submit\").\n- **The handlers** do the real thing. Loading, success and error come from the real request, never from a timer.\n- **The demo, off.** Left alone, most components play by themselves: that is for the library. In a product pass autoplay={false} (a few files call it idle). A control that presses itself is a bug.\n- **The one colour.** Give the colour prop (accent, tone or ink) the page's colour. One, not a gradient.\n- **Sound.** Pass sound={false} where the product is silent.\n\n**Never change:** the spring and timing constants, the reduced-motion branch, the keyboard handling, the focus ring. Do not wrap it in a card with a shadow, and do not put two showpiece components in one view.\n\n**Before you say done:**\n1. Mouse, then keyboard only, then touch. Interrupt it halfway: it answers from where it is.\n2. Reduced motion on: values still change, the travel does not play.\n3. A 320px container, their dark mode, contrast on their ground.\n4. design_guide kind \"component\", topic \"review\"."
+}

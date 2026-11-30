@@ -1,0 +1,3681 @@
+[
+  {
+    "slug": "ember",
+    "summary": "A payout wallet in black with one point of light: a panel of hot, grainy glow that drifts, and a frosted glass card over its corner. Tap the card and its digits roll open. Press a tile and its arrow flies. Left alone, it plays itself.",
+    "tastes": [
+      "dark-one-light",
+      "light-as-data",
+      "screen-is-the-thing",
+      "print-and-dots",
+      "self-play"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "knead",
+    "summary": "A month's budget you build by hand. Each pot is a piece of dough, as big as what is in it: drag one onto the dotted canvas and it fuses with the rest, a seam between kinds. Tap to feed or thin it. The total and the split roll; the tick sets the plan.",
+    "tastes": [
+      "screen-is-the-thing",
+      "object-in-light"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "ledger",
+    "summary": "One holding in a crypto wallet, built around an edge-to-edge chart you scrub: the price follows your finger and every point ticks, pitched by its price. Your weekly buys sit on the line. Switch asset or range and it morphs; Buy opens a keypad sheet.",
+    "tastes": [
+      "screen-is-the-thing",
+      "one-hot"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "lump",
+    "summary": "Send or get paid on one screen. The amount is the right edge, turned 90°: drag it like a thumbwheel. Who is a jelly blob with a monogram. Press the white disc and the blob swells into the whole screen, the amount swings flat and a black bubble says it landed.",
+    "tastes": [
+      "screen-is-the-thing"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "pocket",
+    "summary": "A budget as liquid: the month in one big glass, the euros left floating in it, the envelopes five small glasses. Hold one over another and it tips and pours with a glug; tap one to see it large; drag the glass sideways to rewind the month.",
+    "tastes": [
+      "screen-is-the-thing",
+      "glass",
+      "one-hot"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "till",
+    "summary": "A founder's month as a tank of glass marbles, one per payment. Sales drop in live and the revenue rolls up; stir the pile with a finger; MRR, New and Churn are lenses that light the marbles they mean; roll the marble handle to send the payout.",
+    "tastes": [
+      "screen-is-the-thing",
+      "light-as-data",
+      "dark-one-light",
+      "glass"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "dash",
+    "summary": "A delivery followed on a clay diorama: the courier rides the model's road while minutes and metres roll down and clouds drift over. Drag to tilt it with real depth, tap the shop or your door for a card, send a quick reply that flies to the courier.",
+    "tastes": [
+      "screen-is-the-thing",
+      "world-as-metaphor",
+      "one-hot"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "mise",
+    "summary": "A recipe in cooking mode, readable from across the kitchen: the dish steams at the top, the step you're on is set big on a saffron field, its timer ring counts down (tap to pause), ingredients tick off, and Next slides in the following step.",
+    "tastes": [
+      "colour-field",
+      "screen-is-the-thing"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "breathe",
+    "summary": "A guided breathing session: one soft shape fills, holds and empties with the breath, cooling in and warming out, inside a ring that lights as the session passes. A rhythm strip rolls under a playhead that pulses and clicks every second.",
+    "tastes": [
+      "light-as-data"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "drift",
+    "summary": "Last night as a landscape painted in code: the ridge is your sleep, deep sleep the valleys where water lies. Drag the land to scrub the night under a moving moon, tap a stage to light it and fly there, or squeeze the whole night into one screen.",
+    "tastes": [
+      "drawn-in-code",
+      "world-as-metaphor",
+      "screen-is-the-thing",
+      "light-as-data",
+      "dark-one-light"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "lift",
+    "summary": "A workout logger: sets in a plain table, the current one open with weight and rep steppers. Tick it and a red rest timer grows out of the button to fill the screen, beeping down to zero; beat your best and it opens with a New PR seal and a chime.",
+    "tastes": [
+      "one-hot",
+      "screen-is-the-thing"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "passo",
+    "summary": "A walking app on black in three pages, each lit by one colour. Steps: tall bars and a card with a green aurora. Plan: an orange comet that fills and a glass sun orb. Water: giant blue figures behind a glass bottle that fills. It walks through them by itself.",
+    "tastes": [
+      "light-as-data",
+      "person-in-light",
+      "world-as-metaphor",
+      "screen-is-the-thing",
+      "dark-one-light",
+      "glass",
+      "layered-light",
+      "self-play"
+    ],
+    "lessons": [
+      "Give each page of an app one colour of light and nothing else coloured: mint for steps, orange for the plan, blue for water, on #0d0d0e. Build the light in layers: a wide dim bloom, a second bloom behind the main object, a small bright core added with plus-lighter, and a tinted 1 pt rim on the card it touches.",
+      "A progress bar reads as a comet when the done share is a solid pill whose left 60% is masked away, with a second copy 1.3 times taller, blurred 15 pt, starting 40 pt further left. Draw what is left as 1 pt lines every 4 pt, not as a grey track.",
+      "A huge figure passing behind glass is drawn twice. Clip the sharp copy to everything right of the object. Inside the object draw it again shifted 13 pt, 7% wider and blurred 2.6 pt, under the water at half strength. One animation loop writes both.",
+      "Several screens of one app fit one design as a pager with a pill tab bar whose chosen tab widens to show its name (60 to 144 pt, a 500 ms spring). Place every other page one width to the side, so a jump of two never drags a hidden page across the screen. Entrances fill backwards only, or they block later transitions.",
+      "Script the self-play per page: three beats at about 1.5, 3 and 4.5 s that press the page's own controls, then the next page at 6.4 s. Read callbacks through a ref, or a state change inside a beat restarts the page's script and it never moves on."
+    ]
+  },
+  {
+    "slug": "tonic",
+    "summary": "The board of a wrist band: six tiles of living colour on dotted black. A wave travels under a marker, a ring refills, a waveform flickers, blue bubbles scatter and regroup, a goal slider heats its own tile. Edit makes them wiggle and swap. It plays itself.",
+    "tastes": [
+      "owned-palette",
+      "light-as-data",
+      "screen-is-the-thing",
+      "self-play"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "torus",
+    "summary": "A smart ring's morning read as a deck of aura cards, each a glow with one figure in dots. Flick the pile, fan it into a hand and spin it, tap a card and its aura fills the screen while a tick ring lets you scrub the night.",
+    "tastes": [
+      "light-as-data",
+      "print-and-dots",
+      "owned-palette",
+      "ring-and-rail",
+      "person-in-light",
+      "screen-is-the-thing",
+      "dark-one-light"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "trail",
+    "summary": "A run tracker mid-run: a night map drawn in code with the loop you've run burning behind a moving dot, and a black slab of live numbers. Pass a kilometre or tap Lap and the split drops in from the top with a chime.",
+    "tastes": [
+      "drawn-in-code",
+      "light-as-data"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "alba",
+    "summary": "An alarm set by its light. The time stands in huge dots beside a wheel of the day; turn it and the glow shifts from night indigo to a hot morning coral, then the time lands dot by dot. A switch, the days, and a wind-down you can start.",
+    "tastes": [
+      "light-as-data",
+      "print-and-dots",
+      "object-in-light",
+      "dark-one-light"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "brasa",
+    "summary": "A one-brand shop's product page: an enamelled pot lit in a room of its own colour. Swipe the pot to turn in the next colour, drag the ruler and it grows while the price rolls, add it and a small pot arcs into the bag, then press and hold to pay.",
+    "tastes": [
+      "object-in-light",
+      "screen-is-the-thing",
+      "dark-one-light"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "hearth",
+    "summary": "A smart-home panel that feels like hardware: drag the light fader and the room in the photo brightens and warms, turn the brushed-metal thermostat dial and its ticks light amber or blue, switch rooms, and watch today's energy line tick live.",
+    "tastes": [
+      "screen-is-the-thing",
+      "light-as-data",
+      "dark-one-light",
+      "directed-photographs"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "stoke",
+    "summary": "One screen per thing at home, and the screen is the thing: a fire drawn in code that grows as you roll a scale of temperatures set in dots, a kettle floating over its glow, a lamp that is only light. Swipe the names to change thing. It plays itself.",
+    "tastes": [
+      "drawn-in-code",
+      "screen-is-the-thing",
+      "light-as-data",
+      "dark-one-light",
+      "print-and-dots",
+      "self-play"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "pod",
+    "summary": "A podcast's Now Playing over full-bleed cover art. The scrubber is cut into the episode's chapters: drag it and the chapter name changes with a tick at each border. The transcript lights up word by word; the speed pill speeds it all up.",
+    "tastes": [
+      "screen-is-the-thing"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "sleeve",
+    "summary": "A record collector's player: the record spins half out of its painted sleeve and a brass tonearm rides the groove, creeping inward as the side plays. Tap the arm to lift the needle; tap a sleeve in the crate and the records swap.",
+    "tastes": [
+      "warm-dark",
+      "screen-is-the-thing",
+      "dark-one-light",
+      "object-in-light"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "daybook",
+    "summary": "The day as one folded strip of paper, white outside and colour inside. Tap a plan and its pleat falls open in 3D; pull the strip and the whole day unfolds into one sheet; tick the checklist, hit Done, and the block folds itself away.",
+    "tastes": [
+      "screen-is-the-thing",
+      "real-3d",
+      "ring-and-rail",
+      "one-hot"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "halo",
+    "summary": "An assistant's home screen as a wheel of glass marbles, each with its own aura. Turn it and it spins with inertia; the marble that lands on top opens into a card with dot-matrix figures. Hold the pill to speak and its dot meter follows your voice.",
+    "tastes": [
+      "glass",
+      "screen-is-the-thing",
+      "light-as-data",
+      "print-and-dots",
+      "one-hot"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "margin",
+    "summary": "A journal on warm grey paper. The day huge over a month of round dots: press one, the dots ripple, the figure rolls and the day opens. Swipe to drifting lights of what you wrote about, then to a focus line that draws itself.",
+    "tastes": [
+      "person-in-light",
+      "light-as-data",
+      "layered-light",
+      "one-hot"
+    ],
+    "lessons": [
+      "A month reads at a glance as dots, not numbers: 45 pt circles with 5 pt gaps, black for a day with something in it, one accent dot for today, grey for days to come, hollow rings for the neighbouring months. The date itself is said once, huge, above.",
+      "Make a press travel: give every dot a delay equal to its distance from the pressed one times 46 ms and let each dip to 0.74 and spring back in 0.62 s. Swap between two identical keyframes on each press so the ripple can start again mid-run.",
+      "Roll a big figure as one move: the old digit leaves at the top while the new one arrives from below, a full line apart, both for 0.56 s on the same curve, clipped by the number's box. Two different curves make the two digits stamp on each other.",
+      "Soft lights read as light, not balls, when the centre is the hottest point: a core that runs from the most saturated colour through its tone to nothing by 74% of the radius, blurred 12 px, under a bloom 1.76 times its diameter. Size them by the square root of the quantity.",
+      "One accent per page is enough when it is the only colour: an orange today, an orange session ring, a red dot on the line. Everything else is ink at 100, 86, 50 and 13% on warm grey paper, with mono capitals for every label."
+    ]
+  },
+  {
+    "slug": "murmur",
+    "summary": "A voice assistant on white. A field of squares holds two red pixel eyes that blink and follow you; hold the yellow pill and they turn into a level meter, then it answers with a mouth that moves. Swipe to four readings set in dots that you can reorder.",
+    "tastes": [
+      "object-in-light",
+      "light-as-data",
+      "print-and-dots",
+      "directed-photographs"
+    ],
+    "lessons": [
+      "A face made of squares must change square by square: when the shape changes, give every square its own switch time, (column + row x 0.6) x 9 ms, and switch at once inside a shape. Cross-fading two bitmaps reads as a video, not as a display.",
+      "Lit cells in a grid need position relative and z-index 1, so their glow (16 px of the accent at 34%) blooms over the unlit neighbours. Without it each shadow is covered by the next cell in the markup and the glow comes out patchy.",
+      "Several screens of a reference can be one design: lay the pages side by side in one strip, move it with one spring (620 ms, a little overshoot), and let an idle director act, slide and act again on a 14 to 16 s loop that any touch silences for 6 s.",
+      "A light leak on a coloured tile is a second light, not a gradient stop: one radial of dark red, orange, yellow and green under 13 to 17 px of blur, laid under the type in a corner and drifting 34 px and 24 degrees over 11 s. A flat blue slab then looks photographed.",
+      "On a white screen keep colour to objects: ground #f1f1f1, cells #ebebeb, near black type, and three saturated things only (red eyes, a blue tile, an acid yellow key). Give each a soft shadow in its own colour so it glows instead of sitting in a grey card shadow."
+    ]
+  },
+  {
+    "slug": "notes",
+    "summary": "A note made of chunky tiles you throw around. Pick one up and the rest part with springs; let go and it keeps its momentum and lands with a thock; flick it up to pin it. Tick the list, pack a box, Tidy, Undo, while Inês moves blocks too.",
+    "tastes": [
+      "screen-is-the-thing",
+      "one-hot"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "onboard",
+    "summary": "A planner's first run: three value pages shot on paper the colour of the page, so the ground blends as you swipe, then a paywall with a plan picker and a free-trial switch that folds the trial timeline and re-labels the one black button.",
+    "tastes": [
+      "colour-field",
+      "object-in-light",
+      "directed-photographs"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "prism",
+    "summary": "A paywall in the dark: a glass prism photograph melts into black while a live light breathes over it and leans to your finger. Perks drift past in a band you can throw, and the chosen plan wears a slowly turning gradient rim that travels when you switch.",
+    "tastes": [
+      "light-as-data",
+      "object-in-light",
+      "screen-is-the-thing",
+      "dark-one-light",
+      "glass"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "recall",
+    "summary": "A voice journal hands your day back as cards. Each picture is a photograph set in type, read line by line. Drag a card right to keep it, left to let it go; the next rises, the counters roll, and a glass bar of tabs slides underneath.",
+    "tastes": [
+      "screen-is-the-thing",
+      "glass",
+      "directed-photographs"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "rouse",
+    "summary": "An alarm clock made of glass: a thick frosted panel over a portrait lit in two colours. Switch an alarm and its card goes dim. Drag the black ruler and the nearest alarm takes the needle's red. Left alone, it plays itself.",
+    "tastes": [
+      "glass",
+      "person-in-light",
+      "screen-is-the-thing",
+      "dark-one-light",
+      "self-play"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "scan",
+    "summary": "A receipt scanner's camera: an outline hunts across the photo and snaps onto the paper's corners, the shutter ring fills, then a flash, a shutter click, and the page flattens and flies into the stack while what it read appears.",
+    "tastes": [
+      "screen-is-the-thing",
+      "dark-one-light",
+      "layered-light"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "wren",
+    "summary": "An AI assistant at work: a drop of black ferrofluid bristles into spikes while you hold to talk, swirls as the task ticks off step by step, swells as the answer streams in, then tightens into a tick and the answer becomes a card you keep.",
+    "tastes": [
+      "screen-is-the-thing",
+      "one-hot"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "chat",
+    "summary": "A group chat arranged around its plan: a table from above, each friend a seat. Spin the table like a lazy Susan to change the time and the seats follow who can make it; tap I'm in and your puck sits down; lines land large, with no bubbles.",
+    "tastes": [
+      "screen-is-the-thing",
+      "owned-palette",
+      "object-in-light",
+      "colour-field"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "gather",
+    "summary": "Today's feed for small local circles. A photograph fades into its own colour above a white pill that squeezes into a tick; two cards run with slow rivers of blurred colour; the feed coasts and rubber-bands; a red dot lands on Inbox. It plays itself.",
+    "tastes": [
+      "light-as-data",
+      "self-play",
+      "directed-photographs"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "kino",
+    "summary": "A dark chat app for people who talk about films and photographs. Tap a photo card and it grows into the thread, huge title on the still. Tap a face and the profile opens as a circle, numbers rolling up. Left alone, it walks the loop itself.",
+    "tastes": [
+      "warm-dark",
+      "colour-field",
+      "screen-is-the-thing",
+      "directed-photographs"
+    ],
+    "lessons": [
+      "One signal colour on near-black (badges, the active ring, the start of one gradient) and every other colour comes from the photographs; a follow gradient goes red to amber, never to purple.",
+      "Open each state out of the thing tapped: a card grows into its thread over its own photograph, a face opens the profile as a circle from that face. Three screens then feel like one place.",
+      "Tight heavy grotesk titles at line height near 1 and tracking around -0.05 em sit over cinematic stills; keep bubbles and tiles off the title zone so text never crosses a face."
+    ]
+  },
+  {
+    "slug": "loop",
+    "summary": "A photo journal you leaf through as a pile of prints. Flick the top one and it flies off with your speed and tucks under while the screen's colour flows to the next; double-tap slaps a heart sticker on; a button fans the pile like cards.",
+    "tastes": [
+      "colour-field",
+      "screen-is-the-thing",
+      "directed-photographs"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "almanac",
+    "summary": "Today's weather as five colour cards lying over each other: a temperature set in dots, the moon rising, tide loops, a dial of daylight, the wind. Tap one and it opens while the rest tuck. Hold the yellow pill and it listens.",
+    "tastes": [
+      "owned-palette",
+      "light-as-data",
+      "print-and-dots"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "cairn",
+    "summary": "A walking journal on black: one landscape photograph per month, the month's name huge in frosted glass at the bottom. The list drifts, light slides over the letters, the month you passed hangs blurred behind the header. Tap a card and it opens.",
+    "tastes": [
+      "glass",
+      "directed-photographs",
+      "object-in-light",
+      "world-as-metaphor",
+      "screen-is-the-thing",
+      "light-as-data",
+      "dark-one-light"
+    ],
+    "lessons": [
+      "Frosted glass letters need their own photograph behind them: show the same image through the letters, blurred about 12 to 22 pt and brightened, under a light white veil, with a lit rim on the top left. Grey letters on a photo read as chrome, not glass.",
+      "A ghost title (the item just scrolled past, huge, blurred, at 40% of its tint) must stay below the status bar: start it under y 54 with a 12 pt fade at its top edge.",
+      "Set a month name huge at the bottom edge of its card, cut off like a poster title: one word per card is the whole hierarchy, the stats go in a glass menu on demand."
+    ]
+  },
+  {
+    "slug": "gate",
+    "summary": "A boarding screen in airport-signage yellow: a live countdown to boarding, and a gate sign that flaps from B14 to C22 when the gate changes. Tap the boarding pass to flip it to your seat on the cabin map; tap the sign to replay the change.",
+    "tastes": [
+      "screen-is-the-thing",
+      "colour-field"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "sereno",
+    "summary": "A weather app for people who go out for the light: a grainy painted sun on white, the temperature huge on a heavy rule. Scrub the hours and the sun crosses the screen, noon yellow to coral dusk. Swipe up: the sky goes to sunset and a sheet of gauges fills.",
+    "tastes": [
+      "one-hot",
+      "drawn-in-code",
+      "person-in-light",
+      "world-as-metaphor",
+      "light-as-data",
+      "layered-light",
+      "print-and-dots"
+    ],
+    "lessons": [
+      "A gradient reads as light, not as a CSS background, when it is a ramp read by distance from one source: core, bloom, rim, ground, in bands at 34% and 70% of the radius, with a hot centre and a paler ring at 84% added on top.",
+      "Give a painted glow a living outline: divide the radius by 1 + 0.10 sin(2a + t/5) + 0.05 sin(3a - t/8), a = the angle to the pixel. It stops being a circle and never repeats within a visit.",
+      "Film grain over colour: mid grey noise in blend mode overlay at about 36%, moved eight times a second. Overlay leaves white untouched. And fade a painted sky into the page's own colour, never into a colour of its ramp, or a seam shows where the canvas ends.",
+      "Turn one page into the next by moving the same object: the day's sun slides under the horizon, grows and flattens to 42% of its width while the sheet rises. Paint the sky to the bottom of the screen, so the light floods down and no frame of the turn shows an edge.",
+      "A big figure on a 2 pt rule is the whole hierarchy of a weather screen: 128 pt semibold with -5.5% tracking, the unit at 34 pt light beside it, one line of words under the rule at 31 pt light and 64% ink."
+    ]
+  },
+  {
+    "slug": "stay",
+    "summary": "A small hotel on Hydra booked from one screen: swipe the room's photos (they advance like stories), then tap your dates and the sheet grows into a calendar with a price on every night. Pick a range and the total rolls.",
+    "tastes": [
+      "directed-photographs",
+      "world-as-metaphor"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "vane",
+    "summary": "Weather read as light: the whole screen is one aura whose colours are the conditions. Drag the sun round a 24-hour ring and the glow, the dot-matrix temperature, UV, rain, wind and air all follow; flick the wind vane, wipe the air clean.",
+    "tastes": [
+      "light-as-data",
+      "print-and-dots",
+      "screen-is-the-thing"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "volt",
+    "summary": "An EV app at night: the car stands on a dark floor with its reflection, a sheen passing over the paint. The battery is 50 cells that fill as it charges, with a draggable limit; the lock flashes the headlights, climate spins the fan, chargers scroll.",
+    "tastes": [
+      "object-in-light"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "agenda",
+    "summary": "The day as a drum of hours under a fixed needle. Drag to wind it; throw it and it keeps your speed, ticks past the quarter hours and springs onto one. The needle leans with the speed. Whatever is under it reads out large: the time, the event, how long is left.",
+    "tastes": [
+      "drag",
+      "one-hot"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "album-stack",
+    "summary": "A pile of record sleeves. Throw the front one either way and it swings out and tucks in at the back while the rest step up; let go short and it springs home. Press play and the record slides out of its sleeve and spins.",
+    "tastes": [
+      "drag"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "assignee-picker",
+    "summary": "Assigning with no list. The team waits in a row; grab a face and flick it up at the task. It leaves with your speed, overshoots and settles into the stack, which shuffles over and takes the knock. Flick it back down, or click it, and it goes home.",
+    "tastes": [
+      "drag",
+      "one-hot"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "bead-rail",
+    "summary": "A quantity counted on a rail of beads. Slide one over and it takes every bead in its way; flick it and it keeps your speed, knocks the next and passes the blow along with a clack. Let go short of the middle and it slides home.",
+    "tastes": [
+      "ring-and-rail",
+      "drag"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "before-after",
+    "summary": "A line drawing and the finished, graded render of the same lake at dusk, under one divider. Drag the handle, click anywhere to glide there, or flick it and it coasts. It ticks like a notched dial every 10%, and the tags step aside as it reaches them.",
+    "tastes": [
+      "drag"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "blur-tiles",
+    "summary": "Four readings on tiles of soft blurred colour, each figure set in small black dots with a gauge of its own. Drag a tile onto another: they trade places and the rest glide aside. Press one for a new reading and its dots switch one by one.",
+    "tastes": [
+      "drag"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "bottom-sheet",
+    "summary": "The lower half of a phone and one sheet with three heights. Drag or flick it: it rubber-bands past the ends, a flick always carries it to the next height and it lands with weight. The grabber bends into a chevron pointing the way it flies.",
+    "tastes": [
+      "drag",
+      "one-hot"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "card-arc",
+    "summary": "Tall portrait bank cards on the inside of a ring, printed as violet, amber and teal halftones, fading into ghost glass at both ends while streaks of light shoot behind. Drag, click a side card, use the arrows or keys: it springs onto the next card.",
+    "tastes": [
+      "drag",
+      "ring-and-rail",
+      "real-3d",
+      "poster-wall",
+      "dark-one-light",
+      "glass",
+      "print-and-dots",
+      "owned-palette"
+    ],
+    "lessons": [
+      "Put the cards on the inside of a ring with the perspective origin at their feet, so near cards grow upward, and turn the far ones into frosted glass instead of hiding them."
+    ]
+  },
+  {
+    "slug": "channel-rail",
+    "summary": "A rail of live channels that runs off both edges. The middle card goes live: it rises, a LIVE dot pulses, its count ticks up and its caption fades in below. Every few seconds the next one glides in. Drag it, use the arrows or keys.",
+    "tastes": [
+      "drag",
+      "ring-and-rail"
+    ],
+    "lessons": [
+      "One spring position written to one CSS variable drives the whole rail; render only the cards near it keyed by absolute index, so it loops forever with no clones and no jump."
+    ]
+  },
+  {
+    "slug": "date-range",
+    "summary": "A range you stretch like a rubber band. Press a day and drag: one solid band follows across the month, wrapping week to week, each end springing a little past the day before it settles. The dates and the day count roll as it grows.",
+    "tastes": [
+      "drag"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "donut-chart",
+    "summary": "A donut you spin like a dial. The slice under the notch lights up, thickens and lifts out, and the middle rolls to its amount and share. Throw the ring and it keeps your speed, then springs onto a slice. Left alone, it turns by itself.",
+    "tastes": [
+      "drag",
+      "self-play"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "dot-globe",
+    "summary": "The world in dots on a ball of dark glass: cold white in the light, cobalt on the night side, the far continents showing through. Throw it: the dots smear into streaks, it ticks past a detent every 15°, the axis nods and bobs back. Alone, it throws itself.",
+    "tastes": [
+      "dark-one-light",
+      "print-and-dots",
+      "drag"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "dot-scale",
+    "summary": "A setting as a column of numbers set in dots. The one in the middle is set: full size and bright, the rest smaller and dimmer with distance. Drag and it rolls under your finger, flick and it carries on, then rests on a value. Left alone, it steps.",
+    "tastes": [
+      "print-and-dots",
+      "drag"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "dusk-strip",
+    "summary": "A slider that is a view toward the horizon: the wall, the headland, the lighthouse, the far shore, each at its distance. The ink handle is how far you can see. Past it the strip clouds over and the far names blur. A line names what is in sight.",
+    "tastes": [
+      "drag"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "forecast-glass",
+    "summary": "A net worth forecast on a panel of sky blue: the past as a solid line, the future dotted, two life events pinned to it. Drag the scrubber or use the arrows and the figure reads the age and the amount there. Left alone it walks the line.",
+    "tastes": [
+      "drag"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "glass-deck",
+    "summary": "Glass cards to sort with a flick. Clouds of deep colour drift inside each one, bending at the rim like real glass. Drag the top card: it clicks as it crosses the line and whooshes when thrown. Left alone, it sorts itself.",
+    "tastes": [
+      "glass",
+      "drag",
+      "owned-palette"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "glow-slider",
+    "summary": "A slider that is its own tile. Drag anywhere on it: a small triangle follows under a hairline track, the number reads the value, and the tile goes from cool dusk to hot as it climbs, a soft light sliding across with it. Left alone, it glides.",
+    "tastes": [
+      "light-as-data",
+      "routed-line",
+      "dark-one-light",
+      "drag"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "grain-sun",
+    "summary": "A weather card whose picture is the light: one soft sun painted under film grain on white, the temperature huge on a heavy rule. Drag across it and the day goes by. The sun travels, noon yellow turns orange, then coral and lilac, and the figure rolls.",
+    "tastes": [
+      "drawn-in-code",
+      "dark-one-light",
+      "drag"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "hatch-globe",
+    "summary": "The world as an engraving: only the land, in fine vertical lines that fade toward the edge of the ball. It turns slowly. Drag it and it spins under your hand, coasts, then drifts again. An amber point marks one city and goes round with it.",
+    "tastes": [
+      "drag"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "kanban-drag",
+    "summary": "A board with no box: three lanes, big cards. Pick one up and it lifts and leans into the way you carry it, the lane under it opens a gap, the others spring aside and the counts tick. Let go: it drops in and presses flat. Done draws a check.",
+    "tastes": [
+      "drag",
+      "routed-line",
+      "owned-palette"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "lost-zero",
+    "summary": "A 404 you can play with. Pick up the zero and throw it: it flies at the speed of your hand, squashes where it lands, bounces off the floor and the sides, then rolls back to its seat between the fours and rocks to a stop.",
+    "tastes": [
+      "drag"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "memory-card",
+    "summary": "A deck of memories. Each picture is a photograph set in type, melting into a warm frost with a date, a line and three glass keys. Drag right to keep, left to let go: the key you head for lights up and the next card rises. Left alone, it sorts itself.",
+    "tastes": [
+      "drag"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "notch-slider",
+    "summary": "A range you can feel. Ticks light and get plucked as the needle passes, harder the faster you drag; named values are magnetic and hold the needle until you pull free with a click. The value rolls like an odometer. Left alone, it glides by itself.",
+    "tastes": [
+      "drag",
+      "self-play"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "notif-stack",
+    "summary": "A lock screen with three messages stacked. Tap and they fan out into a list with a soft rise while the clock lifts away. Swipe one left and it follows your finger with Clear behind; past the line it flies off with a swish and the rest close up.",
+    "tastes": [
+      "drag",
+      "one-hot"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "perk-marquee",
+    "summary": "Bands of perk chips drifting across black and fading at the edges. The icon of the chip nearest the middle lights up with a halo of its own colour. Point and a band slows to read; grab it and throw it, and it ticks past chip by chip before it drifts again.",
+    "tastes": [
+      "drag"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "picker-wheel",
+    "summary": "An alarm time picker: three 3D drums you flick and they coast and settle on a row, with a dry tick as each row passes the line and a soft chime on Save. Left alone, it flicks its own drums to a new time.",
+    "tastes": [
+      "drag",
+      "real-3d"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "polaroid-drop",
+    "summary": "Three instant photographs, each hanging from a strip of tape. Pick one up and it swings behind your hand like a pendulum. Throw it: it slides, bumps off the edges, stops where it lands and swings to rest. Left alone, they get tossed around.",
+    "tastes": [
+      "ring-and-rail",
+      "drag"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "portrait-strip",
+    "summary": "A row of studio portraits edge to edge, with one taller slot in the middle. Every few seconds the next card glides in and lifts with a spring while the caption rolls over. Drag it, flick it, click a card or use the arrow keys.",
+    "tastes": [
+      "ring-and-rail",
+      "drag"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "price-switch",
+    "summary": "A Monthly / Yearly switch wired to an odometer. Drag the knob and the price wheels turn under your thumb, ticking per unit. The knob stretches with your speed; flick it and the wheels overshoot, and the saving sticker grows out.",
+    "tastes": [
+      "drag"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "pull-cord",
+    "summary": "A light switch you pull. Take the end of the cord and pull: it goes taut, stretches, and past the click the lamp changes and dips on its cable. Let go and the cord whips back and swings the way you moved it until it hangs still.",
+    "tastes": [
+      "drag",
+      "dark-one-light"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "range-dial",
+    "summary": "A thermostat dial: a white disc ringed with fine ticks that darken up to the setpoint, a hand that glows orange while heating and blue while cooling, the number huge in the middle. Drag, scroll or use the arrows; each step ticks. Left alone, it turns itself.",
+    "tastes": [
+      "drag"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "reactions",
+    "summary": "Reactions as stickers. Grab one from the row and throw it at the message: it slaps down where your throw carries it, squashes, rocks to a stop a little crooked and stays. The message takes the knock. Point at a stuck one: its corner lifts; click to peel it.",
+    "tastes": [
+      "drag",
+      "one-hot"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "reorder-list",
+    "summary": "Four priorities, sorted by hand, straight on the page. Grab a row by its handle and it lifts; the others slide out of its way and the rank you are aiming at lights up. Let go and it settles with a little give. Left alone, it reorders itself.",
+    "tastes": [
+      "drag"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "ride-ring",
+    "summary": "A ring gauge you set by dragging it. A white bead leads a thick arc, and three small discs with icons ride just behind it, each a step behind the last. The figure in the middle follows. Left alone it tries a few values by itself.",
+    "tastes": [
+      "drag",
+      "self-play"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "rolling-counter",
+    "summary": "A step-count widget: the day's steps huge, the goal share under it, an ink line that fills toward the goal, a small streak flame. Drag, scroll or flick the number and each digit rolls on its own reel, clicking like an odometer. Left alone, it counts itself up.",
+    "tastes": [
+      "ring-and-rail",
+      "layered-light",
+      "drag",
+      "self-play"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "scrub-number",
+    "summary": "Design-tool number fields: drag a label sideways to scrub, Shift for ×10, Alt for ×0.1. The pointer locks so a ↔ cursor wraps around the panel, a ruler slides under the number, each unit ticks. Click to type; sums like 24*2 work.",
+    "tastes": [
+      "drag"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "select-frame",
+    "summary": "A word in pixel type inside a design tool's selection frame. Drag any of its eight handles and the word stretches or squashes with the frame while the size readout counts. Let go and it bounces back. Left alone, a cursor pulls a handle by itself.",
+    "tastes": [
+      "drag",
+      "one-hot",
+      "self-play"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "signature-pad",
+    "summary": "A line and an ×: sign on it with a finger, mouse or pen. Slow strokes come out heavy, fast flicks thin to a hairline. Rest a second and a Signed stamp drops with a knock, then the ink runs backwards into its own start. Left alone, it signs itself.",
+    "tastes": [
+      "routed-line",
+      "drag",
+      "one-hot"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "slide-counter",
+    "summary": "The 02 to 09 line that sits under a slider. Digits roll like an odometer, and the thumb travels like a caterpillar, front edge first, landing with a small overshoot. Press or drag along the line to scrub, or use the round arrows and the arrow keys.",
+    "tastes": [
+      "drag"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "split-panes",
+    "summary": "An editor with three panes. Drag the dividers; pull the sidebar small and it snaps shut.",
+    "tastes": [
+      "drag"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "sun-orb",
+    "summary": "A clock made of light: a ball of dark glass with two soft lights, a ring of ticks and a bright bead for the sun. Drag the bead round and the day turns, the lights changing from sunrise orange to noon gold, sunset rose and night blue. Left alone, it turns.",
+    "tastes": [
+      "light-as-data",
+      "ring-and-rail",
+      "dark-one-light",
+      "glass",
+      "drag"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "swipe-deck",
+    "summary": "Five app ideas to sort. Drag the top card and it tilts with your hand while a Keep or Skip stamp fades in; throw it off with a swish, or let go and it springs back. The card behind rises to meet you. Out of cards? Shuffle again.",
+    "tastes": [
+      "drag"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "swipe-to-pay",
+    "summary": "Drag the knob to pay. The track fills behind it with a faint ratchet tick each quarter; let go early and it springs back with your speed, or flick it home. It docks with a knock, spins for a beat, draws a check and turns green with a two-note chime.",
+    "tastes": [
+      "drag",
+      "one-hot"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "taut-line",
+    "summary": "A slider strung on a wire. The bead follows your finger exactly; pull it off the line and the wire bends into a V, drag fast and it shivers behind you, let go and it rings, quicker on the short side. The pluck is pitched by the value.",
+    "tastes": [
+      "drag"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "tear-stub",
+    "summary": "A ticket you confirm by tearing it. Drag the stub and it hinges off from the top, ticking hole by hole; let go early and it swings back. Pull past the line or flick it and it rips free, tumbling at your speed, and the ticket takes its stamp.",
+    "tastes": [
+      "drag"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "tick-dial",
+    "summary": "An arc of fine ticks from sunrise to sunset with one lit wedge. Drag along the arc: the wedge follows, the ticks beside it grow, and the time and the light left read out in the middle. Left alone, it wanders.",
+    "tastes": [
+      "ring-and-rail",
+      "dark-one-light",
+      "drag"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "tick-ruler",
+    "summary": "One reading on a tile of living colour: the value set in round dots over a ruler of fine ticks. Drag along it and the needle follows, the ticks beside it stand up, and the number changes dot by dot. Left alone, the needle wanders.",
+    "tastes": [
+      "drag"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "time-ruler",
+    "summary": "A black pill of ticks with a red needle. Drag it and let go: the day slides under the needle, slows, and settles on five minutes with a click for each step. The time is written bright where the needle is. Left alone, it glides by itself.",
+    "tastes": [
+      "drag",
+      "one-hot",
+      "self-play"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "upload-drop",
+    "summary": "The file is the progress. Pick the top paper up and it tilts with your hand; near the ring the dashes race, the ring leans out and pulls it in. It fills from the bottom at an uneven, real speed while the ring closes, then folds into a check.",
+    "tastes": [
+      "drag"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "wallet-widget",
+    "summary": "A wallet as a square of dark glass: two cards stand behind a black sheet that carries the balance in dots. Drag the sheet down and the cards rise and fan out. Tap the one behind and it climbs to the front. The plus tops it up. Left alone, the sheet dips.",
+    "tastes": [
+      "print-and-dots",
+      "drag",
+      "one-hot"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "weather",
+    "summary": "A day of weather on a tape. Drag or fling it: the hours slide under the needle with momentum and tick, and the sky behind is a real photograph for the hour you land on, from stars to rain to the blue hour. The temperature rolls like a counter.",
+    "tastes": [
+      "drag"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "activity-heatmap",
+    "summary": "A year of contributions, a square a day, drawn in as a wave. Point at a day: it lifts, its neighbours lean in, a label gives the count. Press a month to filter: the rest fall back, the month ripples forward, the total rolls.",
+    "tastes": [
+      "hover"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "announce-pill",
+    "summary": "The small badge above a hero headline: a dark pill with a 1px gradient border where a light of violet, teal and amber keeps travelling round. Point at it and the light speeds up and the arrow steps forward; press it and a ring of light runs out.",
+    "tastes": [
+      "ring-and-rail",
+      "dark-one-light",
+      "hover"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "avatar-stack",
+    "summary": "Overlapping faces that fan apart one after another when you reach for them. The face under the pointer lifts, one name tag slides from face to face instead of blinking, and each face you cross ticks a little higher.",
+    "tastes": [
+      "hover",
+      "one-hot"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "award-seal",
+    "summary": "A seal of text set on a circle, turning slowly around a coil of thin rings that breathes the other way. Point at it: it leans toward you and turns faster. Press it and it takes one fast turn, ticking as each word passes the top.",
+    "tastes": [
+      "hover"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "bar-chart",
+    "summary": "Bare bars on the tile, with Week and Month. Switching is a zoom: the last seven days widen while the rest fold away, and the total rolls. Point at a bar: it stands on its toes, a level line runs across and every day under it steps back.",
+    "tastes": [
+      "hover",
+      "one-hot"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "blur-contexts",
+    "summary": "A panel of warm paper with categories on it as soft lights behind frosted glass, sized by how much they hold, drifting and mixing where they meet. Point at one and it swells while the others step back. Press and it comes to the middle with its figures.",
+    "tastes": [
+      "layered-light",
+      "hover",
+      "one-hot"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "blur-frames",
+    "summary": "A project frame for motion photographs. At rest the black-and-white picture is still passing, with a trace of streak. Point at it and it comes sharp and slides with your hand; press it and it speeds out in a streak while the next one arrives.",
+    "tastes": [
+      "layered-light",
+      "hover"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "bubble-plot",
+    "summary": "A scatter that is alive: soft blue bubbles over a fine crosshair on deep navy, each breathing and wandering around its place. Bring the pointer in and they are pushed apart, then swim back. Press and they all scatter and regroup.",
+    "tastes": [
+      "hover"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "burst-marquee",
+    "summary": "A band of heavy capitals running sideways with a twelve-ray burst between the words, each burst geared to the band's travel. Point and it slows to a crawl, the word under the pointer stays bright. Press and the band flicks round and the bursts spin back.",
+    "tastes": [
+      "hover"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "card-pocket",
+    "summary": "A stitched leather pocket with three cards standing in it. Point at a card and it rises out while the others sink. Press the eye and the six asterisks roll open into the balance, one figure after another. Left alone, the cards breathe.",
+    "tastes": [
+      "hover"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "contact-pill",
+    "summary": "A small dark glass pill: a round portrait with a live dot, a name and a role. Point at it or tab to it and it widens to reveal Book a call with an arrow while the portrait gets a ring. Click copies the email and a toast says so.",
+    "tastes": [
+      "hover",
+      "glass",
+      "routed-line"
+    ],
+    "lessons": [
+      "Never animate a pill's width. Lay it out fully open, then fake the closed state with three pieces: a fixed left cap, a square-ended body that scales on x, and a right cap that slides. Measure the cut once with offsetLeft and keep it in a CSS variable.",
+      "A contact control should say who answers before it says what to do: a face, a name, a role and a live dot at rest; the action appears only on hover or focus, so the resting state stays small enough for a hero corner.",
+      "When a click copies something, confirm it in place with a toast that repeats the copied text, and reserve the toast's space in the layout so nothing jumps when it appears.",
+      "Put translucent glass on something worth seeing through: give a glass component a soft coloured stage behind it, otherwise the glass reads as plain grey."
+    ]
+  },
+  {
+    "slug": "dot-digits",
+    "summary": "A number set in round dots over a pool of light. When it changes, the dots relight in a wave from the top left. Bring the pointer near and the dots under it swell. Click for the next value; left alone, it steps by itself.",
+    "tastes": [
+      "print-and-dots",
+      "light-as-data",
+      "dark-one-light",
+      "hover",
+      "self-play"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "dot-field",
+    "summary": "A sunset printed in dots: a halftone sun cut by two lines on the horizon, its reflection streaking across moving water, stars twinkling. Under the pointer the dots swell like a lens; click and a ring ripples out with a soft drop.",
+    "tastes": [
+      "poster-wall",
+      "dark-one-light",
+      "print-and-dots",
+      "hover"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "dot-trend",
+    "summary": "A focus score card in oxblood glass: 76/100, a month of dots and four events pinned on hairlines. Point or drag along it: the nearest dot swells, a readout follows, and the pin you cross opens into a one-line note. Alone, it scrubs slowly.",
+    "tastes": [
+      "hover",
+      "pairings",
+      "warm-dark",
+      "print-and-dots",
+      "routed-line",
+      "dark-one-light",
+      "owned-palette",
+      "self-play"
+    ],
+    "lessons": [
+      "Draw a trend as separate dots instead of a line when the reader cares about individual days: the gaps read as time, and a lens of dots swelling around the pointer shows where you are without a crosshair.",
+      "Drive a hover lens over many marks with a single CSS variable: give each mark its index as --i, write the pointer position as --sx once per frame, and let calc() with max() turn the distance into scale. No per-mark JavaScript.",
+      "Pin events on full-height hairlines with small round white badges above the data, and let the one nearest the pointer open sideways into a one-line note, growing away from the nearer edge so it never clips.",
+      "For a warm glass card on a dark ground, stack three static radial gradients (amber at one corner, the brand tone opposite, a low ember at the bottom) under a 1px inner hairline and a 1px top highlight. It reads as frosted light with no backdrop-filter.",
+      "Set a score in two voices: the number in a serif at 48px, the scale after it in a small grey sans, and the change on its own line in tracked caps with only the signed figure in mint."
+    ]
+  },
+  {
+    "slug": "eclipse-ring",
+    "summary": "A black disc with a thin bright corona and one flare of light going round its rim. Bring the pointer near and the flare comes to the point of the rim closest to you. Press a button inside: the two join and the corona flares all the way round.",
+    "tastes": [
+      "dark-one-light",
+      "layered-light",
+      "hover"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "envelope",
+    "summary": "A matte envelope with a card inside. Point at it: the flap folds back in 3D, showing its lining, and the card rises out with a small overshoot and a soft paper sound. Left alone it opens and closes by itself. Tap on a phone; Tab on a keyboard.",
+    "tastes": [
+      "poster-wall",
+      "hover",
+      "real-3d",
+      "self-play"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "eye-follow",
+    "summary": "A vinyl creature with two eye domes that watches your pointer anywhere on the page. Rush past and it winces; circle it and it gets dizzy, spirals for eyes. Press it flat, let go and it jumps and lands like jelly. Left alone, a fly lands on its nose.",
+    "tastes": [
+      "hover"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "face-card",
+    "summary": "A bank card printed from the holder's portrait as a halftone dot screen in violet, amber or teal. Point at it: it tilts, a sheen slides, the dots under your pointer swell. The eye rolls the hidden digits open; copy turns into a tick.",
+    "tastes": [
+      "print-and-dots",
+      "hover",
+      "poster-wall"
+    ],
+    "lessons": [
+      "A portrait printed on a card reads as print only as a duotone base with a dot screen on top at partial alpha, the dot radius following luminance; let the dots swell under the pointer like a lens."
+    ]
+  },
+  {
+    "slug": "field-alert",
+    "summary": "A piece of farmland from above with four sensors and one white alert card. Point at a sensor: it pings and the card springs to it and rewrites itself. Plan the fix turns to done. Left alone, a line of light sweeps the fields and the card follows.",
+    "tastes": [
+      "layered-light",
+      "hover",
+      "one-hot"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "file-folder",
+    "summary": "A desktop folder. Point at it and the flap tips open while the files rise and fan out with a papery rustle; click one and it lifts, its name landing in a selection pill. Left alone, it opens and leafs through its files by itself.",
+    "tastes": [
+      "poster-wall",
+      "hover",
+      "self-play"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "float-tiles",
+    "summary": "Five small widget tiles hanging at three depths. Move the pointer and they part: the near ones travel far, the far ones hardly move, each shadow slides the other way. Point at one and it comes forward. Left alone, they take turns.",
+    "tastes": [
+      "hover",
+      "one-hot"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "float-vial",
+    "summary": "A white shot vial floating in a cloud of coloured haze over a soft pool of light. It bobs and turns about its own axis, so the red name slides round the bottle and the dosage on the back comes round. It leans toward the pointer; press it to spin.",
+    "tastes": [
+      "poster-wall",
+      "dark-one-light",
+      "hover"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "frost-card",
+    "summary": "A panel of hot, grainy light that never sits still, and a glass card floating over its corner. Point at it: the card leans your way and the glow slides the other. Click and the hidden digits roll open one by one. Left alone, it drifts.",
+    "tastes": [
+      "glass",
+      "dark-one-light",
+      "print-and-dots",
+      "hover",
+      "self-play"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "glass-month",
+    "summary": "A landscape photo with one word huge at its bottom edge in frosted glass: the photo's own colours seen blurred and brightened through the letters, a soft lit rim. Point at it and it leans your way as light slides over the word. Click: the light sweeps once.",
+    "tastes": [
+      "dark-one-light",
+      "glass",
+      "layered-light",
+      "hover"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "glass-orb",
+    "summary": "An add button made as a ball of glass. It shows the two coloured lights of the room upside down, with a bright window on top that leans toward your pointer. Press it: the ball squashes and the plus folds into a tick. All drawn in CSS.",
+    "tastes": [
+      "hover",
+      "glass"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "image-accordion",
+    "summary": "Five photographs of one North Atlantic journey, in slim strips. Point at one and it springs open while the others make room; the picture is uncovered, not stretched, and the caption slides up line by line. Inside, it leans away from your pointer.",
+    "tastes": [
+      "hover"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "layer-stack",
+    "summary": "Three plates in isometric: interface, logic, data. They sit tight until you point at them, then open on a spring; the plate under the pointer lifts in the accent and its caption lights. Drag up to pull them apart and they settle. It walks the layers alone.",
+    "tastes": [
+      "hover",
+      "real-3d"
+    ],
+    "lessons": [
+      "Build an isometric stack from flat divs: one parent with rotateX(58deg) rotateZ(-45deg) and preserve-3d, plates moved apart with translateZ, and two thin side faces per plate turned 90 degrees so each reads as a slab, not a card.",
+      "Let a stack rest closed and open only when someone points at it. The open distance is one spring value in a CSS variable, so hover, drag and autoplay all steer the same number and never fight each other.",
+      "Keep the words beside the picture: a short caption list whose active row matches the lifted plate, marked by a sliding accent bar, lets the drawing stay wordless and the plates carry only a tiny mono tag.",
+      "Draw each plate's content as a schematic of what the layer does (a wireframe, a node graph, a grid of records) in one quiet tone, and let only the active plate's key marks take the accent."
+    ]
+  },
+  {
+    "slug": "leak-tile",
+    "summary": "A home screen tile for what comes next: deep blue with a light leak in its corner, a big thin time and a timeline of fine ticks. The leak drifts, and comes to your pointer. Press: the timeline runs on and the time rolls to the event after.",
+    "tastes": [
+      "dark-one-light",
+      "hover",
+      "owned-palette"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "lineup-hover",
+    "summary": "A festival lineup in heavy red type on black, day and stage on the right. Point at a name and that artist's photo cuts in behind the whole list with a quick white flash, the other names dim and yours slides right. Left alone, it walks down the list.",
+    "tastes": [
+      "routed-line",
+      "dark-one-light",
+      "layered-light",
+      "hover"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "live-cursors",
+    "summary": "A shared canvas with two teammates on it: coloured cursors with name tags glide, pause on a node and colour it, and one opens a chat bubble saying nice flow. Your own pointer gets a tag too, and a click pings the spot.",
+    "tastes": [
+      "hover",
+      "routed-line",
+      "owned-palette"
+    ],
+    "lessons": [
+      "Give every collaborator a separate route and flip a name tag to the left side near the edge; two cursors that cross or a clipped label make a multiplayer canvas look broken, not alive."
+    ]
+  },
+  {
+    "slug": "look-up",
+    "summary": "A man in low light, a black silhouette in an amber visor. Raise the pointer and he tips his head back: the visor flares, top light runs over brow and shoulders, the grey ground turns white. Lower it and the light eases back. Alone, he looks up by himself.",
+    "tastes": [
+      "one-photo-moves",
+      "hover",
+      "real-3d"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "magnetic-button",
+    "summary": "A call-to-action that leans toward your pointer before you reach it. The label and arrow travel further than the body, it lands with a soft magnetic thunk, and when you move away it springs home with a small settle.",
+    "tastes": [
+      "hover"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "magnify-dock",
+    "summary": "A desktop dock that swells under your pointer. Click an app and it bounces open. Left alone, an unseen pointer glides along it.",
+    "tastes": [
+      "hover"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "member-card",
+    "summary": "A titanium-like membership card that turns toward your pointer: fine brushed grain, a holographic foil that slides through violet, sky, mint and coral with the tilt, an iridescent edge and chip. Left alone, it drifts in a slow figure-eight.",
+    "tastes": [
+      "dark-one-light",
+      "hover",
+      "owned-palette"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "now-card",
+    "summary": "Just released: a title and a year pill over a framed picture with a glass rim. A line fills at its foot, then the next release fades in. Point at it: the frame leans, the picture slides behind the glass and the round arrow follows you. Click for the next.",
+    "tastes": [
+      "hover"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "paper-steps",
+    "summary": "A pool of cut paper with loose pieces on it, animated in stop-motion: the swimmer does lengths, the diver hops, the ball is lifted, carried in steps and put down. Point at a piece and it lifts. Drag it and put it down anywhere.",
+    "tastes": [
+      "poster-wall",
+      "hover"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "particle-word",
+    "summary": "A word made of particles. Run through it and they part; click and it explodes and rebuilds. Left alone, it bursts and its particles pull back together as the next word.",
+    "tastes": [
+      "hover"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "pebble-pills",
+    "summary": "Four outlined pills lying against each other at odd angles, like pebbles. They are thrown in and settle on springs. Point at one and it fills, and its neighbours shift out of its way. Left alone, the fill walks from one to the next.",
+    "tastes": [
+      "hover"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "pixel-eyes",
+    "summary": "A field of pale squares with two eyes set in lit ones. They blink, look around and look at your pointer. Press and hold: the squares become a level meter, as if it were listening. Let go: it squints, then answers with a mouth that moves.",
+    "tastes": [
+      "hover",
+      "one-hot"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "profile-card",
+    "summary": "A handle chip that grows into the profile it stands for. Point at it and the chip swells into the card: the face slides down and doubles, the handle drops under the name, the cover unrolls. Follow rolls the count up by one.",
+    "tastes": [
+      "warm-dark",
+      "hover"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "punch-grill",
+    "summary": "A moulded plate of punched holes, the speaker of a small device. A wave of sound keeps crossing it: holes open wider and light comes through at the crest. The pointer leaves rings where it has been; click for a burst and a soft thump.",
+    "tastes": [
+      "warm-dark",
+      "dark-one-light",
+      "hover"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "sparkline-scrub",
+    "summary": "A price chart with no card around it. Move along the line and the price and date follow your pointer, with a fine tick per point pitched by the price there. Left alone, the crosshair glides back through the month and returns to now.",
+    "tastes": [
+      "hover"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "stacked-bars",
+    "summary": "A week of traffic as a widget: the total huge, seven bars stacked by source in quiet greys, today's in full tone. Point at a day and it lights up with a tick while the number becomes that day's; point at a source to isolate it. Left alone, it walks the week.",
+    "tastes": [
+      "hover"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "step-focus",
+    "summary": "A thin stepped line over dashed hour lines with one red dot at its peak. Point at the chart and the dot rides along the line to that hour and says the time and the value. Switch the series and the line draws itself, the dot riding its tip.",
+    "tastes": [
+      "hover"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "stride-bars",
+    "summary": "A week of steps as seven tall round bars on a scale. One bar holds the light: colour rises into it from the floor and its count rides on top. Move along the week and the light walks with you; click to keep a day. Left alone, it walks the week.",
+    "tastes": [
+      "dark-one-light",
+      "hover"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "tape-tags",
+    "summary": "Five washi-tape labels with torn ends, stuck at small angles. Point at one and it peels up from one end, catches the light and throws a shadow. Click and it is pressed back at a new angle. Left alone, a breeze lifts them one after another.",
+    "tastes": [
+      "poster-wall",
+      "hover",
+      "one-hot"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "tooltip-follow",
+    "summary": "A floating format bar with one tooltip that travels. It waits before it first appears, then slides from button to button, stretching with its speed while its width springs to the new label and its arrow trails behind. Each button plays its own note.",
+    "tastes": [
+      "hover",
+      "one-hot"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "touch-spark",
+    "summary": "Two hands in a red tile, reaching for each other. Move toward the middle and they close in with you; where the fingertips meet a glare is born: a bloom, a lens streak, light up the fingers. Press and they touch at once. Left alone, they do it themselves.",
+    "tastes": [
+      "dark-one-light",
+      "layered-light",
+      "hover",
+      "real-3d"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "turn-portrait",
+    "summary": "A portrait card that turns its face to your pointer: one photograph and a depth map in a small shader, so the turn is smooth, and a warm key light crosses her cheek as she comes round. Press it and she looks away and back.",
+    "tastes": [
+      "one-photo-moves",
+      "dark-one-light",
+      "layered-light",
+      "hover",
+      "real-3d"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "wave-tile",
+    "summary": "A reading on a tile of drifting colour. Two fine waves travel across a hairline and a small marker rides them. Move across the tile: the marker goes where you are and the number reads the wave under it. Press and the waves run fast.",
+    "tastes": [
+      "routed-line",
+      "hover"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "word-pills",
+    "summary": "A sentence in four big pills, two by two: pale, bronze, black with a long arrow, blue grey. The words change by themselves: the old one leaves upwards, the new one rises, the arrow slides in again. Point at a pill and it grows. Click for the next sentence.",
+    "tastes": [
+      "hover"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "agent-run",
+    "summary": "A coding agent at work: steps stream in, each spinner closes into a check and the verb turns past tense. The latest tool call ticks by underneath; open the log and it slides up over the steps. It ends on a diff summary, then replays.",
+    "tastes": [
+      "loading",
+      "routed-line"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "battery-split",
+    "summary": "An energy card for a work day: +90 charged by breaks, −95 drained by meetings, in big serif figures that count up over thin bars that fill with a passing light. Below, an hour strip of gains and losses. Day, Week and Month count it all again.",
+    "tastes": [
+      "pairings",
+      "loading",
+      "routed-line",
+      "ring-and-rail",
+      "dark-one-light"
+    ],
+    "lessons": [
+      "Show two opposing totals as mirrored columns split by a hairline: the gain fills its bar from the left, the loss from the right, so the eye reads the tug of war before it reads a number.",
+      "Set big figures in a serif with the sign or the unit in a lighter, smaller sans beside them (+ 90, 5h 40m): the digits carry the weight and the units step back.",
+      "Re-count figures on every filter change, from zero with a cubic ease-out over about a second, but zero them in a layout effect so the first painted frame of the new values is never the final number.",
+      "A diverging strip of tiny bars around one hairline (gains up in the accent, losses down in a warm red) gives a card its rhythm and answers 'when' without an axis of numbers.",
+      "Give a filled bar life without moving its size: clip it and slide a soft white band across the fill every few seconds. Only a transform animates."
+    ]
+  },
+  {
+    "slug": "comet-bar",
+    "summary": "A progress bar that flies: the done share is a thick bar of hot colour with a round head and a long blurred tail, the rest fine hatching. The percent counts as it fills. Click and it flies again from nothing; at 100% the head flares.",
+    "tastes": [
+      "loading"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "file-hatch",
+    "summary": "A download that ends as the file. The button closes into a disc whose rim is its own progress, stalls near two thirds like a real connection, then opens out into the document: tag, title, a chart that grows. Press mid-way to cancel.",
+    "tastes": [
+      "loading",
+      "routed-line",
+      "one-hot"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "gauge-sheet",
+    "summary": "Tonight's sunset as one object: a band of painted dusk sky under film grain, slowly deepening from gold to indigo, over the readings. Rays that draw, a countdown that really counts, and four tiny gauges of stacked ticks. Every few seconds a wave runs up them.",
+    "tastes": [
+      "dark-one-light",
+      "loading"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "glow-blocks",
+    "summary": "Three figures as three blocks of light, each with a dark hollow and a dashed doorway. They rise from one line, one after the other, while their numbers count. It plays again by itself (they sink low, then rise); a click plays it now.",
+    "tastes": [
+      "dark-one-light",
+      "loading",
+      "self-play"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "notch-stats",
+    "summary": "Stat cards cut like punched tickets: chamfered corners, a notch in each side, a mono label, one big figure. The figures count up when they arrive; point at a card and it lifts and counts again while its glyph turns.",
+    "tastes": [
+      "loading"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "paper-loader",
+    "summary": "Four flat tiles shuffled like a deck: the top one flips off, turns into a new shape mid-air (circle, squircle, triangle, arch) and tucks under the pile. Hold it to riffle the deck fast, with a soft paper flick per tile.",
+    "tastes": [
+      "loading"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "receipt",
+    "summary": "A receipt printing line by line. Press Print and the old one tears off while the next feeds out of the slot. Left alone, the printer keeps the orders coming.",
+    "tastes": [
+      "poster-wall",
+      "loading"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "route-pills",
+    "summary": "A job's stages as mono pills on one routed hairline. The line draws towards the next pill while a stage runs, the pill spins, then lights and shows what it found. A clock and a segmented bar keep time. Click a pill to jump there; it reruns by itself.",
+    "tastes": [
+      "loading",
+      "routed-line",
+      "self-play"
+    ],
+    "lessons": [
+      "Make a progress line honest: give every hop between stages the same length, then let the line draw to the next stage over exactly that stage's duration with a linear CSS transition. The line, the bar and the clock then agree without an animation loop.",
+      "Give each stage pill three states with three shapes, not just three colours: waiting is an outline with a dim ring, running is filled in the accent with a spinner, done is an accent outline with a tick. The line under it says what is happening, then what was found.",
+      "Write fast-changing figures (a clock, a percentage) straight into a span with textContent on a 100 ms timer, and keep React state for the stage alone, which changes a few times a second at most.",
+      "Route a process line around its labels instead of through a straight track: alternate the pills between two rows and join them with rounded right-angle steps, and a four-step job reads as a journey rather than a progress bar."
+    ]
+  },
+  {
+    "slug": "skeleton-swap",
+    "summary": "A skeleton you can scrub. Bones and the real profile are the same markup, split by a seam: drag it across and the content arrives under your hand, each piece swelling as the seam passes. Flick it and it runs on and settles. Left alone, it loads itself.",
+    "tastes": [
+      "loading"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "thinking-shimmer",
+    "summary": "The line an AI shows while it works: \"Thinking\" with light sweeping through it, then each step rolls up into place beside a small timer. Open Show steps and finished steps tick themselves off.",
+    "tastes": [
+      "loading",
+      "dark-one-light"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "tick-day",
+    "summary": "The day as a bar code of ticks: the part behind you in ink, the rest faint. A round dotted button starts a session: its ring of dots turns, the middle dot lights and beats, and the ticks fill faster while the counter runs. Press again to stop.",
+    "tastes": [
+      "ring-and-rail",
+      "loading"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "action-tiles",
+    "summary": "Request and Withdraw as two big dark tiles. Press one: it dips, its arrow shoots off along its own direction and a new one comes in from the opposite corner. A short line confirms the amount, then tucks away. Left alone, they take turns.",
+    "tastes": [
+      "press"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "add-to-cart",
+    "summary": "A photographed bottle standing on the page, no card. Pick a colour and the new coat rises up it like a dip. Press Add to bag: the bottle is picked up, thrown in an arc and drops into the bag, which squashes under it while the count rolls. A fresh one lands.",
+    "tastes": [
+      "press",
+      "one-hot"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "alarm-cards",
+    "summary": "Frosted glass cards over a portrait, one per alarm, the next one cut off at the edge. Press a round key: it springs, the card's frost dims and the time greys. The next alarm to ring glows red. Swipe the row; left alone, it switches and drifts.",
+    "tastes": [
+      "press"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "app-sidebar",
+    "summary": "A sidebar as one object. Press the pull on its edge and it snaps to an icon rail with a spring that overshoots: labels leave first, counts become dots, icons get tooltips. The highlight glides between items, stretching as it goes.",
+    "tastes": [
+      "ring-and-rail",
+      "press",
+      "one-hot"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "async-button",
+    "summary": "One big save button that folds into its own spinner. Saved: the ring closes into a check and it springs open green. Failed: it turns red, shakes no with a dying spring, offers Retry and says why underneath. Presses itself when idle.",
+    "tastes": [
+      "press",
+      "one-hot"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "bag-count",
+    "summary": "A fashion store's nav: Sign in, Wishlist, Bag (4). Add the piece below and a tiny copy of its photo flies in an arc into Bag, the count rolls and pops red. Point at Bag and a mini bag drops: the last pieces, the total, Checkout.",
+    "tastes": [
+      "warm-dark",
+      "press"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "batteries",
+    "summary": "Three cells of liquid: phone, watch, buds. Press one to put it on the charger: the liquid takes the jolt, turns green and climbs while the number counts up. Sweep the pointer across and it sloshes with your speed. Charges itself when idle.",
+    "tastes": [
+      "press"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "beat-wordmark",
+    "summary": "A heavy red word that always fills its width, its letters pumping to the beat like the bands of a meter: kick on the left, hats on the right, each falling back like a needle. Press it for the drop: every letter jumps at once and lands with a squash.",
+    "tastes": [
+      "type-is-the-picture",
+      "press"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "bottle-fill",
+    "summary": "A water widget: a glass bottle drawn in code in front of the day's millilitres in giant figures. Behind the glass the figures are shifted and soft, as through water. Press Add: they count, the water rises with a flash and the light under it swells.",
+    "tastes": [
+      "drawn-in-code",
+      "dark-one-light",
+      "layered-light",
+      "press"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "card-fan",
+    "summary": "A stack of bank cards. Press to fan them out, press one to bring it to the front.",
+    "tastes": [
+      "press"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "card-printer",
+    "summary": "Issue a virtual card and watch it made. The button flattens into a slot and feeds the card out in five short pushes, then pops it free into the outline waiting for it. The digits emboss, a light runs across, and it tilts under your pointer.",
+    "tastes": [
+      "dark-one-light",
+      "press"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "check-list",
+    "summary": "Checking a task is one pen stroke: the box fills, the tick draws, and the same line flicks out and strikes through the words, greying them as it goes. Each tick plays a note higher. Left alone, the pen works down the list by itself.",
+    "tastes": [
+      "press",
+      "one-hot",
+      "self-play"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "confirm-pop",
+    "summary": "A delete button that asks by dividing in two. Press it and the pill pulls apart like liquid: a thread stretches, snaps, and you hold a pale Keep and a red Delete. Keep and they snap back into one; Delete and the red half swallows the other.",
+    "tastes": [
+      "press",
+      "one-hot"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "context-menu",
+    "summary": "Right-click a file, or press and hold: a pin drops where you pressed and the menu swings out of it like a sign on a nail. One heavy highlight springs from row to row and stretches with its speed. Drag to an item, let go: the file opens, copies or is binned.",
+    "tastes": [
+      "press",
+      "one-hot"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "copy-field",
+    "summary": "A terminal command with a copy button. Click it and the squares fold into a drawn check, a small Copied tag rises over the button, and a highlight sweeps the command so you see what went to the clipboard. Left alone, it presses itself.",
+    "tastes": [
+      "press"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "cut-letters",
+    "summary": "A word cut out of coloured paper, wide and heavy, every letter a little crooked with its own shadow. Press it: the letters jump off and land again one by one, in new colours, in stop-motion. Left alone, one letter at a time is lifted and put back.",
+    "tastes": [
+      "type-is-the-picture",
+      "press",
+      "owned-palette"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "dot-amount",
+    "summary": "A balance set in dots on a board of dim ones, like a card reader's display. Press it for the next account: the lit dots do not blink, they travel to their new places, spare ones drop off and new ones fall in. Left alone, it steps through.",
+    "tastes": [
+      "dark-one-light",
+      "print-and-dots",
+      "press"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "event-card",
+    "summary": "An event as one photograph that fades into its own colour. Press the white pill: it squeezes into a tick and opens again as glass that says Added, the chip's clock spins and its words roll to how long is left. Press again to undo.",
+    "tastes": [
+      "glass",
+      "press"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "file-tree",
+    "summary": "A project's files hung on a thread, no box. Open a folder and its files drop out one after another on springs; close it and they are pulled back in. Choose a file: the pill glides to it and a coloured thread stretches down from its folder.",
+    "tastes": [
+      "press",
+      "one-hot"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "focus-mode",
+    "summary": "A dark, grained Focus widget with a moon and a switch. Turn it on and moonlight rises in the corner, breathing and drifting; the moon lights up from inside, the words roll from Off to On, with a soft two-step click. Left alone, it flips by itself.",
+    "tastes": [
+      "press",
+      "self-play"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "follow-stats",
+    "summary": "A profile header on a black and white portrait: the name huge and tight, a stats row split by hairlines whose numbers roll up, and a wide gradient Follow button. Press it: the colour drains away, a +1 flies to the count, and it rolls up.",
+    "tastes": [
+      "press"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "glass-more",
+    "summary": "A round glass … button on a photograph. Press it and a small glass menu springs out of it, blurring the photo underneath, with three actions and their icons. Pick one and it folds back while a glass note says what happened. Arrows and Escape work too.",
+    "tastes": [
+      "glass",
+      "press"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "gloss-keys",
+    "summary": "Four glossy shortcut keys in a pale tray: a green stopwatch, an orange note with a folded corner, a pearl voice recorder, a navy compass. Press one: it sinks, and the stopwatch sweeps round, a line is written, the bars turn red, the needle spins and settles.",
+    "tastes": [
+      "press",
+      "one-hot"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "hold-to-confirm",
+    "summary": "A button for things you can't undo. Hold it and colour pours in from the left; let go early and it drains back out twice as fast. When it fills, it turns into a check. Left alone, it holds itself.",
+    "tastes": [
+      "press",
+      "one-hot"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "icon-plate",
+    "summary": "A plate of glass with four round app icons, each a small glowing object. A light travels from one to the next under the glass. Press an icon: it sinks, lights up, and its colour floods the whole plate before it drains away.",
+    "tastes": [
+      "glass",
+      "layered-light",
+      "press",
+      "one-hot"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "inline-alert",
+    "summary": "One alert that deals with itself. Press its action: green floods across the bar, the ! becomes a drawn check and the words roll to the good news. Then the bar pulls into its own dot, which pops open as the next alert. Flick it to throw it away.",
+    "tastes": [
+      "press",
+      "one-hot"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "join-group",
+    "summary": "A dark discussion card for a community or forum: a tag, a stack of members' faces, the topic in two light lines and a Join pill. Press it: the pill turns white and says Joined, your disc slides into the stack and the count rolls one higher.",
+    "tastes": [
+      "dark-one-light",
+      "press"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "like-burst",
+    "summary": "A like button with a count. Like it and the heart squashes and pops full with a soft sound, sparks in its own colour fly out, and the count rolls up like an odometer. Unlike it and it all goes back quietly.",
+    "tastes": [
+      "press"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "live-card",
+    "summary": "A live channel's photo card: a portrait on saturated paper, a LIVE tag whose dot pulses and a follower count ticking up, the caption under it in white and grey. Point at it and it lifts; press it and the pill goes Joining… then You're in.",
+    "tastes": [
+      "press",
+      "dark-one-light"
+    ],
+    "lessons": [
+      "The live state is a pulsing dot, a count that ticks and a card that grows taller with its caption below the photo; no glow, no badge pile."
+    ]
+  },
+  {
+    "slug": "now-playing",
+    "summary": "A record player with no card: a photographed sleeve, the record, the controls. Play and the record slides out and turns; drag the scrubber and it spins with your hand. Skip throws the sleeve aside and springs the next one in. Left alone, it plays itself.",
+    "tastes": [
+      "press",
+      "self-play"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "pay-button",
+    "summary": "A black checkout pill. Press it: it gives with a soft click, a white ring spins, closes into a check, and the button fills green from the centre with a shine, a glow and a two-note chime. It resets, and presses itself (silently) when idle.",
+    "tastes": [
+      "press"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "phone-island",
+    "summary": "The pill at the top of a phone. Press it to open the live activity.",
+    "tastes": [
+      "press"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "pill-nav",
+    "summary": "An event site's top bar: a Back pill, a condensed wordmark and a Menu pill in smoked glass. Menu drops a panel with a spring, four links slide in one by one and a highlight glides under the pointer. Escape closes it.",
+    "tastes": [
+      "type-is-the-picture",
+      "glass",
+      "press"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "publish-bar",
+    "summary": "An editor's toolbar: back arrow, the name with a DRAFT tag, a save status with a sync icon and who is in, Save draft and Publish. It autosaves with a spin. Publish fills the button, turns it green, draws a tick and flips the tag to LIVE.",
+    "tastes": [
+      "press"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "ring-avatar",
+    "summary": "A face in a rounded square inside a spectral ring that turns slowly: something is new. Press it: the ring breaks into dashes and spins like a loader, then closes grey, seen. A moment later the colours light again. Left alone, it opens itself.",
+    "tastes": [
+      "dark-one-light",
+      "press"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "ring-tile",
+    "summary": "A percentage in a thin ring on a tile of drifting teal, with a bead of light riding the end of the arc. Press: the ring empties, then refills to a new reading as the number counts with it. Left alone, it takes a reading every few seconds.",
+    "tastes": [
+      "dark-one-light",
+      "press"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "script-over",
+    "summary": "A fashion wordmark: a heavy condensed word in vermilion and a white handwritten word across it at a slant. The hand writes itself left to right like a pen, tails a beat behind. Press it and it writes the next word; left alone it keeps rewriting.",
+    "tastes": [
+      "type-is-the-picture",
+      "warm-dark",
+      "press"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "seat-stepper",
+    "summary": "A quantity stepper whose digits roll like an odometer, up when you add and down when you take away, with a tick per seat. Hold to repeat, faster the longer you hold; at the limit the number shakes with a dull knock. The price line rolls along.",
+    "tastes": [
+      "press"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "stepper-flow",
+    "summary": "Checkout steps on a drum. Press the round button: the drum rolls the next line up on a spring, the step you leave gets its check and the ring round the button gains a quarter. On the last one the ring closes and the arrow becomes a check.",
+    "tastes": [
+      "press"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "story-pills",
+    "summary": "A row of chat capsules, two or three faces in each and a red unread badge. A new message pops the badge, counts it up and hops the pill to the front. Tap one and the badge springs away. Scrolls sideways; arrows move along it.",
+    "tastes": [
+      "press"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "streak-flame",
+    "summary": "A streak you keep alive. Check in and today's dot throws a spark into the fire, which flares past its new size and settles; the count rolls over like an odometer and embers lift off. Seven days in a row and the week is perfect.",
+    "tastes": [
+      "layered-light",
+      "press"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "stretch-switch",
+    "summary": "A switch whose knob moves like a thick drop: it stretches as it travels, knocks the end of the track and squashes before it rounds out, while the track fills behind it and a sun turns into a moon. A click on the flip, a soft knock on the landing.",
+    "tastes": [
+      "press"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "swing-bell",
+    "summary": "A notification toggle on a pin. Turn it on and it rings: the bell swings and the clapper, a pendulum of its own, knocks the wall with a ding each time. Pull it aside and let go, or swat it in passing. Off, it greys behind a slash.",
+    "tastes": [
+      "press"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "talk-box",
+    "summary": "A red moulded device you speak to. A request types onto its screen while the speaker grill runs as a level meter, the send key goes down, and a tiny app assembles stroke by stroke. Hold the white key to speak yourself. It leans toward the pointer.",
+    "tastes": [
+      "press",
+      "one-hot"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "task-stack",
+    "summary": "A dark checklist card with two ghost cards peeking above it and a 2/5 counter. Tick an item: the check springs in and a line strikes the task. When the last one is done the card flies to the back and the next comes forward.",
+    "tastes": [
+      "press",
+      "routed-line",
+      "one-hot"
+    ],
+    "lessons": [
+      "To cycle a stack of cards, key each card by an ever-growing index and render the previous, the current and the next two; changing the index only changes slot classes, so CSS transitions on transform carry every card to its new place without any animation code.",
+      "Make ghost cards by lightening the same dark card with a white ::after at 20% and 36% opacity, scaled and lifted behind the front one. Fading an overlay is cheaper than animating a background colour and keeps the family resemblance.",
+      "A checklist tick should be felt twice: a filled circle that springs in from scale 0 and a hairline that strikes the task from left to right, plus a counter whose digit rolls in. When the last box fills, hold a beat before the reward so the person sees what they finished."
+    ]
+  },
+  {
+    "slug": "ticket-bar",
+    "summary": "A festival's thin red top bar. Buy tickets drops a red panel on a spring: three passes with big wide prices, a stepper and a black Pay button whose total ticks over. Paying confirms in place and the panel folds back up. Close folds it any time.",
+    "tastes": [
+      "press"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "toast-stack",
+    "summary": "One email, one Archive button, and the toasts. Press it and a toast springs up; older ones tuck in behind. Point at the stack and it fans open. Each Undo has a ring that runs down and pauses while you read; throw a toast off sideways to dismiss it.",
+    "tastes": [
+      "press",
+      "one-hot"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "untangle",
+    "summary": "A switch between a mess and clean. Six wandering lines with stray nodes and red crosses where work was dropped; press and every line and node glides into three straight lanes that end in green ticks. It flips by itself; point at a line to trace it.",
+    "tastes": [
+      "press",
+      "routed-line",
+      "one-hot",
+      "self-play"
+    ],
+    "lessons": [
+      "To morph between two drawings made of lines, sample every line at the same number of points in both states, interpolate the points and rebuild a smooth Catmull-Rom path each frame. Stagger each line by a few percent so the change reads as a wave, not a jump.",
+      "Show what the mess costs: put red crosses where work was dropped and fold the rest of those lines onto the cross, so tidying visibly grows them back out to the end where the green ticks wait.",
+      "Run an animation loop only while the shapes move, and paint the first frame from the same geometry in the markup, so the still before JavaScript and the first animated frame are identical.",
+      "Recolour in a different beat from the move: lines glide first in grey and take the accent a quarter second later, line by line, so the eye follows the shape and then reads the result."
+    ]
+  },
+  {
+    "slug": "voice-note",
+    "summary": "Hold the mic to record: it swells with a pop, the clock runs and a waveform pours in like real speech. Slide left to cancel into a bin; let go to send a bubble you can play at 1×, 1.5× or 2×. Each step has its own tiny sound.",
+    "tastes": [
+      "press",
+      "one-hot"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "voice-pill",
+    "summary": "A yellow pill between two glass buttons on a blue slab. Its grid of dots breathes. Press and hold: the pill widens and the dots turn into a live level meter. Let go and it settles. Left alone, it listens now and then.",
+    "tastes": [
+      "ring-and-rail",
+      "dark-one-light",
+      "glass",
+      "press"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "wax-seal",
+    "summary": "A checkbox you stamp. Press and a die lands on a drop of wax; hold and more squeezes out round the edge. Let go and it lifts off a seal with a tick pressed in, still wobbling. Press the seal and it cracks in two and falls away.",
+    "tastes": [
+      "press",
+      "one-hot",
+      "self-play"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "figure-rows",
+    "summary": "Three proud numbers set like a title page: big light serif figures, a label and a sentence, hairlines between. In view they count up one after the other, light draws along each rule and a glow lands behind each number. Press a row to count it again.",
+    "tastes": [
+      "scroll",
+      "dark-one-light"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "flow-index",
+    "summary": "A table of contents with a liquid marker. Scroll the docs and the dark pill pours from one entry into the next, front edge first and tail a beat later, turning each label white exactly where it covers it. Press an entry and the page glides there.",
+    "tastes": [
+      "scroll"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "ghost-header",
+    "summary": "A year picker and a calendar key over a list of photo strips. Behind them, huge and blurred, stands the section you just scrolled past; as the next one slides under, the old title sinks and the new one rises. Left alone, the list drifts down.",
+    "tastes": [
+      "scroll"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "pile-up",
+    "summary": "The four steps of a courier, as slabs. Scroll and each one comes up, lands on the last and pins; the ones beneath sink back, shrink and fade, so the pile has depth. The landing is a spring: the pile gives when a slab hits. Scroll back to peel them off.",
+    "tastes": [
+      "scroll"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "pull-refresh",
+    "summary": "A running club's feed with a loader made of gum. Pull down and a drop of colour stretches with you, its neck thinning as you go. Let go past the line: it snaps back into a ball with a wobble, spins, and the new runs slide in from under the title.",
+    "tastes": [
+      "scroll"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "reading-light",
+    "summary": "A statement you read by scrolling. The paragraph stays put and your scroll moves a light through it: words come up to full ink one after another, and the phrases that matter get a highlighter pulled across them. Scroll back and it un-reads.",
+    "tastes": [
+      "scroll",
+      "dark-one-light"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "side-reel",
+    "summary": "Scroll down and a reel of night-train posters runs sideways, with weight: it lags, catches up and overshoots, and the posters lean into the ride. Inside each one the sun, hills and train slide at their own speeds. It settles on the nearest poster.",
+    "tastes": [
+      "scroll",
+      "poster-wall",
+      "ring-and-rail"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "split-gate",
+    "summary": "A headline that opens. Scroll and the word is cut clean through its letters: the top half lifts, the bottom half drops, and the night's line-up, already there behind it, is uncovered row by row. It lands with a knock. Scroll back and the word shuts.",
+    "tastes": [
+      "scroll"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "year-ring",
+    "summary": "A year on the bike, scrubbed by the scroll. Twelve arcs, each as thick as that month's distance, fill clockwise while the total counts up in the middle. A month that closes kicks outward and the line below says what it added. Scroll back to rewind.",
+    "tastes": [
+      "scroll"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "data-table",
+    "summary": "A table that is its own bar chart. Press a column and it re-ranks in front of you: climbing rows are picked up, cross the falling ones and land with a bounce while every bar springs to its new length. Left alone, it sorts itself.",
+    "tastes": [
+      "select",
+      "one-hot"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "dot-month",
+    "summary": "A month as big round dots under a huge day number: black has an entry, the accent is today and breathes, grey is to come. Pick a day and the dots ripple out from it while the figure rolls. A real calendar for any month; arrow keys walk the days.",
+    "tastes": [
+      "select"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "flow-canvas",
+    "summary": "A workflow on a dotted canvas that runs itself: a token of light travels from Trigger to Validate to If / else and one of two actions, each node lights and gets a tick, and the status saves. Click a node to select it and see it in the inspector strip.",
+    "tastes": [
+      "routed-line",
+      "select",
+      "layered-light",
+      "self-play"
+    ],
+    "lessons": [
+      "Two copies of every connector, grey underneath and the accent drawn in on top with pathLength 1, plus a small dot with a halo riding the path: the workflow visibly runs without any extra chrome."
+    ]
+  },
+  {
+    "slug": "fold-stack",
+    "summary": "Four colour cards lying over each other. Choose one and it opens on a spring with its big value, a line of detail and a meter of dots that lights in a wave, while the others tuck to a strip. Left alone, the choice walks down the stack.",
+    "tastes": [
+      "select"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "glass-slide",
+    "summary": "A small card of smoked glass that says one thing at a time: a black tile with a mark, a number, one line, and a thin line that fills while the slide is on. When it is full the mark turns away, the next lands and the words roll up. It waits under the pointer.",
+    "tastes": [
+      "select"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "glass-tabs",
+    "summary": "A floating glass tab bar: three tabs in one pill and a round key standing apart. The dark lozenge under the chosen tab stretches to the next one and lands with a wobble, the icon fills in amber, and the round key squeezes and listens.",
+    "tastes": [
+      "select",
+      "glass"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "glide-nav",
+    "summary": "A small translucent pill nav for the bottom of a photo. The active pill glides on a spring, its leading edge first, and the page name above swaps through a mask. Point at an item and a ghost pill previews it; arrow keys move it.",
+    "tastes": [
+      "select",
+      "one-hot",
+      "self-play"
+    ],
+    "lessons": [
+      "Animate a pill indicator between items of different widths without animating width: register its left and right edges with @property, transition each with a spring, and draw it as a rounded clip anchored to the right edge around a rounded fill anchored to the left edge.",
+      "Give a gliding indicator a sense of weight by giving its leading edge a shorter spring than its trailing edge in the direction of travel: it stretches toward the target and then gathers itself, which reads as physical without any JavaScript loop.",
+      "Preview before you commit: a faint ghost pill follows the pointer over a nav while the solid pill stays on the current page, and when a demo plays itself the ghost lands first and the solid pill follows half a second later.",
+      "Crossfade the label colour under a moving pill instead of transitioning color: stack a light and a dark copy of each label in one grid cell and swap their opacity, and pick the dark or white ink from the accent's luminance."
+    ]
+  },
+  {
+    "slug": "hour-row",
+    "summary": "The hours of a day as a row to choose from: temperature, a thin glyph, the time. The chosen hour lifts and turns to ink, and a small sun of that hour's own light sits behind it. Choose another: the light slides along and changes from noon yellow to dusk lilac.",
+    "tastes": [
+      "dark-one-light",
+      "select"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "marble-pick",
+    "summary": "Pick one by rolling a marble. Every choice is a dip in the track: carry the marble over a ridge and it drops into the next, or flick it and it clears two, ticking over each, and rattles to rest where its speed runs out.",
+    "tastes": [
+      "select"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "name-rail",
+    "summary": "Navigation as a line of names over a dark bar of dot keys. The one in the middle is where you are; the next ones are cut off by the edges. Swipe, tap a name or use the arrows and the line slides round, the new name growing as it lands. The home key springs.",
+    "tastes": [
+      "ring-and-rail",
+      "select"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "pillar-tabs",
+    "summary": "Glass pill tabs over a field of coloured fog with a soft silhouette in it. Choose a pillar and the fog drifts into its colour, the heavy two-line title scrambles into the new words and the counter turns. Left alone, it cycles every four seconds.",
+    "tastes": [
+      "glass",
+      "select"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "plan-cards",
+    "summary": "Plans on black. The chosen one wears a rim whose gradient turns slowly, with a tab on top. Choose another and the rim travels across with a spring while the tab and the small print change. The white pill thinks, then says you are in.",
+    "tastes": [
+      "poster-wall",
+      "select",
+      "owned-palette"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "plan-picker",
+    "summary": "Three plans as three pillars, the dearer the taller. Press one and ink pours up from its foot. Go yearly and the paid pillars drop with a bounce, digits rolling, leaving a dashed outline of what you save.",
+    "tastes": [
+      "select",
+      "one-hot"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "radar-morph",
+    "summary": "A five-sided radar chart with two see-through shapes, this month over last month. Choose another zone from the chips: both shapes travel to the new readings on a spring, and the corner numbers and the score count. Left alone, it steps through the zones.",
+    "tastes": [
+      "select"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "role-cards",
+    "summary": "A short career as three dark cards, one open at a time: years in mono, the role, where it was, its tags as pills and a burst turning in the corner. A hairline fills under the open card, then the next opens. Point at one, click it or use the arrows.",
+    "tastes": [
+      "routed-line",
+      "select"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "segmented-control",
+    "summary": "Day, Week, Month, Year. The pill springs to your pick, front edge first, and the label under it turns bold exactly where the pill covers it, without the layout moving a pixel. A dry tick on each pick; arrow keys work.",
+    "tastes": [
+      "select"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "select-menu",
+    "summary": "A select with no dropdown. Closed, it is one pill with the other choices tucked behind it like a deck. Press and they deal out into a column on springs; slide down, the pill under you turns to ink and swells; let go and it takes the front.",
+    "tastes": [
+      "select",
+      "one-hot"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "shift-heatmap",
+    "summary": "A week of service hours as a heat grid in three steps: calm, busy, rush. Click a cell to step it or drag to paint, switch Weekly to Daily for one day by role, point at a cell for the staff it needs. Left alone it fills a week.",
+    "tastes": [
+      "select",
+      "one-hot",
+      "poster-wall"
+    ],
+    "lessons": [
+      "A heat grid needs only three steps and grey: the hot colour for the peak, a pale tint mixed from it for the middle, and a neutral for calm. Name the steps in words (Calm, Busy, Rush) in the tooltip and the legend so colour is never the only signal.",
+      "Let people paint, not just click: on press the first cell picks the value, then every cell the pointer crosses takes the same value, with pointer capture and elementFromPoint so a fast drag never skips a cell.",
+      "When a control switches between two views of different row counts, keep the grid's total height fixed and divide it by the rows, so the card never jumps and the switch reads as the same object changing.",
+      "Autoplay a grid the way time passes: reveal it column by column with a moving tooltip on the newest column, hold the full picture, then switch view. A poster taken at any moment shows it mid-fill."
+    ]
+  },
+  {
+    "slug": "stage-cards",
+    "summary": "Three cards dealt in a loose hand: warm white, red, oxblood. Point at one or pick it and it straightens, lifts out of the hand and opens its line with a Start here, while the other two fall back into shadow. Left alone, each card takes its turn.",
+    "tastes": [
+      "routed-line",
+      "select"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "star-rating",
+    "summary": "Five big stars that fill with liquid as you move across them, ticking star to star, the front edge leaning with your speed and sloshing when you stop. The word below follows you from Awful to Loved it. Choose and it pops. Left alone, it rates itself.",
+    "tastes": [
+      "select"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "tab-bar",
+    "summary": "The bottom of a phone: five tabs on dark glass with the page showing through. Choose one and its line icon fills and lands with a spring while the page behind slides away. A dot pops onto Inbox and clears when you open it. Arrow keys move.",
+    "tastes": [
+      "glass",
+      "select"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "tabs-glide",
+    "summary": "Four words and one drop of ink. Choose a tab: the drop's front edge leaves first, the back follows, so it stretches thin, lands and wobbles still, and the words turn white exactly where it covers them. Point at a tab and it leans that way first.",
+    "tastes": [
+      "select"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "week-bars",
+    "summary": "A week of card spending on glass over a hot, drifting glow: the total in dots, seven bars in dim tracks. Tap a day and its bar stays bright while the dots travel to that day's amount. The round arrow starts the week over. Left alone, it walks the days.",
+    "tastes": [
+      "print-and-dots",
+      "select",
+      "one-hot",
+      "self-play"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "bit-dunes",
+    "summary": "A dither field: a desert at night in two colours. Long dunes creep across, lit from the side, and an ordered dither turns the light into one-bit texture. Bring the pointer in and you carry a torch: the sand lights up in rings of pattern around you.",
+    "tastes": [
+      "shader",
+      "dark-one-light",
+      "print-and-dots",
+      "real-3d"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "flow-card",
+    "summary": "A card filled with a slow river of blurred colour, deep blue through orange and amber, under a fine grain. The bands drift by themselves, open round your pointer, and a press sends one ring of shifted colour travelling out.",
+    "tastes": [
+      "ring-and-rail",
+      "shader"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "glyph-photo",
+    "summary": "A photograph set in type: the bright parts are drawn as small characters over a blurred copy, re-read line by line. Your pointer is a lens that clears the type and shows the real picture. The eye opens it over everything.",
+    "tastes": [
+      "shader",
+      "print-and-dots"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "glyph-smoke",
+    "summary": "An ASCII field: smoke set in type, thin air as dots and commas, thick smoke as # and @, turning over itself. Bring the pointer in and you are a match: the characters under you catch in colour and the heat rises off your path, cooling to grey.",
+    "tastes": [
+      "shader"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "heat-field",
+    "summary": "A fire with no flames: heat rising from a pale floor through orange and red into black, worked out dot by dot on a tiny canvas. Move the pointer up and it burns hotter, the dot reading follows. Click and it flares. Left alone, it breathes.",
+    "tastes": [
+      "shader"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "high-window",
+    "summary": "Light rays: shafts of daylight fall into a dark room from a window above the frame, opening and closing as the air moves, dust turning in them. Move the pointer and the window slides with it: the whole fan of light swings to follow you.",
+    "tastes": [
+      "dark-one-light",
+      "shader",
+      "real-3d"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "light-leak",
+    "summary": "A light on black: a thin white beam lands in a white-hot bloom and leaves as a spectrum that fans apart the farther it goes. It breathes. Bring the pointer in and the colours lean toward it, like turning a prism. Press and it flares.",
+    "tastes": [
+      "shader",
+      "layered-light",
+      "dark-one-light"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "open-strings",
+    "summary": "Flowing lines: a field of strings with a slow swell running through them and a glint travelling along each. Push the pointer through and they bow around your hand, then snap free and ring out to both ends. Go fast and you strum the lot.",
+    "tastes": [
+      "dark-one-light",
+      "shader"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "poured-chrome",
+    "summary": "Liquid metal, still moving: a heavy surface that mirrors a photo studio, so each swell drags bands of light across itself. Put the pointer on it and it dents under your finger, rings running out through the reflections.",
+    "tastes": [
+      "shader",
+      "dark-one-light",
+      "real-3d"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "powder-light",
+    "summary": "A grain gradient: one lamp glowing through fine powder, low in the frame, its edge torn by slow air while the grain shimmers like film. Bring the pointer in and the lamp comes to you and tightens to a hot core.",
+    "tastes": [
+      "shader",
+      "dark-one-light",
+      "real-3d"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "shower-door",
+    "summary": "Fluted glass over colour: soft lights move behind reeded glass and every flute bends its own slice of them. Bring the pointer in and something warm steps up behind the glass where you are, seen only in slices.",
+    "tastes": [
+      "shader",
+      "real-3d"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "wet-paint",
+    "summary": "A mesh gradient that never dried: four colours drift and fold into each other, live. Put the pointer in and the paint twists around it; move fast and it smears along your stroke, then settles.",
+    "tastes": [
+      "shader",
+      "real-3d"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "arc-title",
+    "summary": "A title lockup: one huge high-contrast serif word, mono captions running along an arc above and below it, sparkles twinkling, a wire globe turning on each side. The arcs slowly breathe. Point at a letter and it lifts; click and a wave runs through.",
+    "tastes": [
+      "type",
+      "type-is-the-picture"
+    ],
+    "lessons": [
+      "Run a caption along a breathing arc by giving each monospaced glyph its own text element and placing it with a transform from the circle through the chord ends. Equal mono advances make the spacing exact without measuring, and nothing re-lays out.",
+      "Fade a running caption out over the last 20 to 30 units at both ends of its arc instead of clipping it. The line reads as endless and the ends never show a half glyph.",
+      "Make a title lockup by surrounding one huge high-contrast serif word with tiny monospaced caps: arcs, corner notes, triangle markers. The scale jump between 9px and 90px is the whole effect, so keep every secondary element small and in one ink.",
+      "Fit a display word to its length in container units, for example min(19cqi, 70 / (letters * 0.68)), so a five-letter and a nine-letter word both fill the same band without a resize listener.",
+      "Lift a hovered letter with a springy translate and its two neighbours by a third of that, using the adjacent sibling and :has() selectors. A word that bends around the pointer feels alive and costs no script."
+    ]
+  },
+  {
+    "slug": "code-boxes",
+    "summary": "Boxes for a sign-in code (4 or 6). Digits pop in and the focus jumps ahead; paste a whole code into any box. A wrong code shakes the row red, the right one turns it green box by box. Left alone, it types itself in.",
+    "tastes": [
+      "type",
+      "drawn-in-code",
+      "one-hot"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "command-menu",
+    "summary": "A ⌘K palette. Type to filter, arrows to move, Enter to run. Left alone, it types and runs one itself.",
+    "tastes": [
+      "type"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "door-code",
+    "summary": "Passwordless sign-in as one object. Press the button and it opens out into the code field; each digit you type drops into its cell; the last one closes it into a pill that greets you by name. A wrong code shakes its head.",
+    "tastes": [
+      "routed-line",
+      "type",
+      "one-hot"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "orbit-text",
+    "summary": "A rotating seal: a phrase set round a circle, a fixed bezel of ticks, a second phrase on an inked disc turning the other way, a wire globe spinning in the middle. Point at it and it speeds up and draws in; click and it brakes and turns back.",
+    "tastes": [
+      "type"
+    ],
+    "lessons": [
+      "Set circular text on a path that starts at 12 o'clock and runs clockwise, repeat the phrase a whole number of times, and give the textPath a textLength equal to the circumference with lengthAdjust spacing. The seam disappears at any phrase length.",
+      "Rotate circular type by transforming its group, never by animating startOffset: a rotate on a group is a cheap repaint, while moving text along its path re-lays out every glyph each frame.",
+      "Drive a spinning element by easing its signed speed toward a target, not by flipping a CSS animation. A reversal then brakes through zero and winds up the other way, which feels physical, and hover can simply raise the target.",
+      "Pair two rings that counter-rotate at different speeds with one fixed element between them, such as a bezel of ticks. The still layer gives the eye a reference, so the motion reads as precise rather than busy.",
+      "Draw a turning wire globe with a circle, straight latitude lines and three meridian ellipses whose only animation is scaleX set to the cosine of their longitude. It needs no 3D and costs three transforms a frame."
+    ]
+  },
+  {
+    "slug": "paren-name",
+    "summary": "A name and role stacked huge in capitals, the portrait held in parentheses on a hairline that runs to both edges, an accent asterisk beside it. People roll by letter by letter, the photo fades across and the asterisk turns. Click or use the arrows.",
+    "tastes": [
+      "type",
+      "pairings",
+      "one-hot",
+      "type-is-the-picture",
+      "routed-line"
+    ],
+    "lessons": [
+      "Set a person's name and role as one stacked block of huge capitals and put their small portrait inside parentheses in the middle line, so the photo reads as part of the typography instead of an avatar beside it.",
+      "Run a single hairline from the block out to both edges of its container through the portrait line, and park small controls such as previous and next on that line, so the rule carries the navigation and the layout stays one object.",
+      "When text changes in place, give the leaving word a short ease-in and start the arriving word about 150 ms later with a longer ease-out, staggered per letter and per line, so the change ripples cleanly and two words never sit on top of each other.",
+      "Let one accent mark carry the state: an asterisk that turns a sixth on every step, and the same colour on the current number of the counter, is enough colour for a whole block of black type on cream."
+    ]
+  },
+  {
+    "slug": "password-strength",
+    "summary": "A padlock your password closes. Four pins inside, one per rule: each rule you meet springs its pin up with a note a step higher. Set all four and the shackle drops shut with a clunk and the lock fills with ink.",
+    "tastes": [
+      "type"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "photo-thread",
+    "summary": "A chat on a photograph: a huge tight title on the still, and the talk on a blurred sheet below. Messages arrive one by one after typing dots, dark glass for others, white for you. Type and press Enter: your bubble lands and the host answers.",
+    "tastes": [
+      "warm-dark",
+      "glass",
+      "type"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "priority-card",
+    "summary": "An insight card that fades from harbour blue to ember: a title, a soft subtitle and one sentence that writes itself in word by word with its key number in mint. The glass field below cycles questions, takes yours and types a short answer back.",
+    "tastes": [
+      "pairings",
+      "type",
+      "warm-dark",
+      "dark-one-light",
+      "owned-palette"
+    ],
+    "lessons": [
+      "Make an AI insight feel written, not loaded: split the sentence into word spans, give each its index as a CSS variable and stagger one keyframe by index times a step. Replaying is a new React key, not a timer per word.",
+      "Mark the one number that matters right in the copy (wrap it in braces) and render it in a second voice: a serif at 1.08em in mint with a thin bar that draws under it after the word lands.",
+      "A gradient card reads richer through a muddy middle: go from the top colour through a desaturated mauve to the bottom colour, then add a white radial glint in one top corner and a warm glow at the bottom edge.",
+      "Cycle the placeholder of an ask field through real example questions, each rising in from below while the old one leaves upwards, and hide the cycle the moment the field is focused or holds text.",
+      "Demo a chat field by typing into a transparent mirror span over the input with a blinking caret, so the real input stays untouched and a user's first keystroke cancels the demo cleanly."
+    ]
+  },
+  {
+    "slug": "promo-code",
+    "summary": "A total and one field. Apply a good code and it is torn out of the field as a ticket, flies up and lands by the total, which dips, gets struck and rolls down from the cents. A bad code shakes its head and says why.",
+    "tastes": [
+      "type",
+      "one-hot"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "prompt-input",
+    "summary": "An AI chat box. Example prompts roll through the placeholder, the field grows smoothly as you type and the send button fills in. Press Enter and your words lift away while a stop button spins. Left alone, it types and sends one itself.",
+    "tastes": [
+      "type"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "search-live",
+    "summary": "A search with no box and no dropdown. Type, and the best match swells to headline size while the runners-up shrink under it, your letters inked inside each one. Arrow down and the big line travels like a lens. Left alone, it types by itself.",
+    "tastes": [
+      "type",
+      "self-play"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "sky-ask",
+    "summary": "A glass question field over a slice of real sky. Ask, and the day turns: the sun comes up, a band of light crosses the glass, the sky changes from noon to dusk and the answer rises as the light leaves. A real field: type your own and press Enter.",
+    "tastes": [
+      "dark-one-light",
+      "glass",
+      "layered-light",
+      "type"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "tag-input",
+    "summary": "Type straight onto the page and press Enter: a pill closes round the word where it stands, dipped in ink, and dries to white. Backspace opens the last tag back into text under your caret. Tab takes the ghost suggestion; a removed tag is squashed flat.",
+    "tastes": [
+      "type"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "waitlist-box",
+    "summary": "A square white mono box: JOIN WAITLIST with an arrow. Press it and the box stretches open into an email field in place. A wrong address shakes it, a good one closes it around YOU'RE IN · Nº 2,418 and the count under it goes up. Left alone, it signs someone up.",
+    "tastes": [
+      "type"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "ferry",
+    "summary": "Support agents on cream: a hairline routes a ticket through four mono pills, a faded message, a record that types, ranked fixes, a reply with a parcel photo. Then six channels tangle into three lanes, a layer stack opens, and an agent answers in bars.",
+    "tastes": [
+      "routed-line",
+      "one-hot",
+      "self-play",
+      "the-tour",
+      "product-is-hero",
+      "pairings",
+      "poster-wall"
+    ],
+    "lessons": [
+      "Show the product thinking as a route: one hairline that steps up and down through four mono pill labels, each stage doing visible work under its pill (a faded input, a list that types, a ranked list) and ending on a finished card with a photo. Light the stages in sequence, then hold the finished state.",
+      "Start a looping hero on its finished frame. The first paint and any poster show the whole story; after a short hold the loop fades back to the start and plays it again, so the screen is never blank while scripts wake up.",
+      "Give the one accent one meaning across the page. Here signal vermilion marks what needs attention (the running stage, the dropped ticket, the problem bar), then becomes the ground of the closing scene, so the last screen is the colour the visitor learned to follow.",
+      "Tell before and after in one picture: draw the mess and the fix on the same lines, tangled curves with crosses on a dark ground that enter a solid accent panel and leave it as three straight lanes ending in green ticks.",
+      "Type text one character at a time with a span per character and an opacity transition delayed by its index. It costs no layout, resets in one frame and reads like a terminal, which suits an agent showing its working."
+    ]
+  },
+  {
+    "slug": "forge",
+    "summary": "An AI coding agent launch on white: the repo lies on a floor running to the horizon, and every line the agent writes is typed white-hot and cools to ink as it recedes. A run console walks read, fix, test, ship.",
+    "tastes": [
+      "product-is-hero"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "halation",
+    "summary": "A studio's first screen on a dark stage. A river of light drawn in code flows toward you, white in the middle, breaking into colour at its edges, around a figure with a staff. Pulses run down it and light the giant word. The pointer bends it.",
+    "tastes": [
+      "drawn-in-code",
+      "layered-light",
+      "person-in-light",
+      "type-is-the-picture",
+      "routed-line",
+      "one-hot"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "halcyon",
+    "summary": "A city in orbit with an AI guide: a garden city on a viaduct above the clouds at sunrise. Small craft fly through it at real depth, behind the towers and in front, with glowing trails. The view leans with the pointer and Juno types hello.",
+    "tastes": [
+      "world-as-metaphor",
+      "real-3d"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "nightshift",
+    "summary": "AI teammates for founders, shown as the company at night: one floor per agent, lit while it works, the task typing beside it as a clock runs 23:00 to dawn. Hand an agent a task or click a floor; drag the night's score to scrub it.",
+    "tastes": [
+      "product-is-hero",
+      "dark-one-light",
+      "routed-line",
+      "self-play"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "nova",
+    "summary": "An image and video model's launch where the whole first screen is the picture being made: it resolves from noise step by step behind a calm headline and a real prompt bar. Click for another take, or type your own; snow and rain drift near the lens.",
+    "tastes": [
+      "product-is-hero"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "ora-call",
+    "summary": "An AI receptionist's first screen on electric blue. A glossy red-orange marbled glass ball drifts across the white headline like a lens: the words swell and split into a faint rainbow inside it. Hear it answer: a ring, a pick-up, a greeting.",
+    "tastes": [
+      "object-in-light",
+      "colour-field",
+      "real-3d"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "pitch",
+    "summary": "A sales-call coach for founders: the call runs through a dark office as a wall of light, the buyer's mood with the transcript written on it. The room warms pink as she leans in; moments get flagged, the coach whispers. Drag the line to scrub.",
+    "tastes": [
+      "world-as-metaphor",
+      "dark-one-light",
+      "directed-photographs"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "quanta",
+    "summary": "A fast reasoning model's launch on a cobalt stage: a ring of 10,000 particles orbits the live console, razor-thin on the horizon and out of focus past the lens. Real prompts are answered at speed while a typical model is still writing.",
+    "tastes": [
+      "product-is-hero",
+      "routed-line",
+      "ring-and-rail"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "relay",
+    "summary": "An AI support agent above the clouds: the queue floats in depth, waiting tickets come out of the sun, the one in focus is read, checked and answered in seconds, then flies past the lens. Pick a waiting ticket to answer it now.",
+    "tastes": [
+      "world-as-metaphor",
+      "routed-line",
+      "product-is-hero"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "sayso",
+    "summary": "An almost empty page with one object on it: a red moulded device. A request types onto its screen while the speaker grill runs as a level meter, the send key goes down, and a small app assembles stroke by stroke. It leans toward the pointer.",
+    "tastes": [
+      "one-hot",
+      "object-in-light"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "vesper",
+    "summary": "A personal system that reads your day. A black stage holds one person lit red from behind; around it float live tiles at three depths: dot readings, rulers, a dial, a wave. They part with the pointer, and one comes forward at a time.",
+    "tastes": [
+      "person-in-light",
+      "routed-line"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "auge",
+    "summary": "A studio site in low light: a man in an amber visor, a black silhouette on grey. He tips his head back and the whole screen lights up with him. Then a short scroll: a hatched globe, four pills whose words change, the work on one black card.",
+    "tastes": [
+      "one-photo-moves",
+      "person-in-light",
+      "layered-light",
+      "the-tour",
+      "dark-one-light",
+      "type-is-the-picture",
+      "owned-palette",
+      "real-3d",
+      "directed-photographs"
+    ],
+    "lessons": [
+      "A head tips back from ONE photo if the map is a real pitch: rise = Z x sin 24 deg minus height above the neck's axis x (1 - cos 24 deg), signed. The visor rises 59 px at 756, the chin 77, the crown DROPS 17, the collar is pinned. A map that only lifts near pixels just shortens the forehead.",
+      "Drive the whole hero from one number. The shader, the white ground, the beam, the wordmark's opacity, the headline's ink and the flare all read --lit, which follows smoothstep(0.28, 0.98, head) with a 260 ms lag, so the light arrives just after the face does.",
+      "Low light is a designed frame, not a dimmed one: a cool mid grey ground (#999da5), the figure at 40% brightness, the name at 16% opacity, the headline at 60%, and one ember of colour (the lens). Lit, the same layers go to near white, 92%, 100% and 100%.",
+      "Light a dark face from above with an authored map, not an even gain: brow, bridge of the nose, cheekbones and shoulder tops above 0.5, eye sockets and the underside of the jaw below it, nothing within 26 px of the collar's edge. Multiply the photo by 0.62 + 1.3 x highlight when lit.",
+      "When a warp stretches a region by more than its own length (a neck under a rising chin), solve the lookup backwards in about ten damped steps, s += 0.45 x (uv + rise(s) - s). A two-pass lookup doubles the chin, and a fold appears wherever the rise grows faster than 1 px per px."
+    ]
+  },
+  {
+    "slug": "cusp",
+    "summary": "A studio site in red light. Two hands reach for each other, touch, and a glare is born at the fingertips: a bloom, a lens streak, light up the fingers and into the serif headline. Then it scrolls: a statement, a red dune, three tilted cards, services, figures.",
+    "tastes": [
+      "dark-one-light",
+      "layered-light",
+      "person-in-light",
+      "warm-dark",
+      "routed-line",
+      "the-tour",
+      "owned-palette",
+      "real-3d",
+      "directed-photographs"
+    ],
+    "lessons": [
+      "Two hands that touch are two photographs, each a transparent cut-out with its own depth map. Anchor each at its leading fingertip (transform-origin there) and pull it back along its own arm by 7 to 9% of the width while apart, so the tips meet at one fixed point.",
+      "Give a touch three beats: a slow approach to 90%, a held breath a finger's width apart for half a second, then the last 8% in 0.2 s. The light is born on that last beat, never before, so the wait is what makes it land.",
+      "A glare has depth when it is layered around its subject: a wide soft bloom BEHIND the hands, then a small bloom, a hairline streak about 60% of the width, a faint ghost ring off axis and a white core IN FRONT, added with plus-lighter.",
+      "Let the spark light what is near it: in the shader, brighten slopes of the depth map that face the spark, falling off with distance, and raise a blurred white copy of the headline with the same value. One number drives hands, type and field.",
+      "Decay light in two stages: 58% of it gone in 0.36 s, the rest over 1.7 s. A flash that only fades fast looks like a glitch; the long tail is what reads as glow settling."
+    ]
+  },
+  {
+    "slug": "dozen",
+    "summary": "A six-week accelerator as a poster wall on black. Eight colour blocks slide and re-stack to say its three acts (ship, sell, pitch); one word is cut from a demo-day photo. Stat tiles switch the act, founders stand out of their tiles, the pointer shoves blocks.",
+    "tastes": [
+      "poster-wall",
+      "owned-palette",
+      "directed-photographs"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "limelight",
+    "summary": "A brand studio's first screen: a woman stands as a black silhouette over a giant SPOTTED on a yellow halftone. A soft light wanders over her and shows the colour photograph inside the black. The pointer is a torch; press for a studio flash.",
+    "tastes": [
+      "print-and-dots",
+      "colour-field",
+      "poster-wall",
+      "person-in-light",
+      "layered-light",
+      "real-3d",
+      "directed-photographs"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "signal",
+    "summary": "An AI-native brand studio on a dark stage: its launches stand as a reel on an arc, mirrored in the floor, and the one in the middle plays its fourteen days while its colour lights the room. Drag the reel; book one of three intro slots.",
+    "tastes": [
+      "ring-and-rail",
+      "dark-one-light",
+      "routed-line"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "verso",
+    "summary": "A design studio in red-orange light. A portrait turns her face to the camera in front of the giant name while a key light crosses her cheek. Then a short scroll: stats that count, motion-blur work, services, one price card.",
+    "tastes": [
+      "person-in-light",
+      "colour-field",
+      "one-photo-moves",
+      "layered-light",
+      "the-tour",
+      "type-is-the-picture",
+      "real-3d",
+      "directed-photographs"
+    ],
+    "lessons": [
+      "A face turns from ONE photograph: a cut-out plus a blurred depth map (0.5 at the ears, nose near 1), each pixel pulled sideways by (depth - 0.5) x angle x 0.076 of the width in two passes. Start from a near-frontal pose with sleek hair; up to 12 degrees each way stays a real photograph.",
+      "Pin what must not move in a second channel of the depth map: 1 on the head, a smoothstep to 0 from the jaw line to the collarbones. Start the fade below the jaw (63% of the height here), or the chin stays behind and the jaw line kinks.",
+      "Light the turn, do not only move it: take slopes from the depth map, sweep the light direction from -0.85 to +0.55 with the angle, add photo x warm x (dot(n,L)^6 + a travelling soft band) x key, and dim the whole photo to 84% when the face is away. The light arriving is what reads as a turn.",
+      "A cut-out whose shoulders are cropped by the picture's sides needs no bigger picture: mask the outer 17% of each side to transparent and lay a dark gradient of the ground colour over the lowest third, and the shoulders melt into the light.",
+      "A site that tours itself rests at marked places, not at every screen: one rest per section (two for a tall one), 1.1 to 1.6 s eased moves, about 3 s rests timed so each section's own motion finishes, a 1.7 s return; any wheel, touch or key pauses it 8 s."
+    ]
+  },
+  {
+    "slug": "yarrow",
+    "summary": "An operations consultancy for restaurant groups. Three huge words frame a lone tree on a cobalt hill; they drift with the pointer, part as the page rises and the last one rolls through three endings. Then four portraits, a rolling partner name and a quote.",
+    "tastes": [
+      "type-is-the-picture",
+      "the-tour",
+      "self-play",
+      "colour-field",
+      "person-in-light",
+      "world-as-metaphor",
+      "directed-photographs"
+    ],
+    "lessons": [
+      "Place a split headline from the photograph, not from a grid: measure where the subject's canopy, trunk and any figure fall at the design size, put the words only in clear sky or dark ground beside them, and keep every word off the subject and off any person in the frame.",
+      "Make a big hero headline feel alive with depth instead of effects: give each word layer its own parallax factor for the pointer and the scroll, so on scroll the words part away from the subject like curtains while the photo moves slower behind them.",
+      "When one word of a headline rotates through alternatives, roll it letter by letter inside a clipped line, and let the old word leave fast with an ease-in before the new one rises with an ease-out, so two words never overlap mid-change.",
+      "Use one hot colour taken from the photograph itself (the orange of a jacket, the cobalt of the sky) for the small marks of the brand, such as asterisks and active numbers, and give one whole later section the photo's other colour as its ground.",
+      "Expand a thumbnail on hover with transform only: render the image at its large size, scale it down from the top left at rest, and slide the caption up by the same amount, so hover grows it without any layout change or blurry upscaling."
+    ]
+  },
+  {
+    "slug": "ferment",
+    "summary": "A natural-wine shop: a giant \"nothing added.\" on a sunlit wall, a real bottle on the table in front, and the bottle is a lens that bends the letters. Vine shadows sway, the wine glows inside the bottle's shadow. Pick a wine: bottle, wall and light change.",
+    "tastes": [
+      "type-is-the-picture",
+      "object-in-light",
+      "colour-field",
+      "directed-photographs"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "gale",
+    "summary": "A storm-shell brand on signal red. A hooded figure in a wet black parka turns like a 3D object, heavy words across its chest turn ice blue where they leave the body, and three sliders set the rain, moving by themselves between gusts.",
+    "tastes": [
+      "colour-field",
+      "one-photo-moves",
+      "real-3d",
+      "person-in-light"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "gassa",
+    "summary": "An Italian soda shop set as a split-flap poster board: flat colour tiles, the can, slanted bars, photos cropped hard. Tiles flap and trade places on a rhythm; pick a flavour and the whole board flaps over to its palette. Push the bars; add to bag works.",
+    "tastes": [
+      "poster-wall",
+      "owned-palette",
+      "self-play",
+      "object-in-light",
+      "product-is-hero",
+      "colour-field"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "harvest",
+    "summary": "A vegetable box shop hero. A kraft box on an oak table in a garden at sunrise; this week's produce drops in with weight. Untick an item and it hops out onto the table, tick it and it jumps back. The price follows, Subscribe stamps the label.",
+    "tastes": [
+      "directed-photographs",
+      "world-as-metaphor"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "haze",
+    "summary": "A rain-shell brand on fog grey. A soft trail follows the pointer over a masked, hooded model and shows the same man unmasked, edged with a glowing violet rim. Everything else drifts away from the pointer, and the trail draws itself when idle.",
+    "tastes": [
+      "person-in-light",
+      "world-as-metaphor",
+      "one-hot",
+      "real-3d"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "madder",
+    "summary": "A dyed-to-order clothing shop hero. Six pieces hang on a steel rail curving into a daylight studio: flick it and the hangers swing. Pick a colour and the dye climbs the cloth; the wall and headline take it. Sizes and Add to bag work.",
+    "tastes": [
+      "ring-and-rail"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "maison-sel",
+    "summary": "A fragrance shop hero: the bottle on salted basalt, on its own layer over the sea. Live water caustics pool under your pointer and run through the glass; the notes are pinned to the picture. Pick a scent and its whole world opens from the bottle. Add to bag.",
+    "tastes": [
+      "directed-photographs",
+      "object-in-light",
+      "colour-field",
+      "world-as-metaphor",
+      "glass",
+      "self-play"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "ostra",
+    "summary": "An archive fashion store's first screen: a warm low-key portrait, the name huge in vermilion across her, a white handwritten word that writes itself, fades and writes the next. The portrait pushes in under a passing light; click the name and the bag pops.",
+    "tastes": [
+      "warm-dark",
+      "person-in-light",
+      "dark-one-light"
+    ],
+    "lessons": [
+      "Crop the portrait for the type, not the type for the portrait: eyes at the top edge, mouth above one third, so a name starting at 30% of the height covers chin and shoulders and never the mouth.",
+      "A heavy condensed name running edge to edge can sit in front of a face if a second, lighter element crosses it: a white handwritten word at a slant that writes itself, one word after another, tails a beat behind.",
+      "One warm tungsten key from one side, the other half of the face in deep shadow: the page needs no cards or filled buttons when the photograph carries the light."
+    ]
+  },
+  {
+    "slug": "petal",
+    "summary": "A skincare brand's first screen: a freckled face half hidden behind peonies in low sun. The peonies are their own plane and sway in a slow breeze, warm light sweeps across, petals drift past the lens and \"spring.\" writes itself on. Add to bag works.",
+    "tastes": [
+      "directed-photographs",
+      "person-in-light",
+      "layered-light",
+      "one-hot",
+      "real-3d"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "pith",
+    "summary": "A skincare shop hero: the serum floats between two halves of the headline, its real ingredients around it on three planes of focus. Pick a formula and colour, serum, fruit and words all change; subscribe or one-time switches the price; add to bag works.",
+    "tastes": [
+      "object-in-light",
+      "colour-field"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "aloft",
+    "summary": "A money app seen from above. A real sky in depth: clouds drift at their own speeds, the sun breaks through every few seconds and lights the headline and a glass question bar that types, sends and is answered. Move the pointer and the sky leans by depth.",
+    "tastes": [
+      "world-as-metaphor",
+      "layered-light",
+      "the-tour",
+      "object-in-light",
+      "dark-one-light",
+      "glass",
+      "directed-photographs"
+    ],
+    "lessons": [
+      "A sky with depth is three pictures, not one: a plain far plate, clouds shot on black and cut out by brightness (alpha = brightness x 2.6, colour = pixel / alpha), and soft near mist along the bottom. Drift them at different speeds and lean each by the pointer: 0.4%, 1.1% and 2.6% of the width.",
+      "Drive a light event with ONE number from 0.2 to 1 that every layer reads in calc(): bloom opacity and scale, ray rotation, cloud brightness, the glow on the headline. Rise in 1.8 s, hold 1.6 s, fall in 2.6 s with smoothstep, once every 8.4 s. Nothing can drift out of sync.",
+      "Clouds shot on black and keyed by brightness keep a dark ragged fringe. Use an alpha floor (luma minus 0.07, times 3.2), blur the alpha 1.5 px, and pull the colour to white within 9 px of the outline. Near mist: one cool white, 45% of its modelling, or it turns beige over blue."
+    ]
+  },
+  {
+    "slug": "catena",
+    "summary": "A crypto swap app on black. A chain of glass links turns over the headline while a white glare travels link to link and lights the words. Then it scrolls: a phone whose swaps pulse along a line of cards, pebbles that settle, glowing blocks, a ring you drag.",
+    "tastes": [
+      "layered-light",
+      "real-3d",
+      "object-in-light",
+      "dark-one-light",
+      "glass",
+      "the-tour",
+      "directed-photographs"
+    ],
+    "lessons": [
+      "Glass on black needs a body or it reads as a neon outline: add a faint colour that deepens with the thickness the ray crossed (1 - exp(-len * 5.5), times 0.085), a second softer rim for the far wall, and broad soft studio reflections. Thin reflected lines read as scratches.",
+      "Let a raymarch pass through glass: flip the sign of the distance at each hit and keep marching, up to six surfaces, dimming by the path inside. The link behind shows through the one in front, which is what makes it read as glass and not neon.",
+      "A travelling glare is a point light plus its picture on the ground: a small white core, a bloom in the local colour, one thin horizontal streak. Move it link to link with a slight dwell on each (35% linear, 65% smoothstep), 4.6 s a pass, 1.8 s rest.",
+      "Let the very edge of a glass tube go dark: multiply the shading by smoothstep(0.02, 0.3, n dot view). Real glass does it, and a raymarched outline then has no stair steps without any extra samples. On a hit, take three correcting steps onto the surface or the bends show rings.",
+      "Place a moving object by the words, not the other way round: choose the arc so that no link crosses a paragraph or a button at any angle of its roll, and keep the glare's streak short. Shoot the text block through a whole turn to prove it."
+    ]
+  },
+  {
+    "slug": "klef",
+    "summary": "A pocket key for company money. A hand turns an oxblood key like a real object; every squeeze flares its light, sends a ripple through the ground and a pulse along the line to a card, and the waiting payment is signed.",
+    "tastes": [
+      "object-in-light",
+      "product-is-hero",
+      "layered-light",
+      "real-3d",
+      "directed-photographs"
+    ],
+    "lessons": [
+      "A held object turns from ONE photograph: a transparent cut-out plus a depth map, drawn in a small shader that pulls each pixel sideways by (depth - 0.5) x angle and lights the slopes. Mid grey is the axis of the turn, so subtract the palm's depth and fade the relief to zero at the cuff, or the sleeve swims.",
+      "Blur the depth map broadly before using it. A sharp map from a depth model tears at the thumb and between the fingers at 6 to 8 degrees of turn; a soft one stays clean in every frame.",
+      "Tie the decoration to the product's one action: the thin circuit lines of a fintech hero become the path a squeeze travels (flare on the key, two ripples in the ground, a comet along the line in about 0.6 s, the card stamps Signed). One loop every 2.3 s, with small streaks on the other lines in between so no second is idle.",
+      "A hero holds one card, not a dashboard: a single glass card with a waiting payment that is signed and replaced says more than two panels of charts, and it leaves the bottom of the hero calm. Bottom left: two short lines at most.",
+      "Size the hand by the short side: let it grow past the foot of the screen (bottom -22%, the sleeve cropped) so the object in the fingers stays large on a wide, short viewport instead of shrinking under the headline."
+    ]
+  },
+  {
+    "slug": "ledgerline",
+    "summary": "Invoicing for freelancers, told by one invoice's day on a sunlit green desk. The day loops and you can drag it: the window light and leaf shadows cross the paper, the PAID stamp lands and the payout rolls into the balance.",
+    "tastes": [
+      "directed-photographs",
+      "product-is-hero",
+      "object-in-light"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "lumen",
+    "summary": "A business account for founders: a smoked-glass company card floats over a sunlit desk, tilts to your pointer and shows the light through it. Each payment ripples through the glass, matches its receipt, and moves burn, limits and runway.",
+    "tastes": [
+      "glass",
+      "object-in-light",
+      "one-hot",
+      "directed-photographs"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "orla",
+    "summary": "A bank whose cards carry your portrait: on near-black, an arc of tall cards rises from below the fold, each face printed as a violet, amber or teal halftone. The arc turns, a light sweeps the dots, streaks of colour shoot behind. Tilt, turn, reveal.",
+    "tastes": [
+      "print-and-dots",
+      "owned-palette",
+      "ring-and-rail",
+      "poster-wall",
+      "person-in-light",
+      "dark-one-light",
+      "glass",
+      "layered-light",
+      "directed-photographs"
+    ],
+    "lessons": [
+      "A halftone over a photo is a soft duotone base plus dots at partial alpha, never dots alone: draw the photo slightly blurred as a duotone, then the dot screen on top at about 80% alpha. Dots on their own read as newsprint.",
+      "Dot screen numbers that look printed: 45 degree grid, cell about card width / 65 (3 to 4px), radius = cell x (0.04 + 0.5 x luminance) capped at 0.74 cell, luminance levelled from the 4th to the 99th percentile; redraw only the cards near the centre, at 30 fps.",
+      "Cards on the inside of a ring: x = R sin a, z = R(1 - cos a), rotateY(-a), step about 14 degrees, perspective near 5.4 card widths with its origin at the cards' feet so near cards grow upward; past the second slot fade the print into frosted glass.",
+      "Motion-blurred light streaks: draw them at a third of the resolution and let CSS scale them up with a 1.2px blur, additive blending, a white core on the thick ones. Full-resolution lines look like interface, not light."
+    ]
+  },
+  {
+    "slug": "sora",
+    "summary": "A travel-money card over a 3D field of enamel tiles rolling in red swells. Every few seconds it hops, flips and lands on a spring, a bouncy ring of tiles pops out under it and the receipt rolls to the next city. The pointer tilts the card.",
+    "tastes": [
+      "real-3d",
+      "object-in-light",
+      "ring-and-rail"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "vault",
+    "summary": "A trading platform where the market is a landscape at blue hour: the live price is the crest of a ridge over still water, and the sun sits on the last trade, lighting the haze and the glass order ticket that rides it. Crosshair, markets, fills.",
+    "tastes": [
+      "world-as-metaphor",
+      "glass"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "bloom",
+    "summary": "An online-therapy hero over still water in morning mist: a glass flower opens and closes on a slow 4-2-6 breath and lights the water under it; each breath out sends a ring across the surface (so does your pointer). Breathe with us counts you through.",
+    "tastes": [
+      "object-in-light",
+      "world-as-metaphor",
+      "glass",
+      "layered-light"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "kin",
+    "summary": "A blood-testing clinic hero: one tube of blood lies across a dark screen and a cold beam reads along it. Move the pointer along the tube to scrub all 112 biomarkers; each reading rides the light, with a glassy tick per marker.",
+    "tastes": [
+      "dark-one-light",
+      "layered-light",
+      "object-in-light",
+      "directed-photographs"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "runa",
+    "summary": "A daily functional shot: a white vial floats in front of a person lost in thick coloured fog. Every four seconds the pillar changes, the whole fog turns from orange to sage, dusk blue and rose, the title scrambles and the vial turns once. Pointer moves it all.",
+    "tastes": [
+      "object-in-light",
+      "colour-field",
+      "person-in-light",
+      "world-as-metaphor",
+      "dark-one-light",
+      "directed-photographs"
+    ],
+    "lessons": [
+      "A product with pillars can change the whole atmosphere per pillar: one fog photograph per colour from the same shoot (person out of focus, backlit, no features), crossfaded every 4 s while the object in front stays sharp.",
+      "Deliberately blurred people are safer and more premium than sharp generated faces: ask for a soft dark silhouette dissolving in coloured haze, no facial features, one light behind.",
+      "Small mono notes, a thin tick barcode along the top edge and 01/04 counters give a clinical, product-label voice without a single card or icon."
+    ]
+  },
+  {
+    "slug": "solene",
+    "summary": "A thermal bath's first screen: a stone hall and one shaft of sunlight on green water. Dust falls in the light, rings leave where it lands and cross the pool, and the giant thin name rides them. Three circles turn like an orrery. Touch the water.",
+    "tastes": [
+      "world-as-metaphor",
+      "directed-photographs"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "calder-health",
+    "summary": "A Seattle multi-specialty clinic: huge caps over a lab photo with pinned callouts, specialties with their next open time, a find-a-doctor widget whose cursor books Dr. Okafor at 2:40, a pinned first-visit phone, and a mood check-in.",
+    "tastes": [
+      "clinics",
+      "local-site",
+      "person-in-light",
+      "glass",
+      "the-tour",
+      "directed-photographs"
+    ],
+    "lessons": [
+      "A clinic's first screen answers whether you can be seen soon: show today's hours with a live dot, and put the next open time on every specialty and every doctor (\"Today 2:40 PM\", \"Tomorrow 9:00 AM\"), so the visitor sees availability before they ever open a calendar.",
+      "Let patients choose a doctor the way they actually decide: by specialty chip, by name, and by language spoken, with rating and next slot on each card. Show taken times struck through rather than hiding them, so the day reads as real and busy.",
+      "Booking ends on a confirmation, not a thank-you page: a reference number, the doctor, video or in person with the address, 'arrive 10 min early', and an Add to calendar file. Then a 'first visit' sequence (book, check in from your phone, an unhurried visit, results by evening) removes the fear of paperwork.",
+      "Premium healthcare reads as calm hospitality, not clinical blue: a near-white page, pastel tints (lilac, sage, peach) per specialty, one deep teal reserved for what you selected, big confident type in caps, and photographs of real people in soft daylight.",
+      "Treat mental health as its own warm room on the page: a change of light (amber photograph, dark glass panel), a gentle 'How are you feeling today?' check-in that answers in place, and words like confidential and judgment-free next to the booking button."
+    ]
+  },
+  {
+    "slug": "ember-bathhouse",
+    "summary": "A Copenhagen sauna and bathhouse on oxblood and smoke: a steaming hero, a booking widget that books Saturday 18:30 for two by itself, a pinned guest journey, a turning carousel of treatments, a tilting gift card and a drawn map.",
+    "tastes": [
+      "care-rituals",
+      "local-site",
+      "type-is-the-picture",
+      "poster-wall",
+      "dark-one-light",
+      "the-tour",
+      "self-play"
+    ],
+    "lessons": [
+      "A bathhouse or spa sells a feeling but books a slot, so put the booking on the first scroll, not behind a contact form: ritual, guests, day, time and add-ons on one card, prices beside each choice, a running total, and availability shown as open, few left or full before anyone taps.",
+      "Wellness guests hesitate because they do not know the routine. Spell the visit out as a sequence (welcome, heat, cold, hands, afterglow), one short line each with the real numbers (85 degrees, eight degrees, ten minutes of silence), and put what is always included (robe, towels, tea) next to the price so nothing feels like an upsell.",
+      "Answer the small practical worries in the margins: cancellation terms beside the widget, hours with the women-only and silent sessions, the nearest station and bike racks with the address, and a booking code plus a reminder promise on confirmation.",
+      "Make a spa feel premium with darkness and slowness rather than white space: oxblood, ember and smoke grounds, one warm metal accent, a thin high-contrast display face spaced wide for the name, an italic serif for the mood words, and photographs lit by one warm source with deep shadows.",
+      "Gift cards are a large share of a spa's revenue, so give them a section of their own with the card itself as the hero: a physical-looking card that tilts slowly, a sheen that passes over it, and amount chips that change the value printed on it."
+    ]
+  },
+  {
+    "slug": "fernway",
+    "summary": "A Denver plumber on bone white with one blue: pick the problem and an upfront price counts in, a zip answers in place, a window books, and a van drives the route live. Then priced services, a pinned five-step visit, a zone map and a red emergency line.",
+    "tastes": [
+      "trades",
+      "local-site",
+      "person-in-light",
+      "object-in-light",
+      "routed-line",
+      "world-as-metaphor",
+      "poster-wall",
+      "the-tour"
+    ],
+    "lessons": [
+      "A trade's first screen answers the three questions of someone with water on the floor: can you come now (a tap-to-call emergency number in the nav and the hero), do you cover me (a zip check that answers in place with the neighbourhood's name), and what will it cost (price ranges per job, never 'get a quote').",
+      "Put the booking widget before the services: problem tiles, an upfront price range with time on site and earliest arrival, a zip, two-hour windows, one button whose label says exactly what will be booked and for how much. The button stays disabled and tells the visitor the next missing step.",
+      "Show what happens after booking, because the fear with tradespeople is the no-show: a live map where the route draws, a named plumber with his years, and minutes counting down to 'at your door'. Trust details belong in the steps too: a text within five minutes, shoe covers, the price agreed before work.",
+      "Keep red for emergencies only. One calm accent carries booked, covered and on the way; picking Emergency turns the whole widget, the route and the button red, and the footer opens with a red emergency panel and the number set large, so panic always has one obvious place to go.",
+      "A trade site feels premium when it looks like a well-run office, not a flyer: bone white, ink type in one grotesk at tight tracking, a hairline grid with corner ticks, tabular numbers, real photos of hands and tools in daylight, and prices printed in thin ruled lists like a menu."
+    ]
+  },
+  {
+    "slug": "harlow-vane",
+    "summary": "A Boston law firm on oxblood and cream: a dark card opens over a courthouse, a five-practice accordion table, a pinned scene where photo strips turn the type cream, four results, and a consultation form that books a call and demos itself.",
+    "tastes": [
+      "local-site",
+      "counsel",
+      "type-is-the-picture",
+      "person-in-light",
+      "warm-dark",
+      "the-tour",
+      "directed-photographs"
+    ],
+    "lessons": [
+      "A law firm's visitor arrives with a problem and a deadline. Put the way in on the page, not behind a contact link: a consultation form that asks the type of matter, whether it is time-sensitive (a hearing or closing within 14 days), one or two sentences, and a real half-hour slot, then confirms with a reference number and a calendar file.",
+      "Legal visitors fear sending something they shouldn't and paying for the first call. Say what happens next in plain words beside the form: a conflict check first, do not send documents yet, the first thirty minutes carry no fee, and an emergency number for existing clients answered day and night.",
+      "Show a firm's practices as a table, not a grid of icons: number, practice, the partner who leads it, headcount. One row opens at a time to what it does every week and its matter types, so a buyer can see who they would actually work with.",
+      "Prove a firm wins with a few dated, specific results (an amount, the kind of client, the court or deal, the year) on quiet cards, and put the prior-results disclaimer right under them. Exact numbers and a disclaimer read as more credible than adjectives.",
+      "For a premium professional firm, let one high-contrast didone carry the page at very large sizes with italic accents in one colour, on a three-colour palette (a dark wine, cream, one accent), and keep the photography warm, desaturated and documentary."
+    ]
+  },
+  {
+    "slug": "lumen-dental",
+    "summary": "A Chicago implant surgeon's practice on white and grey panels with lime: a pinned fan of treatments, a jaw model in orbiting rings, and a planner where you tap teeth on a drawn arch, see the price and monthly payment, and book a CT consult.",
+    "tastes": [
+      "clinics",
+      "local-site",
+      "person-in-light",
+      "glass",
+      "the-tour",
+      "one-hot",
+      "directed-photographs"
+    ],
+    "lessons": [
+      "A dental or implant page sells to people who are afraid of two things: the pain and the bill. Answer both above the fold of the decision: name the sedation (IV, start to finish) and show prices as ranges per tooth or per arch with a monthly figure and APR, not 'call for a quote'.",
+      "Let patients price their own mouth. A drawn arch where they tap the teeth that bother them, with the range and monthly payment updating in place, turns a vague worry into a number, and the form under it asks for one thing only: a mobile number to text a consult time.",
+      "For a surgeon-led practice, make the doctor the hero: a calm studio portrait, his name set as the headline, and two proof counters (years, implants a year) beside it. Credentials go on small glass badges on the photo, not in a paragraph.",
+      "Keep a clinical palette (white, two light greys, one ink) and give one bright signal colour one meaning: whatever the visitor can press or has chosen. The lime buttons, selected teeth and the reserve button then read as one path through the page.",
+      "Write the reassurance as before and after: a patient's real fear in quotes, then the plain answer ('What if it doesn't take?' / 'It is on paper.'). It speaks to the nervous patient in their own words and keeps each promise to one line."
+    ]
+  },
+  {
+    "slug": "maison-olive",
+    "summary": "A Lisbon hair and beauty salon on cream and olive: a close-up portrait under a huge wordmark, a booking widget that books itself (service, stylist, day, time, a total that counts up), scattered photos that snap into a grid, the team and reviews.",
+    "tastes": [
+      "care-rituals",
+      "local-site",
+      "person-in-light",
+      "type-is-the-picture",
+      "product-is-hero",
+      "poster-wall",
+      "ring-and-rail",
+      "dark-one-light",
+      "the-tour",
+      "directed-photographs"
+    ],
+    "lessons": [
+      "A salon's visitors arrive already knowing what they want done, so put the whole booking on the page, not behind a call: service with its time and price, then who, then which day, then which slot, with the running total and duration counting up beside it. Price and length per service answer 'can I afford it and how long will I sit'.",
+      "In beauty the stylist is the product. Let the booker choose a person by name, with 'first available' as the default, and show the team as faces or monograms with one-line specialities (balayage, lamination, curls, bridal), so a returning client can find the hands she trusts.",
+      "Make a salon feel premium by quietness, not gold: one warm photographic palette lifted from the pictures (olive, cream, espresso, sand), a very light sans at huge sizes against small tracked caps, and a single serif italic word per headline. Show real hair in natural light and leave out prices with asterisks, stock smiles and sparkles.",
+      "Prove the work before asking for the booking a second time: a portfolio that assembles from a scatter of tilted photos into a captioned grid as you scroll, each caption naming the style and the stylist, then the review score with a moving strip of short quotes, then the address and hours with a book button.",
+      "Answer the salon's practical worries in plain words near the button: no card needed, pay in the studio, free to cancel up to 24 hours before, closed days struck through on the calendar and taken slots greyed per stylist, so nobody picks a time that does not exist."
+    ]
+  },
+  {
+    "slug": "marlos",
+    "summary": "A Montréal restaurant, a bistro and wine bar: a candlelit hero with a drawn brass lockup, a carte that walks itself with a photo per dish, and a booking widget where a cursor picks Friday, finds 20:00 full, takes 20:30 and prints a paper ticket.",
+    "tastes": [
+      "table",
+      "local-site",
+      "type-is-the-picture",
+      "object-in-light",
+      "warm-dark",
+      "poster-wall",
+      "the-tour",
+      "directed-photographs"
+    ],
+    "lessons": [
+      "A restaurant's first screen answers tonight's questions: are you open, can I still get a table, where are you. Put the hours and a live line like 'tables from 17:00 tonight' with a green dot and a Reserve link in the hero, and keep a Book a table button in the nav on every screen.",
+      "Never let a full time end a booking. Mark full and last-table times on the grid before the guest picks, and when they pick a full one, answer in place with the nearest open time and a waitlist, each one tap away, instead of an error.",
+      "Sell the food through the menu, not a gallery. Set dishes like a printed carte (name, dotted leader, price, a one-line description in italics) and pair the highlighted line with its photograph, so the guest reads what it costs and sees what arrives.",
+      "Confirm a reservation with an object the guest recognises: a paper ticket that prints with party, date, time, seat, name and a booking code, plus the hold policy (held fifteen minutes, reply C to cancel), so the page answers both 'did it work' and 'what if I'm late'.",
+      "Make a bistro feel like a house, not a template: one script name drawn inside a brass diamond lockup, condensed caps for every label, a serif for prose and prices, and a single oxblood that marks every action, from Book a table to the private dining room."
+    ]
+  },
+  {
+    "slug": "tally-pine",
+    "summary": "A Portland accounting firm on pale paper and pine green: a giant name over the team, a tax estimator with real brackets that drags itself to a yearly saving, four pinned steps, flat plans and a countdown to the next tax deadline.",
+    "tastes": [
+      "local-site",
+      "counsel",
+      "type-is-the-picture",
+      "ring-and-rail",
+      "the-tour",
+      "directed-photographs"
+    ],
+    "lessons": [
+      "An accountant's visitor is anxious about money they have not counted yet. Put a working estimator on the homepage: business type, revenue, expenses and staff in, one big yearly saving out, with 'tax now' and 'with us' as two stacked bars, and say plainly it is an estimate checked on a free call.",
+      "Professional services sell on not being surprised. Show flat monthly prices for three named client types (freelancer, small team, company) with a monthly or yearly toggle, and add the one date the visitor fears: a live countdown to the next tax deadline with the following dates clickable.",
+      "Make a firm with a tiny brand feel established by setting its name as one giant word fitted to the full width, overlapping the top of a calm team photograph, with the ampersand in a quieter tint. Type at that scale does the work a logo budget cannot.",
+      "Answer 'what happens after I call' as numbered steps with real timing (day 1, weeks 1 to 2, week 3, every month) on a rail that fills as the section is scrolled, with the active step turned into a solid accent card and a big step counter beside it.",
+      "Use one deep brand colour at three strengths (the accent, a darker ground for whole sections, a near-black for photo shades) on a warm off-white, and keep every label in a small uppercase mono. The page reads like a well-kept ledger."
+    ]
+  },
+  {
+    "slug": "voltline",
+    "summary": "An Austin electrician on night blue and arc orange: a callback form in the hero, services with from-prices, a pinned four-step call-out, and an EV charger estimator that draws the cable run, prices it and says if your panel can take it.",
+    "tastes": [
+      "trades",
+      "local-site",
+      "person-in-light",
+      "object-in-light",
+      "dark-one-light",
+      "the-tour",
+      "directed-photographs"
+    ],
+    "lessons": [
+      "An electrician's visitor has one of two problems: something is wrong right now, or they are planning a job and fear the bill. Give both a door on the first screen: a 24/7 phone number in the nav and a call button, and a short request form with the job types as chips that promises a callback time, not 'we will be in touch'.",
+      "For a trade with permits and panels, price the most common planned job in the page: a few plain questions (home type, panel size, distance, charger) that return a range, the install time and a yes or no on whether the panel can take it, with an itemised sheet that names the permit and inspection.",
+      "Make the trade's credentials concrete and local: license number beside the crew count, average call-out minutes, first-visit inspection pass rate for the named city, certifications by manufacturer, and projects captioned with year, job type and zip code.",
+      "A premium trade site looks engineered, not decorated: a dark ground with one high-voltage accent used only for live things, condensed capitals, mono labels numbered like a drawing set, crop marks on cards, and one drawn circuit that runs the length of the page and lights a node at each section.",
+      "Photograph trade work as documentary: real hands at a real panel, 35mm grain, tungsten light, unposed faces looking at the work, never at the camera. It reads as the crew that will turn up, which is what the visitor is buying."
+    ]
+  },
+  {
+    "slug": "ciao",
+    "summary": "A designer-founder's personal site as a surreal collage: a lemon moon over pink grass, a gondola in a red sky, a giant moka pot. It all drifts and parts in depth; click an object and the three-line headline rolls to that part of him.",
+    "tastes": [
+      "poster-wall",
+      "owned-palette",
+      "colour-field",
+      "object-in-light",
+      "world-as-metaphor"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "hana",
+    "summary": "A speaker's first screen: a portrait on mint paper behind a tall panel of real reeded glass. Each flute refracts her into strips with a soft blur and highlights; the panel glides across her on its own and follows the pointer. Book a talk confirms.",
+    "tastes": [
+      "glass",
+      "person-in-light",
+      "real-3d",
+      "self-play"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "indaco",
+    "summary": "An art director's portfolio in indigo. A woman seen from behind turns her head toward you: a red glint slides along her lens and the giant name behind her lights letter by letter. Then it scrolls: a seal, role cards, a band, services.",
+    "tastes": [
+      "one-photo-moves",
+      "person-in-light",
+      "layered-light",
+      "type-is-the-picture",
+      "dark-one-light",
+      "the-tour",
+      "real-3d",
+      "directed-photographs"
+    ],
+    "lessons": [
+      "A head turns from ONE photo: a cut-out seen three-quarter from behind plus a depth map. Set mid grey at the middle between the back of the skull and the face, pull each pixel sideways by relief x angle x 7% of the width, and fade the relief to zero from the nape to the collar so the coat stays pinned.",
+      "Depth values on the rim of a figure are mixed with the background and smear the outline when it turns. Take every value from at least 18 px inside the outline, carry it outwards, then blur about 13 px on a 1024 px picture: both ends of the turn stay crisp.",
+      "Drive every light in a hero from the one angle of the turn, not from clocks: a glint with strength exp(-((a - 0.42) / 0.4)^2) flares as the lens passes the lamp and dies when she holds; a rim uses smoothstep(0.05, 0.95, a). The pointer can then steer all of it at once.",
+      "Hair that hangs must be its own layer or the cloth beside it smears: matte the ponytail, paint it out of a plate, shift the tail as one piece from its cuff (the end on a soft spring, stiffness 34, damping 4.2) and lay it back over the plate.",
+      "A giant wordmark behind a figure reads as light when each letter has its own level: rest at a falling opacity (0.92 down by 0.2 a letter), and let a slow copy of the hero's motion lift the letters left to right, each peaking as the light passes."
+    ]
+  },
+  {
+    "slug": "juno",
+    "summary": "A designer's portfolio as a page of her notebook: her name in pixel type inside a selection frame, tape labels, taped polaroids, torn notes. Pick anything up and it tilts, swings and springs home. Pull a handle and the name stretches. It plays itself.",
+    "tastes": [
+      "poster-wall",
+      "type-is-the-picture",
+      "self-play"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "kron",
+    "summary": "A designer's first screen on flat orange: four rows of black capitals set edge to edge, and a real 3D chrome flower that tumbles over them, mirrors the letters, drops a shadow that tightens as it dips, and makes the letters lean out of its way.",
+    "tastes": [
+      "type-is-the-picture",
+      "colour-field",
+      "real-3d",
+      "object-in-light"
+    ],
+    "lessons": [
+      "A chrome object needs no 3D library: raymarch a signed-distance model in one fragment shader on a transparent canvas above the type, cap the pixel ratio at 1.5, and scissor to the bounding box of the object and its shadow so the rest of the page costs nothing.",
+      "Chrome reads as chrome only if it mirrors something with hard contrast: a pale studio with a white softbox, two black flags and thin black seams above, and the page itself below. Draw the real headline into a 2D canvas at its measured positions and look the reflected ray up in it, so every down-facing surface carries the page's colour and letters.",
+      "Height is told by the shadow, not by size: cast it in the same shader, tight, dark and close when the object is low (soft-shadow k 11, strength 0.7), wide, soft and slid down-right when it lifts (k 4.5, strength 0.4), in a burnt tint of the ground, never grey.",
+      "Fly the object low in the gaps between words and high over the letters, on a closed loop of about 10 s, so it grazes the type and never hides a whole word; keep its lean under 45 degrees or its faces mirror the page instead of the studio and stop looking like metal.",
+      "Let the type answer the object: every letter its own inline-block on a spring (stiffness 170, damping 15), sliding 0.07em and leaning up to 17 degrees away only while the object is low. Put back the kerning that splitting letters loses by measuring each pair in a canvas."
+    ]
+  },
+  {
+    "slug": "leo",
+    "summary": "A film photographer's first screen: his name huge in red, Leo in front of it in black and white. He turns his head to follow your pointer and glances around on his own; his prints shuffle at the bottom right. Press one to bring it up.",
+    "tastes": [
+      "one-photo-moves",
+      "person-in-light",
+      "one-hot"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "canopy",
+    "summary": "A team tool whose docs and boards update each other, under a real canopy: misty forest behind, light shafts and dust, leaf shadows swaying over the product, blurred leaves near the lens. A teammate drags a card to Shipped and the doc ticks it off; try it too.",
+    "tastes": [
+      "world-as-metaphor",
+      "product-is-hero",
+      "dark-one-light",
+      "owned-palette",
+      "directed-photographs"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "furrow",
+    "summary": "A farm from straight above under a white survey grid. A line of light sweeps the fields: each sensor it passes pings, the alert card springs to it and rewrites itself, the soil chart morphs, the zone's row lights. Point at a sensor to read it yourself.",
+    "tastes": [
+      "one-hot",
+      "product-is-hero",
+      "world-as-metaphor",
+      "layered-light",
+      "owned-palette"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "rota",
+    "summary": "Shift scheduling for restaurant groups, where the hero is the product: a light grey board that runs a week by itself. Heat cells fill, the checklist ticks, the event pill slides. Then who is short, the board after close in dark mode, pricing.",
+    "tastes": [
+      "product-is-hero",
+      "one-hot",
+      "self-play",
+      "the-tour",
+      "person-in-light",
+      "directed-photographs"
+    ],
+    "lessons": [
+      "When the product is a dashboard, make the dashboard the hero and let it run: give it one clock (a beat every 1 to 1.5 s, only while on screen) and hang every change on it, a cell filling, a box ticking, a pill moving a column, a figure rolling, so something changes every second.",
+      "Build a dashboard preview entirely in em with the board's font-size set to 1cqi at desktop. The same markup then scales as one object inside any card, and on a phone you raise the font-size and recompose the grid instead of shrinking it.",
+      "Derive a heat palette from one prop: the hot colour at full strength for the peak, a pink and a cream mixed from it with color-mix for the lower steps, and plain grey for calm. Three steps plus grey reads instantly; more steps read as noise.",
+      "Show a dark mode as its own scene, not an inverted copy: the dark board keeps the hot colour at full strength, lowers the surfaces, and flips the one dark object (the checklist card) to light so the composition keeps its anchor.",
+      "Give a stacked card a reason to be stacked: tick the front card through, then send it to the back and bring the next ghost forward with keyed elements that change slot classes, so the transforms carry the motion."
+    ]
+  },
+  {
+    "slug": "stratus",
+    "summary": "A forecasting tool in a morning sky: a curved wall of small live interfaces turns in real 3D. The card reaching the middle comes forward and shows its forecast, then travels on. Clouds drift behind and in front. Drag the wall to spin it.",
+    "tastes": [
+      "ring-and-rail",
+      "real-3d",
+      "product-is-hero",
+      "world-as-metaphor",
+      "one-hot"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "tessel",
+    "summary": "A workflow automation hero at dusk: a light serif headline over blossoming hills, and the app window rising from behind the treeline. The workflow runs itself, a token of light travelling node to node, and the status ticks to saved.",
+    "tastes": [
+      "routed-line",
+      "warm-dark",
+      "product-is-hero",
+      "world-as-metaphor",
+      "dark-one-light",
+      "owned-palette",
+      "self-play",
+      "directed-photographs"
+    ],
+    "lessons": [
+      "Plant the product in the photo instead of floating it: plate (sky and far hills), then the app window, then a separate transparent cut-out of the near treeline in front, its crowns covering the window from about 70% of the hero height at the sides to 82% in a central dip.",
+      "Generated dusk comes back orange: grade it to the brand. Desaturate the sky 55 to 65% and the land about 40%, multiply the top toward violet and darken it, then put a faint peach glow on the horizon right behind the window.",
+      "A light serif headline needs its display optical size and negative tracking: Fraunces 300 at opsz 144, -0.045em, line height 1.0, about 66px on a 1440px hero. The same words in a regular serif look heavy and cheap.",
+      "Make a workflow run itself with two copies of each connector: grey underneath, the accent on top drawn in with pathLength 1 and a moving dash offset, and a small dot with a soft halo riding the path, 420 to 780 ms per connector.",
+      "Size a product UI inside a hero with one unit, --u: min(100cqw/1440, 100cqh/900), every value calc(n * var(--u)); on a phone change only --u and crop to the canvas instead of shrinking the whole window."
+    ]
+  },
+  {
+    "slug": "tidal",
+    "summary": "An ocean-data platform whose hero is the data: live isotherms of sea temperature drift over a dark sea, part and swirl around your pointer, and a probe card reads the temperature where you point.",
+    "tastes": [
+      "drawn-in-code",
+      "product-is-hero",
+      "dark-one-light",
+      "world-as-metaphor"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "wayside",
+    "summary": "A focus timer seen through the window of an old cream and green railcar. Outside, the coast goes by at four speeds: sea and lighthouse, dunes, telegraph poles, a blur of grass. The carriage ticks over the rails and darkens under a bridge. Lean to look around.",
+    "tastes": [
+      "world-as-metaphor",
+      "one-hot"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "aerie",
+    "summary": "A game's first screen: a painted monastery city on floating rock at golden hour, and the camera never stops flying into it. Bell towers pass the lens, islets come out of the haze. The pointer steers; the button sounds a horn and the flight surges.",
+    "tastes": [
+      "world-as-metaphor",
+      "real-3d"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "apogee",
+    "summary": "A weekly letter about the night sky, as one living photograph: a ringed planet turns as it sets into a tidal flat at dusk, stars wheel, mist flows, a meteor crosses. Send your email and a point of light rises from the button to join the rings.",
+    "tastes": [
+      "world-as-metaphor",
+      "dark-one-light",
+      "directed-photographs"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "farsight",
+    "summary": "A magazine of places seen from very far away. Seven aerial photographs stand on a ring in 3D and never stop turning: each takes the middle in turn, opens wider, and spills its colour on the black floor. Drag to spin it, or use the arrow keys.",
+    "tastes": [
+      "ring-and-rail",
+      "real-3d",
+      "world-as-metaphor"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "mantle",
+    "summary": "A series of portrait nights. A strip of studio portraits crosses the screen; the centre card stands taller, and the whole page is that person, a giant dark profile on their backdrop colour. The strip glides on its own and the screen turns into each sitter.",
+    "tastes": [
+      "person-in-light",
+      "ring-and-rail",
+      "one-photo-moves",
+      "colour-field",
+      "dark-one-light",
+      "owned-palette",
+      "self-play",
+      "directed-photographs"
+    ],
+    "lessons": [
+      "Let the page become the subject: the same photograph enlarged into a giant dark profile behind a strip of small portraits, and the ground switches to that sitter's backdrop colour when the strip moves.",
+      "Shoot every sitter on one seamless paper colour with a rim light only, so faces read as near-black silhouettes on flat saturated colour; a set of eight then works as one palette that cycles.",
+      "A strip with one slot twice as tall that drops below the line gives an obvious current item without a frame, a border or a label."
+    ]
+  },
+  {
+    "slug": "nocturne",
+    "summary": "A streaming service whose first screen is a film already playing: the picture pushes in like a dolly shot, haze drifts, a line fills, and the page cuts to the next film behind a light leak while the title's letters roll.",
+    "tastes": [
+      "dark-one-light",
+      "product-is-hero",
+      "directed-photographs"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "ondo",
+    "summary": "A live-music social club shown as a dark app window on a grey board with tiny caps labels. A rail of portraits and forum cards glides; the centre card goes live, grows, pulses and counts followers, then the next slides in. Drag it, hover to lift.",
+    "tastes": [
+      "ring-and-rail",
+      "product-is-hero",
+      "person-in-light",
+      "dark-one-light",
+      "directed-photographs"
+    ],
+    "lessons": [
+      "Show a product as a board: the app window about 86% wide and 65% tall on a cool mid-grey, tiny caps labels near the top, thin L-shaped ticks just outside the corners, three short paragraphs below. On a phone drop the board down to a thin grey edge.",
+      "A live card rises, it does not zoom: every card in the rail keeps the same width with bottoms aligned, the live one only gets taller, and its photo stops short so the caption sits under the photo, never on it.",
+      "Big light captions over tiny wide labels: the caption in 400 white for who and 300 at 42% white for what, tight tracking; labels around 9.5px at 0.26em. Scale makes the hierarchy, not weight.",
+      "One saturated paper colour per portrait (orange, cobalt, acid green) makes a rail of different people one family; let the one soft light behind the nav take the live card's colour, crossfading over about 1.4 s.",
+      "An endless carousel needs no cloned cards: keep one position number on a spring, write it to one CSS variable, render the cards within three of it keyed by absolute index (data = index mod n), and flip which card is live at the halfway point."
+    ]
+  },
+  {
+    "slug": "refract",
+    "summary": "A colour-grading house: two giant words over a dark panel where a live prismatic ribbon bends toward the pointer and changes character per tab. Partner marks drift, four stills drawn by the light, a before/after grade you drag, a closing scene.",
+    "tastes": [
+      "the-tour",
+      "type-is-the-picture",
+      "self-play",
+      "one-hot",
+      "real-3d"
+    ],
+    "lessons": [
+      "Draw a prism's light as one white band copied seven times, each copy offset across the curve by its wavelength and tinted by a smooth spectrum. Overlaps sum to white, edges fan into colour; seven separately coloured stripes read as a cheap rainbow.",
+      "Let two giant words hold the far left and far right of the first screen on one baseline, and put the whole subject in a dark rounded panel directly under them. Keep everything else in the top band under 14px.",
+      "When a site needs several pictures of the same generated look, render them with the hero's own shader: change the uniforms, draw once at the frame's size, copy to a 2D canvas. One context, one program, no extra downloads.",
+      "Build a before/after from the same frame twice: the after graded, the before through a flat log transform (lifted blacks, a third of the saturation, a slight green cast). Reveal it with two counter-translated layers, never an animated clip-path.",
+      "Make tabs change the character of the hero, not its content: ease four or five shader parameters (width, spread, gain, warmth, grain) to each tab's values over 400ms, so a click visibly turns the same light into another look."
+    ]
+  },
+  {
+    "slug": "ritaglio",
+    "summary": "A paper-cut animation studio. Beside two huge words on black lies a pool of cut paper, and its pieces move in stop-motion: the swimmer does lengths, the diver hops, the ball is lifted and carried in steps. Pick any piece up and put it down.",
+    "tastes": [
+      "poster-wall",
+      "type-is-the-picture"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "slate",
+    "summary": "An architecture studio shows one house. Its name stands huge in the sky behind the roof while the camera drifts, cloud and rain pass, a band of light crosses the rock and the glass corner glows. A glass card springs between three points on the house.",
+    "tastes": [
+      "type-is-the-picture",
+      "world-as-metaphor",
+      "dark-one-light",
+      "glass",
+      "layered-light",
+      "directed-photographs"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "vigil",
+    "summary": "A harbour festival's first screen: a dark crowd under one hard flash, a giant red VIGIL27 across the width. The letters pump to the beat like a meter, the photo cuts on every bar behind a strobe, the pointer pushes the letters, the red bar drops tickets.",
+    "tastes": [
+      "type-is-the-picture",
+      "dark-one-light",
+      "self-play",
+      "poster-wall",
+      "object-in-light",
+      "product-is-hero",
+      "layered-light",
+      "directed-photographs"
+    ],
+    "lessons": [
+      "A set of photographs is one shoot: same single hard flash from above-left, same grade, same lens, about 70% of each frame in near-black. Cut between them on the beat and they read as one night, not a slideshow.",
+      "Make the wordmark the motion: letters of a heavy wide grotesk pump like meter bands to a tempo and the pointer pushes them away. One idea, born from the product (a festival), replaces every decorative effect.",
+      "Poster small print beats UI chrome: tiny same-colour links in the corners and one thin bar at the top with two words. The hero holds a wordmark, a photo and almost nothing else."
+    ]
+  },
+  {
+    "slug": "alpina",
+    "summary": "A night train's first screen: a stone viaduct over an Alpine gorge at sunrise. The red train really runs across it, car by car, into the trees; mist rolls through the valley and the planes part under the pointer. Pick a date, the fare updates.",
+    "tastes": [
+      "directed-photographs",
+      "world-as-metaphor",
+      "one-hot",
+      "real-3d"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "commons",
+    "summary": "A guide to a city's parks whose first screen is a lawn seen from above, drawn flat and grainy. A tree's shadow sways, a cloud passes, a kite flies a figure of eight, the shuttlecock goes back and forth. Press the ball: the dog runs after it.",
+    "tastes": [
+      "drawn-in-code",
+      "world-as-metaphor",
+      "print-and-dots",
+      "person-in-light",
+      "colour-field"
+    ],
+    "lessons": []
+  },
+  {
+    "slug": "saltbox",
+    "summary": "Surf and camp gear for rent, picked up at the beach. A coastal photo in an inset frame, one big rounded headline whose letters settle and whose noun swaps, a pill nav that follows you down, gear tiles that lean in with a price, a booking strip.",
+    "tastes": [
+      "self-play",
+      "the-tour",
+      "directed-photographs",
+      "type-is-the-picture",
+      "object-in-light",
+      "world-as-metaphor",
+      "glass"
+    ],
+    "lessons": [
+      "When the font is the main character, give it one job per screen and nothing to compete with: one centred two-line headline in the sky of a photo, every other word in a small mono at 12px, and a whole screen of empty warm ground after it.",
+      "Give a centred headline a word that swaps without the line jumping: measure the words around the slot, change the word, then FLIP them from their old x back to zero with a spring, while the new word rises letter by letter through a clip-path mask.",
+      "Make a pill indicator glide with stretch using only transforms: register its left and right edges as @property lengths, give the leading edge a shorter spring than the trailing one, and draw the pill as a right-anchored rounded clip around a left-anchored rounded fill.",
+      "A small pill nav can live on the hero photo and then follow the reader down the page: keep it outside the scroller, swap its translucent glass for a solid ink body once the photo leaves, and let its active pill track the section at the centre of the viewport.",
+      "Product tiles on a quiet page earn their motion by leaning in: on hover or in turn when idle, rotate the tile 1.6 degrees from its foot, scale the photo 4% inside its rounded mask, and pop the price per day as a small pill on the photo."
+    ]
+  }
+]

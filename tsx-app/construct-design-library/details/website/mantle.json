@@ -1,0 +1,123 @@
+{
+  "catalog": {
+    "slug": "mantle",
+    "kind": "website",
+    "category": "Studio"
+  },
+  "design": {
+    "slug": "mantle",
+    "title": "Mantle",
+    "kind": "website",
+    "what": "design",
+    "component": "Mantle",
+    "file": "components/design/Mantle.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=mantle&part=code&key=[REDACTED]",
+    "promptUrl": "https://www.tobiadonadon.com/api/mcp?file=mantle&part=prompt&key=[REDACTED]",
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/mantle/bg-1.webp",
+        "saveTo": "public/design/websites/mantle/bg-1.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/mantle/bg-2.webp",
+        "saveTo": "public/design/websites/mantle/bg-2.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/mantle/bg-3.webp",
+        "saveTo": "public/design/websites/mantle/bg-3.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/mantle/bg-4.webp",
+        "saveTo": "public/design/websites/mantle/bg-4.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/mantle/bg-5.webp",
+        "saveTo": "public/design/websites/mantle/bg-5.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/mantle/bg-6.webp",
+        "saveTo": "public/design/websites/mantle/bg-6.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/mantle/bg-7.webp",
+        "saveTo": "public/design/websites/mantle/bg-7.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/mantle/bg-8.webp",
+        "saveTo": "public/design/websites/mantle/bg-8.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/mantle/card-1.webp",
+        "saveTo": "public/design/websites/mantle/card-1.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/mantle/card-2.webp",
+        "saveTo": "public/design/websites/mantle/card-2.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/mantle/card-3.webp",
+        "saveTo": "public/design/websites/mantle/card-3.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/mantle/card-4.webp",
+        "saveTo": "public/design/websites/mantle/card-4.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/mantle/card-5.webp",
+        "saveTo": "public/design/websites/mantle/card-5.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/mantle/card-6.webp",
+        "saveTo": "public/design/websites/mantle/card-6.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/mantle/card-7.webp",
+        "saveTo": "public/design/websites/mantle/card-7.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/mantle/card-8.webp",
+        "saveTo": "public/design/websites/mantle/card-8.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=mantle&part=code&key=[REDACTED]\" -o components/design/Mantle.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/mantle/bg-1.webp\" -o public/design/websites/mantle/bg-1.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/mantle/bg-2.webp\" -o public/design/websites/mantle/bg-2.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/mantle/bg-3.webp\" -o public/design/websites/mantle/bg-3.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/mantle/bg-4.webp\" -o public/design/websites/mantle/bg-4.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/mantle/bg-5.webp\" -o public/design/websites/mantle/bg-5.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/mantle/bg-6.webp\" -o public/design/websites/mantle/bg-6.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/mantle/bg-7.webp\" -o public/design/websites/mantle/bg-7.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/mantle/bg-8.webp\" -o public/design/websites/mantle/bg-8.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/mantle/card-1.webp\" -o public/design/websites/mantle/card-1.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/mantle/card-2.webp\" -o public/design/websites/mantle/card-2.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/mantle/card-3.webp\" -o public/design/websites/mantle/card-3.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/mantle/card-4.webp\" -o public/design/websites/mantle/card-4.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/mantle/card-5.webp\" -o public/design/websites/mantle/card-5.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/mantle/card-6.webp\" -o public/design/websites/mantle/card-6.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/mantle/card-7.webp\" -o public/design/websites/mantle/card-7.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/mantle/card-8.webp\" -o public/design/websites/mantle/card-8.webp"
+    ],
+    "inline": false,
+    "characters": 38407,
+    "parts": 2,
+    "prompt": true,
+    "lessons": [
+      "Let the page become the subject: the same photograph enlarged into a giant dark profile behind a strip of small portraits, and the ground switches to that sitter's backdrop colour when the strip moves.",
+      "Shoot every sitter on one seamless paper colour with a rim light only, so faces read as near-black silhouettes on flat saturated colour; a set of eight then works as one palette that cycles.",
+      "A strip with one slot twice as tall that drops below the line gives an obvious current item without a frame, a border or a label."
+    ],
+    "tastes": [
+      "person-in-light",
+      "ring-and-rail",
+      "one-photo-moves",
+      "colour-field",
+      "dark-one-light",
+      "owned-palette",
+      "self-play",
+      "directed-photographs"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=mantle"
+  },
+  "instructions": "# Mantle · Website from Construct Design\n\nA series of portrait nights. A strip of studio portraits crosses the screen; the centre card stands taller, and the whole page is that person, a giant dark profile on their backdrop colour. The strip glides on its own and the screen turns into each sitter.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=mantle\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=mantle&part=code&key=[REDACTED]\" -o components/design/Mantle.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/mantle/bg-1.webp\" -o public/design/websites/mantle/bg-1.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/mantle/bg-2.webp\" -o public/design/websites/mantle/bg-2.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/mantle/bg-3.webp\" -o public/design/websites/mantle/bg-3.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/mantle/bg-4.webp\" -o public/design/websites/mantle/bg-4.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/mantle/bg-5.webp\" -o public/design/websites/mantle/bg-5.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/mantle/bg-6.webp\" -o public/design/websites/mantle/bg-6.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/mantle/bg-7.webp\" -o public/design/websites/mantle/bg-7.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/mantle/bg-8.webp\" -o public/design/websites/mantle/bg-8.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/mantle/card-1.webp\" -o public/design/websites/mantle/card-1.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/mantle/card-2.webp\" -o public/design/websites/mantle/card-2.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/mantle/card-3.webp\" -o public/design/websites/mantle/card-3.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/mantle/card-4.webp\" -o public/design/websites/mantle/card-4.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/mantle/card-5.webp\" -o public/design/websites/mantle/card-5.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/mantle/card-6.webp\" -o public/design/websites/mantle/card-6.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/mantle/card-7.webp\" -o public/design/websites/mantle/card-7.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/mantle/card-8.webp\" -o public/design/websites/mantle/card-8.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"mantle\" and what \"code\". The file comes inline in 2 parts.\n\n## Use it\nRender `<Mantle />` as the first thing on the page. It fills its container's width and is as tall as the screen (set `--design-h` on a parent to change that).\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** Inter Tight (neo-grotesk, display) + Archivo (wide grotesk, text) + Geist Mono (mono, figures and labels).\n- **Colour:** dark vermilion ground #9a0d16 (the ground is the colour), ink #ffffff, accents: ink blue #1131b0, amber #d0921e, oxblood #670919; neutrals #000000, #0f6261, #0d4724.\n- **Shape:** radii 3px, 9px, 14px, pills.\n- **Curves:** `cubic-bezier(.7,0,.16,1)`, `cubic-bezier(.3,1.35,.5,1)`.\n- **Made of:** glass, blend, grain, clip, sound, pointer.\nFiled under **One person, one action, one light** (`person-in-light`), **Many things, one in focus** (`ring-and-rail`), **One photograph that moves** (`one-photo-moves`). Those rules are what to keep when you make it theirs: design_taste with taste \"person-in-light\" has them in full, beside its sibling designs.\n\n## Why it works\nWhat this design taught, the things to keep when you make it theirs:\n- Let the page become the subject: the same photograph enlarged into a giant dark profile behind a strip of small portraits, and the ground switches to that sitter's backdrop colour when the strip moves.\n- Shoot every sitter on one seamless paper colour with a rim light only, so faces read as near-black silhouettes on flat saturated colour; a set of eight then works as one palette that cycles.\n- A strip with one slot twice as tall that drops below the line gives an obvious current item without a frame, a border or a label.\n\n## What is in the file\nFrom the comment at its top (38,407 characters of code follow it in the file; read the file after the command has written it):\n\nMANTLE · website hero\n\nThe first screen of a series of portrait nights: one sitter, one record,\na room with the lights down. A strip of studio portraits runs edge to edge\nacross the middle of the screen; the card in the centre slot stands taller\nthan the rest and drops below the strip. Behind everything, the whole page\nIS that person: the same photograph, enlarged into a giant dark profile on\nthe colour of the paper they sat in front of.\n\nEvery few seconds the strip glides by itself: the next portrait slides into\nthe centre slot and lifts with a spring, and the screen turns into them.\nTheir silhouette opens out of the raised card to fill the page, the ground\nchanges to their backdrop (red, cobalt, ochre, green…), the title, the\nline of facts and the counter roll over to the new night.\n\nDrag the strip (it follows the hand and flicks), use the arrow keys, or click\na card to go to it. Pointing at a card raises it a little and shows its\nnight. The menu pill drops a menu inside the hero (Escape closes it).\n\nOne file, React only. The typefaces come from Google Fonts (loaded in the CSS).\n\n  <Mantle />\n  <Mantle interval={5000} cards=\"l\" onCta={() => router.push(\"/book\")} />\n\nProps\n  brand      the wordmark in the top bar                     \"Mantle\"\n  nights     the series: title, host, date, hours, city,\n             ground colour, card photo, background photo    eight nights\n  line       the one line saying what it is                  \"Portrait nights you listen to…\"\n  cta        the primary action                              \"Get a place\"\n  interval   ms between the strip's own steps                3500\n  autoplay   the strip glides by itself                      true\n  cards      card size: \"s\" | \"m\" | \"l\"                      \"m\"\n  sound      a tiny tick on every step you make              true\n  onCta      called when the primary action is pressed\n  onBack     called when BACK is pressed\n  onChange   called with the index of the night in the slot\n\nFills its container's width; height is var(--design-h, 100svh), never under\n640px. Responsive by container query: on a phone the title and facts sit\nabove the strip, the cards are bigger, and the line and action stack under it.\nThe strip pauses off screen, in a hidden tab, with the menu open, and for 6 s\nafter any touch.\nReduced motion: no self-play, no glide; steps change the scene at once.\nKeyboard: Tab to the strip, ← → step through the nights, Home / End jump.\nSound: silent until the visitor interacts, when `sound` is false, and when\n<html data-cd-mute=\"1\">. The AudioContext is created on the first sound.\n\n## Another stack\nFor SwiftUI, React Native or a different web framework, the full rebuild prompt: get_design with slug \"mantle\" and what \"prompt\", or `curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=mantle&part=prompt&key=[REDACTED]\" -o Mantle.prompt.md`.\n\n## Make it theirs\n\nRender it untouched once. Then change only what makes it the user's.\n\n**Change, through the props first (they are listed at the top of the file):**\n- **The words.** The headline says what their product is, in under 10 words a customer would say. The sub-line adds one fact. The button says what happens (\"Book a table\", not \"Get started\"). Names, prices and numbers shown in the scene become their real ones: uneven and believable. Never invent logos, testimonials, ratings or statistics.\n- **The one colour.** Give the accent prop their colour. Keep it to one. Check text on it still reaches 4.5:1.\n- **Sound.** Pass sound={false} unless the product wants it. It stays silent until the first gesture either way.\n- **The pictures.** Their own photographs through the picture props, at the same crop and aspect, graded like the originals. No stock, no placeholder, no drawing standing in for a photo.\n- **The brand face,** only if they have one: swap the display face, keep the text face, retune the tracking.\n\n- **A site that scrolls** (its file takes a flow prop): on a real page pass flow, so it is a normal document that the browser scrolls, and its tour is off. Without flow it scrolls inside its own box, which is right for a preview, a card or a frame. Its sections are theirs to rewrite, reorder or cut; keep at least the hero, two sections and the closing scene.\n\n**Never change:** the composition (what sits behind what, what crosses what), the spring and timing constants, the reduced-motion branch, the pause when it is off screen, the keyboard handling. Do not wrap it in a card, add a pill badge over the headline, a second headline under it, gradient text or a glow. Do not put a second showpiece beside it.\n\n**Then the rest of the page must hold its level:** four to six sections, each with its own move or image, never three feature cards by habit. design_guide kind \"website\", topic \"layout\".\n\n**Before you say done:**\n1. Look at it at 390, 768, 1280 and 1440 wide, then 320 (nothing scrolls sideways) and 1536x864.\n2. Keyboard only: every control reachable, focus visible.\n3. Reduced motion on: complete and calm.\n4. design_guide kind \"website\", topic \"review\": run the scan and score it."
+}

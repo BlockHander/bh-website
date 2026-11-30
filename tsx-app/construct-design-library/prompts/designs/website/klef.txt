@@ -1,0 +1,52 @@
+# Klef: a hand that holds the key, and a squeeze you can see travel
+
+Build a one-screen hero for a fictional finance product, KLEF, as a single React component with a small WebGL shader and no library. Klef is a pocket key for company money: any payment above your limit waits until somebody squeezes the key. The page shows exactly that, over and over: a hand holds the key, squeezes, light runs along a line to a card, and the waiting payment is signed.
+
+## The picture (generate it, then cut it out)
+
+One photograph, portrait 2:3, generated with this prompt:
+
+> Studio product photograph, photorealistic, shot on a medium-format camera with an 85mm lens, sharp focus throughout. A single adult hand and forearm rise vertically from the bottom edge of the frame (the forearm is cut off by the bottom edge, there is no elbow). The hand holds up a small device between the thumb on the left and four fingers curled around the right side, presenting its front face to the camera at chest height, slightly tilted, as if showing it. Natural relaxed grip, warm olive skin, short clean nails, correct anatomy with exactly five fingers. The forearm wears the cuff of a saturated cobalt blue cotton sleeve. The device is a pocket key the size of a matchbox: a smooth rounded rectangle about 5 cm by 4 cm and 1 cm thick, with softly rounded corners, made of glossy deep oxblood-red lacquer with a mirror-like sheen. One thin recessed light strip runs horizontally across the lower third of its front face, glowing a warm golden amber and casting a faint warm light onto the thumb. No text, no logo, no symbols, no buttons, no screen on the device. Background: a completely plain, flat, evenly lit pale neutral grey seamless studio backdrop, nothing else in frame. Lighting: a large soft key light from the upper left, a gentle warm rim light from the right, crisp natural skin texture. The subject occupies the lower two thirds of the picture.
+
+Check it at full size (five fingers, no warped device, no text). Cut the subject out with alpha (Apple Vision "lift subject" or any matting tool), remove backdrop grey caught between the forearm's hairs, pad it with 56 px of empty space left and right and 40 px on top, and save it as `hand.webp` (763 × 1123 here).
+
+Then make `depth.webp`, the same size, from a monocular depth model (Depth Anything V2 small is enough), reworked like this: white is near; subtract the depth of the heel of the palm so that mid grey (0.5) is the axis of the turn; fade the relief to zero from the wrist down to the cuff so the sleeve stays pinned; clip the deep hole between thumb and key; carry each value outwards past the outline (nearest inside value, about 40 px) so the outline moves with its pixels; blur it broadly (about 13 px). Cliffs in a depth map tear when pixels are pulled sideways; a soft one turns like one held object.
+
+## Layers, back to front (1440 × 900 reference; everything in container units)
+
+1. Ground `#ece4d6` (warm bone), lit: a soft white pool behind the hand (radial, centre 50% 64%), a white wash from the top left, a faint oxblood shadow in the bottom right corner and a fainter cobalt one bottom left, darker towards all edges, 7% multiply grain.
+2. Two ripple rings centred on the key (see motion).
+3. Lines: thin grooves pressed into the ground (1.15 px, `rgba(74,28,20,.27)` with a white copy 1.3 px lower as the lit edge), straight runs with rounded corners: one horizon through the key from the left edge to above the card, then down into the card; a branch from the top left corner down to the horizon at 20% of the width; a branch from the top right down to it at 79.5%; a short stub near the left edge. Their geometry is measured from the hand and the card in JS, so they meet at any size.
+4. Six raised glass nodes on the lines (rounded squares, 2.25cqi, white-to-bone gradient, inner white edge, soft drop shadow, a 16 px line icon in oxblood: bank, person, pause, receipt, dots; the lock on the right junction is larger, 3cqi).
+5. A patch of white light on the ground behind the key (the lacquer's reflection) and an amber pool under it.
+6. The hand: canvas (WebGL) over the same picture as an `<img>` fallback, plus a blurred black copy as a soft shadow offset right and down. Bottom −4%, height `104% − 25.5cqi`, the key centred on the page.
+7. Top block, centred: small line "Used by 1,900 finance teams" with the mark; headline in two lines, "Company money moves" in `#a8968a` and "when you say so." in ink `#2a0a10`; one sentence "A key for your pocket. Big payments wait until you squeeze it."; two buttons, "Get your key" (oxblood gradient `#8e1726 → #650c16`, white text, inner highlight, coloured shadow) and "See it sign" (white).
+8. Nav: left a white pill with the mark (an oxblood rounded square with one amber bar), "Klef" and a small oxblood menu key; right "Log in" (white) and "Sign up" (ink).
+9. Bottom left, two lines only: "Limits you set." (ink) / "One squeeze to approve." (`#a8968a`).
+10. Bottom right, one card (20.6cqi × 10.6cqi, radius 1.25cqi, white-to-warm gradient, lit top edge, two layered warm shadows) with the edges of the next two payments peeking above it. On it: a chip "Waiting for your key" (amber tint, pulsing dot) and the time; the payee; the amount, large; the reason ("Above your €25,000 limit").
+
+Payments, in order: Payroll · March €84,200.00 · Nordlys Freight €31,450.00 · VAT · first quarter €58,910.00 · Office lease · Q2 €27,600.00 · Kiln Studio €12,800.00.
+
+## Type
+
+Bricolage Grotesque (Google Fonts, opsz 96, weight 620, tracking −0.042em, line height 0.95) for the headline at 4.85cqi (70 px at 1440), for the amount (2.72cqi) and for the two lines bottom left (1.72cqi). Geist for everything else: body 1.16cqi, buttons 1.02cqi weight 550, chip 0.84cqi. Tabular figures on amounts and times.
+
+## Colour
+
+Ground `#ece4d6` · ink `#2a0a10` · oxblood `#74101c` · amber `#ff9d1c` · hot orange `#ff6a00` (the pulse's core) · cobalt `#2334d0` (the sleeve, and "Signed") · muted `#a8968a`. No purple, no grey UI.
+
+## Motion (one loop, 2.3 s, driven by requestAnimationFrame)
+
+- The hand, always: the shader samples the depth at each pixel and pulls the photograph sideways by `(depth − 0.5) × angle × 0.085` of its width (two passes, so the pull uses the depth of where it lands), and lights the slopes by `1 + slope × angle × 2.6`. The angle swings as `sin(1.45t)·1.02 + sin(0.63t + 1.1)·0.25`. The whole arm also rotates from below the cuff (±2.8°, `sin(1.05t)`), bobs a few pixels, and its shadow slides the other way. The white patch on the ground swings ±17cqi against the angle.
+- The squeeze, at the start of each loop: the arm lifts 0.45cqi, grows 3% and twists a little for 160 ms, then settles (exponential, 200 ms). The strip flares: in the shader, pixels that are amber get `+0.9 × flare`, and a halo around the strip's line segment lights the lacquer and the thumb; an amber pool on the ground and a halo behind the hand rise with it (flare peaks in 100 ms, decays over 340 ms). Between squeezes the strip breathes (`sin(2.6t)`).
+- The ripple: two rings leave the key (the second 160 ms later, weaker), growing to 150cqi across in 1.25 s (ease-out power 2.2) and fading: a lit band with a thin dark edge behind it, like a wave in the ground.
+- The headline: a narrow amber highlight crosses "when you say so." left to right in 0.95 s (a 300%-wide gradient clipped to the text).
+- The pulse: from 80 ms, a comet (hot orange core 2.6 px, amber glow 12 px, a white-hot head) runs the line from the key through the lock to the card in 620 ms. Nodes light amber and lift as anything passes them.
+- The card: when the pulse lands it stamps (scale 1.045 and back, 500 ms, an amber ring fading out), the chip turns into "✓ Signed" in cobalt and the reason into "Signed with your key". 800 ms later it leaves to the right (135%, rotated 5°, ease-in 500 ms) while the next payment comes forward from the stack (560 ms, slight overshoot).
+- In between, small oxblood streaks (a dot with a 54 px tail) keep arriving along the three feeder lines towards the key, at 330–420 px/s.
+- With no pointer the view drifts by itself (`sin(0.74t)`, `cos(0.58t)`), so the planes part: ground −0.5cqi, lines −0.85cqi, text +0.28cqi, hand +1cqi, card +1.5cqi per unit. A mouse takes that over and also turns the hand; nothing pauses for it.
+- Paused off screen and in a hidden tab. Reduced motion: one still frame (hand at rest, a payment waiting, no pulses). Without WebGL the photograph itself sways.
+
+## Phone (container under 640 px)
+
+Headline 9cqi, the sentence in two lines, buttons 11cqi tall; "Log in" and the bottom-left lines drop away; the hand stands larger (up to 56% of the height) and left of centre; the card is 58cqi wide over the sleeve at the bottom right; two nodes only.

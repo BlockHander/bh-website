@@ -1,0 +1,43 @@
+# Yarrow: rebuild brief
+
+## What it is and for whom
+A one-page site for Yarrow, an operations consultancy for growing restaurant and hospitality groups (two sites to forty). The buyer is an owner who is about to open another site and is afraid the first ones will slip. The page has to feel grounded and calm, outdoors rather than corporate, and confident enough to talk in three huge words. One action: book a walk-through.
+
+## Layout at 1440 x 900
+Five scenes in one scroller. The hero is sticky; a cream sheet slides up over it.
+
+1. **Hero (full bleed photo, 900 tall).** A lone tree on a dark hill under a deep cobalt sky, trunk at about 61% of the width once cropped, canopy from 14% to 55% of the height, the hill rising from lower left to right, a motion-blurred figure in signal orange walking right in the lower left (x 25 to 38%). Crop the photo with `object-fit: cover; object-position: 0% 42%` and let it bleed 4 to 5% past every edge for parallax.
+   - Two words stacked in the clear sky left of the canopy: "GROWTH" at left 1.6cqi, top 23%; "WITHOUT" under it (line height .9) indented to 6.2cqi. They must end before the canopy.
+   - The third word, which rolls through "CHAOS", "BURNOUT", "WASTE", sits on the dark grass right of the trunk: left 59cqi, top 66.5%. Reading order is left, left, right: "Growth without chaos".
+   - A 13px paragraph pinned under "WITHOUT" (left 6.2cqi, about 15cqi wide); a second one under the rolling word at left 77cqi.
+   - Nav at the top, 11px caps: the wordmark "YARROW" with a small orange asterisk, "Restaurant operations" at 24.6cqi, "Contact us" underlined at 77cqi (the same column as the right paragraph), "Menu" with two lines at the right.
+   - Bottom left: "(01)" and three short bars, the active one filling in orange over 2.2 s; clicking steps the word. Bottom right: "BOOK A WALK-THROUGH" in 1.9cqi caps, underlined with a 2px rule, an arrow after it.
+2. **Values (cream, 900 tall).** Label "(02) What we hold to" top left; a two-tone statement in 2.15cqi across columns 2 and 3 of a 4-column grid: the first sentence in ink, the rest in grey. At the bottom, four columns, each a number (01 to 04), a portrait and one word: COMPOSURE, CANDOUR, THRIFT, STAMINA. The active one is shown large (23 x 19cqi) with a one-line explanation under its word; the others are at 46%. Hover or focus picks one; left alone they take turns every 2.2 s.
+3. **Partners (cream, 900 tall).** A name set huge and stacked, centred, 7.4cqi, weight 500, line height .86, uppercase: first name, last name, a row with the portrait in parentheses, then the role on two lines. The portrait row is a hairline running out to both edges with a small black asterisk and a round arrow button on each side, and a big orange asterisk before the "(". The three partners roll by every 2.6 s; click, arrows or the keyboard step them. Counter "01 / 03" top right.
+4. **Quote (cobalt panel #10309f, 900 tall).** Giant light parentheses (24cqi), an orange asterisk before the left one, a 1.5cqi quote between them: the first sentence in full cream, the rest at 62%. The brackets start 8cqi closer and open when the panel arrives; on hover they close in a little. Under a hairline, three figures in 4.4cqi that count up once: "-18%" food waste in the first year, "11 days" from keys to a full first service, "40" sites.
+5. **Closing scene.** The hero photo again, scaled 1.6 from the lower left so the orange figure walks through the middle and the tree leans in from the right. "CALL BEFORE / THE NEXT SITE" in 6.6cqi top left (second line indented 6.2cqi), a short paragraph and the underlined CTA bottom right, a footer row of four 11px caps items on a hairline.
+
+## Type
+Archivo from Google Fonts, the variable file with the width axis (`wdth,wght@62..125,300..700`). Display words weight 500, `font-stretch: 112%` (a control offers 125% and 88%), letter spacing -0.025em. Partner names at 100% width. Parentheses weight 300. Labels 11px caps, tracked 0.06em. Body 13px, line height 1.32.
+
+## Colour
+Cream ground #f4eee2, ink #16150f, grey #6f6a5f, snow #f6f1e7 for type on the photo, cobalt panel #10309f (from the sky), one accent: signal orange #ff5a1f, taken from the figure's coat, used only for asterisks, the active number and the progress bar.
+
+## Imagery
+Hero, 2000 x 1125: "A lone round tree on the crest of a grassy hill at blue hour, deep cobalt sky, last warm light on the top of the canopy, the hill rising from lower left to right, a person in a bright orange coat walking right across the lower left, strong motion blur on the person only, shot low from the slope, 35mm, film grain." Portraits, 1000 x 1333, one in colour and three in black and white, outdoors in the same hills: a woman in a white hooded high collar against cobalt sky and warm sun; a man in his fifties in a wide-brimmed hat on a stone wall; a young man in a long pale trench coat by a lake; a woman in her forties in a dark leather jacket on a hillside.
+
+## Motion
+- Load: the photo eases from scale 1.14 to 1 over 2.8 s; the words start further apart (left ones 16 to 24cqi to the left, the right one 18cqi to the right) and close in over 1.5 to 1.7 s, `cubic-bezier(.16,1,.3,1)`. They start at full opacity, so the first frame is already a composition.
+- One requestAnimationFrame loop writes `--mx`, `--my` and `--sc` on the hero. With the pointer: words follow at 1.5, 2.4 and 2.2cqi per unit, the photo moves the other way by 1.1cqi. Without it, a slow sine drift (periods of about 12 and 17 s) so the hero never stands still. On scroll the left words go left and up, the right word right and up, the photo slower: the gap around the tree opens.
+- The rolling word: each letter in a clipped line; the old word leaves upwards in 0.4 s with an ease-in, the new rises in 0.8 s with an ease-out, letters 30 ms apart.
+- The page tours itself: rests 6 s on the hero, glides 1.1 to 1.6 s to each section, rests 4.4 s, returns to the top. Any wheel, touch, press or key pauses it for 8 s.
+- Reduced motion: everything in place, no loop, no rolling, no tour.
+
+## Phone (390 x 844)
+The photo is centred on the tree. The three words sit at the top at 14.2cqi: GROWTH left, WITHOUT right, the rolling word left. The paragraph moves above the progress bars, the CTA runs along the bottom. Values become a 2 x 2 grid of full-size portraits. The name is 14.5cqi; the arrow buttons stay on the line. Brackets 44cqi with the quote at 4.2cqi; figures stack. The closing words drop to 9.8cqi.
+
+## Copy
+Hero: "Growth without chaos / burnout / waste." "Yarrow builds the back of house for restaurant groups that are growing: prep, ordering, rotas and openings, so site four runs like site one." "Operations for restaurants and hospitality groups, from two sites to forty." Values: Composure (a rush is a systems problem long before it is a people problem), Candour (on day one we tell you which dish is quietly losing you money), Thrift (waste is weighed in kilos, every night, bin by bin), Stamina (we stay through the first three Saturdays of every opening). Partners: Nell Adair, founding partner; Hal Brennan, openings lead; Astrid Voss, kitchen systems. Quote: "We opened our third site in March and nobody on the floor noticed. That is the compliment. Yarrow rebuilt prep, ordering and the rota before we had signed the lease." Ruth Calder, owner, Saltgrass Kitchens. Closing: "Call before the next site." "We walk your floor during a real service, then send a one-page plan within the week. No deck."
+
+## Access
+The headline is a real h1 (only the current rolling word is exposed to screen readers). Every control is a button with a label; the partner stack is a focusable group stepped by arrow keys, Enter or Space; the portraits respond to focus as well as hover. Type on the photo is cream on dark sky or grass, measured above 7:1.

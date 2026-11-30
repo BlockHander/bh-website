@@ -1,0 +1,65 @@
+# Mantle · portrait nights hero
+
+The first screen of a series of portrait nights ("one sitter, one record, the room in the dark"). A strip of studio portraits crosses the middle of the screen edge to edge; the card in the centre slot stands twice as tall and drops below the strip. Behind everything, the whole page IS that person: the same photograph, enlarged into a giant dark profile on the colour of the paper they sat in front of. Every 3.5 s the strip glides by itself: the next portrait slides into the slot and lifts with a spring, and the screen turns into them. Their silhouette opens out of the raised card to fill the page, the ground becomes their backdrop colour (red → cobalt → ochre → green → grey → oxblood → teal → rose), and the title, the facts and the counter roll over.
+
+## Images (eight sitters, two files each)
+
+One shoot, eight adults, each on one seamless paper colour. Prompt (portrait 2:3, gpt-image class), with BACKDROP and SUBJECT swapped per sitter:
+
+"Editorial studio portrait photograph for an art exhibition poster. Low-key lighting: one hard light from behind and to the side, so the face and body fall mostly into deep shadow, with only a thin bright rim of light along the profile line (forehead, nose, lips, chin) and the edge of the hair; the figure reads as an almost black silhouette. The seamless BACKDROP paper behind is lit separately, evenly and brightly, so it glows flat and saturated around the dark figure, very slight falloff to the corners. Framing: vertical, head and shoulders centred, the head in the upper part of the frame with clear backdrop above it, the shoulders running off the bottom edge. Shot on a medium format camera with an 80mm lens, real skin texture, subtle film grain, calm and quiet mood. No text, no logo, no props. Subject: SUBJECT"
+
+1. deep signal red: a Black woman, late twenties, high sculpted bun with a few loose thin braids, strict profile facing right, dark high-collared wool coat.
+2. deep cobalt blue: an East Asian man, thirties, short cropped black hair, profile facing left, black fine-knit turtleneck.
+3. warm ochre mustard: a South Asian woman, forties, low tight ponytail, profile facing right, chin raised, dark coat collar up.
+4. dark bottle green: a white man, sixties, short grey beard, cropped silver hair, profile facing right, dark wool jacket.
+5. cool mid grey: a Black man, thirties, short twists, three-quarter profile facing left, eyes lowered, black shirt.
+6. deep oxblood: a woman, thirties, glossy chin-length black bob, profile facing left, black turtleneck.
+7. deep petrol teal: a North African man, twenties, dense curly hair, profile facing right, dark bomber collar.
+8. dusty rose: a Black woman, fifties, short natural grey afro, profile facing left, black top, one small gold hoop.
+
+- `card-N.webp` (600×900): the photograph as shot.
+- `bg-N.webp` (1000×1500): the same photograph graded into the giant background. Backdrop colour = median of the top corners. Subject mask = pixels darker than 62% of the backdrop's luminance (ramp over 30%, 2 px blur). Backdrop muted: saturation ×0.80, brightness ×1.06. Subject crushed to 22% of itself, so it reads as a near-black silhouette with a trace of texture and the rim light.
+- Per sitter also note five backdrop colours down the photo's sides (top, 25%, 50%, 75%, bottom; subject pixels excluded): they paint the layer behind the photo so its edges disappear.
+
+## Layers (back to front)
+
+1. Eight background layers, one per sitter, stacked. Each: a vertical gradient of its five edge colours (0 / 27 / 59 / 90 / 118%), and the `bg` photo centred, 126% of the screen's height, top −4%, nudged sideways per sitter (−12…+6% of its width) so the head sits near the centre. Its mask is three gradients intersected: 11% side fades, a 9% top fade, and an ellipse (80% × 116% at 50% 22%, solid to 72%, gone at 97%) so the shoulders dissolve where the photo ends. The active layer breathes (scale 1 → 1.035 over 9 s, alternate).
+2. Shade: radial vignette (transparent to 50%, rgba(0,0,0,.30) at the corners) + 10% darker top and 20% darker bottom.
+3. Grain: fractal-noise SVG, opacity .16, overlay blend.
+4. Top bar, centred at 1.9cqi from the top: "↖ BACK" pill, the wordmark "MANTLE", "MENU ≡" pill, 4.6cqi apart. Pills: 30 px tall, 999 px radius, rgba(0,0,0,.20) + a 1 px rgba(255,255,255,.09) inner line, 14 px backdrop blur; text Inter Tight 500, 0.84cqi (11–12.5 px), uppercase, +0.02em. Menu drops a smoked-glass panel (rgba(14,10,10,.42), 22 px blur, 14 px radius) with four links: 01 Nights, 02 Sitters, 03 Records, 04 Visit (index in Geist Mono 10.5 px at 55%). Escape or a press outside closes it.
+5. Title, bottom-left, its last line sitting 1.15cqi above the strip: two lines, one word each. Inter Tight 500, 5.5cqi (≈79 px at 1440), line-height .9, tracking −0.045em, white.
+6. Facts row, baseline 1.05cqi above the strip, Geist Mono 400, 0.84cqi, uppercase, +0.03em: "BY HALF LIGHT COLLECTIVE" at 26.1cqi, the date at 73cqi, the hours at 85.4cqi, the city right-aligned 1.2cqi from the edge.
+7. The strip, top at 50%: cards 15cqi wide, short height 0.67 × width, 0.42cqi gaps, 3 px radius, centred on the slot. The slot's card is 2× tall (clip-path un-clips its lower half).
+8. Bottom-left: the counter: "01" (rolling) and "08" in Geist Mono 0.78cqi above a 1 px rgba(255,255,255,.32) line 21.2cqi wide; a 2 px white thumb 1/8 of the line slides to the slot's index (700 ms, cubic-bezier(.3,1.25,.45,1)).
+9. Bottom-right: a mono note "64 PLACES A NIGHT · FROM €18" (60% white), the line "Portrait nights you listen to: one sitter, one record, the room in the dark." (Inter Tight 400, 0.98cqi, 86% white, right-aligned, balanced), and the action "Get a place ↗": a white pill, 3.2cqi tall, Inter Tight 600, its text the current ground pushed 38% darker (colour crossfades 900 ms).
+
+## Copy (the eight nights)
+
+| # | Title | By | Date | Hours | City | Ground |
+|---|---|---|---|---|---|---|
+| 1 | Salt Season | Half Light Collective | Sat May 08 | 9PM–2AM | Lisbon | #9a0d16 |
+| 2 | Cobalt Hours | North Room | Sat May 22 | 8PM–1AM | Rotterdam | #1131b0 |
+| 3 | Low Sun | Ochre Sound | Sat Jun 05 | 9PM–3AM | Marseille | #d0921e |
+| 4 | Green Rooms | The Quiet Press | Sat Jun 19 | 8PM–12AM | Glasgow | #0d4724 |
+| 5 | Grey Weather | Still House | Sat Jul 03 | 9PM–2AM | Copenhagen | #93979a |
+| 6 | Late Velvet | Half Light Collective | Sat Jul 17 | 10PM–3AM | Porto | #670919 |
+| 7 | Deep Water | Tidal Radio | Sat Jul 31 | 9PM–2AM | Naples | #0f6261 |
+| 8 | Rose Hour | Soft Focus | Sat Aug 14 | 8PM–1AM | Seville | #c76878 |
+
+## Type
+
+Inter Tight (500 title, 400/500/600 UI), Archivo condensed (wdth 62, 800) for the wordmark only, Geist Mono 400 for facts, counter and notes. All from Google Fonts.
+
+## Motion
+
+- The strip is one number, `pos`, a spring toward a whole card (k 140, damping 21, a touch of overshoot). Each card sits at its wrapped distance from `pos` (−n/2…n/2), so the row never ends and cards wrap round off screen.
+- The lift is a separate spring per card (k 320, damping 17): the card that reaches the slot (|distance| < .34) grows to full height and overshoots a hair, the one leaving folds back up. The photo inside pans from the face (short) to the whole picture (tall).
+- When the slot changes, the new background layer is revealed from the raised card's rectangle to the full screen: `clip-path: inset(card rect round 3px) → inset(0 round 0)`, 1050 ms, cubic-bezier(.72,0,.18,1), while its photo settles from scale 1.16 and brightness 1.5 to 1 (1300 ms). The previous layer stays under it until covered.
+- Title lines, facts and the counter digit roll: old and new travel together, one line apart (125%), 740 ms cubic-bezier(.7,0,.16,1), the second title line 70 ms late, facts 60–190 ms late.
+- Self-play every 3.5 s; pauses 6 s after any touch, off screen (IntersectionObserver), in a hidden tab and while the menu is open.
+- Input: drag the strip (follows the hand, flicks up to ±2.4 cards on release), click a card to bring it to the slot, ← → / Home / End on the focused strip, hover a card to raise it 0.55cqi and show its title and city in mono on it. A 40 ms band-passed noise tick on each step you make.
+- Reduced motion: no self-play, no glide, no reveal, no rolls: steps swap the scene at once.
+
+## Phone (390 × 844)
+
+Same layers, recomposed: cards 31cqi wide with 1cqi gaps, strip top at 47%; the background photo 90% of the height anchored to the bottom; title 15.4cqi above the strip, facts on two rows (BY … over date · hours · city right); line and action side by side 62 px from the bottom, the counter full width under them.

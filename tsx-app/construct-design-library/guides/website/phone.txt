@@ -1,0 +1,54 @@
+# Website: the phone
+
+About half the visitors are on a phone, and most of those arrive from a link inside Instagram, X or TikTok: an in-app browser, a shorter viewport, no hover, a slower network. Design the phone as its own composition.
+
+## The first screen at 390x844, 375x667 and about 390x660 (an in-app browser)
+
+- All of it in view: what it is, the evidence (the picture, the product, the number) and the one action. Nothing pushed under the fold by a tall nav or a pill.
+- Headline 40 to 64px, two to four lines, sized with clamp() or container units so it fills the width with intent. Body 16px or more. Inputs at 16px or iOS zooms the page.
+- A container query never styles its own container. Put container-type on the root and every size variable (a --u unit, card widths) on its first child, or the phone keeps the desktop sizes while the query looks right. Two builders of the library fell into this the same day.
+- The picture's subject repositioned for the tall frame (object-position or its own crop). The face never under the headline.
+- Nav: the name, one action and a menu. The menu opens as a sheet from the bottom, reachable with the thumb.
+
+## Thumbs
+
+- The primary action in the bottom third. After the hero scrolls away, a sticky bottom bar may carry the one action: one button, safe-area padding, hidden while the keyboard is open.
+- Targets 44px, 8px apart. Nothing important in the top corners.
+
+## Recompose, never stack
+
+- A side-by-side becomes one picture with the words over or under it, not two halves.
+- A rail becomes a swipe row: scroll-snap, cards at 78 to 86% of the width, the next one peeking.
+- A grid of four becomes two by two, or a rail. Never four full-width blocks in a column.
+- An object that crosses an edge on the desktop still crosses it, smaller.
+- Hover reveals become visible or tap-revealed. Guard hover styles with @media (hover: hover).
+
+## Viewport
+
+- 100svh for the hero (stable), dvh only for overlays. Never 100vh or 100vw.
+- env(safe-area-inset-*) on anything fixed to an edge.
+- No sideways scroll: overflow-x: clip on the page wrapper for decorations that bleed.
+- Horizontal drags only: touch-action: pan-y on the dragged thing, so the page still scrolls.
+
+## Performance, on a mid-range Android
+
+- Largest contentful paint under 2.5 seconds on 4G: the hero picture about 150KB at phone width (srcset), one font file preloaded, small hero JavaScript.
+- One heavy live thing on screen at a time: a canvas, a video or a shader. Pause it off screen (IntersectionObserver) and when the tab hides (visibilitychange).
+- Canvas resolution capped at a pixel ratio of 2 (1.5 for full-screen effects).
+- backdrop-filter only on small pieces. A full-screen blur drops frames on phones.
+- Video: muted, playsinline, autoplay, loop, a poster frame, under 2MB at phone width. A still instead under reduced motion or Save-Data.
+
+## Motion
+
+Scroll is the main input: never hijack it. Parallax small (2 to 6%). No device-orientation effects (iOS asks for permission). Every self-playing loop stops under reduced motion.
+
+## Forms
+
+Labels above fields. type="email", type="tel", inputmode="numeric", autocomplete on every field. The keyboard covers the lower half: the field in focus and its button stay visible.
+
+## Check
+
+Render 390x844, 375x667, 360x780 (Android) and a 390x660 in-app height. Then landscape, text zoom at 200%, and a 4x CPU slowdown. A real phone when you can: say in your report what you could not try.
+
+---
+More for a website: design_guide with kind "website" and topic "process", "reference", "slop", "copy", "type", "color", "imagery", "layout", "motion", "platforms", "library", "review".

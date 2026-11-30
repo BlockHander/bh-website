@@ -1,0 +1,20 @@
+# iPhone app screen: the order of work
+
+You are taking a Construct Design app screen into someone's app. In the library it is one 393x852 screen in React, which runs in the browser. In a native app it is the specification, not the code.
+
+1. **Brief, in one message.** Skip what you know. What the app is and who it is for. The core action: what someone does in the first ten seconds, every day. Built with what (SwiftUI, Expo or React Native, Flutter, nothing yet). Three words for the feel. Free, subscription or one-time, and the price. Something they wrote, for the voice. What exists: name, icon, colours, fonts, a codebase. A screenshot they love: topic "reference".
+2. **Name the default you refuse.** What the top three apps in the category share, and its colour (green for money, sage for plants, navy and violet for sleep, a flag's colours for a language app). Topic "slop".
+3. **Choose the taste, then the screen.** design_taste with query, the brief and kind "app": the header archetype (the screen as the thing, the light as the data, ...) and the styles, with the screens that carry them. Then search_designs with kind "app". Take the one whose idea fits ("a budget you can pour"), then make it about their thing. Topic "library": the rules recent designs taught.
+4. **Voice and content first.** Who is speaking, and three rules you can check. Then the exact content of the screen: every label, value, name and date, in a realistic mid-use state (some done, one overdue, one new). Topic "copy".
+5. **Take it.** get_design. For a React or web project, run the install commands. For a native app, get the rebuild prompt (get_design with what "prompt") and build from it: SwiftUI first (topic "swiftui"), Jetpack Compose for Android (topic "android").
+6. **Make it theirs:** their data, their one colour, their names. Keep the interaction that makes it this design.
+7. **Build the other screens to the same level:** a detail screen one level deeper, a second core screen, the empty or first-run state, dark mode. One hero per screen. Topics "layout", "type", "color", "imagery", "motion". If the app charges: topic "paywall". Then, if FEEL is installed, run /feel: it adds press, sheets, toasts, screen changes and drag across the app (SwiftUI, React Native or web), and leaves the library designs' own motion alone.
+8. **Check on a device or the simulator:** the smallest phone (375x667), the largest Dynamic Type size, dark mode, VoiceOver, Reduce Motion.
+9. **Review.** Topic "review". Report honest scores and what only a real device can show.
+
+## What never ships
+
+A greeting header ("Good morning, Maya"). A dashboard skeleton by habit. Emoji as icons. A centred "+" floating over the tab bar. Cards inside cards. Liquid Glass on content. Grey placeholder boxes. Fake data, invented proof, fake urgency.
+
+---
+More for a iPhone app: design_guide with kind "app" and topic "reference", "slop", "copy", "type", "color", "imagery", "layout", "motion", "swiftui", "android", "paywall", "library", "review".

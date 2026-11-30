@@ -1,0 +1,30 @@
+Construct Design holds 344 designs. Every slug, by kind and category:
+
+**Websites · Agency** (7): `yarrow`, `auge`, `cusp`, `verso`, `limelight`, `dozen`, `signal`
+**Websites · AI** (12): `ferry`, `halation`, `sayso`, `vesper`, `halcyon`, `ora-call`, `nightshift`, `nova`, `pitch`, `quanta`, `relay`, `forge`
+**Websites · Commerce** (10): `ostra`, `gale`, `haze`, `petal`, `gassa`, `harvest`, `madder`, `maison-sel`, `pith`, `ferment`
+**Websites · Finance** (8): `aloft`, `catena`, `klef`, `orla`, `sora`, `ledgerline`, `lumen`, `vault`
+**Websites · Health** (4): `runa`, `solene`, `bloom`, `kin`
+**Websites · Local** (9): `calder-health`, `ember-bathhouse`, `fernway`, `harlow-vane`, `lumen-dental`, `maison-olive`, `marlos`, `tally-pine`, `voltline`
+**Websites · Portfolio** (6): `indaco`, `kron`, `juno`, `hana`, `leo`, `ciao`
+**Websites · SaaS** (7): `rota`, `tessel`, `furrow`, `stratus`, `wayside`, `canopy`, `tidal`
+**Websites · Studio** (10): `refract`, `mantle`, `ondo`, `vigil`, `apogee`, `farsight`, `nocturne`, `ritaglio`, `slate`, `aerie`
+**Websites · Travel** (3): `saltbox`, `commons`, `alpina`
+**App screens · Finance** (6): `ember`, `knead`, `lump`, `pocket`, `till`, `ledger`
+**App screens · Food** (2): `dash`, `mise`
+**App screens · Health** (7): `passo`, `tonic`, `drift`, `torus`, `breathe`, `lift`, `trail`
+**App screens · Home** (4): `stoke`, `alba`, `brasa`, `hearth`
+**App screens · Music** (2): `pod`, `sleeve`
+**App screens · Productivity** (11): `margin`, `murmur`, `rouse`, `prism`, `recall`, `daybook`, `halo`, `notes`, `wren`, `onboard`, `scan`
+**App screens · Social** (4): `kino`, `gather`, `chat`, `loop`
+**App screens · Travel** (7): `sereno`, `cairn`, `almanac`, `vane`, `gate`, `stay`, `volt`
+**Components · Drag** (51): `blur-tiles`, `dusk-strip`, `forecast-glass`, `grain-sun`, `hatch-globe`, `ride-ring`, `sun-orb`, `card-arc`, `channel-rail`, `portrait-strip`, `slide-counter`, `dot-scale`, `glow-slider`, `polaroid-drop`, `select-frame`, `tick-dial`, `tick-ruler`, `time-ruler`, `wallet-widget`, `memory-card`, `perk-marquee`, `assignee-picker`, `bead-rail`, `bottom-sheet`, `date-range`, `agenda`, `donut-chart`, `kanban-drag`, `lost-zero`, `price-switch`, `pull-cord`, `reactions`, `reorder-list`, `signature-pad`, `taut-line`, `tear-stub`, `upload-drop`, `weather`, `notch-slider`, `notif-stack`, `scrub-number`, `glass-deck`, `album-stack`, `before-after`, `dot-globe`, `picker-wheel`, `range-dial`, `rolling-counter`, `split-panes`, `swipe-deck`, `swipe-to-pay`
+**Components · Hover** (51): `contact-pill`, `dot-trend`, `layer-stack`, `award-seal`, `blur-contexts`, `blur-frames`, `burst-marquee`, `eclipse-ring`, `leak-tile`, `look-up`, `now-card`, `pebble-pills`, `pixel-eyes`, `step-focus`, `stride-bars`, `touch-spark`, `turn-portrait`, `word-pills`, `announce-pill`, `face-card`, `float-vial`, `glass-month`, `lineup-hover`, `live-cursors`, `bubble-plot`, `card-pocket`, `dot-digits`, `field-alert`, `float-tiles`, `glass-orb`, `paper-steps`, `punch-grill`, `tape-tags`, `wave-tile`, `frost-card`, `image-accordion`, `sparkline-scrub`, `profile-card`, `tooltip-follow`, `activity-heatmap`, `bar-chart`, `avatar-stack`, `magnify-dock`, `dot-field`, `envelope`, `eye-follow`, `file-folder`, `magnetic-button`, `member-card`, `particle-word`, `stacked-bars`
+**Components · Loading** (13): `battery-split`, `route-pills`, `comet-bar`, `gauge-sheet`, `glow-blocks`, `notch-stats`, `tick-day`, `file-hatch`, `skeleton-swap`, `agent-run`, `paper-loader`, `receipt`, `thinking-shimmer`
+**Components · Press** (51): `task-stack`, `untangle`, `bottle-fill`, `gloss-keys`, `bag-count`, `beat-wordmark`, `follow-stats`, `glass-more`, `join-group`, `live-card`, `pill-nav`, `publish-bar`, `script-over`, `story-pills`, `ticket-bar`, `alarm-cards`, `cut-letters`, `dot-amount`, `icon-plate`, `ring-tile`, `talk-box`, `voice-pill`, `action-tiles`, `event-card`, `ring-avatar`, `add-to-cart`, `async-button`, `batteries`, `card-printer`, `confirm-pop`, `context-menu`, `file-tree`, `inline-alert`, `now-playing`, `app-sidebar`, `stepper-flow`, `streak-flame`, `swing-bell`, `toast-stack`, `wax-seal`, `check-list`, `voice-note`, `focus-mode`, `card-fan`, `copy-field`, `hold-to-confirm`, `phone-island`, `like-burst`, `pay-button`, `seat-stepper`, `stretch-switch`
+**Components · Scroll** (9): `figure-rows`, `ghost-header`, `flow-index`, `pile-up`, `reading-light`, `side-reel`, `split-gate`, `year-ring`, `pull-refresh`
+**Components · Select** (23): `glide-nav`, `shift-heatmap`, `dot-month`, `glass-slide`, `hour-row`, `role-cards`, `stage-cards`, `flow-canvas`, `pillar-tabs`, `fold-stack`, `name-rail`, `radar-morph`, `week-bars`, `glass-tabs`, `plan-cards`, `tab-bar`, `data-table`, `marble-pick`, `plan-picker`, `select-menu`, `star-rating`, `tabs-glide`, `segmented-control`
+**Components · Shader** (12): `heat-field`, `flow-card`, `glyph-photo`, `light-leak`, `bit-dunes`, `glyph-smoke`, `high-window`, `open-strings`, `poured-chrome`, `powder-light`, `shower-door`, `wet-paint`
+**Components · Type** (15): `arc-title`, `orbit-text`, `paren-name`, `priority-card`, `sky-ask`, `photo-thread`, `waitlist-box`, `door-code`, `password-strength`, `promo-code`, `search-live`, `tag-input`, `code-boxes`, `command-menu`, `prompt-input`
+
+Next: search_designs with what the user asked for (it reads descriptions, not only names), or get_design with a slug. Preview any of them at https://www.tobiadonadon.com/projects/construct/design?block=<slug>.

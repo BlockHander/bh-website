@@ -1,0 +1,41 @@
+# Orla · bank hero with portrait cards
+
+The first screen of a bank whose cards carry your own portrait. Near-black ground, a centred stack of copy in a light grotesk (pale first line, darker second line), and at the bottom an arc of tall bank cards rising from below the fold. Each card is a photograph of a person printed as a halftone dot screen in one ink (violet, amber or teal) with the card details in white. The cards stand on the inside of a ring: the side cards lean in and grow a little, the ones at both ends fade into ghost cards of frosted glass. Behind them, horizontal streaks of coloured light shoot sideways. Every few seconds the arc turns and the next card rises to the centre.
+
+## Images (three portraits, set in dots in code)
+
+All three: portrait 2:3, converted to `face-1/2/3.webp` at 560 px wide (cwebp q80, ~30–40 KB). Plain grey grounds and one hard key light, so the dot screen has real shadows and highlights to work with.
+1. "Editorial studio portrait photograph of a woman in her late twenties with short cropped dark curly hair, head turned in three-quarter view to the left, eyes closed, chin slightly raised, calm. One hard key light from the upper right, deep shadow on the far side of the face, strong sculpted contrast. Plain flat mid-grey seamless backdrop. Head and shoulders, the face large and centred in the upper two thirds, bare shoulders running out of the bottom of the frame. Real skin texture, unretouched, shot on medium format, 100mm lens, sharp focus. No jewelry, no text, no logo."
+2. Same direction: a man in his thirties, short beard, close-cropped hair, looking down and to the right, hard key from the upper left, light grey backdrop, plain dark crew-neck.
+3. Same direction: a woman in her forties, long straight dark hair behind one ear, looking past the camera, one hand lightly touching her jaw, hard key from the front left, mid-grey backdrop, black top.
+
+## The halftone (canvas 2D, one canvas per card)
+
+- Draw the photo cover-fitted into a canvas at half the card's size (`blur(1.1px)`), face kept high (vertical offset 42% of the overflow). Luminance → levels from the 4th to the 99th percentile → a soft vignette (`1 − .32·min(1, .6vx² + .5vy²)`, centred at 38% height).
+- Duotone base from that luminance: dark `mix(#07070c, ink, .30)` → mid `mix(#07070c, ink, .86)` → light `mix(ink, white, .30)`, all × .84. Scaled up to the card it is the soft photograph underneath.
+- Dots: a 45° screen, cell = card width / 66 (3.6 px on a 236 px card). Radius `cell · (.04 + .5·L) · k`, capped at `.74·cell`; colour `mix(ink, white, .42)` at 80% alpha; all dots in ONE path, one `fill()` (about 4,000 dots).
+- Per frame (every second frame, only for the three cards near the centre): `k = 1 + .06·sin(1.25t + i·1.7)` (breathing) `+ .42·exp(−(q − sweep)²/.012)` where `q = (x + .4y)/(w + .4h)`; the sweep crosses each card in 2.6 s once every 5 s, the cards a third of a cycle apart, plus a faint white band (`lighter`, 10%) at the sweep. Under the pointer the centre card's dots swell: `+ .5·bell` on k and `+ .3·cell·bell` on r (bell σ² = 1500 px²).
+- Over the canvas: a shade (ink at 30% fading out by 30%, then `rgba(8,6,14,.38)` at 80% to `.55` at the bottom) and a screen-blended sheen at 115° that follows the tilt.
+- Cards 4–6 reuse the three photos mirrored and 1.26× closer, with other holders and numbers, so the ring holds six cards and any three in a row are three different people in violet, amber and teal.
+
+## Layers (back to front)
+
+1. Ground `#0d0d12` with a faint radial lift `#15131f` at the bottom centre.
+2. Streaks canvas: full width, bottom, `ch × 1.02` tall (1.4 on phones), drawn at a third of the resolution and scaled up (the scaling is the motion blur), CSS `blur(1.2px) saturate(1.2)`, faded at top and bottom. 64 streaks (30 on phones): length 4–17% of the width, 1.1–4.5 buffer px thick, each drifting left or right at 1–6% of the width per second and wrapping, alpha pulsing `.62 + .38·sin(.9t + φ)`, `lighter` blending; colours yellow `#ffd640`, violet `#966eff`, teal `#28d4c4`, pale yellow `#ffe25c`, amber `#ffa030`, blue `#788cff`, lilac `#b084ff`; the thick ones get a hot near-white core.
+3. The arc. Card `236 × 342` at 1440 (`--cw = 236u`, `--ch = 1.45·cw`, radius 7.5% of the width), top at `100% − .935·ch` so the bottoms run off the screen. Stage `perspective: 5.4·cw`, `perspective-origin: 50% 100%` (nearer cards grow upward). Card at slot `s`: `a = 14°·s`, `R = 1.07·cw / sin 14°`, `translate3d(R·sin a, −.045·ch·(1−|s|), R·(1 − cos a)) rotateY(−a) scale(1 − .08·ghost)`. Ghost `= clamp((|s| − 1.15)/.7)`: the print fades and frosted glass takes over (`rgba(255,255,255,.05→0)`, 1px rim, top highlight, `backdrop-filter: blur(3px)`); visible to `|s| = 2.75`.
+4. Card face (white, Plus Jakarta Sans, all sizes in em of `cw × .0636`): the mark (four dots shrinking diagonally, a halftone cell) + "Portrait / Card" .74em/500; at the bottom "CARD NO." .54em/600 +.06em caps, "4920 **** **** 0947" 1.02em/500 tabular with a 1.75em frosted copy button; "CARD HOLDER", "MAREN K. ODELL" .92em caps; "EXP DATE 09/29", "CVV 3**" and the frosted eye button.
+5. Copy, centred from `158u`: the announcement pill (34u tall, `#0f0f16`, 1px conic border: dim violet with one travelling light `#9d7bff → #3fd9c8 → #f5b544`, lap 5.5 s, a blurred glow following it) "Try your Portrait Card now · Learn more →" 13.5u; headline Plus Jakarta Sans 300 "Cards with your face" 66u, −.012em, `#dedee4`; second line "Printed from one photo of you" 41u `#5d5d69`; paragraph 16u/1.6 `#b7b7c1`, 540u wide: "Send Orla one picture of you and we print it as a fine dot screen, in violet, amber or teal. Same account, same tap to pay, a card nobody else has."; white pill "Make my card" 14.5u/600 with a 30u black disc and white arrow.
+6. Nav at 40u: mark + "Orla" 25u/500; centre pill `#17171d` with Home (white, active), Cards, Pricing, Business, Help 14.5u `#a9a9b4` (hover `#26262e`); right "Log in" (`#1b1b22`) and "Open account" (white).
+
+`u = min(100cqw/1440, 100cqh/900)` on an inner wrapper (the root is the size container).
+
+## Motion
+
+- Turn: every 4.6 s (prop `turn`) the target slot +1; a spring (k 70, damping 13) with a little overshoot. Every second arrival shows the centre card's digits for 1.9 s (silent).
+- Pointer: the centre card tilts up to ±7° × ±5° (eased, 140 ms), the sheen follows, its dots swell under the pointer. Click a side card to bring it in; drag to turn (it carries your speed, max ±.8 card); ← → on the focused arc. The eye rolls `****` up and the digits in (.42 s spring, groups 60 ms apart); copy writes the number to the clipboard and shows a tick for 1.6 s.
+- Self-play pauses 6 s after any touch; everything pauses off screen and in a hidden tab. Reduced motion: no turning, no sweep, still streaks, the pill's light parked.
+- Sound: a 1700→1100 Hz 28 ms tick on a user turn, 2200→1600 Hz on copy, a rising/falling tick on the eye; under 4% gain, silent before a gesture and under `html[data-cd-mute="1"]`.
+
+## Phone (390 × 844)
+
+Nav: mark + "Orla", "Open account" 36 px pill and a round menu button. Pill 30 px, headline `11.6cqw` (breaks as "Cards with / your face"), second line `5.6cqw`, paragraph 13.5 px, CTA 42 px. The arc: `cw = min(238u, 28.5cqh)` (238 × 345), top at `100% − .96·ch`, spacing .93·cw so the side cards are half off screen, perspective 4.2·cw; streaks rise 1.4 × ch so they show between the button and the cards.

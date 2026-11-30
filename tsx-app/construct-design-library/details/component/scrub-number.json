@@ -1,0 +1,31 @@
+{
+  "catalog": {
+    "slug": "scrub-number",
+    "kind": "component",
+    "category": "Drag"
+  },
+  "design": {
+    "slug": "scrub-number",
+    "title": "Scrub number",
+    "kind": "component",
+    "what": "design",
+    "component": "ScrubNumber",
+    "file": "components/design/ScrubNumber.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=scrub-number&part=code&key=[REDACTED]",
+    "promptUrl": null,
+    "assets": [],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=scrub-number&part=code&key=[REDACTED]\" -o components/design/ScrubNumber.tsx"
+    ],
+    "inline": false,
+    "characters": 20751,
+    "parts": 2,
+    "prompt": false,
+    "lessons": [],
+    "tastes": [
+      "drag"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=scrub-number"
+  },
+  "instructions": "# Scrub number · Component from Construct Design\n\nDesign-tool number fields: drag a label sideways to scrub, Shift for ×10, Alt for ×0.1. The pointer locks so a ↔ cursor wraps around the panel, a ruler slides under the number, each unit ticks. Click to type; sums like 24*2 work.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=scrub-number\n\n## Install\nRun this from the project's root. It writes the exact file. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=scrub-number&part=code&key=[REDACTED]\" -o components/design/ScrubNumber.tsx\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"scrub-number\" and what \"code\". The file comes inline in 2 parts.\n\n## Use it\nRender `<ScrubNumber />` where it belongs, in a container with a deliberate width.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** the page's own type.\n- **Colour:** dark near-black ground #0f0f10, ink #ffffff, one accent: cobalt #3d7bff; neutrals #000000, #8e8e93, #1d1d1f.\n- **Tuned to take** (its `tone` prop): #3d7bff, #b6f23a, #f2f2f2. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 5px, 8px, 12px, 16px.\n- **Curves:** `cubic-bezier(.3,1.6,.5,1)`.\n- **Made of:** color-mix, sound, pointer.\nFiled under **Drag: the finger is the physics** (`drag`). Those rules are what to keep when you make it theirs: design_taste with taste \"drag\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (20,751 characters of code follow it in the file; read the file after the command has written it):\n\nSCRUB NUMBER\n\nNumber fields the way design tools do them. Press on a field's label and\ndrag sideways to scrub the value, one unit per pixel; hold Shift for ×10,\nAlt for ×0.1. The pointer is locked while you scrub, so a drag never runs\nout of room: a small ↔ cursor travels inside the panel and wraps around its\nedges, and a ruler slides under the number at the speed you're going.\nEvery unit ticks, higher as the value climbs; hit a limit and the number\nbumps against it. Click a number to type, and arithmetic works: 24*2, 90-15.\nThe shape on the left shows every change live.\n\nOne file, React only. Paste it anywhere in a React 18+ project.\n\n  <ScrubNumber fields={[{ key: \"r\", label: \"Radius\", icon: \"radius\", min: 0, max: 48, value: 16 }]} />\n\nProps\n  title     the panel's heading                                   \"Rectangle\"\n  fields    { key, label, icon?, min, max, value, unit? }[]       size, radius, rotation, opacity\n  tone      the shape and the focus rings                        \"#3d7bff\"\n  wrap      lock the pointer while scrubbing (the cursor wraps)  true\n  sound     a tick per unit, a bump at the limits                 true\n  onChange  called with { key: value } after every change\n\nKeyboard: Tab to a number, ↑/↓ change it by 1 (Shift: 10), type a value or\na sum and press Enter; Esc puts the old value back. Touch: drag on a label.\nReduced motion: the ruler and the bump at the limits are off.\n\n## Make it theirs\n\nRender it untouched once and use it. Then fit it.\n\n**Change, through the props (listed at the top of the file):**\n- **The labels and values** become real. The label says what happens (\"Pay 49 euros\", not \"Submit\").\n- **The handlers** do the real thing. Loading, success and error come from the real request, never from a timer.\n- **The demo, off.** Left alone, most components play by themselves: that is for the library. In a product pass autoplay={false} (a few files call it idle). A control that presses itself is a bug.\n- **The one colour.** Give the colour prop (accent, tone or ink) the page's colour. One, not a gradient.\n- **Sound.** Pass sound={false} where the product is silent.\n\n**Never change:** the spring and timing constants, the reduced-motion branch, the keyboard handling, the focus ring. Do not wrap it in a card with a shadow, and do not put two showpiece components in one view.\n\n**Before you say done:**\n1. Mouse, then keyboard only, then touch. Interrupt it halfway: it answers from where it is.\n2. Reduced motion on: values still change, the travel does not play.\n3. A 320px container, their dark mode, contrast on their ground.\n4. design_guide kind \"component\", topic \"review\"."
+}

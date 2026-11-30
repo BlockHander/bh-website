@@ -1,0 +1,42 @@
+{
+  "catalog": {
+    "slug": "stoke",
+    "kind": "app",
+    "category": "Home"
+  },
+  "design": {
+    "slug": "stoke",
+    "title": "Stoke",
+    "kind": "app",
+    "what": "design",
+    "component": "Stoke",
+    "file": "components/design/Stoke.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=stoke&part=code&key=[REDACTED]",
+    "promptUrl": "https://www.tobiadonadon.com/api/mcp?file=stoke&part=prompt&key=[REDACTED]",
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/apps/stoke/kettle.webp",
+        "saveTo": "public/design/apps/stoke/kettle.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=stoke&part=code&key=[REDACTED]\" -o components/design/Stoke.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/stoke/kettle.webp\" -o public/design/apps/stoke/kettle.webp"
+    ],
+    "inline": false,
+    "characters": 44948,
+    "parts": 3,
+    "prompt": true,
+    "lessons": [],
+    "tastes": [
+      "drawn-in-code",
+      "screen-is-the-thing",
+      "light-as-data",
+      "dark-one-light",
+      "print-and-dots",
+      "self-play"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=stoke"
+  },
+  "instructions": "# Stoke · App screen from Construct Design\n\nOne screen per thing at home, and the screen is the thing: a fire drawn in code that grows as you roll a scale of temperatures set in dots, a kettle floating over its glow, a lamp that is only light. Swipe the names to change thing. It plays itself.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=stoke\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=stoke&part=code&key=[REDACTED]\" -o components/design/Stoke.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/stoke/kettle.webp\" -o public/design/apps/stoke/kettle.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"stoke\" and what \"code\". The file comes inline in 3 parts.\n\n## Use it\nIt is one 393×852 iPhone screen. In a React or web project, render `<Stoke />`. For a native app it is the specification: get the rebuild prompt (get_design with what \"prompt\") and build from that, SwiftUI first.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** Inter Tight (neo-grotesk, display).\n- **Colour:** dark near-black ground #000000, ink #ffffff, one accent: lime #c8f04a; neutrals #10160a, #7b7b7b.\n- **Shape:** radii 10px, 22px, 26px, 47px, pills.\n- **Curves:** `cubic-bezier(.3,1.4,.5,1)`, `cubic-bezier(.2,.8,.2,1)`.\n- **Made of:** canvas, blend, sound, pointer.\nFiled under **Drawn in code, when drawing is the idea** (`drawn-in-code`), **The screen is the thing** (`screen-is-the-thing`), **The condition is the light** (`light-as-data`). Those rules are what to keep when you make it theirs: design_taste with taste \"drawn-in-code\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (44,948 characters of code follow it in the file; read the file after the command has written it):\n\nSTOKE · iPhone app screen (Home)\n\nOne screen per thing in your home, and the screen IS the thing. A tall\nrounded panel fills the phone; under it a rail of names (the one in the\nmiddle is the thing you are looking at) and a dark bar with three keys.\n\n  Fireplace   the panel is the fire: a field of heat drawn in code, red and\n              orange rising from a pale floor into black. A scale of\n              temperatures set in dots stands at the right. Roll it and the\n              fire grows or sinks with the number\n  Kettle      a photograph of the kettle floating over its own glow, a\n              sentence with two values set as dot chips, and a big dot\n              reading. Tap the reading: it boils, counting up, the glow rises\n  Bath        the same field as water: deep blue warming to pale\n  Lamp        the field is the light itself: a warm bloom whose size and\n              warmth follow the scale, in per cent\n\nSwipe the rail or the panel, tap a name, or use the arrow keys: the field\ncross-fades and the name slides to the middle and grows. The round key in\nthe bar gives a boost (the fire flares, the lamp pulses, the kettle boils).\n\nLeft alone, the screen plays itself (silently), and stops for six seconds\nwhenever someone touches it.\n\nOne file, React only; Inter Tight from Google Fonts; one picture (the kettle).\n\n  <Stoke />\n  <Stoke start=\"Lamp\" unit=\"F\" />\n\nProps\n  start    the thing it opens on                         \"Fireplace\"\n  unit     degrees shown as Celsius or Fahrenheit        \"C\"\n  kettle   the photograph on the Kettle screen           \"/design/apps/stoke/kettle.webp\"\n  sound    a tick per step of the scale, a tap on keys   true\n\nRoot is the 393×852 screen with its own status bar and home indicator.\nKeyboard: Tab to the scale (↑/↓, Home/End), the reading on the Kettle\n(Enter), the rail (←/→) and the three keys. Reduced motion: the field holds\nstill (it still answers the scale), nothing slides far, nothing plays by\nitself.\nDEMO: the kettle cools back to where it was two seconds after it boils, so\nthe next visitor can try. Remove that timer in a real app.\n\n## Another stack\nFor SwiftUI, React Native or a different web framework, the full rebuild prompt: get_design with slug \"stoke\" and what \"prompt\", or `curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=stoke&part=prompt&key=[REDACTED]\" -o Stoke.prompt.md`.\n\n## Make it theirs\n\nThis is one 393x852 iPhone screen written in React. In a React or web project it runs as it is. **In a native app it is the specification:** call get_design again with what \"prompt\" and build from that, SwiftUI first (design_guide kind \"app\", topic \"swiftui\").\n\n**Change:**\n- **The content** becomes their real data in a mid-use state: some done, one overdue, one new. Uneven, believable numbers. Names from their world.\n- **The one colour.** Give the tone or accent prop their colour and one role (the action, or \"today\", or \"done\").\n- **Currency, units, language** through the props.\n- **The demo, off.** Some screens show themselves when left alone. In a product that stops: pass autoplay={false} where the file has it, or remove the idle demo.\n- **The words** in their voice. Labels say what the thing is. No greeting header, no cheering.\n\n**Never change:** the interaction the screen is built around (its trigger, its physics, its timing), the one-hero hierarchy, the 44pt targets. Do not add a tab bar with a \"+\" in the middle, a stack of cards, emoji icons or a gradient background.\n\n**In a native build:** delete the drawn status bar and home indicator (the system draws them) and respect the safe areas. Every synthesized tick or click becomes a haptic. Liquid Glass only on the navigation layer.\n\n**Before you say done:**\n1. The smallest phone (375x667): the core object and the primary action are still there.\n2. The largest Dynamic Type size: nothing truncates into nonsense.\n3. Dark mode designed, not inverted. VoiceOver labels on icon-only controls. Reduce Motion: cross-fades, no information lost.\n4. design_guide kind \"app\", topic \"review\": run the scan and score it."
+}

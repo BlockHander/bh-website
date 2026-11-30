@@ -1,0 +1,49 @@
+# Vane: weather and air, read as light (iPhone)
+
+Build the main screen of a weather and air app called Vane. There is no icon of a sun or a cloud anywhere. The whole screen is one aura (a soft, blurred, saturated glow on a near-white ground) and its colours ARE the conditions; the hot core of the glow is the sun, and it rides a 24-hour ring you can turn. Ink text on light, never white text. No drawn landscapes, no cards with shadows, no orange-and-beige.
+
+Build it in **SwiftUI first** (iOS 26), then notes for React Native.
+
+## Tokens
+- Ground `#F5F6F8`. Ink `#0D0E12`, ink-2 ink at 62%, ink-3 ink at 40%. No accent colour: the aura is the colour.
+- Type: **Manrope**. City 30/34 semibold (−3.5%); date 14.5 regular ink-2; condition 15.5 semibold; small labels 12.5 medium; tile titles 15.5 bold; ring numerals 9.5 semibold.
+- Glass only on what floats: the two tiles, the bead, the two 54 pt round buttons. The pill is solid ink with white text.
+
+## The aura (the signature)
+Paint it on a canvas at one third of the screen size and scale it up (that is the blur), saturate ×1.28, then lay a fine grain over the whole screen (fractal noise, base frequency 0.85, 2 octaves, greyscale, 50%, blend overlay). Layers, back to front, each a radial gradient with stops at 0 / 50% / 80% / 100% of alpha 1 / 0.82 / 0.26 / 0:
+1. rim hue, radius 330, centred on the far side of the ring from the sun, alpha 0.84;
+2. mid hue, radius 250, 30% of the way from the sun to the ring's centre;
+3. storm teal `#00C4D2`, radius 300, low and wide under the ring, alpha = how wet it is;
+4. UV lime `#D0FF00`, radius 96 + 13 × UV index, 118 pt above the sun, alpha = UV/10;
+5. core hue, radius 158, on the sun;
+6. white-hot centre, radius 44, on the sun, only by day.
+Hues by temperature (core, mid, rim), interpolated: 9° `#1228FF` `#2896FF` `#BEC8FF` · 14° `#007CFF` `#00D6CE` `#96EEDE` · 19° `#0AD06E` `#B0F614` `#E8FA78` · 23° `#CEFA00` `#FFDE00` `#A0F4D2` · 26° `#FFAA00` `#FF5C14` `#FF96BE` · 29° `#FF162C` `#FF1496` `#FFC45A`. Rain above 12% blends all three toward storm `#102CF0` `#00C4D2` `#8CC4E8` (smoothstep to 72%). At night everything drops to 30% and the screen goes almost white. It breathes (±3.5% radius, 7 s), drifts ±16 pt on slow sines, and a finger anywhere adds a pale lobe under it.
+
+## Dot-matrix
+Digits are a 5×7 map of round dots (0: `.###. #...# #...# #...# #...# #...# .###.`, 1: `..#.. .##.. ..#.. ..#.. ..#.. ..#.. .###.`, and so on in the classic LED face; `°` is a 3×3 ring; `:` is one column). Dot = 70% of the pitch. Big temperature: pitch 14 pt, unlit dots stay at 11% so the matrix shows. Clock: pitch 4.2. Tile figures: pitch 3.6. When a figure changes every dot springs on or off by itself (scale 0.5 → 1, 380 ms, overshoot), delayed 15 ms × (column + row), so the change wipes diagonally.
+
+## Layout (393×852 pt)
+1. Header (y 60, margins 24): "Madrid" and "Tuesday 26 May" on the left; on the right the dot clock and under it "Now", "In 7 h 09" or "1 h 41 ago".
+2. The ring: centre (196.5, 298), radius 144. A 24-hour clock with solar noon (14:12) at the top. Daylight (06:51 to 21:33) is a solid 1.5 pt arc, night is a dotted arc. 144 ticks outside it (one per ten minutes, longer on the hour, fainter at night), numerals every three hours at radius 170. A hairline chord joins sunrise and sunset, with "06:51" and "21:33" above its ends. Inside: the temperature above the chord, and below it the condition ("Hot and clear", "Strong sun", "Thunderstorm", "Clear night"…) and "Feels 31°".
+3. The bead: a 38 pt glass disc with a white core on the ring at the current time; below the horizon it becomes a pale disc with a small ink dot.
+4. Two hairline scales (y 487): "UV 6 · High" and "Rain 10% · Slight", each a row of 23 ticks with a pin that springs to its value.
+5. Two glass tiles (y 532, 166.5×172, radius 34), each with its own small aura. **Wind**: blue that deepens with speed, its core pushed downwind; a compass (48 ticks, tiny N E S W) with an ink wedge pointing where the wind comes from, as wide as the wind is strong; dot figure, "km/h · gusts 30". **Air**: lime when clean, through yellow and orange to pink; a 16×9 field of dots where a share equal to AQI/170 are swollen; dot figure, "AQI · PM2.5 19".
+6. Bottom (44 pt up): round glass "°C", ink pill "Pause the day" / "Play the day", round glass arrow (back to now).
+
+## Behaviour
+- **Turn the day**: drag anywhere on the ring; the bead follows the finger's angle (eased, 22/s). Let go with speed and the day keeps turning and slows (friction 2.6/s). Every ten minutes passed is one tick (filtered noise, 14 ms, pitch rising with the temperature, louder on the hour). The aura's core chases the bead (6/s) and every figure updates.
+- **Play the day**: the day runs by itself at 24 minutes a second; touching the ring pauses it for 2.6 s.
+- **Now**: the bead springs back to 09:41 (stiffness 46, damping 10.5) and play stops. Two notes, 660 and 990 Hz.
+- **°C / °F**: every figure changes dot by dot.
+- **Wind vane**: the wedge sits in the wind on a soft spring (38, 5.2) and wobbles more as it blows harder. Flick it and it spins freely (friction 1.5/s), clicking every 30°, then swings back.
+- **Air**: drag through the dots and they scatter from the finger (40 pt reach) and come back over two seconds.
+- Reduce Motion: no auto-play, no drift; the bead jumps.
+
+## The day (hourly, 00 to 23)
+Temp 17 16 15 13 12 11 10 10 12 15 18 21 23 25 27 28 29 29 27 22 19 18 18 17 · UV 0×8 1 2 3 5 7 8 9 9 8 6 3 1 0×4 · Rain% 0×14 5 5 5 10 45 90 75 40 15 5 · Wind km/h 8 7 6 6 5 5 6 7 8 9 10 11 12 13 15 16 18 22 31 42 34 22 14 10 · AQI 38 36 34 33 32 34 41 58 72 66 58 52 55 63 74 86 92 88 70 38 24 22 26 32.
+
+## SwiftUI notes
+`TimelineView(.animation)` + `Canvas` for the aura (draw into a small `GraphicsContext` layer and scale, or use `MeshGradient` with the same hues), `.drawingGroup()`. The ring is a `Canvas`; the drag is a `DragGesture` turned into an angle with `atan2`. Dots: a `Grid` of `Circle`s with `.animation(.spring(response: 0.38, dampingFraction: 0.55).delay(…), value: on)`. Tiles and buttons: `.glassEffect()`. Haptics: `.selection` per ten minutes, `.impact(.light)` per vane click. Data: WeatherKit (hourly) and an air-quality API.
+
+## React Native
+`@shopify/react-native-skia` for the aura (RadialGradient shaders on a small surface, scaled up) and the dot field; `react-native-gesture-handler` + Reanimated for the ring and the vane; dots as Skia circles driven by shared values.

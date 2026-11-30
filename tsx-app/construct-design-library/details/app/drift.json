@@ -1,0 +1,35 @@
+{
+  "catalog": {
+    "slug": "drift",
+    "kind": "app",
+    "category": "Health"
+  },
+  "design": {
+    "slug": "drift",
+    "title": "Drift",
+    "kind": "app",
+    "what": "design",
+    "component": "Drift",
+    "file": "components/design/Drift.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=drift&part=code&key=[REDACTED]",
+    "promptUrl": "https://www.tobiadonadon.com/api/mcp?file=drift&part=prompt&key=[REDACTED]",
+    "assets": [],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=drift&part=code&key=[REDACTED]\" -o components/design/Drift.tsx"
+    ],
+    "inline": false,
+    "characters": 45309,
+    "parts": 3,
+    "prompt": true,
+    "lessons": [],
+    "tastes": [
+      "drawn-in-code",
+      "world-as-metaphor",
+      "screen-is-the-thing",
+      "light-as-data",
+      "dark-one-light"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=drift"
+  },
+  "instructions": "# Drift · App screen from Construct Design\n\nLast night as a landscape painted in code: the ridge is your sleep, deep sleep the valleys where water lies. Drag the land to scrub the night under a moving moon, tap a stage to light it and fly there, or squeeze the whole night into one screen.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=drift\n\n## Install\nRun this from the project's root. It writes the exact file. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=drift&part=code&key=[REDACTED]\" -o components/design/Drift.tsx\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"drift\" and what \"code\". The file comes inline in 3 parts.\n\n## Use it\nIt is one 393×852 iPhone screen. In a React or web project, render `<Drift />`. For a native app it is the specification: get the rebuild prompt (get_design with what \"prompt\") and build from that, SwiftUI first.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** SF Pro (the system stack).\n- **Colour:** dark blue-black ground #04161d, ink #ffffff, one accent: peach #ffb27a; neutrals #fbeed2, #ecd9b4.\n- **Tuned to take** (its `glow` prop): #ffb27a, #ff9f9a, #ffd27a. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 1px, 22px, 26px, 50px, pills.\n- **Curves:** `cubic-bezier(.3,1.35,.5,1)`, `cubic-bezier(.2,.8,.2,1)`.\n- **Made of:** canvas, glass, blend, grain, sound, pointer.\nFiled under **Drawn in code, when drawing is the idea** (`drawn-in-code`), **The idea becomes a place** (`world-as-metaphor`), **The screen is the thing** (`screen-is-the-thing`). Those rules are what to keep when you make it theirs: design_taste with taste \"drawn-in-code\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (45,309 characters of code follow it in the file; read the file after the command has written it):\n\nDRIFT · iPhone app screen (Health)\n\nLast night as a place. The whole screen is one landscape painted in code:\nthe front ridge IS the night's sleep (awake is a peak, REM a high shoulder,\nlight sleep the hills, and deep sleep the valleys, where still water\ncollects). A small light rides the ridge at the minute you are looking at,\nand the sky above it is that minute's sky: stars and a moon crossing at\n3 a.m., first colour at five, the sun behind the far range by seven.\n\nThree things to do, and they feel different:\n  1. Drag the land sideways to scrub the night. It has weight: flick it and\n     it keeps going, and each quarter of an hour ticks past like a detent\n     (a soft note, lower the deeper you were asleep).\n  2. Tap a stage in the glass bar (Deep, REM, Light, Awake): its stretches\n     light up along the ridge and the light flies to the next one.\n  3. Tap the round button: the whole night squeezes into one screen, and\n     the big clock rolls over into the total. Drag across it to read it.\n\nLeft alone it drifts through the night on its own, towards morning.\n\nOne file, React only, no pictures: the landscape is a <canvas>.\n\n  <Drift />\n  <Drift score={91} glow=\"#ff9f9a\" />\n\nProps\n  score   the sleep score in the top pill, 0–99                    86\n  glow    the colour of dawn, the light and a lit stage            \"#ffb27a\"\n  sound   detent notes while scrubbing, a chord on a stage         true\n\nRoot is the 393×852 screen with its own status bar and home indicator.\nKeyboard: the landscape is a slider (←/→ 5 min, Shift 15, Home/End); Tab\nreaches the stages and the zoom button.\nReduced motion: no drifting, twinkling or flying; it jumps where you ask.\n\n## Another stack\nFor SwiftUI, React Native or a different web framework, the full rebuild prompt: get_design with slug \"drift\" and what \"prompt\", or `curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=drift&part=prompt&key=[REDACTED]\" -o Drift.prompt.md`.\n\n## Make it theirs\n\nThis is one 393x852 iPhone screen written in React. In a React or web project it runs as it is. **In a native app it is the specification:** call get_design again with what \"prompt\" and build from that, SwiftUI first (design_guide kind \"app\", topic \"swiftui\").\n\n**Change:**\n- **The content** becomes their real data in a mid-use state: some done, one overdue, one new. Uneven, believable numbers. Names from their world.\n- **The one colour.** Give the tone or accent prop their colour and one role (the action, or \"today\", or \"done\").\n- **Currency, units, language** through the props.\n- **The demo, off.** Some screens show themselves when left alone. In a product that stops: pass autoplay={false} where the file has it, or remove the idle demo.\n- **The words** in their voice. Labels say what the thing is. No greeting header, no cheering.\n\n**Never change:** the interaction the screen is built around (its trigger, its physics, its timing), the one-hero hierarchy, the 44pt targets. Do not add a tab bar with a \"+\" in the middle, a stack of cards, emoji icons or a gradient background.\n\n**In a native build:** delete the drawn status bar and home indicator (the system draws them) and respect the safe areas. Every synthesized tick or click becomes a haptic. Liquid Glass only on the navigation layer.\n\n**Before you say done:**\n1. The smallest phone (375x667): the core object and the primary action are still there.\n2. The largest Dynamic Type size: nothing truncates into nonsense.\n3. Dark mode designed, not inverted. VoiceOver labels on icon-only controls. Reduce Motion: cross-fades, no information lost.\n4. design_guide kind \"app\", topic \"review\": run the scan and score it."
+}

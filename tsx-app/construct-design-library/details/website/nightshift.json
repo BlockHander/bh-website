@@ -1,0 +1,50 @@
+{
+  "catalog": {
+    "slug": "nightshift",
+    "kind": "website",
+    "category": "AI"
+  },
+  "design": {
+    "slug": "nightshift",
+    "title": "Nightshift",
+    "kind": "website",
+    "what": "design",
+    "component": "Nightshift",
+    "file": "components/design/Nightshift.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=nightshift&part=code&key=[REDACTED]",
+    "promptUrl": "https://www.tobiadonadon.com/api/mcp?file=nightshift&part=prompt&key=[REDACTED]",
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/nightshift/building.webp",
+        "saveTo": "public/design/websites/nightshift/building.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/nightshift/plate.webp",
+        "saveTo": "public/design/websites/nightshift/plate.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/nightshift/leaves.webp",
+        "saveTo": "public/design/websites/nightshift/leaves.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=nightshift&part=code&key=[REDACTED]\" -o components/design/Nightshift.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/nightshift/building.webp\" -o public/design/websites/nightshift/building.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/nightshift/plate.webp\" -o public/design/websites/nightshift/plate.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/nightshift/leaves.webp\" -o public/design/websites/nightshift/leaves.webp"
+    ],
+    "inline": false,
+    "characters": 46603,
+    "parts": 3,
+    "prompt": true,
+    "lessons": [],
+    "tastes": [
+      "product-is-hero",
+      "dark-one-light",
+      "routed-line",
+      "self-play"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=nightshift"
+  },
+  "instructions": "# Nightshift · Website from Construct Design\n\nAI teammates for founders, shown as the company at night: one floor per agent, lit while it works, the task typing beside it as a clock runs 23:00 to dawn. Hand an agent a task or click a floor; drag the night's score to scrub it.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=nightshift\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=nightshift&part=code&key=[REDACTED]\" -o components/design/Nightshift.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/nightshift/building.webp\" -o public/design/websites/nightshift/building.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/nightshift/plate.webp\" -o public/design/websites/nightshift/plate.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/nightshift/leaves.webp\" -o public/design/websites/nightshift/leaves.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"nightshift\" and what \"code\". The file comes inline in 3 parts.\n\n## Use it\nRender `<Nightshift />` as the first thing on the page. It fills its container's width and is as tall as the screen (set `--design-h` on a parent to change that).\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** Instrument Sans (neo-grotesk, display) + JetBrains Mono (mono, figures and labels).\n- **Colour:** dark blue-black ground #04090d, ink #ffffff, one accent: saffron #ffd88a; neutrals #000000, #1c1405, #ffe3a8.\n- **Shape:** radii 1px, 2px, 3px, 8px, pills.\n- **Curves:** `cubic-bezier(.2,.8,.2,1)`, `cubic-bezier(.3,1.4,.5,1)`.\n- **Made of:** canvas, glass, blend, grain, sound, pointer.\nFiled under **The product runs the first screen** (`product-is-hero`), **Dark, with one source of light** (`dark-one-light`), **The process is the picture** (`routed-line`). Those rules are what to keep when you make it theirs: design_taste with taste \"product-is-hero\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (46,603 characters of code follow it in the file; read the file after the command has written it):\n\nNIGHTSHIFT · website hero\n\nThe first screen of a product that gives a small company four AI teammates\n(inbox, books, outreach, support) who work while the founder sleeps. The\ncompany is a real building across a wet forecourt at night, one floor per\nteammate. A clock runs from 23:00 to 07:00: whenever a teammate is on a\ntask its floor is lit, the task types itself beside the floor, and when it\nis done the floor dims and the count goes up. The night is also written as\na four-lane score along the bottom; by 07:00 the sky has turned to dawn and\nthe morning total is in.\n\nYou can poke it three ways: hand a teammate a task (the buttons on the\nleft, or click a floor) and watch its lights come up and the work finish;\ndrag the score to scrub the whole night back and forth; move the pointer and\nthe sky, the building and the rain move apart.\n\nOne file, React only. Instrument Sans + JetBrains Mono from Google Fonts.\n\n  <Nightshift />\n  <Nightshift cta=\"Start your first night\" nightSeconds={90} />\n\nProps\n  building      the building cut-out (transparent)        \"/design/websites/nightshift/building.webp\"\n  plate         the night sky and forecourt behind it     \"/design/websites/nightshift/plate.webp\"\n  leaves        the branch close to the lens (transparent) \"/design/websites/nightshift/leaves.webp\"\n  brand         the wordmark                              \"Nightshift\"\n  cta           the main button                           \"Hire your night shift\"\n  startAt       the hour the clock shows on load (23–31; 27 is 03:00)   26.8\n  nightSeconds  how long 23:00 → 07:00 takes, in seconds  64\n  sound         small synthesized ticks (after a gesture; honours the gallery mute)   true\n  onCta         called when the button is pressed\n\nFills its container's width; height is var(--design-h, 100svh), never under\n640px. Responsive by container query: on a phone the building stands in the\nmiddle with the teammates' names beside their floors and one live line under\nit. Paused off screen. The score is a slider (arrow keys move ten minutes,\nHome/End jump to 23:00 and 07:00). Reduced motion: the clock stands still at\nthe start hour, no rain; handing a task and scrubbing still work.\n\n## Another stack\nFor SwiftUI, React Native or a different web framework, the full rebuild prompt: get_design with slug \"nightshift\" and what \"prompt\", or `curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=nightshift&part=prompt&key=[REDACTED]\" -o Nightshift.prompt.md`.\n\n## Make it theirs\n\nRender it untouched once. Then change only what makes it the user's.\n\n**Change, through the props first (they are listed at the top of the file):**\n- **The words.** The headline says what their product is, in under 10 words a customer would say. The sub-line adds one fact. The button says what happens (\"Book a table\", not \"Get started\"). Names, prices and numbers shown in the scene become their real ones: uneven and believable. Never invent logos, testimonials, ratings or statistics.\n- **The one colour.** Give the accent prop their colour. Keep it to one. Check text on it still reaches 4.5:1.\n- **Sound.** Pass sound={false} unless the product wants it. It stays silent until the first gesture either way.\n- **The pictures.** Their own photographs through the picture props, at the same crop and aspect, graded like the originals. No stock, no placeholder, no drawing standing in for a photo.\n- **The brand face,** only if they have one: swap the display face, keep the text face, retune the tracking.\n\n- **A site that scrolls** (its file takes a flow prop): on a real page pass flow, so it is a normal document that the browser scrolls, and its tour is off. Without flow it scrolls inside its own box, which is right for a preview, a card or a frame. Its sections are theirs to rewrite, reorder or cut; keep at least the hero, two sections and the closing scene.\n\n**Never change:** the composition (what sits behind what, what crosses what), the spring and timing constants, the reduced-motion branch, the pause when it is off screen, the keyboard handling. Do not wrap it in a card, add a pill badge over the headline, a second headline under it, gradient text or a glow. Do not put a second showpiece beside it.\n\n**Then the rest of the page must hold its level:** four to six sections, each with its own move or image, never three feature cards by habit. design_guide kind \"website\", topic \"layout\".\n\n**Before you say done:**\n1. Look at it at 390, 768, 1280 and 1440 wide, then 320 (nothing scrolls sideways) and 1536x864.\n2. Keyboard only: every control reachable, focus visible.\n3. Reduced motion on: complete and calm.\n4. design_guide kind \"website\", topic \"review\": run the scan and score it."
+}

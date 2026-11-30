@@ -1,0 +1,32 @@
+{
+  "catalog": {
+    "slug": "swipe-to-pay",
+    "kind": "component",
+    "category": "Drag"
+  },
+  "design": {
+    "slug": "swipe-to-pay",
+    "title": "Swipe to pay",
+    "kind": "component",
+    "what": "design",
+    "component": "SwipeToPay",
+    "file": "components/design/SwipeToPay.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=swipe-to-pay&part=code&key=[REDACTED]",
+    "promptUrl": null,
+    "assets": [],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=swipe-to-pay&part=code&key=[REDACTED]\" -o components/design/SwipeToPay.tsx"
+    ],
+    "inline": false,
+    "characters": 24813,
+    "parts": 2,
+    "prompt": false,
+    "lessons": [],
+    "tastes": [
+      "drag",
+      "one-hot"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=swipe-to-pay"
+  },
+  "instructions": "# Swipe to pay · Component from Construct Design\n\nDrag the knob to pay. The track fills behind it with a faint ratchet tick each quarter; let go early and it springs back with your speed, or flick it home. It docks with a knock, spins for a beat, draws a check and turns green with a two-note chime.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=swipe-to-pay\n\n## Install\nRun this from the project's root. It writes the exact file. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=swipe-to-pay&part=code&key=[REDACTED]\" -o components/design/SwipeToPay.tsx\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"swipe-to-pay\" and what \"code\". The file comes inline in 2 parts.\n\n## Use it\nRender `<SwipeToPay />` where it belongs, in a container with a deliberate width.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** the page's own type.\n- **Colour:** light white ground #ffffff, ink #17181a, one accent: green #2f9e5f.\n- **Tuned to take** (its `tone` prop): #17181a, #0a84ff, #e5484d. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii none fixed, pills.\n- **Curves:** `cubic-bezier(.45,0,.55,1)`, `cubic-bezier(.2,.9,.3,1.2)`.\n- **Made of:** grain, color-mix, sound, pointer.\nFiled under **Drag: the finger is the physics** (`drag`), **One hot colour on a calm ground** (`one-hot`). Those rules are what to keep when you make it theirs: design_taste with taste \"drag\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (24,813 characters of code follow it in the file; read the file after the command has written it):\n\nSWIPE TO PAY\n\nFor a payment or anything that should take a deliberate gesture. Drag the\nknob along the solid track toward the empty dock at the far end: a lighter\nfill follows it and the label fades as it goes. Let go early and it springs back (carrying your speed, so it feels\nthrown, not reset). A flick counts. Reach the end and it snaps home, spins\nfor a beat, draws a check and the track turns green.\n\nOne file, React only. Paste it anywhere in a React 18+ project.\n\n  <SwipeToPay label=\"Swipe to pay €59\" onConfirm={() => pay()} />\n\nProps\n  label      what the slide does                         \"Swipe to pay €59\"\n  busy       what it says while it works                 derived: \"Paying…\"\n  done       what it says once confirmed                 derived: \"Paid\"\n             (both are derived from the label's verb: pay → Paying… / Paid,\n             unlock → Unlocking… / Unlocked, delete → Deleting… / Deleted)\n  tone       the track colour                            \"#17181a\"\n  success    the colour it turns when done               \"#2f9e5f\"\n  onConfirm  called once, when the knob reaches the end\n  autoplay    drag itself across while nobody touches it     true\n  sound      a ratchet tick each quarter of the way, a knock as it docks and a\n             two-note chime when it's done (silent under <html data-cd-mute=\"1\">)  true\n\nKeyboard: the knob is a slider. Arrow keys move it a quarter at a time,\nEnd or Enter takes it to the end (confirms), Home or Escape sends it back.\nTapping the track (not the knob) nudges the knob to show it slides.\nReduced motion: no springs, no shimmer, the knob moves straight to place.\n\n## Make it theirs\n\nRender it untouched once and use it. Then fit it.\n\n**Change, through the props (listed at the top of the file):**\n- **The labels and values** become real. The label says what happens (\"Pay 49 euros\", not \"Submit\").\n- **The handlers** do the real thing. Loading, success and error come from the real request, never from a timer.\n- **The demo, off.** Left alone, most components play by themselves: that is for the library. In a product pass autoplay={false} (a few files call it idle). A control that presses itself is a bug.\n- **The one colour.** Give the colour prop (accent, tone or ink) the page's colour. One, not a gradient.\n- **Sound.** Pass sound={false} where the product is silent.\n\n**Never change:** the spring and timing constants, the reduced-motion branch, the keyboard handling, the focus ring. Do not wrap it in a card with a shadow, and do not put two showpiece components in one view.\n\n**Before you say done:**\n1. Mouse, then keyboard only, then touch. Interrupt it halfway: it answers from where it is.\n2. Reduced motion on: values still change, the travel does not play.\n3. A 320px container, their dark mode, contrast on their ground.\n4. design_guide kind \"component\", topic \"review\"."
+}

@@ -1,0 +1,57 @@
+# Almanac: the day outside as five colour cards (iPhone)
+
+Build the one screen of Almanac, an app that tells you what the day is doing outside. Black ground with a fine dot grid. A bold white title, then five tall rounded cards lying over each other like folders in a drawer. Each card is ONE saturated colour with a dark pool in its middle, a bold white name in the top left corner and one drawing. Tap a card and it opens on a spring while the others tuck. At the bottom, inside the blue card: two round glass buttons and a yellow pill that listens.
+
+Build it in **SwiftUI first** (iOS 26), then notes for React Native and the web.
+
+## The picture
+One photograph, the moon. Generation prompt:
+
+> A real photograph of the full moon shot on a 600mm lens from the ground on a slightly hazy night: natural soft detail, smooth grey maria and bright highlands, gentle atmospheric softness, subtle film grain, slightly warm ivory tone, no over-sharpening, no dotted texture. The whole disc is centred and fills about 80 percent of the square frame. Pure black sky, no stars, no text, no border.
+
+Crop it square, a hair inside the limb, so the disc fills the frame edge to edge (560×560 is enough). In the app it is clipped to a circle. Any real photograph of the moon you own works the same.
+
+## Tokens
+- Ground `#000000`, with a dot grid: `#303034` dots of 1.6 pt every 8 pt.
+- Card colours: Air `#E0185C`, Moon `#16868A`, Tide `#FF5A1F`, Daylight `#7C1450`, Wind `#1740FF`.
+- Accent (pill, tide loops, dial ticks) `#EAF20C`. Also sold as White `#FFFFFF`, Mint `#7DFFB2`, Peach `#FFB37A`.
+- Text white; second lines white at 72%; small labels white at 50 to 66%.
+- Type: **Inter Tight** (Google Fonts) 500 / 600 / 700. Status bar in SF.
+- Radius: cards 30. Round buttons 56 across. Pill 46 high, fully round.
+- Curves: spring `cubic-bezier(.3, 1.28, .42, 1)` over 640 ms for the cards (SwiftUI `.spring(response: 0.5, dampingFraction: 0.68)`); ease-out `cubic-bezier(.2, .8, .2, 1)` for things that leave.
+
+## A card's surface
+Two layers: a vertical gradient (the colour mixed 12% toward white at the top edge, the pure colour at 26%, the colour mixed 28% toward black at the bottom), and over it a dark elliptical pool: centre 190 pt below the card's top, 78% of the width wide and 170 pt tall, near black (the card colour at about 10% in `#0A0306`) at 90% opacity in the middle, 56% at 46% of the radius, clear at the edge. Then a 1 pt top highlight (white 28%), a 1 pt inner hairline (white 6%), and a shadow thrown UP onto the card above (y −16, blur 34, black 50%). One sheet of film grain (fractal noise, overlay, 34%) lies over the whole stack.
+
+## Layout (393×852 pt)
+1. **Status bar** 0–54: 9:41, signal, Wi-Fi, battery, white.
+2. **Title** "Outside", 35/700, tracking −2.8%, left 22, top 58 (44 high). Right: a 44 pt chevron button that opens the first card, or folds the stack when one is open (it turns half a circle).
+3. **The stack.** Cards are 377 wide (8 pt side margins), 340 tall, and overlap: a card's visible part is only the strip the next card leaves uncovered. Later cards lie on top.
+   - Settled: Air starts at y 108; Air, Moon, Tide and Daylight show 149 pt each; Wind starts at 704 and runs to the bottom (148 pt).
+   - One of the first four open: it shows 262 pt, the other three share the rest (111.3 pt each).
+   - Wind open: it rises 112 pt (top at 592) and the four above show 121 pt each.
+   - Every card: name at (24, 19), 26/700, tracking −2.2%. A 22 pt chevron at right 22, top 23, white 78%, turning half a circle when open. A second line at (24, 52), 14/500, white 72%, only visible when the card is open (fades in and drops 6 pt into place).
+4. **The bar**, fixed at the bottom over the Wind card: 24 pt side margins, 56 high, bottom 28. Left a round glass button (keyboard glyph), right a round glass button (a rounded square with a filled dot), in the middle the pill, 122×46.
+5. Home indicator, white, 134×5, 8 pt from the bottom.
+
+## The five drawings
+- **Air** (second line "Feels like 15°"): the temperature "17°" in dot digits, centred, top at 68 (it slides down 14 pt when the card opens). Each glyph is a 6×9 matrix, dot pitch 7.6 pt, dot 5.4 pt; a dot that is off is a ring (1 pt, white 20%, drawn at 66% size and 42% opacity), a dot that is on is filled white with a soft 7 pt glow. The degree sign is a 4×4 ring. When the value changes, every dot just turns on or off, delayed by `glyph × 80 ms + (row + column) × 22 ms`, so the new number arrives as a wave from the top left (420 ms spring on the size, 220 ms on the fill). The reading drifts 17, 18, 17, 16 every 4.2 s. Open, a row of six hours appears at y 176: "17° Now" (in a pill, white 12%), "18° 15", "18° 16", "16° 17", "14° 18", "12° 19"; figures 19/600, hours 12.5/500 at 62%.
+- **Moon** ("Waxing gibbous, 82% lit"): the photograph as a 236 pt disc, centred, top at 84, so only its cap shows over the next card when tucked and most of it shows when open. A soft shadow on its left limb (radial gradient, clear to 52%, `#03080A` at 93% by 86%, centred at 74% / 42%) drifts 8% sideways over 11 s; the disc itself floats 8 pt up and down over 9 s. A pale halo, 70 pt blur, white-blue at 20%.
+- **Tide** ("High at 16:42, 3.1 m"): three thin closed loops through each other, centre (188, 150) in the card, moving 14 pt down when open. Loop j (0, 1, 2) at time t: `x = cx + (136 − 18j)·cos(θ + 0.35·sin(0.7φ))`, `y = cy + (54 + 8j)·sin θ·cos(0.5φ + j) + (20 − 4j)·sin(2θ + φ)` with `φ = t·(0.5 + 0.16j) + 2.1j`. Loop 0 is the accent at 1.5 pt, loop 1 white at 55%, loop 2 `#FFD9A8` at 50%, both 1.2 pt. A 9 pt accent bead with a glow runs along loop 0 (θ = 0.45t). Open, a dotted hairline at y 226 and two labels under it: "Low 10:31, 0.6 m" left, "High 16:42, 3.1 m" right, 12.5/500 at 74%.
+- **Daylight** ("Clear until sunset"): an arc of 61 ticks over 200° (from −100° to +100° around straight up), radius 128, centre 206 pt below the card's top. A tick is 2.5 pt wide and 11 pt long, in the accent. The lit wedge sits at now (14:26 between sunrise 06:52 and sunset 19:48, tick 35.1): for tick i, `k = smoothstep(1 − |i − at| / 3.4)`; its length is `11 + 17k` (it grows toward the middle) and its opacity `0.24 + 0.3·(passed ? 1 : 0) + 0.6k`. The wedge breathes ±0.45 of a tick. When the card opens the wedge sweeps in from sunrise over 1.5 s (ease-out cubic) and the reading counts with it. Open, inside the arc: "14:26" 44/700, tracking −3%, and "5 h 22 min of light left" 13.5/500 at 66%; under the two ends of the arc "06:52" and "19:48", 12/500 at 50%.
+- **Wind** ("South-west, gusts 22"): two soft bands of light, slanted 24°, cross the card from left to right behind the glass buttons (5.2 s and 3.9 s). Open: "14" in the same dot digits with "km/h" beside it (17/600), top at 72, and four hairline streaks blowing across under it.
+
+## The bar
+- **Glass buttons:** white gradient (26% → 10% → 16% at 160°) over a background blur (14 pt, saturation 150%), a 1 pt rim (white 22%) with a brighter top edge (white 40%). Press: 90% size, springs back. In SwiftUI: `.glassEffect()` or `.background(.ultraThinMaterial, in: Circle())`.
+- **The pill:** the accent with a lighter top (radial highlight), an inner top edge of white 55%, a glow of the accent around it (26 pt, 42%). On it a grid of dots in `#1B1C00`: 5 rows, 6 pt pitch, as many columns as fit (width − 32) / 6, kept odd; dot radius 1.45 pt.
+  - Idle: a ring of light breathes out from the middle: `alpha = (0.16 + 0.5·(0.5 + 0.5·sin(0.95d − 2.4t)))·(0.35 + 0.65·env)`, where d is the dot's distance from the centre (columns ×0.8, rows ×1.25) and `env = sin(πu)^0.6` across the width.
+  - **Press and hold:** the pill widens from 122 to 206 pt on a spring (stiffness 190, damping 17) and every column becomes a bar of a level meter growing from the middle row: `level = env·(0.3 + 0.7·|sin(7.1t + 1.7c)·sin(3.3t + 0.6c) + 0.35·sin(12.7t + 2.9c)|)`, lit while `|row − 2| ≤ 2.7·level` (lit dots 96% and 1.95 pt, the rest 12%). A mix value slides from idle to listening at 9 per second, so one state melts into the other. The glow grows to 44 pt at 70%. Let go: it settles back. With a real microphone, replace `level` by the input level.
+
+## Behaviour
+- **Tap a card:** it opens (see the stack), its drawing shows more and its detail comes in; the others tuck. Tap the open card and the stack settles. Cards only slide, on one spring; nothing fades in or out except the small detail lines.
+- **Left alone**, every 2.5 s the screen does one step by itself, silently: open Moon, settle, open Daylight, settle, the pill listens for 1.7 s, open Tide, settle, open Air, settle, open Wind, settle. Any touch stops that for 6 s. Nothing runs while the screen is off screen.
+- **Sounds** (tiny, synthesized, at most 60 ms): a card opens with a low triangle knock (150 → 110 Hz) and a short note (760 Hz plus 90 per card); settling, one knock (190 → 130); the pill, 660 then 990 Hz on press and 990 → 620 on release.
+- **Reduce Motion:** cards change place at once, the drawings hold still, the pill changes width without the spring, nothing plays by itself.
+
+## SwiftUI notes
+`ZStack(alignment: .top)` of five `RoundedRectangle(cornerRadius: 30, style: .continuous)` cards, each with `.offset(y:)` from a function of the open index and `.animation(.spring(response: 0.5, dampingFraction: 0.68), value: open)`. Dot digits: a `Canvas` or a `Grid` of `Circle()`s with `.animation(.spring().delay(...))` per dot. Tide: `TimelineView(.animation)` and three `Path`s. Dial: 61 `Capsule()`s in a `ZStack`, each `.rotationEffect(.degrees(a), anchor: .bottom)` after an offset of the radius. Pill: `TimelineView(.animation)` with a `Canvas`, width animated with `.spring`, and `.onLongPressGesture(minimumDuration: 0, pressing:)` for hold and release. React Native: Reanimated shared values for the card offsets and the pill width, Skia for the dots, the loops and the dial.

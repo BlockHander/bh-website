@@ -1,0 +1,33 @@
+# Hearth: a smart-home panel that feels like hardware (iPhone, SwiftUI first)
+
+One screen: the home at night. Dark, tactile, premium, like the control surface of a high-end audio or hardware brand: graphite, machined edges, thin numerals, one warm light colour. The signature: **the photo of the room is lit by your finger.** Drag the light fader and the room in the picture brightens and its lamp's pool of light grows and warms.
+
+## Images (night interiors, one shoot)
+`living-room.webp`, `kitchen.webp`, `bedroom.webp` (portrait, 900 wide). Shared preamble: "Interior photograph at night, calm high-end Scandinavian modern home, mostly dark and moody, only warm lamp light, cinematic architectural photography, rich shadows, oak and walnut, no people, no text, no logos." Subjects: a paper floor lamp by a bouclé sofa; an oak island under two pendants; an oak bed with a ceramic bedside lamp. Each is cropped into a 361 × 282 panel (living 50 % 46 %, kitchen 50 % 40 %, bedroom 50 % 45 %).
+
+## Tokens
+- ground `#0B0B0C`, raised `#17181A` → `#1A1B1D` (tiles: #1A1B1D → #141517, a 0.5 pt white 8 % edge, a 5 % top highlight: machined, not glass), selected tile `#2C2D30 → #232427`
+- ink `#F2EFE9` (warm white), ink-2 `#A9A49B`, ink-3 `#75716B`, rule white 8 %
+- **glow `#FFAD5C`**: the one accent, and its role is *light and heat* (fader fill, the lamp, the on-dot of a lit room, heating ticks). Cooling, only when the target is below the room: `#8CC2FF`.
+- Type: Hanken Grotesk 250–600. Thermostat 46 / 250 tabular with ".5°" at 18; energy 30 / 300; hero room name 30 / 500 / -3 %; fader value 22 / 300; labels 13–15; tab labels SF 10 / 600.
+- Margin 16. Radii: hero 30, fader 20, tiles 20, tab bar capsule.
+
+## Layout (393 × 852 pt)
+1. Toolbar: "Casa Lago ⌄" (22 / 600) and a 44 pt glass circle (Night scene, moon).
+2. **Hero** y 108, 282 tall: the room photo, a bottom scrim, "Living room" + "Floor lamp 64 % · 2712 K" over it, and a hardware toggle (54 × 32, a metal ball knob that slides; track turns glow-dark when on) top right.
+3. **Fader** y 402, 60 tall: a recessed slot (inner shadow) with the fill as light falloff (glow at 30 % on graphite → glow → near-white at the end) and a small grip line; "Floor lamp" left and "64 %" right in difference blend so they read on both the fill and the slot.
+4. **Rooms**: 4 tiles of 88 pt: Living 64 %, Kitchen 42 %, Bedroom 24 %, Away (Leave). A lit room has a small glowing dot top right whose brightness follows its level.
+5. **Climate row** y 588: the thermostat dial (168 pt) and, beside it, "Inside 20.8° · 46 % humidity", a hairline, "Energy today 14.62 kWh", the day's power line (00:00 → now, evening peak 1.92 kW at 19:00) with a pinging live dot, "1.18 kW now · €3.92".
+6. Dark glass tab bar: Home (filled), Energy, Routines.
+
+## Interactions
+- **Fader (signature)**: follows the finger 1:1 (no animation while dragging, a springy settle on tap). The photo's brightness goes 0.28 → 1.23, saturation 0.7 → 1.15, and a screen-blended radial light at the lamp grows from 18 % to 52 % of the panel and goes 2200 K → 3000 K in the label. `.sensoryFeedback(.selection)` every 10 %; `.impact(.rigid)` at 0 and 100.
+- **Dial**: drag around the centre over a 270° sweep (16°–28°, 0.5° steps, `.selection` per step). 49 ticks; the ticks between the room's temperature and the target light glow (heating) or blue (cooling) and the mode reads Heating / Cooling / Holding. The knob is brushed metal (an AngularGradient of graphite greys under a soft top radial highlight) with an indicator dot that turns with it.
+- **Rooms**: tap a tile, the photo cross-fades (0.5 s) to that room with its own light and temperature. Away turns everything off (photo at 0.28) and shows eco 17°.
+- **Idle**: the live kW reading wanders every 1.4 s, the day's total creeps up, the live dot pings.
+
+## SwiftUI notes
+Hero: `Image` + `.brightness()` + `.saturation()` + a `RadialGradient` overlay, `.blendMode(.screen)`. Fader: `DragGesture(minimumDistance: 0)`. Dial: `DragGesture` → `atan2` → snapped value, `.accessibilityAdjustableAction`. Reduce Motion: no wobble, cross-fades.
+
+## React Native
+Same tokens; Reanimated shared values drive the image brightness (via an overlay) and the fader; react-native-svg for ticks and the energy line.

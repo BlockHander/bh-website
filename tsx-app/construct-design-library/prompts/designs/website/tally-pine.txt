@@ -1,0 +1,58 @@
+# Tally & Pine: rebuild brief
+
+## What it is, for whom
+
+A homepage for **Tally & Pine**, eleven CPAs and bookkeepers in Portland, Oregon, for founders, freelancers and small companies (1 to 60 people) who are behind on their books or afraid of April. The page calms them: what they could save, what it costs, what happens after they call, when the next deadline is. Tone: plain, warm, a little dry. No finance clichés.
+
+## Layout and type (1440)
+
+Paper ground, content in 1360 px with a gutter of 2.8% of the width (16 to 40 px); full-width bands alternate paper and deep pine; card radii 18 to 24 px.
+- **Inter Tight** 300 to 800. Headlines 500, tracking -0.035em, line height 1.02, clamp(36px, 4.3vw, 64px). Body 17 px / 1.5, ss01 and cv11.
+- **DM Mono** 400 and 500 for every label: 13 px, uppercase, +0.06em.
+- The hero name: Inter Tight 500, -0.07em, line height 0.9, fitted by script so "tally&pine" fills the width on one line.
+- Big figures 400 to 500, -0.05em, tabular, 54 to 84 px.
+
+## Colour tokens
+
+paper `#f2f2ec`, card `#fbfbf7`, ink `#121612`, muted `#4a564c`, **forest `#1f4a32`** (the accent: name, buttons, active step, featured plan), deep `#13301f` (dark grounds), card green `#1c4029`, photo shade `#0c2215`, sage `#a9b6a2` (the ampersand), pale `#d5dccf` (how-it-works ground), lime `#e8f0c8` (figures and buttons on green). With another accent (ink blue `#1f3550`, plum `#4a2340`) derive deep, card and shade by mixing it with black at 62%, 87% and 42%.
+
+## Sections in order
+
+1. **Nav**, fixed: a tally-mark square (four strokes and a slash, lime on forest), "Tally & Pine", five centred links, a forest pill "Book a free call". Gains a paper background past 40 px.
+2. **Hero**, one screen: "tally&pine" across the width, its lower third over a rounded full-width photo. Mono tags at the photo's top corners. Bottom left the h1 "Numbers that let you / sleep at night." in paper; bottom right a paragraph and a pill with a lime arrow disc.
+3. **Clients**: "On our books / 420+ local businesses" and a marquee of ten invented logos set in different weights of the two faces.
+4. **About**: a ghost "about" at 27vw behind a 40 px statement; four stats counting up: 14 years, 420+ businesses, $3.1M saved, 98% filed on time.
+5. **Services** (deep): "Everything with a number on it, handled." and a bento of five cards, three photographs (tax, bookkeeping, CFO-for-hire) and two green panels with icons (payroll, year-end), each with a mono index, title, line and price.
+6. **Estimator**: "What could you save?", a lede, three mono notes (2025 federal brackets, Oregon tax, single filer), and the widget.
+7. **How it works** (pale, 1400 px tall, inner screen pinned): "From shoebox to sorted, in four steps.", a big counter "01 /04", four cards on a rail with numbered dots: Day 1, Weeks 1 to 2, Week 3, Every month.
+8. **Pricing**: "Flat monthly plans. No surprise invoices.", a Monthly / Yearly toggle (yearly is ten months), three plans: Freelancer $290, Studio $590 (forest, "Most chosen"), Company $1,250.
+9. **Deadlines** (deep): "Next deadline in" over a huge lime count of days; a twelve-month timeline from this month with a Today tick and a fill to the chosen date; six chips with the next federal and Oregon dates (weekends roll to Monday).
+10. **Voices**: a client quote card with avatars and "4.9 / 5 from 212 client reviews", beside a four-question FAQ (one open at a time).
+11. **Footer** (deep): "Let's make April boring.", a lime pill, address, phone, email, hours, and "numbers, made human." fitted across the width in sage.
+
+## The widget: the estimator
+
+Left on white: a segmented control (Sole prop, LLC, S-Corp) with a sliding indicator; revenue on a log slider (50000 × 40^(v/1000), $50K to $2M); expenses 5% to 80%; employees with minus and plus; profit before tax. Right on forest: the yearly saving at 84 px in lime, the monthly figure, two stacked bars (Tax now, With Tally & Pine) in federal, self-employment and Oregon, the saving as a hatched tail, one sentence naming the plan, and "Get my full plan" which opens an email field. Figures ease to new values (120 ms exponential).
+
+Demo, once when it enters view: a cursor fades in, glides (560 ms, ease in-out) to LLC and clicks; drags the revenue thumb for 1.8 s to $480,000 while the figures roll; presses plus three times; glides to "Get my full plan", which pulses twice. Any pointer, key or wheel stops it.
+
+## Imagery
+
+Natural daylight, soft, slightly desaturated greens and oatmeals.
+- `hero.webp`: an advisor in a green cardigan standing at a white meeting table, five owners seated with grey mugs, pale sage wall, eye level.
+- `portrait.webp`: an advisor in an oatmeal linen blazer smiling off camera, window light from the left.
+- `desk.webp`: balance sheets, a brass calculator, a green notebook and an espresso on oak, three-quarter overhead.
+- `consult.webp`: a founder and her advisor laughing over a forecast on a tablet, shallow focus.
+Photo cards shade from the bottom in deep green at 90%.
+
+## Motion
+
+Ease `cubic-bezier(.16,1,.3,1)`. The name's letters rise from masks (60 ms apart, 1.15 s); the photo opens with a clip from 420 ms over 1.4 s while settling from scale 1.16 over 2.2 s; the h1 words rise from 900 ms. Sections rise 42 px; stats count over 1.8 s; the marquee drifts; the rail fills with scroll and the active step turns forest. Pricing flips to yearly at 1.2 s and back at 3.6 s (800 ms tweens); the countdown counts up over 1.1 s. Only transform and opacity animate.
+
+## Phone (390)
+
+The name fits above a square photo, the h1 below it. Services, estimator (controls over results), plans, chips and FAQ stack. How it works is not pinned; a step lights as it crosses 60% of the screen.
+
+## Voice and access
+
+Short, concrete, second person, numbers wherever possible. One h1; radio groups, range inputs with spoken values, labelled stepper buttons, FAQ with aria-expanded. Reduced motion shows every section finished, no demo.

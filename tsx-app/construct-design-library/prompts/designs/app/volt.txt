@@ -1,0 +1,38 @@
+# Volt: electric car companion app (iPhone)
+
+Build the home screen of an EV companion app at night: the car standing in the middle of a dark garage on a faint floor light, its reflection under it, a slow sheen passing over the paint. Under it the battery as a row of 50 cells that fill while it charges, with a draggable charge-limit marker. Then climate and nearby chargers. Graphite and one electric cyan; no green "eco" leaf palette, no speedometer gauges, no dashboard of tiles.
+
+Build it in **SwiftUI first** (iOS 26), then notes for React Native.
+
+## Image
+`car.webp` (generated, transparent cut-out, cropped to the car + 16 px): "Product cut-out: a sleek modern compact electric hatchback, three-quarter front view from the front-left, slightly elevated camera, satin pearl white paint, black glass roof, flush door handles, smooth closed front with one thin horizontal light bar, dark aero wheels, no logos, no badges, no plate, no text. The entire car visible with generous margin. Fully transparent background, no glow, no floor; only a faint contact shadow under the tyres. Studio softbox lighting." Shown 373×214 pt.
+
+## Tokens
+- Ground `#0E1013` with a soft radial lift `#1A1E24` behind the car (120 % × 60 % at 50 % 28 %). Raised `#181B20`, ink `#F2F4F6`, ink-2 60 %, ink-3 38 %, rule white 8 %.
+- Accent (charge, climate on, free stalls, links) `#35D6FF`.
+- Face: **Space Grotesk** (Google Fonts) for the car name 24, percentage 68 (weight 500, tracking −5 %, "%" 30 in ink-2), range 26, temperatures 20, kW 22. SF Pro for the rest (13–17).
+- Spring `cubic-bezier(.3,1.3,.45,1)`.
+
+## Layout (393×852 pt)
+1. Header at y 58: "Pearl ⌄" + "Aero 4 · Parked at home" (13, ink-2) left; a glass lock capsule right ("Locked" with a padlock; unlocked turns accent with a 22 % accent fill and the shackle swings open −28°).
+2. Stage at y 112: a 460×120 elliptical floor light (white 7 % → 0), a 330×34 black contact shadow (75 % → 0) under the tyres, the car, and its reflection flipped under it at 18 % opacity, masked to fade within 40 %, blurred 1 pt. A sheen: the car image as a mask over a 300 %-wide diagonal white 34 % band, `soft-light`, sliding across every 7 s.
+3. Charge block at y 376: **79%** left; right "316 km" and "⚡ Charging · 11 kW" in accent (the bolt blinks). Then the cells: 50 cells, 2 pt gaps, 38 pt tall, radius 2. Lit = accent; the last lit cell blinks while charging; unlit up to the limit = white 13 %; beyond = white 7 %. A current runs along the lit cells (each dips to 55 % opacity for a moment, staggered 35 ms, so a faint pulse travels toward the head). The limit marker is a 2 pt white line overshooting the cells by 6 pt with a white "90%" tag above it. Under: "Full to 90% by **10:58**" left, "+44 km in the last hour" right in ink-3.
+4. Climate row at y 562 (72 pt, radius 20, raised): a fan disc (40 pt, white 8 %; on = accent with the fan spinning 1.1 s/turn), "Climate" / "Off · cabin 14°" (on: "Cabin 16.0° → 21.5°" in accent, then "Holding 21.5°"), and a − 21.0° + stepper (44 pt circles, 0.5° steps, 16–28°).
+5. "Nearby chargers" + "Map" (accent) at y 656, then a horizontal snap row of 214×112 cards (radius 18): name, "2,4 km · 0,59 €/kWh", the power "350 kW" inline bottom-right, and stall pills (14×6, accent = free) with "4 free". Volta Hub Certosa 350 kW 4/6 · Arc Point Tortona 22 kW 2/2 · Ampère Assago 150 kW 1/4.
+
+## Motion and state
+- Charging adds 1 % every 2.6 s (range = 4 km per %); at the limit it reads "Charge limit reached", waits 6 s, and the demo starts over.
+- Drag along the cells (or ←/→ on the slider) to set the limit in 5 % steps between 50 and 100; the tag springs to each step.
+- Lock/unlock: the headlight bar on the photo (a 4 pt line along the car's light bar, at 3.6 %–49.6 % of the width, 50.6 % down) flashes twice (0.9 s).
+- Climate: the cabin moves 0.5° every 0.38 s toward the target, back to 14° slowly when off.
+
+## Sound and haptics
+- Lock: two low noise "clunks" (low-passed 900 then 700 Hz, 30–40 ms, 180 ms apart); unlock: one at 1.1 kHz. Haptic `.impact(.rigid)`.
+- Limit steps: a 18 ms triangle tick whose pitch rises with the limit (`.selection`).
+- Climate on: sine sweep 300→620 Hz + 620→900 Hz; off: 620→260 Hz. Stepper: 25 ms ticks. Peak ≤ 0.06; silent before the first tap and when muted.
+
+## SwiftUI notes
+The cells are an `HStack` of `RoundedRectangle`s driven by a `PhaseAnimator` for the current; the limit is a `DragGesture` on the row with `.accessibilityAdjustableAction`. Reflection: the same `Image` with `.scaleEffect(y: -1)` and a `LinearGradient` mask. Charging state comes from the car's API; mirror it as a Live Activity.
+
+## React Native
+Reanimated for the cells and sheen (`MaskedView` + `LinearGradient`), `react-native-gesture-handler` for the limit.

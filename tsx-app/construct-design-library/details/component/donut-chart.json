@@ -1,0 +1,32 @@
+{
+  "catalog": {
+    "slug": "donut-chart",
+    "kind": "component",
+    "category": "Drag"
+  },
+  "design": {
+    "slug": "donut-chart",
+    "title": "Donut chart",
+    "kind": "component",
+    "what": "design",
+    "component": "DonutChart",
+    "file": "components/design/DonutChart.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=donut-chart&part=code&key=[REDACTED]",
+    "promptUrl": null,
+    "assets": [],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=donut-chart&part=code&key=[REDACTED]\" -o components/design/DonutChart.tsx"
+    ],
+    "inline": false,
+    "characters": 19293,
+    "parts": 1,
+    "prompt": false,
+    "lessons": [],
+    "tastes": [
+      "drag",
+      "self-play"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=donut-chart"
+  },
+  "instructions": "# Donut chart · Component from Construct Design\n\nA donut you spin like a dial. The slice under the notch lights up, thickens and lifts out, and the middle rolls to its amount and share. Throw the ring and it keeps your speed, then springs onto a slice. Left alone, it turns by itself.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=donut-chart\n\n## Install\nRun this from the project's root. It writes the exact file. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=donut-chart&part=code&key=[REDACTED]\" -o components/design/DonutChart.tsx\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"donut-chart\" and what \"code\". The file comes inline.\n\n## Use it\nRender `<DonutChart />` where it belongs, in a container with a deliberate width.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** the page's own type.\n- **Colour:** light white ground #f1f1f1, ink #17181a, accents: cobalt #2f6bff, red #ff4d6d, green #12a150; neutrals #5d5d5b, #8a8a88.\n- **Shape:** radii none fixed, pills.\n- **Curves:** `cubic-bezier(0.3,1.7,0.45,1)`, `cubic-bezier(0.3,1.5,0.5,1)`.\n- **Made of:** sound, pointer.\nFiled under **Drag: the finger is the physics** (`drag`), **Plays by itself, no still second** (`self-play`). Those rules are what to keep when you make it theirs: design_taste with taste \"drag\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (19,293 characters of code follow it in the file; read the file after the command has written it):\n\nDONUT CHART\n\nA donut you spin like a dial. There is no legend to read across to: the\nslice under the notch at the top is the one you are looking at. It lights\nup in its colour, thickens and lifts out of the ring, and the middle rolls\nto its amount and share. Drag the ring and it turns under your finger;\nlet go and it keeps the speed you gave it, then springs onto the nearest\nslice with a little overshoot. Click a slice and the ring brings it up.\n\nOne file, React only. Paste it anywhere in a React 18+ project.\n\n  <DonutChart title=\"Spent in October\" data={[{ label: \"Rent\", value: 1850 }, …]} />\n\nProps\n  title     what the chart is (read by screen readers)        \"Spent in October\"\n  data      { label, value, color? }[]                        six spending categories\n  currency  put before every amount                           \"€\"\n  palette   \"colour\": the lit slice wears its own colour;\n            \"mono\": it wears `tone`                           \"colour\"\n  tone      the lit slice in mono                             \"#17181a\"\n  autoplay  turns by itself, slice by slice, while idle       true\n  sound     a detent tick as each slice passes the notch      true\n  onSelect  called with the index of the slice at the notch\n\nIdle: while nobody is touching it (and it is on screen) the ring steps to\nthe next slice every couple of seconds, silently. It stops the moment the\npointer arrives. `autoplay={false}` turns that off.\n\nKeyboard: it is one slider: Tab to it, arrows step through the slices,\nHome and End jump to the first and last.\nReduced motion: the ring jumps to the slice, the number changes at once,\nnothing plays by itself.\n\n## Make it theirs\n\nRender it untouched once and use it. Then fit it.\n\n**Change, through the props (listed at the top of the file):**\n- **The labels and values** become real. The label says what happens (\"Pay 49 euros\", not \"Submit\").\n- **The handlers** do the real thing. Loading, success and error come from the real request, never from a timer.\n- **The demo, off.** Left alone, most components play by themselves: that is for the library. In a product pass autoplay={false} (a few files call it idle). A control that presses itself is a bug.\n- **The one colour.** Give the colour prop (accent, tone or ink) the page's colour. One, not a gradient.\n- **Sound.** Pass sound={false} where the product is silent.\n\n**Never change:** the spring and timing constants, the reduced-motion branch, the keyboard handling, the focus ring. Do not wrap it in a card with a shadow, and do not put two showpiece components in one view.\n\n**Before you say done:**\n1. Mouse, then keyboard only, then touch. Interrupt it halfway: it answers from where it is.\n2. Reduced motion on: values still change, the travel does not play.\n3. A 320px container, their dark mode, contrast on their ground.\n4. design_guide kind \"component\", topic \"review\"."
+}

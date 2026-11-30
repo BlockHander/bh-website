@@ -1,0 +1,41 @@
+{
+  "catalog": {
+    "slug": "prism",
+    "kind": "app",
+    "category": "Productivity"
+  },
+  "design": {
+    "slug": "prism",
+    "title": "Prism",
+    "kind": "app",
+    "what": "design",
+    "component": "Prism",
+    "file": "components/design/Prism.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=prism&part=code&key=[REDACTED]",
+    "promptUrl": "https://www.tobiadonadon.com/api/mcp?file=prism&part=prompt&key=[REDACTED]",
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/apps/prism/beam.webp",
+        "saveTo": "public/design/apps/prism/beam.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=prism&part=code&key=[REDACTED]\" -o components/design/Prism.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/prism/beam.webp\" -o public/design/apps/prism/beam.webp"
+    ],
+    "inline": false,
+    "characters": 38214,
+    "parts": 2,
+    "prompt": true,
+    "lessons": [],
+    "tastes": [
+      "light-as-data",
+      "object-in-light",
+      "screen-is-the-thing",
+      "dark-one-light",
+      "glass"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=prism"
+  },
+  "instructions": "# Prism · App screen from Construct Design\n\nA paywall in the dark: a glass prism photograph melts into black while a live light breathes over it and leans to your finger. Perks drift past in a band you can throw, and the chosen plan wears a slowly turning gradient rim that travels when you switch.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=prism\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=prism&part=code&key=[REDACTED]\" -o components/design/Prism.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/prism/beam.webp\" -o public/design/apps/prism/beam.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"prism\" and what \"code\". The file comes inline in 2 parts.\n\n## Use it\nIt is one 393×852 iPhone screen. In a React or web project, render `<Prism />`. For a native app it is the specification: get the rebuild prompt (get_design with what \"prompt\") and build from that, SwiftUI first.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** Source Serif 4 (serif, display).\n- **Colour:** dark near-black ground #0b0b0c, ink #ffffff, accents: orange #ff7a2f, red #ff3b6b, magenta #b65cff; neutrals #000000, #8d8d92, #e9e9ee.\n- **Shape:** radii 16px, 22px, 23px, 28px, pills.\n- **Curves:** `cubic-bezier(.3,1.35,.45,1)`.\n- **Made of:** canvas, glass, blend, grain, color-mix, sound, pointer.\nFiled under **The condition is the light** (`light-as-data`), **One object in the light** (`object-in-light`), **The screen is the thing** (`screen-is-the-thing`). Those rules are what to keep when you make it theirs: design_taste with taste \"light-as-data\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (38,214 characters of code follow it in the file; read the file after the command has written it):\n\nPRISM · iPhone app screen (Productivity)\n\nThe paywall of an AI photo and video studio. Black, one photograph, one\nlight, and very little to read.\n\n  the light      a photograph of a glass prism on wet stone melts into the\n                 black. Over it a canvas draws the same light alive: a\n                 white-hot bloom and a spectrum that breathes, and leans\n                 toward your finger. Press it and it flares\n  the perks      one band of chips drifting sideways. Grab it and throw it;\n                 the icon nearest the middle lights up\n  the plans      two cards. The chosen one wears a rim whose gradient turns\n                 slowly, with a tab on top. Choose the other and the rim\n                 travels across to it\n  the button     one white pill. Press it: it thinks, the light flares, and\n                 it says you are in\n\nLeft alone it plays itself: the choice crosses to Yearly, the trial starts,\nthe choice comes back. Any touch stops that for six seconds.\n\nOne file, React only; Source Serif 4 from Google Fonts; one picture.\n\n  <Prism />\n  <Prism rim=\"aurora\" start=\"yearly\" />\n\nProps\n  rim      the colours of the turning rim: \"sunset\" | \"aurora\" | \"silver\"   \"sunset\"\n  start    the plan it opens on: \"monthly\" | \"yearly\"                      \"monthly\"\n  image    the hero photograph                                             \"/design/apps/prism/beam.webp\"\n  sound    a tick on a choice, a tink on the light, a chime on the start   true\n\nRoot is the 393×852 screen with its own status bar and home indicator.\nKeyboard: Tab to the perks (← → push the band), the plans (← → choose),\nthe button (Enter starts). Reduced motion: nothing drifts or turns, the rim\nchanges place without the spring, and it does not play itself.\nAfter the trial starts the button goes back by itself (see DEMO below) so\nthe next visitor can press it again: remove that timer in a real app.\n\n## Another stack\nFor SwiftUI, React Native or a different web framework, the full rebuild prompt: get_design with slug \"prism\" and what \"prompt\", or `curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=prism&part=prompt&key=[REDACTED]\" -o Prism.prompt.md`.\n\n## Make it theirs\n\nThis is one 393x852 iPhone screen written in React. In a React or web project it runs as it is. **In a native app it is the specification:** call get_design again with what \"prompt\" and build from that, SwiftUI first (design_guide kind \"app\", topic \"swiftui\").\n\n**Change:**\n- **The content** becomes their real data in a mid-use state: some done, one overdue, one new. Uneven, believable numbers. Names from their world.\n- **The one colour.** Give the tone or accent prop their colour and one role (the action, or \"today\", or \"done\").\n- **Currency, units, language** through the props.\n- **The demo, off.** Some screens show themselves when left alone. In a product that stops: pass autoplay={false} where the file has it, or remove the idle demo.\n- **The words** in their voice. Labels say what the thing is. No greeting header, no cheering.\n\n**Never change:** the interaction the screen is built around (its trigger, its physics, its timing), the one-hero hierarchy, the 44pt targets. Do not add a tab bar with a \"+\" in the middle, a stack of cards, emoji icons or a gradient background.\n\n**In a native build:** delete the drawn status bar and home indicator (the system draws them) and respect the safe areas. Every synthesized tick or click becomes a haptic. Liquid Glass only on the navigation layer.\n\n**Before you say done:**\n1. The smallest phone (375x667): the core object and the primary action are still there.\n2. The largest Dynamic Type size: nothing truncates into nonsense.\n3. Dark mode designed, not inverted. VoiceOver labels on icon-only controls. Reduce Motion: cross-fades, no information lost.\n4. design_guide kind \"app\", topic \"review\": run the scan and score it."
+}

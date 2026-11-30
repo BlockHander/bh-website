@@ -1,0 +1,32 @@
+{
+  "catalog": {
+    "slug": "bar-chart",
+    "kind": "component",
+    "category": "Hover"
+  },
+  "design": {
+    "slug": "bar-chart",
+    "title": "Bar chart",
+    "kind": "component",
+    "what": "design",
+    "component": "BarChart",
+    "file": "components/design/BarChart.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=bar-chart&part=code&key=[REDACTED]",
+    "promptUrl": null,
+    "assets": [],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=bar-chart&part=code&key=[REDACTED]\" -o components/design/BarChart.tsx"
+    ],
+    "inline": false,
+    "characters": 22689,
+    "parts": 2,
+    "prompt": false,
+    "lessons": [],
+    "tastes": [
+      "hover",
+      "one-hot"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=bar-chart"
+  },
+  "instructions": "# Bar chart · Component from Construct Design\n\nBare bars on the tile, with Week and Month. Switching is a zoom: the last seven days widen while the rest fold away, and the total rolls. Point at a bar: it stands on its toes, a level line runs across and every day under it steps back.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=bar-chart\n\n## Install\nRun this from the project's root. It writes the exact file. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=bar-chart&part=code&key=[REDACTED]\" -o components/design/BarChart.tsx\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"bar-chart\" and what \"code\". The file comes inline in 2 parts.\n\n## Use it\nRender `<BarChart />` where it belongs, in a container with a deliberate width.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** the page's own type.\n- **Colour:** light white ground #f1f1f1, ink #17181a, one accent: green #12804a; neutrals #a3a29e, #737270.\n- **Tuned to take** (its `tone` prop): #17181a, #2563eb, #12a150. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 4px, 6px, 7.5px, 10px.\n- **Curves:** `cubic-bezier(.3,1.3,.5,1)`, `cubic-bezier(.3,1.12,.4,1)`.\n- **Made of:** sound, pointer.\nFiled under **Hover: light and material, never a lift** (`hover`), **One hot colour on a calm ground** (`one-hot`). Those rules are what to keep when you make it theirs: design_taste with taste \"hover\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (22,689 characters of code follow it in the file; read the file after the command has written it):\n\nBAR CHART\n\nDaily revenue as bars, with Week and Month. Switching range is a zoom, not\na swap: from Month, the last seven days widen into the week while the rest\nfold away to the left; back to Month, they slide back in, one after\nanother. The total above rolls to the new range. Point at a bar and a\nlevel line runs from its top across the chart: every bar under the line\nsteps back, so you see at once which days beat it. A small label glides\nalong with the day and the amount, and the bar itself stretches up a\ntouch, like it is standing on its toes.\n\nLeft alone it plays by itself: a pointer you cannot see walks the days,\nthen flips the range. It stops the moment a real one arrives.\n\nOne file, React only. Paste it anywhere in a React 18+ project.\n\n  <BarChart title=\"Revenue\" days={last60Days} />\n\nProps\n  title     the heading                                       \"Revenue\"\n  days      { date: \"2026-11-16\", value: 742 }[], oldest first,\n            at least 60 (the range and the one before it)    60 days of a shop\n  currency  prefix for money                                  \"€\"\n  tone      bar colour                                        \"#17181a\"\n  range     \"week\" | \"month\" to start on                       \"month\"\n  sound     a soft tick per bar and a sweep on range change   true\n\nKeyboard: Tab to the range switch (←/→ to change), Tab to the chart and\n←/→ to step through the days, Home/End to jump, Escape to let go.\nTouch: drag across the chart. Reduced motion: no grow-in or zoom, the\nline and label jump instead of gliding.\n\n## Make it theirs\n\nRender it untouched once and use it. Then fit it.\n\n**Change, through the props (listed at the top of the file):**\n- **The labels and values** become real. The label says what happens (\"Pay 49 euros\", not \"Submit\").\n- **The handlers** do the real thing. Loading, success and error come from the real request, never from a timer.\n- **The demo, off.** Left alone, most components play by themselves: that is for the library. In a product pass autoplay={false} (a few files call it idle). A control that presses itself is a bug.\n- **The one colour.** Give the colour prop (accent, tone or ink) the page's colour. One, not a gradient.\n- **Sound.** Pass sound={false} where the product is silent.\n\n**Never change:** the spring and timing constants, the reduced-motion branch, the keyboard handling, the focus ring. Do not wrap it in a card with a shadow, and do not put two showpiece components in one view.\n\n**Before you say done:**\n1. Mouse, then keyboard only, then touch. Interrupt it halfway: it answers from where it is.\n2. Reduced motion on: values still change, the travel does not play.\n3. A 320px container, their dark mode, contrast on their ground.\n4. design_guide kind \"component\", topic \"review\"."
+}

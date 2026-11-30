@@ -1,0 +1,59 @@
+# Stratus · forecasting tool hero
+
+The first screen of a planning tool that forecasts a company's next quarter. The promise is "See next quarter before it happens", and the page shows it: a rounded panel of early-morning sky seen from cruising altitude, and across it a curved wall of nine small live interfaces standing on a cylinder in real 3D. The cards in the middle face the visitor; the ones at the ends turn away, shrink and sink into the blue. The wall turns slowly and never stops. Each card that reaches the middle comes forward and wakes up: it stops showing today and shows the forecast, then goes back to today as it travels on. Clouds drift at two depths behind the wall and one thin wisp passes in front of it.
+
+## Images (four)
+
+1. `sky.webp` (1920×1280, the whole panel, `object-fit: cover`, focus 50% 62%). Prompt (landscape, gpt-image class model):
+   "Real aerial photograph taken from an airliner window seat at cruising altitude in the first hour after sunrise, 35mm lens, looking straight out and slightly down. The upper two thirds of the frame is clean empty sky: a deep saturated cobalt blue at the very top, shading smoothly down through lighter azure. In the lower third, a continuous layered deck of white stratocumulus cloud tops fills the frame from edge to edge like a soft sea, their tops lit warm by low sun with pale gold and peach highlights and cool blue shadows between the folds; a thin band of pale gold haze glows along the horizon where the cloud deck meets the sky. No aircraft wing, no window frame, no sun disc in frame, no land, no birds, no text. Crisp natural detail in the cloud tops, fine photographic grain, true colour, no HDR look."
+2. `cloud.webp` (900×334, transparent). "One single real cumulus cloud photographed in daylight, isolated as a cut-out on a fully transparent background. The cloud is wide and low, about three times as wide as it is tall, with a soft flat base and billowing rounded top, white with a faint warm cream highlight on its upper left and very light blue-grey shading underneath. Its edges are soft and wispy, dissolving gradually into full transparency with no hard outline, no halo, no coloured fringe. Centred with empty transparent margin all around. Nothing else." Crop to the cloud.
+3. `wisp.webp` (1000×200, transparent). "One long thin wisp of real cirrostratus cloud, isolated as a cut-out on a fully transparent background: a wide, flat, semi-transparent streak of white mist, about five times as wide as it is tall, feathered and uneven, denser in the middle and dissolving into nothing at both ends and along its top and bottom edges. No hard outline, no halo." Crop to the wisp.
+4. `face.webp` (400×478, the customer card). "Candid editorial portrait photograph of a Black woman in her late thirties, a finance director, with short natural curls and small gold stud earrings, wearing a cobalt blue fine-knit sweater. She is laughing lightly, looking just off camera to the left, head and shoulders. Bright airy office by a large window, soft daylight from the left, pale out-of-focus background. 85mm at f/2, real skin texture, fine film grain. No text, no logos."
+
+## Layout (desktop, 1440×900)
+
+- Page ground white. The hero is a panel inset 10px on every side, corner radius 29px, clipped. Until the photograph loads it shows a gradient of the same sky (#0a3aa8 at the top, #3f8ae6 at 56%, #f4d6a6 at 70%, #93a6cc at the bottom), so the first painted frame is already sky.
+- **One unit.** Everything inside the panel is in em of one size: `min(0.704% of the panel's width, 1.136% of its height)`, which is 10px at 1440×900 and shrinks with a short screen so nothing collides. Sizes below are in px at 1440×900.
+- **Nav** (30px in, 25px down, 44px tall): a mark of three offset rounded bars and the word "Stratus" (21.5px, weight 500, tracking -0.025em) on the left; in the exact middle four links in mono caps (12.2px, tracking 0.13em, 86% white, 46px apart): PRODUCT, FORECASTS, CUSTOMERS, PRICING; on the right a pill in the accent with dark ink: BOOK A DEMO (same mono caps, 13px 18px padding).
+- **Words**, centred, starting 12.4% down: the headline in two lines, 71px, weight 300, line height 1.05, tracking -0.04em: "See next quarter" in white, "before it happens" in a pale blue-white (rgba(214,232,255,.74)). Under it, 23px lower, two balanced lines at 18.2px / 1.42, 92% white, at most 620px wide: "Stratus reads your pipeline, your hiring and your cash, and shows the quarter you are actually heading for."
+- **Buttons**, 29px lower, 12px apart, both 50px tall pills at 16.2px weight 500: "Watch a forecast" with a small play triangle, a dark glass pill (rgba(6,30,92,.42), 1px inner line of 22% white, 8px backdrop blur); "Start free" in the accent with dark ink and a 38px dark circle at its right end holding an arrow drawn in the accent (the circle turns 45° on hover; pressed, the arrow becomes a tick and the label reads "You're in" for 1.8 s).
+- **The wall**: its axis is 65.2% down the panel. Cards are 170×212px, radius 17px, 14.5px padding.
+- **Rating**, 83.4% down, centred: five 16px stars in the accent, and under them "4.8 out of 5 from 3,200 finance teams" (15px, weight 500, white with a soft blue shadow so it reads over cloud).
+
+## Type and colour
+
+- Albert Sans (300, 400, 500, 600) for everything; DM Mono (400, 500) for the nav, the demo pill, the card labels and the month letters. No serif.
+- Ink #0b1d3f. Accent #ffd23f (a warm sun yellow; one accent only, used for both pills, the stars, and the part of each card that is the forecast). Forecast blue inside the cards #1f6bff. Card greys: label #7b879b, chip ground #eef1f6, hairline #edf0f5.
+
+## The wall, exactly
+
+- A cylinder of radius 560px with 18 places, 20° apart; the nine cards are told twice so the ring is full. Parent has `perspective: 1500px` with its origin on the axis. The ring is `translateZ(-560px)` so the card in the middle sits at its natural size; each card is `rotateY(angle) translateZ(560px)`. `backface-visibility: hidden`; cards more than 99° from the middle are `visibility: hidden`.
+- By distance from the middle (degrees): a veil of the sky's blue (linear #0d3fae to #2a66cf) laid over the card rises from 0 at 14° to 60% at 86°; the card's content is blurred 0.5px beyond 42° and 1.1px beyond 62°; opacity falls to 0 between 85° and 97°. Within 15° of the middle the card comes forward up to 46px and grows 3.5% (smoothstep), and its shadow deepens.
+- **Turning.** It never stops, but it lingers: angular speed = 10.4°/s × (1 − 0.72·cos(2π·angle/20°)), so a card takes 2.6 s to replace the last one, slow through the middle and quick between. Cards travel right to left.
+- **Awake.** A card is awake from 9° before the middle until 24° after. Asleep it shows today; awake it shows the forecast; both ways are transitions of 0.4 to 0.9 s, and its numbers count (an exponential approach, about 0.5 s) in both directions.
+- **Pointer.** Drag the wall: it follows the hand (1px = 57.3°/560 at full size), keeps the speed it was let go with (friction e^(−2.4t)), settles on the nearest card, and turns by itself again 6 s after the touch. Point at a card: it eases to the middle (rate 7/s) and stays while the pointer is on the wall; it lets go 1.2 s after the pointer leaves. Click a card: it goes to the middle with a soft tick. Left and Right arrows on the focused wall turn it one card. "Watch a forecast" sends it on four cards.
+- **Parallax.** The pointer's position moves the photograph by up to 11px, the clouds behind by 22px, the wisp in front by 44px, and tilts the wall by 1.6°; with no pointer the same values wander slowly by themselves.
+
+## The nine cards (in ring order), asleep → awake
+
+1. **Revenue · Q1** (white). "€3.96M" → "€4.82M". Chip "Booked so far" (grey) → "Forecast" (accent). A line chart: the dark line of the quarter so far ends at a ringed dot on a dashed split; awake, a blue line draws on to the right in 0.9 s over a 50% accent area.
+2. **Stratus says** (navy #081a3f, white type 19px). "You are heading for €4.8M, not the €5.4M in the plan." Awake, "€4.8M" turns accent and an accent underline draws under it. Foot: a pulsing accent dot and READ AT 06:40.
+3. **Hiring plan** (white). Four rows: Account exec · Jan, Data engineer · Feb, Support lead · Mar, Designer · Apr. Asleep the last two are faint with an empty ring and the foot reads "2 of 4 funded"; awake they get an accent tick one after the other and the foot reads "All four fit".
+4. **A customer** (the portrait, full bleed, a navy fade at the bottom). "Maya Okafor / CFO at Tessel". Awake, the picture pushes in a little and an accent chip drops in at the top: "Within 2% last quarter".
+5. **Cash** (white). "€1.92M" → "€1.31M". Chip "In the bank today" → "Low point, February". Six bars O N D J F M: three dark, three striped blue that grow from stubs when awake, one after the other.
+6. **What if** (a blue glass card: linear #4a92ff to #165cde at 94%, 1px inner line of 34% white; white type). "Churn drops to" "2.1%" → "1.4%" at 45px weight 300; a white slider whose thumb travels from 70% to 36%; an accent chip rises: "+€310k by June".
+7. **Scenario** (white). A three-part switch Lean / Base / Push whose dark thumb moves from Base to Push; "€4.8M" → "€5.3M"; "11% under plan" → "2% under plan"; a blue meter fills from 89% to 98%.
+8. **Runway** (the accent itself as the card). "14.2" → "19.4" at 54px weight 300, "months at this burn"; a row of 22 ticks: 14 lit, 5 more stand up one by one when awake.
+9. **Sources** (pale blue #e9f1ff). Billing, Pipeline, Payroll, Bank, each with a blue tick; Bank's ring is empty until awake. Foot "3 of 4 in sync" → "4 of 4 in sync".
+
+## Clouds
+
+Three sprites, each on a full-width track that travels from +72% to −72% of the panel's width, linear, forever, each started part-way so all are in frame at once: a small one far away (17% of the width, 52% down, 150 s, 86% opaque), a larger one mirrored (34% wide, 67.5% down, 84 s), both behind the wall; and the wisp in front of the wall (52% wide, 72% down, 44 s, 70% opaque, 1.5px blur). The photograph itself breathes: a 46 s there-and-back pan of 24px with a 3% push.
+
+## Phone (390×844)
+
+The panel is inset 6px with a 23px radius, and the unit becomes min(2.38% of its width, 1.1% of its height), about 9px. The nav keeps the logo and the demo pill; the four links go. Headline 44px in two lines, the copy at 15.5px in three lines (at most 21em), the two buttons side by side. The wall's axis is 66.5% down: it is the same ring, so three cards show, the outer two cut by the panel's edge. The clouds are drawn larger (38%, 70% and 110% of the width). Rating 85% down.
+
+## Still and quiet
+
+Off screen and in a hidden tab the loop and the clouds stop. Under reduced motion nothing turns or drifts, the middle card shows its forecast, and arrows, clicks and the button move the wall in one step. The tick (a 50 ms triangle blip falling from 1480 Hz to 820 Hz, peak gain 0.05) plays only after the visitor has interacted and never when the page is muted.

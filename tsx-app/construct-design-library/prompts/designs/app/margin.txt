@@ -1,0 +1,53 @@
+# Margin · a journal that shows where the days and the attention went (iPhone, SwiftUI first)
+
+Build one iPhone screen, 393×852 pt, with three pages side by side: **Month**, **Contexts**, **Focus**. A small mono bar at the bottom or a horizontal swipe moves between them. The look: warm grey paper, heavy black figures, mono labels in capitals, exactly one orange point per page. No cards, no shadows, no icons beyond a plus, a gather mark (four short arrows pointing to the middle) and a dotted ring. No pictures.
+
+## Tokens
+
+- Paper `#E5E1DA` (Month, Focus) and `#EFE7D8` (Contexts); the ground crossfades in 0.6 s when the page changes.
+- Ink `#171614`. Soft text `#8C8881`. Days to come `#CBC7BF`. Rings: white at 26% with a 1.5 pt inner line of ink at 7%.
+- Accent `#FF6417` (today, the tab's dot, the running session). Chart peak `#F0452A`.
+- Context lights (hot centre, tone around it; the centre is the most saturated point): Letters `#FF3A06` `#F4572A`, Work notes `#FFBE00` `#F6C62E`, Walks `#1FAA6C` `#4FB98A`, Dreams `#7A70F2` `#9A93F0`, Family `#1580E6` `#429BE6`.
+- Type: Inter Tight (900 for the day, 800 and 400 for the month and year, 700 titles, 500 body) and IBM Plex Mono 500 for every label (8 to 11 pt, capitals, tracking 0.10 to 0.16 em). In SwiftUI: `.system(size:weight:.black)` with tracking −0.055 em is close if you cannot ship the fonts; SF Mono for labels.
+- Grain: fractal noise over the whole screen, multiply, 20%.
+
+## Month
+
+- Top left, y 74: a 6 pt orange dot and `MARGIN` in mono 10.5 pt, soft. Top right: a 44 pt round button, 1.5 pt hairline ring, a plus (opens today's entry).
+- The day: `17`, Inter Tight 900, 204 pt, tracking −0.03 em, left 20, top 150, in a box cropped to its figure height (0.78 em). When the day changes, each figure that changes rolls as one move: the old one leaves at the top while the new one arrives from below, a full line (104%) apart, both for 0.56 s on the same curve, cubic-bezier(.3, .86, .3, 1), so the two never share the line.
+- y 330: `SEPTEMBER` 31 pt 800 over `2026` 31 pt 400 soft, left 28; the weekday `Thu` 31 pt 600 `#57534D` right aligned on the first line (it fades up 8 pt when it changes).
+- y 424: weekday initials M T W T F S S, mono 9.5 pt, ink 42%; today's column in orange.
+- y 444: the month as 7 × 5 round dots, 45 pt each, 5 pt gaps, 24 pt side margins. September 2026 starts on a Tuesday (weeks start on Monday): one ring, thirty days, four rings. Black = a day with an entry (1 to 16, except the two Sundays 6 and 13, which stay grey), orange = today (17; it breathes: a ring of its colour at 34% grows 7 pt and fades, 2.6 s), grey = to come.
+- Press a dot: every dot dips to 0.74 and springs back, delayed by its distance from the pressed dot × 46 ms (a ripple, 0.62 s each); the day figure rolls to it, the weekday changes; and the dot opens into a card: ink `#171614`, radius 28, 357 × 107, lying over the pressed row and the one below, revealed by a circle that grows from the dot's centre (0 to 380 pt, 0.7 s, cubic-bezier(.2, .85, .25, 1); closing 0.34 s). Card: mono 10 pt `TUE 08 SEP` in orange left, `214 WORDS` at 50% right; under it the day's first line, 19 pt 500, white `#F4F1EA`, balanced. Press the dot or the card again to close; the figure rolls back to today.
+- Arrow keys walk the days (±1, ±7).
+- y 712: mono 10 pt soft, left `14 ENTRIES`, right `3,912 WORDS THIS MONTH` (counted from the days).
+- Sample first lines: "Deleted the opening. It reads better without it." (9), "Rain until four. Finished the letter to Ines." (2), "Train north. Wrote on my knees the whole way." (14), "Thursday. Starting earlier than usual." (17). A missed Sunday says "Nothing that day. A Sunday."; a day to come says "Not written yet."
+
+## Contexts
+
+- Header y 58: `5 OF THEM` mono left, `Contexts` 17 pt 700 centred, a gather mark right, four short arrows pointing to the middle (press: every light is pulled toward the middle for 0.9 s and let go).
+- Five lights, each a context, its diameter by how much was written: Letters 232 at (236, 232), Work notes 176 at (112, 356), Walks 150 at (268, 446), Dreams 164 at (138, 566), Family 118 at (286, 618). Each is two radial gradients: a wide bloom (1.76× the diameter: tone at 62% in the centre, 34% at a third, 0 at 68%) and a core (the hot colour to 9% of the radius, the tone at 30%, 58% of it at 49%, 18% at 63%, nothing at 74%, blurred 12 pt, so there is no ring and no edge). Where two overlap the colours mix through the paper, as lights behind frosted glass. Its name sits in the middle: mono 11 pt, capitals, tracking 0.14 em, ink 86%.
+- They drift: each on its own slow orbit (two sines per axis, amplitudes 10 to 17 pt, periods 23 to 37 s) and breathes by 3.5%. In SwiftUI: `TimelineView(.animation)` + `Canvas`, or five `Circle`s with `RadialGradient` moved by a `PhaseAnimator`.
+- Press one: it eases to (196, 372) and grows until it is about 300 pt wide (at most 1.55×); the others step 34 pt away from the middle, shrink to 0.8 and dim to 34%; two mono lines appear under its name (`42 ENTRIES · 11,280 WORDS`, `SINCE MAY`). Everything follows its target by a critically damped ease (about 5.2 per second). Press again to let go.
+- Foot, y 688: `Today` 14 pt 700 and mono `1 H 16 WRITTEN`; under it a bar code of 62 ticks (2 pt wide, every 4 pt, 24 pt tall): the day so far in ink, the rest at 13%; one more tick about every second. The lights' field fades over its last 20 pt at the left and right edges, so no light is cut by the page's edge during a swipe. Right: a 44 pt round button, a hairline ring, twelve small dots on a circle and one in the middle. Press it: a writing session starts (the ring of dots turns, the middle dot turns orange and beats, ticks fill about three times faster, the label says `AND WRITING`); press again to stop.
+
+## Focus
+
+- y 74: left, 15 pt, 196 wide: "You were most here at **10:40** this morning."; right: `Thursday` 19 pt 700 and mono `SEP 17 2026`.
+- The plot, 337 × 300 at (28, 178): six dashed vertical hairlines (ink 20%, dash 2 / 3.4) labelled in mono 8 pt at the top (`08:00` … `18:00`), `FOCUS` set vertically at the left. One thin line (1.5 pt, round joins) in straight segments with plateaus: (8:00, .14) (8:48, .30) (9:36, .30) (10:40, .90) (11:24, .84) (12:36, .84) (13:24, .50) (14:12, .36) (15:00, .36) (15:48, .62) (16:36, .44) (18:00, .44). A small ink dot ends it.
+- It draws itself in 1.7 s (ease out, power 2.4) and a red dot (4.2 pt, a soft halo that breathes) rides the tip of the line until the peak and stays there while the rest draws.
+- Point at the plot, drag on it, or use the arrow keys: the red dot rides along the line to that hour and a small ink label above it says `13:25 · 50` (time, focus 0 to 100). Let go and it returns to the peak.
+- y 486: mono 8 pt `TIME` and `08:00 TO 18:00`. y 548: four stats in two columns, name 15 pt 500, value mono 9.5 pt: Longest stretch `1 H 52 MIN`, Peak `10:40 TO 11:25`, Drifted most `14:10 TO 15:00`, Written today `1,284 WORDS`.
+- y 694: `Focus` and a mono button `[Daily]`. Press: `[Weekly]`, seven day columns, new line (Thu is the peak), new sentence ("Your best day so far was **Thursday**, by a long way."), new stats; the line draws again.
+
+## Chrome and motion between pages
+
+- Bottom, 36 pt above the edge: three mono buttons 96 pt wide, `MONTH  CONTEXTS  FOCUS`, 10 pt, tracking 0.16 em, ink 42% (current: full ink); a 6 pt orange dot under the current one slides with a small overshoot (0.62 s).
+- Each page waits one page width off screen, left or right of the one showing, and they slide 0.62 s, cubic-bezier(.22, 1, .28, 1). Going from Focus back to Month brings Month straight in from the left: Contexts is never dragged across. a swipe follows the finger and needs 64 pt to commit (the ends resist at 28%). A page that arrives plays its own entrance: the month's dots scale in on a diagonal wave (38 ms per step), the lights bloom from 0.2 (90 ms apart), the line draws.
+- Status bar (9:41, signal, Wi-Fi, battery) and home indicator in ink. Keep 122 × 34 clear at the top centre for the Dynamic Island.
+- Left alone it plays itself, silently, one beat every one to two seconds: Month (a day opens at 1.0 s, closes at 3.3 s, today moves on to the 18th at 4.2 s), Contexts (Letters swells at 1.4 s, lets go at 4.0 s), Focus (weekly at 3.2 s), a new page about every 6.4 s. Any touch stops it for 6 s.
+- Off screen every loop is paused (the breathing dot and the halo too). Reduce Motion: no drift, no rolls, no drawing, pages change at once, nothing plays by itself. Haptics in a native build: `.selection` on a dot and a tab, `.impact(.soft)` when a light swells, `.impact(.rigid)` on the session button.
+
+## SwiftUI notes
+
+`TabView` with `.page(indexDisplayMode: .never)` for the three pages and a custom bar. The dots: `LazyVGrid` of `Circle()`s with `.scaleEffect` driven by a `phaseAnimator` whose delay is the distance from the pressed index. The card: an overlay with `.mask(Circle().scale(...))` anchored at the dot (use `matchedGeometryEffect` or a `GeometryReader` anchor). The figure: `.contentTransition(.numericText(value:))` is the native roll. The line: `Path` with `.trim(from: 0, to: progress)`; the red dot from `path.trimmedPath(from: 0, to: min(progress, peak)).currentPoint`. React Native: Reanimated shared values for the track, the ripple delays and the trim (react-native-svg `strokeDashoffset`), Skia for the lights.

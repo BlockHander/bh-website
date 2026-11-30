@@ -1,0 +1,38 @@
+{
+  "catalog": {
+    "slug": "add-to-cart",
+    "kind": "component",
+    "category": "Press"
+  },
+  "design": {
+    "slug": "add-to-cart",
+    "title": "Add to cart",
+    "kind": "component",
+    "what": "design",
+    "component": "AddToCart",
+    "file": "components/design/AddToCart.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=add-to-cart&part=code&key=[REDACTED]",
+    "promptUrl": null,
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/components/add-to-cart/bottle.webp",
+        "saveTo": "public/design/components/add-to-cart/bottle.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=add-to-cart&part=code&key=[REDACTED]\" -o components/design/AddToCart.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/add-to-cart/bottle.webp\" -o public/design/components/add-to-cart/bottle.webp"
+    ],
+    "inline": false,
+    "characters": 29083,
+    "parts": 2,
+    "prompt": false,
+    "lessons": [],
+    "tastes": [
+      "press",
+      "one-hot"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=add-to-cart"
+  },
+  "instructions": "# Add to cart · Component from Construct Design\n\nA photographed bottle standing on the page, no card. Pick a colour and the new coat rises up it like a dip. Press Add to bag: the bottle is picked up, thrown in an arc and drops into the bag, which squashes under it while the count rolls. A fresh one lands.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=add-to-cart\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=add-to-cart&part=code&key=[REDACTED]\" -o components/design/AddToCart.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/add-to-cart/bottle.webp\" -o public/design/components/add-to-cart/bottle.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"add-to-cart\" and what \"code\". The file comes inline in 2 parts.\n\n## Use it\nRender `<AddToCart />` where it belongs, in a container with a deliberate width.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** the page's own type.\n- **Colour:** light white ground #f1f1f1, ink #000000, one accent: saffron #f2c53d; neutrals #8fb6d6, #647f4f, #33363b.\n- **Shape:** radii 9px, 23px, pills.\n- **Curves:** `cubic-bezier(.3,1.5,.5,1)`, `cubic-bezier(.3,1.6,.5,1)`.\n- **Made of:** blend, clip, sound.\nFiled under **Press: weight, then a new shape** (`press`), **One hot colour on a calm ground** (`one-hot`). Those rules are what to keep when you make it theirs: design_taste with taste \"press\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (29,083 characters of code follow it in the file; read the file after the command has written it):\n\nADD TO CART\n\nA product, not a product card: one studio photograph of a bottle standing\non the page, its name, four colours and a button. Pick a colour and the\nnew coat rises up the bottle like a dip. Press Add to bag and the bottle\nitself is picked up and thrown: it lifts, arcs over to the bag in the\ncorner, tumbling and shrinking, and drops in from above. The bag takes the\nweight (a squash and a spring), its count rolls up, and a fresh bottle\nlands on the page with a little squash of its own. Press fast and several\nare in the air at once; each one counts when it lands.\n\nThe photograph is ONE neutral shot (a white bottle, cut out). The colours\nare laid on in CSS: a flat layer of the exact swatch colour, masked to the\nbottle's outline, with the photograph multiplied over it for the shading\nand screened once more for the highlight. So a swatch's hex is the colour\nyou see, and a new colour costs no new picture. If you have a photograph\nper colour instead, give each colour its own `image` and nothing is tinted.\n\nLeft alone it plays by itself: it picks the next colour and drops one in the bag.\nIt stops the moment a pointer or the keyboard arrives.\n\nOne file, React only. Paste it anywhere in a React 18+ project.\n\n  <AddToCart name=\"Trail Bottle\" price={38} onAdd={(colour) => cart.add(sku, colour)} />\n\nProps\n  name      product name                                  \"Trail Bottle\"\n  detail    one line under it                             \"750 ml · cold for 24 hours\"\n  price     price                                         38\n  currency  prefix for money                              \"€\"\n  image     the neutral cut-out photograph (transparent   \"/design/components/add-to-cart/bottle.webp\"\n            background, a white or pale product)\n  tintTop   how far down the photograph the colour starts,  0.207\n            0 to 1: above it (the cap) nothing is tinted\n  colours   { name, hex, image? }[]                       Glacier, Moss, Sun, Graphite\n  brand     the shop name in the corner                   \"Field & Co.\"\n  count     items already in the bag                      0\n  sound     a pop on press and a soft thud on landing     true\n  onAdd     called with the colour name when it's added\n\nKeyboard: ←/→ between colours, Enter or Space on Add to bag. Reduced\nmotion: nothing flies or dips; the colour changes and the count goes up.\n\nIt has no surface of its own. On a page that isn't #f1f1f1, set\n--atc-ground on .atc to the page colour (and --atc-ink / --atc-mute for a dark one).\n\n## Make it theirs\n\nRender it untouched once and use it. Then fit it.\n\n**Change, through the props (listed at the top of the file):**\n- **The labels and values** become real. The label says what happens (\"Pay 49 euros\", not \"Submit\").\n- **The handlers** do the real thing. Loading, success and error come from the real request, never from a timer.\n- **The demo, off.** Left alone, most components play by themselves: that is for the library. In a product pass autoplay={false} (a few files call it idle). A control that presses itself is a bug.\n- **The one colour.** Give the colour prop (accent, tone or ink) the page's colour. One, not a gradient.\n- **Sound.** Pass sound={false} where the product is silent.\n\n**Never change:** the spring and timing constants, the reduced-motion branch, the keyboard handling, the focus ring. Do not wrap it in a card with a shadow, and do not put two showpiece components in one view.\n\n**Before you say done:**\n1. Mouse, then keyboard only, then touch. Interrupt it halfway: it answers from where it is.\n2. Reduced motion on: values still change, the travel does not play.\n3. A 320px container, their dark mode, contrast on their ground.\n4. design_guide kind \"component\", topic \"review\"."
+}

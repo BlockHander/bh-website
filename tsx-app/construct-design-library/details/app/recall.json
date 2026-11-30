@@ -1,0 +1,54 @@
+{
+  "catalog": {
+    "slug": "recall",
+    "kind": "app",
+    "category": "Productivity"
+  },
+  "design": {
+    "slug": "recall",
+    "title": "Recall",
+    "kind": "app",
+    "what": "design",
+    "component": "Recall",
+    "file": "components/design/Recall.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=recall&part=code&key=[REDACTED]",
+    "promptUrl": "https://www.tobiadonadon.com/api/mcp?file=recall&part=prompt&key=[REDACTED]",
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/apps/recall/peach.webp",
+        "saveTo": "public/design/apps/recall/peach.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/apps/recall/lantern.webp",
+        "saveTo": "public/design/apps/recall/lantern.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/apps/recall/mimosa.webp",
+        "saveTo": "public/design/apps/recall/mimosa.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/apps/recall/sail.webp",
+        "saveTo": "public/design/apps/recall/sail.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=recall&part=code&key=[REDACTED]\" -o components/design/Recall.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/recall/peach.webp\" -o public/design/apps/recall/peach.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/recall/lantern.webp\" -o public/design/apps/recall/lantern.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/recall/mimosa.webp\" -o public/design/apps/recall/mimosa.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/recall/sail.webp\" -o public/design/apps/recall/sail.webp"
+    ],
+    "inline": false,
+    "characters": 45637,
+    "parts": 3,
+    "prompt": true,
+    "lessons": [],
+    "tastes": [
+      "screen-is-the-thing",
+      "glass",
+      "directed-photographs"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=recall"
+  },
+  "instructions": "# Recall · App screen from Construct Design\n\nA voice journal hands your day back as cards. Each picture is a photograph set in type, read line by line. Drag a card right to keep it, left to let it go; the next rises, the counters roll, and a glass bar of tabs slides underneath.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=recall\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=recall&part=code&key=[REDACTED]\" -o components/design/Recall.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/recall/peach.webp\" -o public/design/apps/recall/peach.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/recall/lantern.webp\" -o public/design/apps/recall/lantern.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/recall/mimosa.webp\" -o public/design/apps/recall/mimosa.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/recall/sail.webp\" -o public/design/apps/recall/sail.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"recall\" and what \"code\". The file comes inline in 3 parts.\n\n## Use it\nIt is one 393×852 iPhone screen. In a React or web project, render `<Recall />`. For a native app it is the specification: get the rebuild prompt (get_design with what \"prompt\") and build from that, SwiftUI first.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** Geist Mono (mono, figures and labels) + Lexend (geometric, display).\n- **Colour:** dark charcoal ground #1b1b1c, ink #ffffff, one accent: peach #f0a65e; neutrals #000000, #2a2a2b, #7d7d80.\n- **Tuned to take** (its `accent` prop): #f0a65e, #7fe0b0, #7cb8ff. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 3px, 17px, 27px, 42px, pills.\n- **Curves:** `cubic-bezier(.32,.72,.3,1)`, `cubic-bezier(.3,1.4,.5,1)`.\n- **Made of:** canvas, glass, sound, pointer.\nFiled under **The screen is the thing** (`screen-is-the-thing`), **Glass with something behind it** (`glass`), **Directed photographs, one light** (`directed-photographs`). Those rules are what to keep when you make it theirs: design_taste with taste \"screen-is-the-thing\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (45,637 characters of code follow it in the file; read the file after the command has written it):\n\nRECALL · iPhone app screen (Productivity)\n\nThe evening screen of a voice journal. All day you talk to it; at night it\nhands the day back as cards, one thing each, and you decide what stays.\n\n  the picture    of each card is a photograph set in type: a blurred copy is\n                 the ground, and the bright parts are drawn over it as small\n                 characters, picked by brightness. A line is always being\n                 read: the characters under it change as it goes down.\n                 The round key with the eye shows the real photograph\n  the card       drag it. Left lets it go, right keeps it; it leaves with a\n                 tilt and the next one rises from the stack. The two wide\n                 glass keys do the same, and light up as you pull\n  the wave key   plays the note the card was made from\n  the counters   roll by one when a card is kept\n  the glass bar  three tabs under one dark lozenge that stretches to the\n                 next (Days and You are real, small screens), and a\n                 detached key that listens for a new note\n\nOne file, React only; Lexend and Geist Mono from Google Fonts; four\nphotographs (props, defaults in /design/apps/recall/).\n\n  <Recall />\n  <Recall accent=\"#7fe0b0\" pace={1.4} />\n\nProps\n  accent     the one colour: the chosen tab, the live key      \"#f0a65e\"\n  pace       how fast it plays by itself (0 = never)           1\n  pictures   the four photographs, one per card                /design/apps/recall/*.webp\n  sound      a tick on the tabs, two notes on a kept card      true\n\nRoot is the 393×852 screen with its own status bar and home indicator.\nKeyboard: Tab to the deck (← lets go, → keeps), to the keys on the card, to\nthe tabs (← → move) and the listening key. Reduced motion: the characters\nhold still, cards change place without the flight, nothing plays by itself.\nLeft alone it sorts a card every few seconds (see DEMO below) so the screen\nis alive in a gallery: set pace={0} in a real app.\n\n## Another stack\nFor SwiftUI, React Native or a different web framework, the full rebuild prompt: get_design with slug \"recall\" and what \"prompt\", or `curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=recall&part=prompt&key=[REDACTED]\" -o Recall.prompt.md`.\n\n## Make it theirs\n\nThis is one 393x852 iPhone screen written in React. In a React or web project it runs as it is. **In a native app it is the specification:** call get_design again with what \"prompt\" and build from that, SwiftUI first (design_guide kind \"app\", topic \"swiftui\").\n\n**Change:**\n- **The content** becomes their real data in a mid-use state: some done, one overdue, one new. Uneven, believable numbers. Names from their world.\n- **The one colour.** Give the tone or accent prop their colour and one role (the action, or \"today\", or \"done\").\n- **Currency, units, language** through the props.\n- **The demo, off.** Some screens show themselves when left alone. In a product that stops: pass autoplay={false} where the file has it, or remove the idle demo.\n- **The words** in their voice. Labels say what the thing is. No greeting header, no cheering.\n\n**Never change:** the interaction the screen is built around (its trigger, its physics, its timing), the one-hero hierarchy, the 44pt targets. Do not add a tab bar with a \"+\" in the middle, a stack of cards, emoji icons or a gradient background.\n\n**In a native build:** delete the drawn status bar and home indicator (the system draws them) and respect the safe areas. Every synthesized tick or click becomes a haptic. Liquid Glass only on the navigation layer.\n\n**Before you say done:**\n1. The smallest phone (375x667): the core object and the primary action are still there.\n2. The largest Dynamic Type size: nothing truncates into nonsense.\n3. Dark mode designed, not inverted. VoiceOver labels on icon-only controls. Reduce Motion: cross-fades, no information lost.\n4. design_guide kind \"app\", topic \"review\": run the scan and score it."
+}

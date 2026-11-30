@@ -1,0 +1,46 @@
+{
+  "catalog": {
+    "slug": "rouse",
+    "kind": "app",
+    "category": "Productivity"
+  },
+  "design": {
+    "slug": "rouse",
+    "title": "Rouse",
+    "kind": "app",
+    "what": "design",
+    "component": "Rouse",
+    "file": "components/design/Rouse.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=rouse&part=code&key=[REDACTED]",
+    "promptUrl": "https://www.tobiadonadon.com/api/mcp?file=rouse&part=prompt&key=[REDACTED]",
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/apps/rouse/portrait.webp",
+        "saveTo": "public/design/apps/rouse/portrait.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/apps/rouse/frost.webp",
+        "saveTo": "public/design/apps/rouse/frost.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=rouse&part=code&key=[REDACTED]\" -o components/design/Rouse.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/rouse/portrait.webp\" -o public/design/apps/rouse/portrait.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/rouse/frost.webp\" -o public/design/apps/rouse/frost.webp"
+    ],
+    "inline": false,
+    "characters": 48110,
+    "parts": 3,
+    "prompt": true,
+    "lessons": [],
+    "tastes": [
+      "glass",
+      "person-in-light",
+      "screen-is-the-thing",
+      "dark-one-light",
+      "self-play"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=rouse"
+  },
+  "instructions": "# Rouse · App screen from Construct Design\n\nAn alarm clock made of glass: a thick frosted panel over a portrait lit in two colours. Switch an alarm and its card goes dim. Drag the black ruler and the nearest alarm takes the needle's red. Left alone, it plays itself.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=rouse\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=rouse&part=code&key=[REDACTED]\" -o components/design/Rouse.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/rouse/portrait.webp\" -o public/design/apps/rouse/portrait.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/rouse/frost.webp\" -o public/design/apps/rouse/frost.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"rouse\" and what \"code\". The file comes inline in 3 parts.\n\n## Use it\nIt is one 393×852 iPhone screen. In a React or web project, render `<Rouse />`. For a native app it is the specification: get the rebuild prompt (get_design with what \"prompt\") and build from that, SwiftUI first.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** Inter Tight (neo-grotesk, display).\n- **Colour:** dark tinted grey ground #a9c4ba, ink #000000, one accent: vermilion #ff3d24; neutrals #ffffff, #0c1613, #cfe3da.\n- **Tuned to take** (its `accent` prop): #ff3d24, #2f6bff, #b4e61d, #ffffff. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 3px, 29px, 36px, 46px, pills.\n- **Curves:** `cubic-bezier(.3,1.4,.5,1)`, `cubic-bezier(.2,.8,.2,1)`.\n- **Made of:** blend, grain, color-mix, sound, pointer.\nFiled under **Glass with something behind it** (`glass`), **One person, one action, one light** (`person-in-light`), **The screen is the thing** (`screen-is-the-thing`). Those rules are what to keep when you make it theirs: design_taste with taste \"glass\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (48,110 characters of code follow it in the file; read the file after the command has written it):\n\nROUSE · iPhone app screen (Productivity)\n\nAn alarm clock made of glass. A portrait lit in two colours fills the\nscreen; a thick frosted panel lies over the face and holds everything.\n\n  the glass      no backdrop-filter anywhere. The panel and every card carry\n                 a second, blurred copy of the picture, lined up with the\n                 real one behind them. The picture drifts and leans a\n                 little to the pointer, and the frost moves with it; the\n                 edge of the panel bends it more than the middle does, so\n                 the glass looks thick\n  the cards      one per alarm, swiped sideways. The round key switches it:\n                 it springs, and the card's frost goes from bright to dim\n                 while the time greys. Tap a card and the ruler runs to its\n                 time\n  the ruler      a black pill of ticks with a red needle. Drag it: it keeps\n                 its speed, slows, and settles on five minutes. The nearest\n                 alarm that is on takes the needle's colour\n  the orb        a ball of glass, drawn in CSS: the two lights of the\n                 picture upside down inside it. Press: it squashes and the\n                 plus folds into a tick\n  the two rows   of rings at the top are a quiet clock for the time under\n                 the needle: hours on the first row, five-minute steps on\n                 the second\n  the week       under the panel: the days the chosen alarm repeats\n\nLeft alone, the screen plays itself (silently), and stops for six seconds\nwhenever someone touches it.\n\nOne file, React only; Inter Tight from Google Fonts; two pictures (the\nportrait and the same picture blurred).\n\n  <Rouse />\n  <Rouse accent=\"#2f6bff\" veil={20} />\n\nProps\n  accent    the needle and the next alarm's card            \"#ff3d24\"\n  veil      how milky the glass is, 0 to 40 (% of white)    14\n  portrait  the picture behind everything                   \"/design/apps/rouse/portrait.webp\"\n  frost     the same picture, blurred (a 370 px wide copy\n            blurred by 22 px is enough). Leave it out with\n            your own portrait and the screen blurs it live  \"/design/apps/rouse/frost.webp\"\n  sound     a click per five minutes, a note on a switch    true\n\nRoot is the 393×852 screen with its own status bar and home indicator.\nKeyboard: Tab through the cards, their switches, the ruler and the days.\nOn the ruler, Left and Right move five minutes, Shift with them an hour,\nHome goes back to now. Reduced motion: the picture holds still, the ruler\njumps instead of gliding, nothing plays by itself.\nDEMO: the self-play puts the switches back the way they started. Remove\nthe `play` effect in a real app.\n\n## Another stack\nFor SwiftUI, React Native or a different web framework, the full rebuild prompt: get_design with slug \"rouse\" and what \"prompt\", or `curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=rouse&part=prompt&key=[REDACTED]\" -o Rouse.prompt.md`.\n\n## Make it theirs\n\nThis is one 393x852 iPhone screen written in React. In a React or web project it runs as it is. **In a native app it is the specification:** call get_design again with what \"prompt\" and build from that, SwiftUI first (design_guide kind \"app\", topic \"swiftui\").\n\n**Change:**\n- **The content** becomes their real data in a mid-use state: some done, one overdue, one new. Uneven, believable numbers. Names from their world.\n- **The one colour.** Give the tone or accent prop their colour and one role (the action, or \"today\", or \"done\").\n- **Currency, units, language** through the props.\n- **The demo, off.** Some screens show themselves when left alone. In a product that stops: pass autoplay={false} where the file has it, or remove the idle demo.\n- **The words** in their voice. Labels say what the thing is. No greeting header, no cheering.\n\n**Never change:** the interaction the screen is built around (its trigger, its physics, its timing), the one-hero hierarchy, the 44pt targets. Do not add a tab bar with a \"+\" in the middle, a stack of cards, emoji icons or a gradient background.\n\n**In a native build:** delete the drawn status bar and home indicator (the system draws them) and respect the safe areas. Every synthesized tick or click becomes a haptic. Liquid Glass only on the navigation layer.\n\n**Before you say done:**\n1. The smallest phone (375x667): the core object and the primary action are still there.\n2. The largest Dynamic Type size: nothing truncates into nonsense.\n3. Dark mode designed, not inverted. VoiceOver labels on icon-only controls. Reduce Motion: cross-fades, no information lost.\n4. design_guide kind \"app\", topic \"review\": run the scan and score it."
+}

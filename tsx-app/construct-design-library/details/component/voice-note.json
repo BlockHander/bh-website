@@ -1,0 +1,32 @@
+{
+  "catalog": {
+    "slug": "voice-note",
+    "kind": "component",
+    "category": "Press"
+  },
+  "design": {
+    "slug": "voice-note",
+    "title": "Voice note",
+    "kind": "component",
+    "what": "design",
+    "component": "VoiceNote",
+    "file": "components/design/VoiceNote.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=voice-note&part=code&key=[REDACTED]",
+    "promptUrl": null,
+    "assets": [],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=voice-note&part=code&key=[REDACTED]\" -o components/design/VoiceNote.tsx"
+    ],
+    "inline": false,
+    "characters": 34970,
+    "parts": 2,
+    "prompt": false,
+    "lessons": [],
+    "tastes": [
+      "press",
+      "one-hot"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=voice-note"
+  },
+  "instructions": "# Voice note · Component from Construct Design\n\nHold the mic to record: it swells with a pop, the clock runs and a waveform pours in like real speech. Slide left to cancel into a bin; let go to send a bubble you can play at 1×, 1.5× or 2×. Each step has its own tiny sound.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=voice-note\n\n## Install\nRun this from the project's root. It writes the exact file. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=voice-note&part=code&key=[REDACTED]\" -o components/design/VoiceNote.tsx\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"voice-note\" and what \"code\". The file comes inline in 2 parts.\n\n## Use it\nRender `<VoiceNote />` where it belongs, in a container with a deliberate width.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** the page's own type.\n- **Colour:** light white ground #ffffff, ink #000000, one accent: vermilion #ff3b2f; neutrals #1c1c1e, #737270, #a3a2a0.\n- **Tuned to take** (its `tone` prop): #1c1c1e, #0a84ff, #2f9e5f. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 2px, 8px, 18px, 26px, pills.\n- **Curves:** `cubic-bezier(.3,1.5,.5,1)`, `cubic-bezier(.3,1.3,.5,1)`.\n- **Made of:** grain, color-mix, sound, pointer.\nFiled under **Press: weight, then a new shape** (`press`), **One hot colour on a calm ground** (`one-hot`). Those rules are what to keep when you make it theirs: design_taste with taste \"press\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (34,970 characters of code follow it in the file; read the file after the command has written it):\n\nVOICE NOTE\n\nA chat composer that records like a messenger does. Hold the mic: it\nswells, a red dot blinks, the clock runs and a waveform pours in from the\nright, drawn from levels that rise and fall like someone talking (bursts,\nbreaths, a pause to think). The halo around the mic breathes with the\nlevel. Slide left to cancel: the hint follows your finger and turns red\npast the line, and the recording folds into a bin. Let go to send: it\nlands as a bubble you can play, with its own waveform filling as it plays\nand a 1×/1.5×/2× speed chip.\n\nOne file, React only. Paste it anywhere in a React 18+ project. There's no\nmicrophone here: the levels are made up. To record for real, feed\n`level` from an AnalyserNode (getByteTimeDomainData → RMS) instead.\n\n  <VoiceNote tone=\"#1c1c1e\" onSend={(note) => upload(note)} />\n\nProps\n  tone      your bubbles and the mic button                   \"#1c1c1e\"\n  contact   who you're talking to                             \"Lena Vogel\"\n  cancelAt  how far to slide to cancel, in px                 110\n  onSend    called with { seconds, levels } when a note is sent\n  autoplay    record and send by itself while nobody touches it   true\n  sound     a pop when recording starts, a swoop into the bin on cancel, a\n            rising whoosh on send, a click on play (silent under <html data-cd-mute=\"1\">)  true\n\nKeyboard: Tab to the mic, hold Space or Enter to record, let go to send,\nEscape to cancel. Play buttons and the speed chip are buttons. Type a\nmessage and press Enter to send text. Touch: hold and slide with a finger.\nReduced motion: no swelling, no halo, no springs; the waveform still draws\n(it's the feedback).\n\n## Make it theirs\n\nRender it untouched once and use it. Then fit it.\n\n**Change, through the props (listed at the top of the file):**\n- **The labels and values** become real. The label says what happens (\"Pay 49 euros\", not \"Submit\").\n- **The handlers** do the real thing. Loading, success and error come from the real request, never from a timer.\n- **The demo, off.** Left alone, most components play by themselves: that is for the library. In a product pass autoplay={false} (a few files call it idle). A control that presses itself is a bug.\n- **The one colour.** Give the colour prop (accent, tone or ink) the page's colour. One, not a gradient.\n- **Sound.** Pass sound={false} where the product is silent.\n\n**Never change:** the spring and timing constants, the reduced-motion branch, the keyboard handling, the focus ring. Do not wrap it in a card with a shadow, and do not put two showpiece components in one view.\n\n**Before you say done:**\n1. Mouse, then keyboard only, then touch. Interrupt it halfway: it answers from where it is.\n2. Reduced motion on: values still change, the travel does not play.\n3. A 320px container, their dark mode, contrast on their ground.\n4. design_guide kind \"component\", topic \"review\"."
+}

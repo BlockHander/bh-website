@@ -1,0 +1,53 @@
+# Fernway: rebuild brief
+
+## What it is, for whom
+
+A homepage for **Fernway Plumbing & Heating**, a family-run Denver plumber since 2009, for a homeowner with a problem now (a leak, a slow drain, no hot water) or a bathroom to plan. It answers three questions first: can you come now, do you cover me, what will it cost. Tone: calm, plain, specific: prices, minutes and names, never "contact us for a quote".
+
+## Layout at 1440
+
+Column 1320 px max, 48 px side padding. Light sections sit in a hairline frame (rules at the column edges and between sections, small corner ticks), like a technical drawing. Grounds: bone for most, ink for the pinned scene and footer, a dark photo for the hero.
+
+## Type
+
+**Manrope** only (Google Fonts, 300 to 800). Hero headline 10.6 cqi (153 px), 500, line height 0.9, tracking -0.055em. Section heads 4.2 cqi (60 px), 500, -0.035em, the second half grey. Bracket labels ("[ BOOK A PLUMBER ]") 13 px, 600, uppercase, +0.14em; the hero eyebrow +0.32em. Stat numbers 5.4 cqi, tabular. Body 17 px / 1.55.
+
+## Colour tokens
+
+bone `#f3f2ee`, white `#ffffff`, ink `#0f1112`, graphite `#2a2d30`, rule `#d9d6cf`, mute `#63666a`, grey `#8b8d8f`. **Accent, signal blue `#1f5bff`** means booked, covered, on the way (selected tiles, step numbers, the live route, lit zones). Its tints mix the accent with white (18% and 27% for map zones), so copper `#d0601f` or teal `#0f8a7a` recolour everything. **Red `#e5484d`** is for emergencies only.
+
+## Sections in order
+
+1. **Nav** (fixed): drop logo, "Fernway"; Book, Services, How it works, Service area, Reviews; the phone; a glass "24/7 emergency" pill with a pulsing red dot. Past 40 px it frosts to bone and the pill turns ink.
+2. **Hero**: eyebrow "PLUMBING & HEATING · DENVER, COLORADO", "Plumbing, / done right." bottom left. Right: a chip "2 plumbers available now" with a pulsing blue dot, a paragraph, white "Book a plumber" and glass "24/7 emergency" pills. A rule, then "4.9 from 1,248 Google reviews".
+3. **Stats**: four ruled cells that count up: 4.8/5, 41 min door-knock, 14,041+ homes, 2-year guarantee.
+4. **About**: a centred 3.25 cqi paragraph, second sentence grey; three trust lines with blue icons.
+5. **Booking widget** (below).
+6. **Services**: three rows, photo and text alternating, the photo inset 12 px, radius 14, two frosted tick chips on it; "01 · REPAIRS" in blue, a 42 px head, a ruled price list ("Dripping tap, from $129"), a link.
+7. **Promise**: "Fixed right / the first time." at 8.4 cqi with a pill photo set into the line.
+8. **How a visit works** (ink, pinned, 1.48 viewports): a huge thin blue step number (9 cqi, 300) with title and text; a pipe with five nodes (Book, Confirm, Arrive, Fix, Guarantee). Scroll fills the pipe with moving blue stripes, nodes tick, the text cross-fades to the current step.
+9. **Service area**: "Twenty neighbourhoods, no call-out fee." and a zip form; an SVG map card: a rounded metro outline cut into a 5 x 4 jittered grid of named zones, a river, a dashed road, the yard as a dot.
+10. **Reviews**: "4.9 out of 5, from 1,248 neighbours." and a slow marquee of white cards.
+11. **Footer** (ink): a panel with faint red rings, "Water where it shouldn't be?", the number at 56 px, a red "Call the emergency line" pill; four columns; a giant faded wordmark.
+
+## The widget and its demo
+
+White card, radius 22, split 1.42 : 1. Left: six 68 px tiles (Leak, Clogged drain, No hot water, Toilet, New install, Emergency); a quote strip (upfront price, time on site, earliest arrival) where the price counts to its range in 0.7 s; a zip field that spins 0.55 s at five digits then says "Covered · Congress Park" or "outside our usual area"; four two-hour windows tagged "Earliest", "2 slots left". The ink button stays disabled and names the next step; ready, it reads "Book leak repair · $149–$420". Right, on ink: "LIVE ARRIVAL", a street grid, a home pin, and Marco Ruiz with his years. Booking draws the route in 0.9 s, then a van drives it over 8.5 s while minutes count 14 to 1, then "Arrived". Emergency turns the widget red and offers "Right now".
+
+Demo, once, on scroll-in: a cursor glides (0.4 to 0.5 s, ease in-out) to Leak and clicks with a ripple, types 80206 at 75 ms a key, takes the earliest window, presses Book; the route plays. A real press stops it. The map lights outward from the yard (50 ms a zone), then walks a tooltip ("Highland · Nearest van 20 min away") every 1.7 s until the visitor checks a zip.
+
+## Imagery
+
+Documentary, natural light, no posed smiles, no logos. `hero`: a grey-haired plumber in a white tee and navy bib overalls at a kitchen tap, dark slate wall, low warm light, subject right, darkened by left and bottom gradients. `sink`: orange-gloved hands, an orange wrench on a chrome P-trap, bright and close. `heater`: a plumber in a blue polo reading a multimeter by a white tank heater with copper pipes. `bath`: a pale bathroom, freestanding tub, black-framed window, the plumber small and kneeling. `owner`: the plumber talking with a homeowner in a sunny kitchen.
+
+## Motion
+
+Ease `cubic-bezier(.16,1,.3,1)`. The hero photo settles from scale 1.16 and 55% brightness over 2.6 s; headline words rise from masks. Reveals fade up 42 px over 1.1 s; photos clip-reveal and drift in parallax. Transform and opacity only; loops stop off screen.
+
+## Phone (390)
+
+Nav: logo and the emergency pill. Headline at about 50 px, then the chip, paragraph and both buttons. Stats two by two. The widget stacks, tiles two across, the live map under the form. Services one column, photo first. The pinned scene runs 2.3 viewports. Map labels hide.
+
+## Copy voice and access
+
+Short, concrete, local: street names, minutes, dollars, a named plumber. Tiles and windows are buttons with aria-pressed, the zips are real forms, the quote, zip answers and visit steps are aria-live. Reduced motion: everything finished, the widget holds a ready quote, nothing loops or drives itself.

@@ -1,0 +1,71 @@
+> For a component, "imagery" is covered by the website guide "imagery". Here it is.
+
+# Pictures: directing, making and placing them
+
+Pictures carry most of a page or a screen. Every hero and app screen in the library stands on directed photographs, never on stock and never on drawings standing in for photographs.
+
+## Where they come from, in this order
+
+1. **The user's own:** their product, their people, their place. Ask for them first. One real photograph beats ten generated ones.
+2. **Generated, directed like a shoot,** when they have none and an image tool is available. It must read as a real photograph (or a real render) of this product's world.
+3. **Drawn,** only when the idea is drawing (a paper studio, a children's book). Never as a stand-in for a photograph.
+
+A reference from Pinterest, Dribbble or a competitor is direction, never an asset: never ship someone else's photograph, logo or face.
+
+## Direct the shot, then write the prompt
+
+Write it like a brief to a photographer, in this order:
+
+1. **Subject and moment:** who or what, doing what. One subject.
+2. **Place:** where, what surrounds it, what season.
+3. **Lens and framing:** "85mm portrait, head and shoulders, profile", "24mm wide, low", "straight down from above".
+4. **Light:** its source, direction and time. "Low sun from the left, long shadows", "one hard backlight through fog", "overcast north window".
+5. **Grade:** film stock or a colour cast. "Muted, warm highlights, lifted blacks, fine grain".
+6. **Room for the words:** where the empty part is. "Subject in the right third, clear sky above the head".
+7. **What is not in it:** "no text, no logos, no watermark".
+
+One point of light per picture: the lit face, the sun on the water, the glowing object. A picture lit evenly from everywhere reads as generated.
+
+## A set, not a pile
+
+Several pictures on one page or app share one light, one grade and one lens family. Generate the best one first, then the others against it. Mixed light reads as stock.
+
+## Check every picture at full size
+
+Hands, eyes, teeth, ears, jewellery, any text or lettering, edges of thin things (hair, glass, railings), repeated textures, objects melting into each other, skin like wax. One fault: regenerate. Do not retouch a face.
+
+## A person in the hero
+
+The strongest first screens in the library hold one human: a face, a figure from behind, two hands. What makes them read as a studio's work and not as stock:
+
+- **One person, one action, one light.** She turns her head. He looks up. Two hands reach for each other. Name the action before the prompt; a person only standing there is a stock photograph.
+- **Hide more than you show.** A silhouette against a pale ground with one lit thing (a visor, a rim on the cheek). A figure from behind. A face in strong coloured light. Eyes into the camera with a smile is the generated look.
+- **The light is the brand's colour:** the whole portrait in red-orange, in cold blue with one small red light, in black with an amber glow. Ask for it in the prompt ("lit only by", "one hard backlight", "a small red practical light to the left"), never tint a neutral photograph afterwards.
+- **A cut-out, large:** head and shoulders filling 55 to 75% of the hero's height, cropped by the bottom edge, the giant wordmark or the headline passing behind the head. Transparent background, checked for halos on the real ground.
+- **Furniture stays off the face:** the headline may run behind the head; cards, buttons and marks keep to the corners and the thirds.
+- **Invented, adult, tasteful.** Never a real person's likeness, never the person from a reference. If the user has their own portrait, that one, graded to the same light.
+- **Hands are the hardest picture:** count the fingers at full size, check the nails and the knuckles, regenerate on one fault. Light them from one side so the skin has form.
+
+## Layers for depth
+
+- **Plate and cut-out:** generate or cut the subject out (a transparent background, or a segmentation tool), keep the scene as the plate, and put the headline between them. The headline stays real text. Check the cut-out edge on a light and a dark ground for halos.
+- **Parallax:** at most three layers, moving 2 to 6% of their width with the pointer or the scroll.
+
+## Placing them
+
+- **Text over a picture:** measure contrast on the real pixels behind the letters. Fix with a scrim in the picture's own darkest colour, a darker crop, or by moving the words. Never over a face.
+- **Art direction:** each width gets its own crop (object-position, or a separate file for the phone). The subject stays in view at 390 wide.
+- **Treatments that read as designed, one per page:** the picture inside the letters (background-clip: text), letters in frosted glass over the photo (a blurred, brightened copy of the photo clipped to the text, a highlight from the top left, a hairline inner edge), the photo set in characters or a dither, a duotone in the brand's two colours, grain at 2 to 4%, a colour wash that changes with the state.
+
+## Files
+
+- WebP or AVIF. A hero at most 2000px wide and about 300KB. A phone crop near 1000px and 150KB. App pictures at 3x of their largest frame.
+- width and height (or aspect-ratio) on every image so nothing shifts. fetchpriority="high" on the first-screen picture only. loading="lazy" below the fold. srcset and sizes on anything full width.
+- Alt text says what the picture shows. Decoration gets alt="".
+
+## Never
+
+Smiling-team stock. A sunset gradient or pastel landscape drawn in CSS as "the picture". A soft white card with a slice of dashboard as the only image. A picture of a real brand's product or a real person's face. Text baked into a generated picture.
+
+---
+More for a component: design_guide with kind "component" and topic "process", "platforms", "library", "review".

@@ -1,0 +1,75 @@
+# Cairn: your year in walks (iPhone)
+
+Build the year screen of Cairn, a walking journal that hands your year back one month at a time. A near-black ground and a vertical column of landscape photographs, one per month. On each, the month's name is set huge at the bottom edge, cut off by the card like a poster title, in **frosted glass**: you see the same photo through the letters, blurred and brightened in its own colours, under a light white veil, with a soft lit edge on their top left and a band of light that slides across them as the card moves. Above the list, a year picker "2026 ⌄" and a calendar key; behind them, huge and blurred, the month you have just scrolled past. A floating glass tab bar at the bottom. No other colour than the photographs.
+
+Build it in **SwiftUI first** (iOS 26), then notes for React Native and the web.
+
+## Tokens
+- Ground `#0D0E0F` with a soft lift at the top (radial `#17181A` at 50% 0, fading by 60%). Card placeholder `#1A1B1D`. Ink `#F4F4F2`.
+- Glass (pills, … key, chips): gradient white 20% → 6% at 160°, blur 12 + saturate 1.4, a 1 pt inner rim white 50% with a brighter top line white 55%.
+- Glass panes (menus, stats, toast): gradient `rgba(48,50,54,.5)` → `rgba(22,23,26,.42)`, blur 22 + saturate 1.6, rim white 16%, top line white 22%, shadow y 18 blur 40 black 60%.
+- Type: **Archivo** (Google Fonts, variable: weight 600–900, width 62–125) for the month words, the ghost title and the stat figures; **DM Sans** 400–700 for everything else. Status bar in SF.
+- Radii: cards 26, menus 20, menu rows 14, pills fully round. Spring `cubic-bezier(.3,1.25,.5,1)` (SwiftUI `.spring(response: 0.5, dampingFraction: 0.68)`), ease-out `cubic-bezier(.2,.8,.2,1)`.
+
+## Layout (393×852 pt)
+1. **Status bar** 0–54: 9:41, signal, Wi-Fi, battery, white.
+2. **Ghost title** in a band from y 54 (under the status bar, with a 12 pt fade at its top edge so it never touches the status icons) to y 130, left 18: the month scrolled past, Archivo 800, 74 pt, tracking −4%, colour = that month's tint at 40%, blur 4.5 pt. It sits under the status bar and behind the header row, partly cut by the screen edge.
+3. **Header** y 76–122: "2026" DM Sans 600 27 pt at x 24 with a 18 pt chevron (1.7 pt stroke); a 25 pt outline calendar at the right (44 pt target, 16 from the edge).
+4. **List** from y 124 (the header line) to the bottom, 20 pt side margins, cards 353×220, 14 pt apart, bottom inset 132 so the last card clears the tab bar. The list is masked: fully transparent above y 118, opaque from 124, so cards vanish into the header line.
+5. **A card**: the photo (aspect fill), a faint shade (black 16% at the top, 18% at the bottom), the glass pill "14 walks" at (16,16), 30 pt tall, DM Sans 500 15 pt, the glass … key (30 pt circle, 44 pt target) at the top right, and the glass month word.
+6. **Tab bar**: floating, 236×58, centred, 30 pt above the bottom, radius 29, dark glass (`rgba(40,41,44,.66)` → `rgba(18,19,21,.6)`, blur 20). Three tabs of 76×50: Walks (three stacked stones), Map (a folded map), Year (a rounded square with three bars cut out), filled 22 pt icons over DM Sans 500 12 pt. The chosen tab sits in a lit pill (white 20% → 10%, rim white 14%) that slides between tabs with the spring (480 ms). Inactive ink white 50%.
+7. Home indicator 134×5, 8 pt from the bottom.
+
+## The glass word (the signature)
+Archivo 800, 112 pt, tracking −3.5%, centred, baseline 0.035 em *below* the card's bottom edge, so the letters are cut. Long months keep the same height and get narrower letters through the width axis: January 74%, February 66%, March 98%, April/May/June 100% (fit to 333 pt).
+
+Layers, bottom to top:
+1. A soft shadow: the word in black, blur 5, 30%, 3 pt down (only shows outside the letters).
+2. Clipped to the letters: the same photo, drawn 12% larger than the card (a lens), blurred 9 pt (`frost`) and brightened in its own colours (each channel × 0.78 + 0.2, a touch of the other two mixed in; no desaturation), so the green hill stays green through "April" and the sand stays grey-gold through "May".
+3. Clipped to the letters: a white veil, 36% at 40% of the card's height → 26% at 75% → 22% at the bottom. No dark band.
+4. Clipped to the letters: two strokes of the word: white 55%, 1.6 pt, moved (+0.5, +0.9) and softened (blur 0.6) — the light top-left edge — and white 30%, 1.2 pt in place — the faint inner rim.
+5. A separate layer: a diagonal band of light (white 0 → 55% → 0 across 24% of the width), clipped to the letters, blended *plus-lighter* at 80%. It moves with the card's position on screen: x = −150 pt × p, where p is −1 at the top of the screen and +1 at the bottom. This is the only layer that repaints while the list moves.
+
+SwiftUI: `Text(month).font(.custom("Archivo", size: 112).weight(.heavy)).fontWidth(...)` used as a `.mask` over `Image(photo).resizable().scaledToFill().scaleEffect(1.12).blur(radius: 9).brightness(0.14)` plus a white `LinearGradient` veil (36% → 22%), then the strokes as `.overlay` of the same `Text` with a `.stroke` via `Canvas` or `.shadow(color: .white.opacity(0.6), radius: 0, x: 0.6, y: 0.8)` inside the mask. The light band: a `LinearGradient` inside the same mask, offset by a `GeometryReader`'s `frame(in: .global).midY`, `.blendMode(.plusLighter)`.
+
+## Months (copy)
+| month | photo | walks | km | m up | walks named (km) | tint |
+|---|---|---|---|---|---|---|
+| January | frozen lake at dawn | 9 | 41 | 310 | Ice road loop 6.4, Birch hollow 3.8, Pike bay at dawn 5.1, Old ferry track 7.9 | `#B9A6C9` |
+| February | pine forest in snow | 11 | 58 | 920 | Snowline to the hut 9.2, Six pines 4.4, Fox tracks 5.6, Lantern ridge 8.1 | `#9FB0AC` |
+| March | sea cliffs and surf | 14 | 86 | 2,140 | Gull point 7.2, Cliff path north 11.4, The blowhole 4.9, Storm beach 6.3 | `#8796A8` |
+| April | green hills in rain | 17 | 103 | 2,860 | Rain over Kell hill 8.6, Sheepfold round 5.2, Three stiles 6.8, Wet ridge 12.1 | `#8FA78A` |
+| May | black sand beach | 12 | 74 | 1,180 | Black beach 5.5, Basalt steps 7.4, Steam vents 9.8, Moss field 4.1 | `#A3A19C` |
+| June | lavender at dusk | 19 | 96 | 1,420 | Lavender rows 4.6, Mill lane 6.1, Dusk to the chapel 7.7, Bee road 3.9 | `#B59AC2` |
+
+2025 and 2024 in the year menu scale the counts by 0.84 and 0.67.
+
+## Behaviour
+- **Opens on February** with January just scrolled past (the ghost reads "January").
+- **The ghost** is the last card whose top 45% has gone above the header line. When it changes, the old word sinks away (520 ms: up 18 pt, blur to 14, fade) and the new one rises out of a blur (900 ms: from 26 pt below, scale .96, blur 18 → 4.5).
+- **Tap a card**: it grows in place from 220 to 446 pt (560 ms spring), the list glides it up under the header (620 ms ease in-out) and the photo scales to 103%. A glass stats pane appears 104 pt above the bottom (fade + rise 18 pt + unblur, 120–160 ms late): three columns "86 km", "2,140 m up", "14 walks" (Archivo 700 30 pt, unit DM Sans 13.5 at 70%), hairlines between. Under it a row of glass chips, one per walk ("Gull point 7.2 km"), fading out at the right. Tap again, swipe it sideways (48 pt) or press Escape to close.
+- **The … key** opens a glass menu under it (196 wide, from its corner, scale .4 → 1 with the spring): Share month, Download GPX, Hide month (in `#FFB3A8`), each with an 18 pt line icon. Choosing one shows a glass toast above the tab bar ("March link copied", "14 routes saved as GPX", "March hidden from your year") for 2.1 s.
+- **The year** opens a small glass menu (2026 / 2025 / 2024, a tick on the chosen one); the chevron turns over.
+- **The calendar** glides to this month (June), 900 ms.
+- **Left alone** (no touch for 6 s): after holding the opening frame 2.6 s, the list drifts down at 15 pt/s; the ghost changes as it goes; every 7.4 s it opens the card nearest the middle for 3 s, or opens that card's menu for 1.9 s, alternately; at the end it waits 1.8 s and glides back to February over 2.6 s. All silent; nothing runs off screen.
+- **Sounds** (tiny, synthesized, ≤ 60 ms): open, a sine rising 210 → 360 Hz with a faint 1.18 kHz tick; close, 360 → 210; menus 1.25 kHz in, 900 out; an action 820 → 1100; a tab 760.
+- **Reduce Motion**: no drift, no sliding light, no self-play; cards and menus change at once.
+
+## The pictures (six, 1200 px wide WebP, landscape 3:2)
+Shared direction: "Real landscape photograph, shot on a full-frame camera with a 35mm lens, natural colour, fine film-like grain, no people, no text, no logo. The subject and horizon sit in the upper half; the lower third is calm and even in tone because large type will sit over it."
+- January: a frozen lake at dawn, wind-polished ice with faint cracks, a low line of birch and spruce, pale pink and icy blue sky, thin mist.
+- February: a dense pine forest after heavy snowfall seen from a snowy track, soft overcast light, the track a smooth white curve.
+- March: tall dark sea cliffs on a wild coast in late winter, white surf breaking, grey-blue stormy sky with one break of silver light, slate-blue sea in the lower third.
+- April: rolling green hills in spring rain, low cloud on the tops, dry-stone walls, wind-bent trees, a meadow in the foreground.
+- May: a black volcanic sand beach, wide wet sand reflecting the sky, distant basalt sea stacks, silver overcast with a bright patch.
+- June: a lavender field at dusk, purple rows towards a low stone farmhouse and cypresses, gold and rose afterglow.
+
+## SwiftUI notes
+- `ScrollView` + `LazyVStack(spacing: 14)` with `.scrollPosition(id:)`; the ghost reads `onScrollGeometryChange` / each card's `GeometryReader` minY against the header line. `.mask(LinearGradient(...))` on the scroll view for the header cut.
+- The open card: `@State var open: Month?`, `.frame(height: open == m ? 446 : 220)` inside `withAnimation(.spring(response: 0.5, dampingFraction: 0.7))` and `proxy.scrollTo(m, anchor: .top)`.
+- Menus: `Menu` gives you the system glass for free on iOS 26; or a custom popover with `.glassEffect()` and `.transition(.scale(scale: 0.4, anchor: .topTrailing))`.
+- Tab bar: the iOS 26 `TabView` already floats in glass; match the lit pill with `matchedGeometryEffect` if you draw your own.
+- Haptics: `.sensoryFeedback(.impact(weight: .light), trigger: open)`.
+
+## React Native notes
+`react-native-skia` for the glass word (a `Mask` of `Text` over a `Image` with `Blur` and a `ColorMatrix`, the light band as a `LinearGradient` with `BlendMode.Plus` whose x follows the scroll via `useScrollViewOffset`), `react-native-reanimated` for the height spring and the ghost swap, `expo-blur` for pills, menus and the tab bar.

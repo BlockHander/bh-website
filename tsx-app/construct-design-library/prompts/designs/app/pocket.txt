@@ -1,0 +1,37 @@
+# Pocket: a budget you can pour (iPhone)
+
+Build the home screen of a budgeting app called Pocket. The month's money is a liquid in one big glass, with the euros left floating in it; the envelopes are five small glasses of the same liquid. Nothing is a chart: the level is the amount. You move money by picking up one glass and pouring it into another. No dark-lime fintech look, no donut, no card list of transactions, no "Good morning".
+
+Build it in **SwiftUI first** (iOS 26), then notes for React Native.
+
+## Tokens
+- Ground: a soft studio light, radial `#FBFCFD` (centre, 36% down) → `#EEF0F3` → `#E1E5EA`. Ink `#12151A`, ink-2 `#636B77`, ink-3 `#98A0AC`.
+- Money (the only colour): `#2F6BFF`. Liquid body top→bottom: tone 74% + white, tone, tone 70% + `#14081E`. Surface (seen from above): tone 58% + white. Alternatives: Grenadine `#E8306E`, Honey `#F5A300`, Lagoon `#0F9D8A`.
+- Glass: a horizontal gradient, grey-blue `#8F9DB3` 34% at the edges, white 75% just inside, almost clear in the middle; a 1pt edge `rgba(108,122,145,.5)`; a white rim ellipse; a 7pt white streak down the left fading out, a 3pt one on the right; a thick clear base.
+- Type: SF Pro. Month 22 bold; the amount 58 bold, tracking −4%, tabular, with "€" 30 semibold and cents 26; "of €1,600 · 62%" 14 semibold; envelope name 11.5, amount 14 semibold; captions 14; hint 12.5.
+- Spring for things that land: response 0.4, damping 0.6.
+
+## Layout (393×852 pt)
+1. y 60: **November ⌄** left; right, a Liquid Glass pill with a small day ring: "17 days to go".
+2. y 112, centred: "Left this month" (15 semibold, ink-2). It becomes the envelope's name, or the date while you rewind.
+3. The big glass, 237×330 at y 148–478, slightly tapered, 46pt bottom corners, an elliptical rim. Scale etched inside the right wall at 25/50/75/100%: 400, 800, 1,200, 1,600. A dotted line marked "even pace" where an even month would be today (17/30 = 56.7%). Liquid at 62%: **€995.60**, "of €1,600 · 62%", white, riding 32pt under the surface. Under the glass a soft contact shadow and a wide, pale wash of the liquid's colour (the light through it).
+4. y 497, one line: "**€58.56** a day until 1 Dec · €88.93 ahead".
+5. Five small glasses (50×104, rounded bottoms) centred at y 594, 70.6pt apart: Home €306.15 of 420, Groceries €291.35 of 480, Eating out €88.60 of 280, Transport €112.50 of 160, Fun €197.00 of 260. Name and amount under each.
+6. y 716: "Hold one over another to pour" (ink-3).
+7. Bottom: a Liquid Glass tab capsule (Pocket, Activity, Goals) and a separate round glass "+".
+
+## Behaviour (the point of the screen)
+- **Pour (signature).** Long-press or drag a small glass: it lifts 6%, follows the finger on a spring, leans with its speed, and its liquid sloshes against the motion. Within 44pt of another glass it snaps so its lip sits 17pt above that glass's rim, then tips *as far as its fill needs* (a glass at 76% tips about 45°, one at 30% about 75°): solve the liquid in the tilted glass for its true area, so it reaches the lip exactly when it should. A 5pt stream falls from the lip, arriving in 120ms; the flow starts at €12/s and climbs to €70/s; both amounts count as it runs; the receiving surface jitters. Let go: the last drop falls, the amount rounds to a whole euro, the glass swings home, and the line under the big glass reads "€24.00 moved to Eating out · Undo". A full glass will not take more.
+- **Tap an envelope:** the big glass becomes it. Level springs there with overshoot and a slosh, the scale relabels (70 / 140 / 210 / 280), the number rolls digit by digit. When the liquid is too low to hold the number it floats above the surface in ink.
+- **Drag the big glass sideways:** 20pt per day back through the month. The level follows the month's history (day 4: €1,401.20), the pace line moves with it, the glass slides and tilts a little with the finger and the liquid sloshes; the caption shows that day's biggest spend ("Cinema Massimo −€24.00"). It returns to today 1.5s after you let go.
+- **+** logs a spend: that envelope and the big glass both drop.
+- **Idle:** the surface carries two slow sine waves, bubbles rise, two soft lights drift in the liquid. After 4s untouched it demonstrates itself: Fun pours €24 into Eating out, the month rewinds a week and returns, the €24 goes back, Groceries is shown large. Any touch stops it at once.
+
+## Sound and haptics
+While pouring, a 45ms rising sine every 90ms whose pitch climbs with the receiving glass (380 Hz empty → 1000 Hz full), like filling a bottle; `.selection` haptic per glug. Pick up: 520→760 Hz. Landing: a 20ms noise click and a 190→120 Hz thump (`.impact(.soft)`). A tick per day while rewinding. Peak gain 0.05; silent before the first touch.
+
+## SwiftUI notes
+One `Canvas` in a `TimelineView(.animation)` for glass and liquid, driven by spring state you integrate yourself (level, slosh angle, position, rotation per glass). Liquid in a tilted glass: clip the cavity polygon with the half-plane under the surface and bisect the plane's offset until the area matches the fill. `.contentTransition(.numericText())` for the amounts, `DragGesture` per glass, `.glassEffect()` for the pill, tab bar and +. Reduce Motion: no waves, bubbles or demo; levels still animate.
+
+## React Native
+`react-native-skia` for the scene with Reanimated shared values for the springs; `react-native-gesture-handler` pan per glass; `expo-haptics`.

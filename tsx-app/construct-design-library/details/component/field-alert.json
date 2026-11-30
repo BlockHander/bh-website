@@ -1,0 +1,39 @@
+{
+  "catalog": {
+    "slug": "field-alert",
+    "kind": "component",
+    "category": "Hover"
+  },
+  "design": {
+    "slug": "field-alert",
+    "title": "Field alert",
+    "kind": "component",
+    "what": "design",
+    "component": "FieldAlert",
+    "file": "components/design/FieldAlert.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=field-alert&part=code&key=[REDACTED]",
+    "promptUrl": null,
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/components/field-alert/field.webp",
+        "saveTo": "public/design/components/field-alert/field.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=field-alert&part=code&key=[REDACTED]\" -o components/design/FieldAlert.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/field-alert/field.webp\" -o public/design/components/field-alert/field.webp"
+    ],
+    "inline": false,
+    "characters": 19522,
+    "parts": 1,
+    "prompt": false,
+    "lessons": [],
+    "tastes": [
+      "layered-light",
+      "hover",
+      "one-hot"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=field-alert"
+  },
+  "instructions": "# Field alert · Component from Construct Design\n\nA piece of farmland from above with four sensors and one white alert card. Point at a sensor: it pings and the card springs to it and rewrites itself. Plan the fix turns to done. Left alone, a line of light sweeps the fields and the card follows.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=field-alert\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=field-alert&part=code&key=[REDACTED]\" -o components/design/FieldAlert.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/field-alert/field.webp\" -o public/design/components/field-alert/field.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"field-alert\" and what \"code\". The file comes inline.\n\n## Use it\nRender `<FieldAlert />` where it belongs, in a container with a deliberate width.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** the page's own type.\n- **Colour:** light white ground #ffffff, ink #171b10, one accent: yellow #e4f36a; neutrals #2c3312, #3f5a25, #6b6f5e.\n- **Tuned to take** (its `accent` prop): #e4f36a, #a9e4ff, #ffc48a. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 3px, 5px, 14px, 26px, pills.\n- **Curves:** `cubic-bezier(.2,.8,.2,1)`, `cubic-bezier(.3,1.36,.46,1)`.\n- **Made of:** blend, clip, color-mix, sound, pointer.\nFiled under **Light built like a lens sees it** (`layered-light`), **Hover: light and material, never a lift** (`hover`), **One hot colour on a calm ground** (`one-hot`). Those rules are what to keep when you make it theirs: design_taste with taste \"layered-light\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (19,522 characters of code follow it in the file; read the file after the command has written it):\n\nFIELD ALERT\n\nA piece of farmland seen from straight above, under a white survey grid,\nwith four coloured sensors standing in its fields and one white alert\ncard. Point at a sensor (or Tab to it): it pings, and the card springs\nover to it and rewrites itself for that field. \"Plan the fix\" turns into\n\"Added to today\". Left alone, a line of light sweeps the fields and the\ncard follows whichever sensor it has just read. The photograph drifts a\nfew pixels under the grid, so the survey sits above the land.\n\nOne file, React only. Paste it anywhere in a React 18+ project and give it\nyour own aerial picture.\n\n  <FieldAlert />\n  <FieldAlert photo=\"/my-farm.webp\" accent=\"#a9e4ff\" onPlan={(zone) => queue(zone)} />\n\nProps\n  photo      the land from above (about 4:3)                  \"/design/components/field-alert/field.webp\"\n  zones      up to four: name, colour, x/y in percent, finding  built in\n  accent     the highlight (the sweep, the done state)        \"#e4f36a\"\n  pace       seconds for one sweep                            7\n  onPlan     called with the zone's name when a fix is planned\n  sound      a tick when you read a sensor, two notes when\n             a fix is planned                                 true\n  autoplay   the sweep runs by itself, silently, while\n             nobody is on it; set false in your app           true\n\nKeyboard: Tab to a sensor to read it; the arrow keys step to the next one;\nTab again reaches the button.\nReduced motion: no sweep and no drift; pointing and pressing still work,\nwithout travel.\n\n## Make it theirs\n\nRender it untouched once and use it. Then fit it.\n\n**Change, through the props (listed at the top of the file):**\n- **The labels and values** become real. The label says what happens (\"Pay 49 euros\", not \"Submit\").\n- **The handlers** do the real thing. Loading, success and error come from the real request, never from a timer.\n- **The demo, off.** Left alone, most components play by themselves: that is for the library. In a product pass autoplay={false} (a few files call it idle). A control that presses itself is a bug.\n- **The one colour.** Give the colour prop (accent, tone or ink) the page's colour. One, not a gradient.\n- **Sound.** Pass sound={false} where the product is silent.\n\n**Never change:** the spring and timing constants, the reduced-motion branch, the keyboard handling, the focus ring. Do not wrap it in a card with a shadow, and do not put two showpiece components in one view.\n\n**Before you say done:**\n1. Mouse, then keyboard only, then touch. Interrupt it halfway: it answers from where it is.\n2. Reduced motion on: values still change, the travel does not play.\n3. A 320px container, their dark mode, contrast on their ground.\n4. design_guide kind \"component\", topic \"review\"."
+}

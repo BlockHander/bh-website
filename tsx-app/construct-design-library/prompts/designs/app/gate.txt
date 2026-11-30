@@ -1,0 +1,30 @@
+# Gate: boarding screen (iPhone)
+
+The boarding screen of a travel app for an invented airline, **Vela**. The idea: **the app is airport wayfinding.** The whole screen is signage yellow with black type, the gate lives in a black sign with yellow characters, and the boarding pass is a real paper object on top. Refuse the category default (navy and white, a blue gradient header, a map card with a glowing pin, "Have a nice flight!").
+
+Build it in **SwiftUI first** (iOS 26), notes for React Native at the end. No pictures and no web fonts: SF Pro and drawn shapes.
+
+## Tokens
+- field `#F9C513` (signage yellow): the ground; the airline colour. Alternatives: Lagoon `#2FC4B2`, Coral `#FF7A5C`.
+- ink `#15130F`; ink-2 `rgba(21,19,15,.66)`; ink-3 `#6B6559` (labels on the paper); paper `#FFFDF6`; rule `rgba(21,19,15,.12)`.
+- On the yellow, ink is the only other colour. The gate sign inverts it: ink box, field-coloured characters.
+- Type: SF Pro. Countdown 92pt Heavy, tracking -5.5%, tabular; airport codes 54pt Heavy; gate characters 34pt Heavy; seat 44pt Heavy; 20 / 17 semibold / 15 / 13 / 12 for the rest; "VELA" 17pt Heavy tracked +16%.
+- Radii: pass 26, sign 12, seats 8/6, capsules for glass.
+
+## Layout (393×852)
+1. Status bar in ink. Toolbar (y 56): 44pt glass back button, "Tue 17 Nov" centred, 44pt glass share button. Glass on yellow is a light frosted white (34%).
+2. Hero (y 118): "Boarding in" (17 semibold); **38:12** (minutes:seconds) huge; to its right the gate sign: "Gate" (12) over three split-flap cells **C22** and an arrow →. Under them one line: before the change "Boards 09:55 · Departs 10:35 · Terminal 1", after it "**Gate changed from B14** · 9 min walk, follow the C signs".
+3. The pass (16pt side margins, y 316, 418pt tall, paper, two semicircle notches cut at the tear line, a long soft shadow):
+   - Front: VELA wordmark with a two-sail glyph, "VL 482 · A321neo"; **LIS** — a dotted arc with a small filled plane at its start, nose along the arc — **CPH**; "Lisbon 10:35", "3 h 35 min", "Copenhagen 15:10"; a hairline, then Passenger "Inês Moura", Seat "14A", Group "2"; a dashed tear line between the notches; the stub: a 23×23 2D code with a bullseye centre, Booking "R7KQ2M", Sequence "087", and "Tap for your seat" with a flip glyph.
+   - Back: "Your seat **14A**", "Window · over the wing / Exits at row 13"; a cabin snippet, rows 12–17, A–F with an aisle (row numbers in the aisle), taken seats darker, yours filled with the field colour and an ink outline, the fuselage walls as two hairlines, small ink exit arrows at the walls on row 13, the wings as two faint swept bands crossing under rows 13–16; footer: Cabin bag 1 × 8 kg, Under the seat 1 small bag, "Front".
+4. Floating glass tab bar: Trips, Airport, Profile. Home indicator in ink.
+
+## Motion
+- The countdown ticks every second (`Text(timerInterval:)` or a `TimelineView(.periodic(from:by: 1))` with `.contentTransition(.numericText(countsDown: true))`).
+- **Gate change (signature):** 1.5s after the screen appears, each gate character steps through its drum (letters A–H, digits 0–9) every 85ms until it reads C22; each step flips down from −80° on X in 160ms, with a dark split across the middle of each cell (drawn behind the character) like a real flap. `.sensoryFeedback(.warning)` once when it lands. The line under the clock swaps with a short rise. Tapping the sign replays it.
+- **Flip the pass:** tap → `rotation3DEffect(.degrees(180), axis: (0,1,0), perspective: 0.4)` with a slightly bouncy spring (0.8s), front and back as two views with the back pre-rotated; `.sensoryFeedback(.impact(weight: .light))`. Press scales the card to 98.5%.
+- The arc runs a slow dotted current toward CPH (dash phase −13 every 1.6s, linear, forever).
+- Reduce Motion: the pass cross-fades between faces, the gate changes without flapping, the arc is still.
+
+## React Native
+Reanimated for the flip (`rotateY` interpolated on both faces with `backfaceVisibility: 'hidden'`), the split-flap cells (`withSequence` per step), and the arc (`react-native-svg` with animated `strokeDashoffset`); `expo-haptics`; `expo-blur` for the glass.

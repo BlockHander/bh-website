@@ -1,0 +1,54 @@
+{
+  "catalog": {
+    "slug": "signal",
+    "kind": "website",
+    "category": "Agency"
+  },
+  "design": {
+    "slug": "signal",
+    "title": "Signal",
+    "kind": "website",
+    "what": "design",
+    "component": "Signal",
+    "file": "components/design/Signal.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=signal&part=code&key=[REDACTED]",
+    "promptUrl": "https://www.tobiadonadon.com/api/mcp?file=signal&part=prompt&key=[REDACTED]",
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/signal/case-kvik.webp",
+        "saveTo": "public/design/websites/signal/case-kvik.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/signal/case-havre.webp",
+        "saveTo": "public/design/websites/signal/case-havre.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/signal/case-lumen.webp",
+        "saveTo": "public/design/websites/signal/case-lumen.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/signal/case-dose.webp",
+        "saveTo": "public/design/websites/signal/case-dose.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=signal&part=code&key=[REDACTED]\" -o components/design/Signal.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/signal/case-kvik.webp\" -o public/design/websites/signal/case-kvik.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/signal/case-havre.webp\" -o public/design/websites/signal/case-havre.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/signal/case-lumen.webp\" -o public/design/websites/signal/case-lumen.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/signal/case-dose.webp\" -o public/design/websites/signal/case-dose.webp"
+    ],
+    "inline": false,
+    "characters": 46496,
+    "parts": 3,
+    "prompt": true,
+    "lessons": [],
+    "tastes": [
+      "ring-and-rail",
+      "dark-one-light",
+      "routed-line"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=signal"
+  },
+  "instructions": "# Signal · Website from Construct Design\n\nAn AI-native brand studio on a dark stage: its launches stand as a reel on an arc, mirrored in the floor, and the one in the middle plays its fourteen days while its colour lights the room. Drag the reel; book one of three intro slots.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=signal\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=signal&part=code&key=[REDACTED]\" -o components/design/Signal.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/signal/case-kvik.webp\" -o public/design/websites/signal/case-kvik.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/signal/case-havre.webp\" -o public/design/websites/signal/case-havre.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/signal/case-lumen.webp\" -o public/design/websites/signal/case-lumen.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/signal/case-dose.webp\" -o public/design/websites/signal/case-dose.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"signal\" and what \"code\". The file comes inline in 3 parts.\n\n## Use it\nRender `<Signal />` as the first thing on the page. It fills its container's width and is as tall as the screen (set `--design-h` on a parent to change that).\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** Geist (neo-grotesk, display) + Geist Mono (mono, figures and labels).\n- **Colour:** dark near-black ground #050506, ink #ffffff, one accent: green #2ee2b2; neutrals #000000, #052521, #c9cbc8.\n- **Shape:** radii 10px, 12px, 14px, 20px, pills.\n- **Curves:** `cubic-bezier(.2,.8,.2,1)`, `cubic-bezier(.3,1.5,.5,1)`.\n- **Made of:** canvas, glass, blend, grain, 3d, sound, pointer.\nFiled under **Many things, one in focus** (`ring-and-rail`), **Dark, with one source of light** (`dark-one-light`), **The process is the picture** (`routed-line`). Those rules are what to keep when you make it theirs: design_taste with taste \"ring-and-rail\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (46,496 characters of code follow it in the file; read the file after the command has written it):\n\nSIGNAL · website hero\n\nThe first screen of an AI-native brand studio that sells one thing: brand,\nsite and launch in a fixed two-week sprint. The scene is a dark stage. The\nstudio's launches stand on it as a reel of tall frames on an arc, mirrored\nin the floor, fading into haze at the sides, with dust in the light near\nthe lens. The frame in the middle plays its fourteen days: the identity,\nthen the site, then the number it launched to, while a strip of fourteen\ndays fills below. And the work lights the room: the haze, the beams and the\nfloor take the colour of the launch that is playing.\nDrag the reel (it keeps its speed), click a frame, or use the arrow keys;\nevery frame that passes gives a small shutter click. Above it: the offer,\nand three real slots to book an intro call.\n\nOne file, React only. Geist and Geist Mono come from Google Fonts (in the CSS).\n\n  <Signal />\n  <Signal price=\"$15,000\" sprint=\"12 Jan\" onBook={(slot) => openCalendar(slot)} />\n\nProps\n  images     the four photographed launches (2:3)   \"/design/websites/signal/case-{kvik,havre,lumen,dose}.webp\"\n  brand      the wordmark                           \"Signal\"\n  price      the flat price in the offer            \"€14,000\"\n  sprint     when the next sprint starts            \"30 Nov\"\n  open       sprint slots still open                2\n  start      which launch plays first (0–4)         0\n  dwell      seconds each launch plays              7\n  sound      a shutter click per frame, a chime on booking   true\n  onBook     called with the chosen slot when the button is pressed\n\nFills its container's width; height is var(--design-h, 100svh), never under\n640px. Container queries recompose it for a phone. Paused off screen.\nBooking confirms and resets itself after 2.2 s so the next visitor can try\n(remove the timeout in `book` in a real product).\nSound: silent until the first click or key press, and whenever\n<html data-cd-mute=\"1\">. Reduced motion: the reel holds still on the first\nlaunch with its number shown; arrows, clicks and booking still work.\n\n## Another stack\nFor SwiftUI, React Native or a different web framework, the full rebuild prompt: get_design with slug \"signal\" and what \"prompt\", or `curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=signal&part=prompt&key=[REDACTED]\" -o Signal.prompt.md`.\n\n## Make it theirs\n\nRender it untouched once. Then change only what makes it the user's.\n\n**Change, through the props first (they are listed at the top of the file):**\n- **The words.** The headline says what their product is, in under 10 words a customer would say. The sub-line adds one fact. The button says what happens (\"Book a table\", not \"Get started\"). Names, prices and numbers shown in the scene become their real ones: uneven and believable. Never invent logos, testimonials, ratings or statistics.\n- **The one colour.** Give the accent prop their colour. Keep it to one. Check text on it still reaches 4.5:1.\n- **Sound.** Pass sound={false} unless the product wants it. It stays silent until the first gesture either way.\n- **The pictures.** Their own photographs through the picture props, at the same crop and aspect, graded like the originals. No stock, no placeholder, no drawing standing in for a photo.\n- **The brand face,** only if they have one: swap the display face, keep the text face, retune the tracking.\n\n- **A site that scrolls** (its file takes a flow prop): on a real page pass flow, so it is a normal document that the browser scrolls, and its tour is off. Without flow it scrolls inside its own box, which is right for a preview, a card or a frame. Its sections are theirs to rewrite, reorder or cut; keep at least the hero, two sections and the closing scene.\n\n**Never change:** the composition (what sits behind what, what crosses what), the spring and timing constants, the reduced-motion branch, the pause when it is off screen, the keyboard handling. Do not wrap it in a card, add a pill badge over the headline, a second headline under it, gradient text or a glow. Do not put a second showpiece beside it.\n\n**Then the rest of the page must hold its level:** four to six sections, each with its own move or image, never three feature cards by habit. design_guide kind \"website\", topic \"layout\".\n\n**Before you say done:**\n1. Look at it at 390, 768, 1280 and 1440 wide, then 320 (nothing scrolls sideways) and 1536x864.\n2. Keyboard only: every control reachable, focus visible.\n3. Reduced motion on: complete and calm.\n4. design_guide kind \"website\", topic \"review\": run the scan and score it."
+}

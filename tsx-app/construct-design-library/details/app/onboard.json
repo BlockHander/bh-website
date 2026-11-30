@@ -1,0 +1,49 @@
+{
+  "catalog": {
+    "slug": "onboard",
+    "kind": "app",
+    "category": "Productivity"
+  },
+  "design": {
+    "slug": "onboard",
+    "title": "Onboard",
+    "kind": "app",
+    "what": "design",
+    "component": "Onboard",
+    "file": "components/design/Onboard.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=onboard&part=code&key=[REDACTED]",
+    "promptUrl": "https://www.tobiadonadon.com/api/mcp?file=onboard&part=prompt&key=[REDACTED]",
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/apps/onboard/stones.webp",
+        "saveTo": "public/design/apps/onboard/stones.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/apps/onboard/timer.webp",
+        "saveTo": "public/design/apps/onboard/timer.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/apps/onboard/tray.webp",
+        "saveTo": "public/design/apps/onboard/tray.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=onboard&part=code&key=[REDACTED]\" -o components/design/Onboard.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/onboard/stones.webp\" -o public/design/apps/onboard/stones.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/onboard/timer.webp\" -o public/design/apps/onboard/timer.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/onboard/tray.webp\" -o public/design/apps/onboard/tray.webp"
+    ],
+    "inline": false,
+    "characters": 27271,
+    "parts": 2,
+    "prompt": true,
+    "lessons": [],
+    "tastes": [
+      "colour-field",
+      "object-in-light",
+      "directed-photographs"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=onboard"
+  },
+  "instructions": "# Onboard · App screen from Construct Design\n\nA planner's first run: three value pages shot on paper the colour of the page, so the ground blends as you swipe, then a paywall with a plan picker and a free-trial switch that folds the trial timeline and re-labels the one black button.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=onboard\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=onboard&part=code&key=[REDACTED]\" -o components/design/Onboard.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/onboard/stones.webp\" -o public/design/apps/onboard/stones.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/onboard/timer.webp\" -o public/design/apps/onboard/timer.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/onboard/tray.webp\" -o public/design/apps/onboard/tray.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"onboard\" and what \"code\". The file comes inline in 2 parts.\n\n## Use it\nIt is one 393×852 iPhone screen. In a React or web project, render `<Onboard />`. For a native app it is the specification: get the rebuild prompt (get_design with what \"prompt\") and build from that, SwiftUI first.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** Bricolage Grotesque (warm display, display).\n- **Colour:** light vermilion ground #fa4211 (the ground is the colour), ink #000000, one accent: cobalt #183ef1; neutrals #ffffff, #141414, #6f6f6f.\n- **Shape:** radii 6px, 12px, 14px, 16px, pills.\n- **Curves:** `cubic-bezier(.32,1.2,.42,1)`.\n- **Made of:** color-mix, sound, pointer.\nFiled under **The ground is the colour** (`colour-field`), **One object in the light** (`object-in-light`), **Directed photographs, one light** (`directed-photographs`). Those rules are what to keep when you make it theirs: design_taste with taste \"colour-field\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (27,271 characters of code follow it in the file; read the file after the command has written it):\n\nONBOARD · iPhone app screen (Productivity)\n\nThe first-run flow of a day-planner app (Ordo): three value pages you swipe\nthrough, ending on the paywall. Each page is a studio still life shot on a\nseamless paper the exact colour of the page, so the photo melts into the\nscreen; as you drag, the whole ground blends from one paper to the next,\nthe photo slides slower than the words, and the story bars at the bottom\nfill on their own.\n\nThe same black pill stays put through all of it: \"Continue\" on the value\npages, then \"Start 7-day free trial\" on the paywall. On the paywall pick a\nplan (Yearly or Monthly) and flip the free-trial switch: the trial timeline\nfolds away, the price under the button rolls, and the pill re-labels.\nEvery page lands with a soft click that rises a step per page; the switch\nand the plans tick.\n\nRuns on its own (a page every 3.4 s) until someone touches it.\n\nOne file, React only. Bricolage Grotesque comes from Google Fonts.\n\n  <Onboard />\n  <Onboard start={3} yearly={39.99} monthly={7.99} />\n\nProps\n  start     the page it opens on (0–3; 3 is the paywall)        0\n  yearly    yearly price                                          39.99\n  monthly   monthly price                                         7.99\n  currency  currency sign                                         \"€\"\n  images    three photos for the value pages                      /design/apps/onboard/*.webp\n  sound     clicks on page, plan and switch (after a tap)         true\n\nRoot is the 393×852 screen with its own status bar and home indicator.\nKeyboard: ←/→ change page on the pager; Tab to plans, switch, button.\nReduced motion: pages cut instead of sliding; no auto-advance.\n\n## Another stack\nFor SwiftUI, React Native or a different web framework, the full rebuild prompt: get_design with slug \"onboard\" and what \"prompt\", or `curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=onboard&part=prompt&key=[REDACTED]\" -o Onboard.prompt.md`.\n\n## Make it theirs\n\nThis is one 393x852 iPhone screen written in React. In a React or web project it runs as it is. **In a native app it is the specification:** call get_design again with what \"prompt\" and build from that, SwiftUI first (design_guide kind \"app\", topic \"swiftui\").\n\n**Change:**\n- **The content** becomes their real data in a mid-use state: some done, one overdue, one new. Uneven, believable numbers. Names from their world.\n- **The one colour.** Give the tone or accent prop their colour and one role (the action, or \"today\", or \"done\").\n- **Currency, units, language** through the props.\n- **The demo, off.** Some screens show themselves when left alone. In a product that stops: pass autoplay={false} where the file has it, or remove the idle demo.\n- **The words** in their voice. Labels say what the thing is. No greeting header, no cheering.\n\n**Never change:** the interaction the screen is built around (its trigger, its physics, its timing), the one-hero hierarchy, the 44pt targets. Do not add a tab bar with a \"+\" in the middle, a stack of cards, emoji icons or a gradient background.\n\n**In a native build:** delete the drawn status bar and home indicator (the system draws them) and respect the safe areas. Every synthesized tick or click becomes a haptic. Liquid Glass only on the navigation layer.\n\n**Before you say done:**\n1. The smallest phone (375x667): the core object and the primary action are still there.\n2. The largest Dynamic Type size: nothing truncates into nonsense.\n3. Dark mode designed, not inverted. VoiceOver labels on icon-only controls. Reduce Motion: cross-fades, no information lost.\n4. design_guide kind \"app\", topic \"review\": run the scan and score it."
+}

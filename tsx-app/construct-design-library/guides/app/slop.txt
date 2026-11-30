@@ -1,0 +1,51 @@
+# iPhone app: what generated apps look like, and what to do instead
+
+Slop is the average: every decision at its most likely value. A screen that could belong to any app in the category. Share more than two features with one of these faces and you start again from the idea.
+
+## The two faces
+
+- **Calm wellness.** Cream ground, a serif "Good morning, Maya." with the name in terracotta italic, a week strip of progress rings, a dark "You're on a roll" card with a glow, rows of white cards each with a pastel icon chip and a flame streak count, a floating tab bar with a terracotta "+" in the middle.
+- **Dark fintech.** Near-black, a lime accent, a gradient avatar, "Good morning", a 52pt balance with small grey cents, a lime pill ("214 less than last week"), a bar chart card with one lime bar, three identical category tiles, a "Recent" list with "See all".
+
+## The generated look, never
+
+Drawn illustration standing in for photographs (sunset gradients, pastel landscapes). Soft white cards each holding a slice of a dashboard. Orange and terracotta on cream. A tilted card. A white receipt of label and value rows.
+
+## Tell by tell
+
+| Tell | Instead |
+|---|---|
+| Greeting, hero stat card, 2x2 tiles, "Recent activity" | What the person opens the app to do in ten seconds owns the first screen. Stats live one tap away |
+| "Good morning, Name" | The date, the place, the thing. Or a large title that names the screen |
+| A row of three equal stats under every hero | One fact as a sentence, or one number as the hero |
+| Everything is a card, cards in cards | Space and alignment first, hairlines second, containers last. A card is earned by an object you could pick up |
+| 16pt between everything | 4 to 12 inside a group, 24 to 40 between groups, one rest of 48 to 80 |
+| Every block full width, centred, the same height | One element owns the screen, big, off-centre, bleeding. The rest is quiet |
+| A different shadow on every tile | Three levels (ground, objects, what floats), one shadow style each |
+| Five tabs and a "+" in the middle | Two to four tabs, search as its own tab, the action where the content is |
+| A three-slide onboarding carousel with dots and Skip | Into the product on the first screen. One welcome screen that does one thing |
+| Body 16, titles 20 semibold, labels 14 medium | A 34 to 64pt display moment against 13 to 15pt metadata, weights two steps apart |
+| Inter, Poppins, Manrope, Montserrat, Playfair by habit | Apple's family used with intent (Expanded, Compressed, Rounded, New York), or a face with a reason |
+| Title Case, all-caps eyebrows on every section | Sentence case. One eyebrow at most, only when it adds information |
+| Indigo-to-violet gradients, glow, mesh gradient "for premium" | A colour from the app's world. Light inside a scene, never on a control |
+| A different pastel on every tile | One accent with one role, or a palette where each hue belongs to one object or person |
+| A tinted square behind every row icon | A bare symbol in the text colour, or no icon |
+| Emoji as icons, sparkles for AI | SF Symbols, one weight matched to the text. Name what the feature does |
+| 1,234 steps, 1,000.00, a 12-day streak, 75%, John Doe | 1,284.37, a 23-day streak that broke last month, names from the user's world |
+| Everything fades up on load, 300ms ease-in-out, bounce on every button | Motion where state changes. Springs. Bounce only for what is tossed or celebrated |
+
+## The overcorrection
+
+Told "no slop", a model subtracts until it reaches pale grey paper, near-black ink, one red, mono figures, hairline rows, no images. Every idea becomes a printed form: a receipt, a ledger, a ticket. That is a house style too. The apps people feature are not austere: bold colour objects on a white page, real food, a 3D toy, hand-drawn bears. The core screen always carries richness: photography, an illustration or shape language in one hand, a colour field, or a material.
+
+## Six tests
+
+1. **Logo:** cover the name. Could this be any app in the category?
+2. **Squint:** one thing lands first, and it is the right thing.
+3. **Category:** is it the average of the top three apps?
+4. **Specific:** point at any value. Why that and not the default?
+5. **Feature:** would an App Store editor put this screen on the Today tab? What would the headline say about how it looks?
+6. **Subtract:** remove one element. If the screen is no worse, leave it out.
+
+---
+More for a iPhone app: design_guide with kind "app" and topic "process", "reference", "copy", "type", "color", "imagery", "layout", "motion", "swiftui", "android", "paywall", "library", "review".

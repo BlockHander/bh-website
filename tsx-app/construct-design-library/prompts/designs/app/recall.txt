@@ -1,0 +1,77 @@
+# Recall: a voice journal that hands the day back as cards (iPhone)
+
+Build the evening screen of a voice journal called Recall. All day you talk to it; at night it gives the day back as a small deck of cards, one thing each, and you decide what stays: drag right to keep, left to let go. It is not a feed and not a chat. The signature is the picture on each card: a photograph set in type, so the subject is made of small characters over a blurred copy of itself. Everything else is charcoal, glass and a lot of air.
+
+Build it in **SwiftUI first** (iOS 26), then notes for React Native.
+
+## Tokens
+- Ground: charcoal, lighter in the middle: radial `#2A2A2B` → `#202021` (58%) → `#1B1B1C`, an ellipse 86% × 58% of the screen centred at 50% / 47%.
+- Ink: white; secondary white 70%; tertiary `#7D7D80`; hint lines `#6F6F72`.
+- One accent, **`#F0A65E`** (soft amber): the chosen tab, a playing note, the listening key, the kept days.
+- Glass (the bar only): fill white 7.5%, 1 pt inner edge white 17%, 1.5 pt top inner highlight white 10%, blur 18 with saturation 1.5, shadow `0 14 30 -14` black 60%. On iOS 26 use `.glassEffect()`.
+- Card keys (not blurred, the ground under them already is): fill white 15%, top inner highlight white 14%.
+- Type: **Lexend** 300 / 400 / 500 for words, **Geist Mono** 300 for the counters and day counts. Counters 31/36 (−2%), their labels 12/16 light. Statement 23/28 medium (−1.5%). Quote 15/20 light at white 70%. Chip 12.5. Tab labels 10.5/13. Hint 13/19 light. The characters of the picture: the system monospace, 600, 8.5 pt.
+- Motion: spring `cubic-bezier(.3, 1.4, .5, 1)` (SwiftUI `.spring(response: 0.5, dampingFraction: 0.62)`) for things that land; `cubic-bezier(.2, .8, .2, 1)` for things that leave.
+
+## Layout (393 × 852 pt)
+1. Status bar (9:41), then the three counters centred at y 96: three columns 96 pt wide, 12 pt apart: **48 Kept**, **312 Threads**, **07 Today**.
+2. The deck at y 190: the top card is 345 × 448 pt, radius 42, 24 pt side margins. Two more card edges peek under it: scale 0.92 and 0.84 from the bottom centre, dropped 13 and 26 pt, covered in flat `#343435` and `#2A2A2B`.
+3. Two centred hint lines at y 688: "Swipe left to let go, right to keep" / "tap the eye to see the photograph".
+4. The glass bar, 62 pt tall, bottom at 38 pt: a pill 254 pt wide starting 23 pt from the left with three tabs of 82 pt (**Days**, **Deck**, **You**; icon 24 pt over the label), and a detached round key of 62 pt, 27 pt from the right (a microphone).
+5. Home indicator.
+
+## The card
+Layers, bottom to top:
+1. The photograph, covering the whole card, anchored to its bottom, blurred 30 pt, saturation 1.25, scaled 1.3: this is the frost the text sits on.
+2. The photograph again as a 345 pt square at the top of the card, blurred 7 pt (its shapes stay readable), masked to fade out between 44% and 88% of its height.
+3. The same square, sharp, hidden (opacity 0) until the eye is on.
+4. **The type**, a canvas 345 × 234 pt over the top of the square, masked to fade out between 56% and 90% of its height.
+5. A gradient for the text: `rgba(20,14,12,.12)` at the top → clear at 20% → `rgba(44,30,27,.40)` at 46% → `rgba(40,27,25,.56)` at the bottom.
+6. Top left a chip (34 pt tall, radius 17, `rgba(32,40,48,.78)`): the kind of memory. Top right a round key of 34 pt in the same fill with an eye; pressed, it turns white with a charcoal eye.
+7. Pinned 24 pt from the left, right and bottom: the date on its own line ("NOV 14:") and the statement, three lines; 17 pt lower the quote, two lines, with a 2 pt rule on its left (white 34%) and 12 pt of padding; 22 pt lower the three keys, 56 pt tall, 11 pt apart: ✕ (wide), a five-bar waveform (64 pt), ✓ (wide).
+8. A 1 pt inner edge (white 10%) and a 1.5 pt top highlight (white 20%); shadow `0 26 46 -22` black 70%.
+
+## The picture set in type (the signature)
+- Cells of 7 × 9 pt: 49 columns × 26 rows. Read the photograph once at one sample per cell (the same crop as the square above).
+- For each cell: `m = luminance × 0.75 + max(−0.4, (R − B) / 255) × 0.5`. Brightness, pushed up where it is warm, so a peach on blue cloth is subject and a pale sky is not.
+- Normalise against the picture itself: `level = clamp((m − median) / (p97.5 − median), 0, 1)`. Under 0.07 nothing is drawn.
+- The ramp, thin air to brightest: `· : - / = + * 7 3 9`. Character = `ramp[round(level × 9) + jitter − 1]` with a jitter of 0, 1 or 2 per cell. Colour `#FFFAF2`, opacity `0.22 + level × 0.72`.
+- A line is always being read: every 90 ms, a line travels from the top to past the bottom in 5.2 s (then again). The cells in the rows it touches get a new jitter and up to 55% more opacity, falling off over 1.5 rows; 22 stray cells anywhere get a new jitter. Only those cells are redrawn. Only the top card does this, and only while the screen is visible.
+- The eye: the type fades out in 320 ms and the sharp photograph fades in over 420 ms; press again to go back. It resets when the card leaves.
+
+## The pictures (generate; one vivid subject, a darker out-of-focus ground, the bottom third a soft blur)
+1. `peach.webp`: "Editorial still-life photograph, square. Two ripe peaches with a short leafy stem, glowing warm orange-red and yellow, lit by soft late afternoon sunlight from the left, in the upper two thirds of the frame against a completely out-of-focus cobalt blue linen backdrop. The bottom third melts into a soft warm peach-and-rose blur. Fine film grain."
+2. `lantern.webp`: "Photograph, square. Three round paper lanterns glowing warm amber and coral, hanging at different heights in the upper two thirds of the frame, against a deep teal-blue dusk sky completely out of focus. The lower third fades into a soft dusky mauve and warm brown blur."
+3. `mimosa.webp`: "Photograph, square. A branch of bright yellow mimosa blossom lit by strong low sunlight, filling the upper two thirds of the frame, against an out-of-focus deep violet-blue evening sky. The bottom third dissolves into a soft olive-green and warm ochre blur."
+4. `sail.webp`: "Photograph, square, long lens. A classic wooden sailboat with cream-white sails glowing gold in strong low evening sun, in the upper two thirds of the frame, on a deep navy-blue sea softly out of focus. The bottom third melts into dark teal water with warm amber reflections."
+
+## Copy
+- Market · NOV 14: "You bought the good peaches and didn't wait for a reason" · "Told Ines the stall by the fountain is back. She said bring six, and one for the walk home."
+- Dinner · NOV 12: "You stayed until the lanterns were the only light left" · "Walked back with Tomás after the long table. He asked about Lisbon and I said yes out loud."
+- Walk · NOV 09: "You took the long way home and saw the first mimosa" · "Note by the canal: remember this yellow in January. Call grandma, she planted one."
+- Sailing · NOV 08: "You said yes to the boat before you checked the forecast" · "Wind picked up past the point. Dario let me hold the tiller the whole way in."
+- Listening hint: "Listening. Say what happened, / and it becomes tonight's next card".
+
+## Behaviour
+- **Drag the top card**: it follows the finger (x fully, y at 28%), tilting `dx / 19` degrees. As it goes, the key it is heading for answers: ✕ or ✓ brightens from white 15% to 45% and grows 5% over the first 96 pt. Past 96 pt, or flicked faster than 0.55 pt/ms after 26 pt, it flies: 440 pt out, 30 pt up, 17° of tilt in 470 ms `(.32, .72, .3, 1)`, fading over the last 300 ms. Short of that it springs back.
+- At the same moment the stack moves up one: each card springs to its new place (560 ms, the spring above) and the flat cover of the new top card fades away in 420 ms, so its picture arrives as it rises. The card that left goes to the back.
+- **✕ and ✓** do the same without the drag. **← →** on the deck too.
+- Kept: Kept +1, Threads +3, Today −1. Let go: Today −1. A digit that changes rolls in from 70% below with a 3 pt blur, 520 ms, the spring. Sounds: kept = two short sines 660 then 990 Hz; let go = a triangle falling 300 → 170 Hz; all under 60 ms and very quiet.
+- **The wave key** plays the note for 2.6 s: the five bars move (each between 5 and 22 pt, 640 ms, out of step), the key turns amber, the quote goes to full white and its rule turns amber.
+- **The tabs**: the dark lozenge (black 26%) is pinned by its two edges. Going right, the right edge leaves at once (260 ms, ease-out) and the left follows 70 ms later on the spring (520 ms), so it stretches across and lands with a little overshoot; going left, mirrored. The chosen icon fills and turns amber with its label. A soft amber light (a 132 × 84 pt radial glow at 30%, blurred 10 pt) lives inside the glass under the chosen tab and slides with it in 640 ms.
+- **Days**: "This week" and five rows (76 pt, radius 26, glass fill): a 52 pt thumbnail of the day's photograph (radius 17), the day ("Sat 14 Nov"), "3 kept · 1 let go", and the count in Geist Mono 22 on the right. The rows rise 14 pt and fade in one after the other, 45 ms apart.
+- **You**: "Maren Holt", "Recalling since March · 26 days in a row", the week as seven 26 pt discs (amber when a day was recalled, an outline when not) over M T W T F S S, and three rows: "Hand the day back at 21:30", "Voice English", "Keep notes on this iPhone only" with a switch that works.
+- **The round key** listens: it squeezes to 88%, turns amber, the microphone becomes the five moving bars, a ring leaves it every 1.3 s, and the hint lines change. After 2.8 s it stops and Today goes up by one.
+- **Left alone**, it plays itself every 3.1 s with no sound: keep, play the note, keep, let go, look at Days, back to the deck, keep, listen, keep, let go. Any touch stops that for six seconds. Off screen everything stops.
+- Reduce Motion: the characters hold still, cards change with a 200 ms fade, nothing plays by itself.
+
+## SwiftUI notes
+- The type: a `Canvas` in a `TimelineView(.periodic(from: .now, by: 0.09))`; read the photograph once into a `[Float]` of levels with `CGContext` (draw it at 49 × 26 and read the bytes). Draw with `context.draw(Text(...).font(.system(size: 8.5, weight: .semibold, design: .monospaced)), at:)`. Fade it with `.mask(LinearGradient(...))`.
+- The frost: the same `Image` with `.blur(radius: 30)`, `.saturation(1.25)`, `.scaleEffect(1.3)`, clipped to the card's `RoundedRectangle(cornerRadius: 42, style: .continuous)`.
+- The deck: a `ZStack` over the first four cards with `scaleEffect(anchor: .bottom)` and `offset` from the card's index; a `DragGesture` on the top one; `withAnimation(.spring(response: 0.5, dampingFraction: 0.62))` when the order changes.
+- Counters: `.contentTransition(.numericText())` and `.monospacedDigit()`.
+- The lozenge: two animated insets with different animations (`.easeOut(duration: 0.26)` on the leading edge of the move, the spring with a 0.07 s delay on the trailing one), or a `matchedGeometryEffect` if the stretch is not needed.
+- Voice: `AVAudioRecorder` metering for the bars, `SFSpeechRecognizer` for the note. Haptics: `.impact(.soft)` when the drag crosses the line, `.notification(.success)` on a kept card.
+
+## React Native
+`@shopify/react-native-skia` for the type (a `Canvas` with one `Text` per changed cell, or a pre-built glyph atlas) and for the blurs; `react-native-gesture-handler` + Reanimated for the drag and the stack; `expo-blur` for the bar; `expo-av` metering for the listening key.

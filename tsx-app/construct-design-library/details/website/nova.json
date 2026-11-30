@@ -1,0 +1,52 @@
+{
+  "catalog": {
+    "slug": "nova",
+    "kind": "website",
+    "category": "AI"
+  },
+  "design": {
+    "slug": "nova",
+    "title": "Nova",
+    "kind": "website",
+    "what": "design",
+    "component": "Nova",
+    "file": "components/design/Nova.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=nova&part=code&key=[REDACTED]",
+    "promptUrl": "https://www.tobiadonadon.com/api/mcp?file=nova&part=prompt&key=[REDACTED]",
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/nova/fox-1.webp",
+        "saveTo": "public/design/websites/nova/fox-1.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/nova/light-1.webp",
+        "saveTo": "public/design/websites/nova/light-1.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/nova/fox-2.webp",
+        "saveTo": "public/design/websites/nova/fox-2.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/nova/light-2.webp",
+        "saveTo": "public/design/websites/nova/light-2.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=nova&part=code&key=[REDACTED]\" -o components/design/Nova.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/nova/fox-1.webp\" -o public/design/websites/nova/fox-1.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/nova/light-1.webp\" -o public/design/websites/nova/light-1.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/nova/fox-2.webp\" -o public/design/websites/nova/fox-2.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/nova/light-2.webp\" -o public/design/websites/nova/light-2.webp"
+    ],
+    "inline": false,
+    "characters": 39471,
+    "parts": 2,
+    "prompt": true,
+    "lessons": [],
+    "tastes": [
+      "product-is-hero"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=nova"
+  },
+  "instructions": "# Nova · Website from Construct Design\n\nAn image and video model's launch where the whole first screen is the picture being made: it resolves from noise step by step behind a calm headline and a real prompt bar. Click for another take, or type your own; snow and rain drift near the lens.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=nova\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=nova&part=code&key=[REDACTED]\" -o components/design/Nova.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/nova/fox-1.webp\" -o public/design/websites/nova/fox-1.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/nova/light-1.webp\" -o public/design/websites/nova/light-1.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/nova/fox-2.webp\" -o public/design/websites/nova/fox-2.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/nova/light-2.webp\" -o public/design/websites/nova/light-2.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"nova\" and what \"code\". The file comes inline in 2 parts.\n\n## Use it\nRender `<Nova />` as the first thing on the page. It fills its container's width and is as tall as the screen (set `--design-h` on a parent to change that).\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** Geist (neo-grotesk, display) + Geist Mono (mono, figures and labels).\n- **Colour:** dark white ground #ffffff, ink #0a0a0a, one accent: vermilion #ff4a3d.\n- **Shape:** radii 8px, 10px, 13px, 20px, pills.\n- **Curves:** `cubic-bezier(.3,1.6,.5,1)`, `cubic-bezier(.2,.8,.2,1)`.\n- **Made of:** canvas, glass, blend, grain, sound, pointer.\nFiled under **The product runs the first screen** (`product-is-hero`). Those rules are what to keep when you make it theirs: design_taste with taste \"product-is-hero\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (39,471 characters of code follow it in the file; read the file after the command has written it):\n\nNOVA · website hero\n\nThe launch screen of an image and video model, and the whole first screen\nis the model's output being made. The picture behind the words grows out of\nnoise the way a diffusion model really draws: step by step, coarse colour\nfirst, then shapes, then grain-sharp detail, while a ruler of steps fills in\nthe prompt bar. A few seconds later the next prompt types itself and the\nscreen dissolves back to noise and resolves into the next shot. Click the\npicture (or the seed) for another take of the same prompt, or type your own\nand press Enter. The scene has depth: the far part of the picture, its\nforeground and the snow or rain near the lens move apart under the pointer,\nand video shots push in slowly once they are done.\n\nOne file, React only. Geist + Geist Mono from Google Fonts (in the CSS).\n\n  <Nova />\n  <Nova shots={[{ prompt: \"…\", mode: \"Image\", src: \"/my-shot.webp\", focus: 0.6, air: \"none\" }]} />\n\nProps\n  shots     what it generates, in order: { prompt, mode: \"Image\" | \"Video\", src, focus?, air? }[]\n            src is one wide picture (3:2 works); shots that share a prompt are takes of it;\n            focus (0–1) is where the subject sits across the picture, kept in frame on a phone;\n            air is what drifts near the lens: \"snow\" | \"rain\" | \"none\"\n  start     which shot it makes first                    0\n  steps     sampling steps on the ruler                  28\n  brand     the product's name                           \"Nova\"\n  version   shown after the name                         \"2\"\n  cta       the main button                              \"Start creating\"\n  onCta     called when the button is pressed\n  sound     a soft rise on Generate and a tick when the shot is done\n            (only after a first click or key, silent while html[data-cd-mute=\"1\"])   true\n\nKeyboard: the prompt is a real input (Enter generates); the picture and the\nseed are buttons (Enter or Space makes another take). Fills its container's\nwidth; height is var(--design-h, 100svh), never under 640px. Responsive by\ncontainer query. Paused off screen. Reduced motion: the first shot is shown\nfinished, the prompt is written out, nothing loops (the buttons still work).\n\n## Another stack\nFor SwiftUI, React Native or a different web framework, the full rebuild prompt: get_design with slug \"nova\" and what \"prompt\", or `curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=nova&part=prompt&key=[REDACTED]\" -o Nova.prompt.md`.\n\n## Make it theirs\n\nRender it untouched once. Then change only what makes it the user's.\n\n**Change, through the props first (they are listed at the top of the file):**\n- **The words.** The headline says what their product is, in under 10 words a customer would say. The sub-line adds one fact. The button says what happens (\"Book a table\", not \"Get started\"). Names, prices and numbers shown in the scene become their real ones: uneven and believable. Never invent logos, testimonials, ratings or statistics.\n- **The one colour.** Give the accent prop their colour. Keep it to one. Check text on it still reaches 4.5:1.\n- **Sound.** Pass sound={false} unless the product wants it. It stays silent until the first gesture either way.\n- **The pictures.** Their own photographs through the picture props, at the same crop and aspect, graded like the originals. No stock, no placeholder, no drawing standing in for a photo.\n- **The brand face,** only if they have one: swap the display face, keep the text face, retune the tracking.\n\n- **A site that scrolls** (its file takes a flow prop): on a real page pass flow, so it is a normal document that the browser scrolls, and its tour is off. Without flow it scrolls inside its own box, which is right for a preview, a card or a frame. Its sections are theirs to rewrite, reorder or cut; keep at least the hero, two sections and the closing scene.\n\n**Never change:** the composition (what sits behind what, what crosses what), the spring and timing constants, the reduced-motion branch, the pause when it is off screen, the keyboard handling. Do not wrap it in a card, add a pill badge over the headline, a second headline under it, gradient text or a glow. Do not put a second showpiece beside it.\n\n**Then the rest of the page must hold its level:** four to six sections, each with its own move or image, never three feature cards by habit. design_guide kind \"website\", topic \"layout\".\n\n**Before you say done:**\n1. Look at it at 390, 768, 1280 and 1440 wide, then 320 (nothing scrolls sideways) and 1536x864.\n2. Keyboard only: every control reachable, focus visible.\n3. Reduced motion on: complete and calm.\n4. design_guide kind \"website\", topic \"review\": run the scan and score it."
+}

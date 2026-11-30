@@ -1,0 +1,41 @@
+# Component: review before you say done
+
+## 1. The scan
+
+**Fix every one of these:**
+
+- A handler that goes nowhere. A fake delay standing in for a real request. A success state that shows when the request failed.
+- The idle demo still on in a product: a control that presses, drags or types by itself.
+- A placeholder label ("Button", "Label", "Lorem"). "Submit", "Get started", "Click here". An exclamation mark, an emoji, an em dash.
+- The component wrapped in a new card with a shadow. A glow added to it. Its accent changed to a gradient.
+- Its spring or timing constants changed, its reduced-motion branch removed, its keyboard handling blocked.
+- No visible focus ring on your ground. A target under 24px. Contrast under 4.5:1 for its text or 3:1 for its edge.
+- Clipped or wrapped badly in a 320px container. Unusable by touch.
+- Two showpiece components in the same view.
+- Anything from design_taste taste "manners" broken: the demo on, a card around it, its physics changed.
+
+## 2. Use it
+
+Mouse, then keyboard only, then touch, then with reduced motion on. Interrupt it halfway: press again mid-animation, drag and let go early, change your mind. It should answer from where it is, never jump or queue.
+
+## 3. The rubric
+
+Score 1 to 5, one sentence of evidence each. Clean and correct is a 3.
+
+| # | Line | A 5 | A 2 |
+|---|---|---|---|
+| 1 | Job | It does the real thing: the action fires, the value is stored, the next step follows | A demo that looks wired |
+| 2 | Feel | Answers instantly, moves with weight, interruptible, still good the hundredth time | Laggy, floaty, or changed from the original |
+| 3 | States | Rest, hover, press, focus, disabled, loading, error, success are all right and all real | Only the happy path |
+| 4 | Fit | Looks made for this page: its colour, its type, its ground, concentric radii | A sticker from another site |
+| 5 | Words | The label says what happens, in the product's voice | "Submit" |
+| 6 | Access | Keyboard, names, focus, reduced motion, target size, contrast | Mouse only |
+| 7 | Every screen | 320px, touch, Windows scaling, High Contrast, long labels | Breaks off the Mac |
+| 8 | Restraint | The one showpiece in view, among quiet neighbours | Competing with another |
+
+## Pass
+
+No line under 3. At least 6 of 8 at 4 or more. Lines 1, 4 and 6 at 4 or more. Nothing left from the scan list. Then report the scores as they are.
+
+---
+More for a component: design_guide with kind "component" and topic "process", "platforms", "library".

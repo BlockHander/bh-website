@@ -1,0 +1,49 @@
+{
+  "catalog": {
+    "slug": "brasa",
+    "kind": "app",
+    "category": "Home"
+  },
+  "design": {
+    "slug": "brasa",
+    "title": "Brasa",
+    "kind": "app",
+    "what": "design",
+    "component": "Brasa",
+    "file": "components/design/Brasa.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=brasa&part=code&key=[REDACTED]",
+    "promptUrl": "https://www.tobiadonadon.com/api/mcp?file=brasa&part=prompt&key=[REDACTED]",
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/apps/brasa/pine.webp",
+        "saveTo": "public/design/apps/brasa/pine.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/apps/brasa/butter.webp",
+        "saveTo": "public/design/apps/brasa/butter.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/apps/brasa/rosa.webp",
+        "saveTo": "public/design/apps/brasa/rosa.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=brasa&part=code&key=[REDACTED]\" -o components/design/Brasa.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/brasa/pine.webp\" -o public/design/apps/brasa/pine.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/brasa/butter.webp\" -o public/design/apps/brasa/butter.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/brasa/rosa.webp\" -o public/design/apps/brasa/rosa.webp"
+    ],
+    "inline": false,
+    "characters": 41501,
+    "parts": 3,
+    "prompt": true,
+    "lessons": [],
+    "tastes": [
+      "object-in-light",
+      "screen-is-the-thing",
+      "dark-one-light"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=brasa"
+  },
+  "instructions": "# Brasa · App screen from Construct Design\n\nA one-brand shop's product page: an enamelled pot lit in a room of its own colour. Swipe the pot to turn in the next colour, drag the ruler and it grows while the price rolls, add it and a small pot arcs into the bag, then press and hold to pay.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=brasa\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=brasa&part=code&key=[REDACTED]\" -o components/design/Brasa.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/brasa/pine.webp\" -o public/design/apps/brasa/pine.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/brasa/butter.webp\" -o public/design/apps/brasa/butter.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/brasa/rosa.webp\" -o public/design/apps/brasa/rosa.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"brasa\" and what \"code\". The file comes inline in 3 parts.\n\n## Use it\nIt is one 393×852 iPhone screen. In a React or web project, render `<Brasa />`. For a native app it is the specification: get the rebuild prompt (get_design with what \"prompt\") and build from that, SwiftUI first.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** Unbounded (wide grotesk, display).\n- **Colour:** dark forest ground #0f3b2c, ink #ffffff, one accent: green #1f6b47; neutrals #000000, #121311, #6c6e68.\n- **Shape:** radii 3px, 10px, 18px, 31px, pills.\n- **Curves:** `cubic-bezier(.5,0,.75,.2)`, `cubic-bezier(.3,1.45,.45,1)`.\n- **Made of:** glass, blend, grain, sound, pointer.\nFiled under **One object in the light** (`object-in-light`), **The screen is the thing** (`screen-is-the-thing`), **Dark, with one source of light** (`dark-one-light`). Those rules are what to keep when you make it theirs: design_taste with taste \"object-in-light\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (41,501 characters of code follow it in the file; read the file after the command has written it):\n\nBRASA · iPhone app screen (Home)\n\nThe product page of a one-brand shop: enamelled cast-iron cocottes. The\nwhole screen is the studio. The pot stands big on a floor of its own colour\nwith its reflection, steam off the lid and a light that passes over the\nenamel; behind it, its size in centimetres, as tall as the pot.\n\n  swipe the pot     the next colour turns in from the side with momentum\n                    and the room changes colour with it (or tap a swatch)\n  drag the ruler    20 / 24 / 28 / 32 cm with one thumb: the pot grows on a\n                    spring, the numeral and the price roll like an odometer\n  Add to bag        a small pot arcs up into the bag, the count pops, and\n                    the bag sheet rises\n  Hold to pay       press and hold: the button fills, ticks rise in pitch,\n                    let go to cancel; held to the end it pays with a chime\n\nOne file, React only. Unbounded from Google Fonts. Three cut-out pictures.\n\n  <Brasa />\n  <Brasa colour=\"rosa\" size=\"28\" />\n\nProps\n  colour   \"pine\" | \"butter\" | \"rosa\"                the colour it opens on   \"pine\"\n  size     \"20\" | \"24\" | \"28\" | \"32\"                 the size it opens on     \"24\"\n  pine, butter, rosa                                 the three cut-outs       \"/design/apps/brasa/<name>.webp\"\n  sound    ticks on the ruler and the swipe, a pop into the bag, the chime    true\n\nRoot is the 393×852 screen with its own status bar and home indicator.\nKeyboard: Tab to the pot (← → changes colour), the ruler (← → changes\nsize), Add to bag, and Hold to pay (hold Space). Escape closes the sheet.\nReduced motion: no steam, no passing light, things change without springs.\nAfter a payment the sheet closes and the bag empties by itself, so the next\nvisitor can try it: remove that timer in a real shop.\n\n## Another stack\nFor SwiftUI, React Native or a different web framework, the full rebuild prompt: get_design with slug \"brasa\" and what \"prompt\", or `curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=brasa&part=prompt&key=[REDACTED]\" -o Brasa.prompt.md`.\n\n## Make it theirs\n\nThis is one 393x852 iPhone screen written in React. In a React or web project it runs as it is. **In a native app it is the specification:** call get_design again with what \"prompt\" and build from that, SwiftUI first (design_guide kind \"app\", topic \"swiftui\").\n\n**Change:**\n- **The content** becomes their real data in a mid-use state: some done, one overdue, one new. Uneven, believable numbers. Names from their world.\n- **The one colour.** Give the tone or accent prop their colour and one role (the action, or \"today\", or \"done\").\n- **Currency, units, language** through the props.\n- **The demo, off.** Some screens show themselves when left alone. In a product that stops: pass autoplay={false} where the file has it, or remove the idle demo.\n- **The words** in their voice. Labels say what the thing is. No greeting header, no cheering.\n\n**Never change:** the interaction the screen is built around (its trigger, its physics, its timing), the one-hero hierarchy, the 44pt targets. Do not add a tab bar with a \"+\" in the middle, a stack of cards, emoji icons or a gradient background.\n\n**In a native build:** delete the drawn status bar and home indicator (the system draws them) and respect the safe areas. Every synthesized tick or click becomes a haptic. Liquid Glass only on the navigation layer.\n\n**Before you say done:**\n1. The smallest phone (375x667): the core object and the primary action are still there.\n2. The largest Dynamic Type size: nothing truncates into nonsense.\n3. Dark mode designed, not inverted. VoiceOver labels on icon-only controls. Reduce Motion: cross-fades, no information lost.\n4. design_guide kind \"app\", topic \"review\": run the scan and score it."
+}

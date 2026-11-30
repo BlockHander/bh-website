@@ -1,0 +1,33 @@
+{
+  "catalog": {
+    "slug": "file-hatch",
+    "kind": "component",
+    "category": "Loading"
+  },
+  "design": {
+    "slug": "file-hatch",
+    "title": "File hatch",
+    "kind": "component",
+    "what": "design",
+    "component": "FileHatch",
+    "file": "components/design/FileHatch.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=file-hatch&part=code&key=[REDACTED]",
+    "promptUrl": null,
+    "assets": [],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=file-hatch&part=code&key=[REDACTED]\" -o components/design/FileHatch.tsx"
+    ],
+    "inline": false,
+    "characters": 18416,
+    "parts": 1,
+    "prompt": false,
+    "lessons": [],
+    "tastes": [
+      "loading",
+      "routed-line",
+      "one-hot"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=file-hatch"
+  },
+  "instructions": "# File hatch · Component from Construct Design\n\nA download that ends as the file. The button closes into a disc whose rim is its own progress, stalls near two thirds like a real connection, then opens out into the document: tag, title, a chart that grows. Press mid-way to cancel.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=file-hatch\n\n## Install\nRun this from the project's root. It writes the exact file. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=file-hatch&part=code&key=[REDACTED]\" -o components/design/FileHatch.tsx\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"file-hatch\" and what \"code\". The file comes inline.\n\n## Use it\nRender `<FileHatch />` where it belongs, in a container with a deliberate width.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** the page's own type.\n- **Colour:** light white ground #ffffff, ink #17181a, one accent: cobalt #2f6bff; neutrals #737270, #8a8987, #e4e4e2.\n- **Tuned to take** (its `accent` prop): #2f6bff, #17181a, #1f8a5b. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 6px, 18px, 26px, 42px.\n- **Curves:** `cubic-bezier(.3,1.45,.45,1)`, `cubic-bezier(.3,1.6,.5,1)`.\n- **Made of:** grain, sound.\nFiled under **Loading: honest progress** (`loading`), **The process is the picture** (`routed-line`), **One hot colour on a calm ground** (`one-hot`). Those rules are what to keep when you make it theirs: design_taste with taste \"loading\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (18,416 characters of code follow it in the file; read the file after the command has written it):\n\nFILE HATCH\n\nA download that ends as the file. The button closes into a small disc\nwhose rim is its own progress (it starts fast, hesitates near two thirds\nlike a real connection, then finishes); at 100 the disc opens out into\nthe document itself: its tag, its title, a little chart that grows and\nthe first lines of text. One element all the way through, resized on a\nspring that overshoots. Press it mid-download and it cancels, folding\nstraight back into the button from wherever it was.\n\nOnce open it closes again after a moment so the demo can be played again\n(or press the page). Remove that timer in your app, and drive the\nprogress from your own request instead of the clock. Left alone it\ndownloads by itself, silently.\n\nOne file, React only. Paste it anywhere in a React 18+ project.\n\n  <FileHatch label=\"Download report\" file=\"Q3 report\" onOpen={() => openPdf()} />\n\nProps\n  label      what the button says                          \"Download report\"\n  size       shown small beside it                         \"4.2 MB\"\n  file       the document's title                          \"Q3 report\"\n  meta       the line under the title                      \"Halden Studio · 12 pages\"\n  duration   how long the download takes, in ms            2200\n  accent     the rim, the tall bar in the chart            \"#2f6bff\"\n  autoplay   download by itself when nobody is touching it true\n  sound      a click, three rising ticks, a paper pop      true\n  onOpen     called when the file opens\n\nKeyboard: it is one button; Space/Enter starts, cancels or closes.\nReduced motion: no self-play, the shapes change without a bounce.\n\n## Make it theirs\n\nRender it untouched once and use it. Then fit it.\n\n**Change, through the props (listed at the top of the file):**\n- **The labels and values** become real. The label says what happens (\"Pay 49 euros\", not \"Submit\").\n- **The handlers** do the real thing. Loading, success and error come from the real request, never from a timer.\n- **The demo, off.** Left alone, most components play by themselves: that is for the library. In a product pass autoplay={false} (a few files call it idle). A control that presses itself is a bug.\n- **The one colour.** Give the colour prop (accent, tone or ink) the page's colour. One, not a gradient.\n- **Sound.** Pass sound={false} where the product is silent.\n\n**Never change:** the spring and timing constants, the reduced-motion branch, the keyboard handling, the focus ring. Do not wrap it in a card with a shadow, and do not put two showpiece components in one view.\n\n**Before you say done:**\n1. Mouse, then keyboard only, then touch. Interrupt it halfway: it answers from where it is.\n2. Reduced motion on: values still change, the travel does not play.\n3. A 320px container, their dark mode, contrast on their ground.\n4. design_guide kind \"component\", topic \"review\"."
+}

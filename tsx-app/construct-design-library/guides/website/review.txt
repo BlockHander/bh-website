@@ -1,0 +1,59 @@
+# Website: review before you say done
+
+Three passes, in this order. Do not skip to the scores.
+
+## 1. The scan (on the rendered page and its source)
+
+**Fix every one of these:**
+
+- Indigo-to-violet gradients, gradient text, a glow on a button or link, a blurred colour blob behind the headline.
+- Emoji as icons. Placeholder images, lorem, Acme, John Doe, Northwind. Invented logos, testimonials, ratings, round statistics (10,000+, 99.9%, 4.9/5).
+- Text under 12px. Contrast under 4.5:1 for text, 3:1 for large text (24px and up) and for control edges. Text over a picture measured on its pixels.
+- Sideways scroll at 320 or at 1536 with a scrollbar. Anything clipped, overlapping or cut mid-word.
+- Content that is invisible until JavaScript runs. Anything still moving with reduced motion on.
+- A control with no accessible name. A focus ring you cannot see. A target under 24px.
+- In the copy: em dashes, exclamation marks, Title Case, "Get started", "Learn more", supercharge, seamless, unlock, elevate, all-in-one.
+
+**Fix, or write one line on why it stays:**
+
+- No taste you can name: say which header archetype and which one or two styles from design_taste it carries, and check its rules against the page. If you cannot name one, it is the average.
+- A pill badge over the headline. One italic accent word. Mono uppercase eyebrows on several sections.
+- Three identical feature cards. A stats strip of round, generic numbers (a local business's own figures with their units, such as call-out minutes, jobs done and years trading, are its proof). Three tiers with "Most popular". A "Ready to get started?" band.
+- A default-reach face with no reason. More than two families. More than eight sizes. One radius on everything. Boxes in boxes.
+- More than one saturated hue without an owner each.
+- A split hero. Two sections in a row of type only. Hover lift on every card. A marquee.
+- The site dead under the finger: buttons with no press, sheets and toasts that blink in and out, page changes with no direction. If FEEL is installed, /feel fixes these and leaves the design's own motion alone.
+
+## 2. The six tests (topic "slop")
+
+Swap, squint, faces, specific, screenshot, subtract.
+
+## 3. The rubric
+
+Score each line 1 to 5 with one sentence of evidence that points at something visible. Clean and correct is a 3. Flat is a 3 at best, however tidy. A 4 would ship at a top studio. A 5 goes in a portfolio.
+
+If you can start a sub-agent, give it only the screenshots, the brief and this rubric, and let it score: fresh eyes grade harder than the author. Otherwise score it yourself, harder than feels fair.
+
+| # | Line | A 5 | A 2 |
+|---|---|---|---|
+| 1 | Idea on the page | Cover the logo and you could still name the idea from any screen | A competent site of the category |
+| 2 | Not the average | Nothing like the top three competitors or the four faces | Shares their structure, palette or type |
+| 3 | First screen | Evidence, what it is and the action in view on desktop and phone. Three planes, something crossing something | A slogan and a button beside a picture. The phone is a stack |
+| 4 | Typography | Faces with a voice, near 20:1 scale contrast, tuned tracking, tabular figures | Default faces, sizes a step apart, loose display type |
+| 5 | Colour | A palette you could name: one hot colour or an owned palette, concentrated in objects | Timid, arbitrary or confetti |
+| 6 | Imagery | Directed pictures with one grade that belong to this product (topic "imagery") | Drawn stand-ins, stock, placeholders |
+| 7 | Depth and finish | Layering, light inside objects, crafted gradients, concentric radii | Flat surfaces, or glows with no owner |
+| 8 | Below the first screen | Every section has its own move or image | A rich hero, then type and hairlines |
+| 9 | Craft | Nothing clipped or colliding, few verticals, real content, every state designed | Misalignments, placeholder smell, broken states |
+| 10 | Every screen and computer | Phone recomposed. 320, tablet, Windows scaling, High Contrast, keyboard, reduced motion all hold | Desktop stacked into a column. Sideways scroll |
+| 11 | Signature | One moment you would describe to a friend, born from the idea | None, or a generic animation |
+| 12 | Copy and conversion | Every string specific. The visitor knows what it is, why to believe it and what to do | Brochure words, "Get started", missing or invented proof |
+
+## Pass
+
+No line under 3. At least 10 of 12 at 4 or more. Lines 3, 7, 8, 9 and 12 at 4 or more. Nothing left from the first scan list.
+
+Two rounds at least, four at most. Two rounds with no change: make one structural change (a different first screen, a different picture, a layering move the page lacks) or stop. Then report the scores as they are. A truthful 3 is worth more than an inflated 4. Say what you could not verify.
+
+---
+More for a website: design_guide with kind "website" and topic "process", "reference", "slop", "copy", "type", "color", "imagery", "layout", "motion", "phone", "platforms", "library".

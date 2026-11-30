@@ -1,0 +1,35 @@
+# Till: a founder's month as a tank of marbles (iPhone)
+
+Build the home screen of Till, the money app of a small online business (Moura Studio, three plans). This month's revenue is not a line chart in a card: it is a glass tank of marbles, one marble per payment. New sales drop in while you watch. MRR, new customers and churn are three numbers that also act as lenses on the pile. The payout is sent by rolling a marble down a groove. Refuse the fintech default: no lime on black, no sparkline tiles, no donut.
+
+Build it in **SwiftUI first** (iOS 26), then notes for React Native.
+
+## Tokens
+- Ground `#0A0A0C` with a faint radial lift `#17171C` behind the tank. Ink `#F5F5F7`, ink-2 `#8F9099`. One tone, **`#FFB23E`** (amber): the Team marbles, the handle, the goal line, the "+€" of a sale, the live dot. Semantic only: green `#7FD6A2` for up, red `#FF5C4D` for churn marks.
+- Marbles (radius, glass): Starter €19 = 5.2 pt smoke (`#9499AA → #3D404C → #16171C`); Studio €49 = 8.1 pt pearl (`#FFFFFF → #E6E8F0 → #8F94A6`); Team €149 = 12.8 pt amber (tone lightened 72% → tone → tone darkened 22% → 60%). Each has a highlight at the upper left, a caustic glow at the lower right (light through glass) and a hairline rim. Each casts a soft shadow 3 pt down.
+- Type: **Red Hat Display** 800 for money: revenue 66 (−4.5%), lens values 23, payout 22, the "+€49" 16. SF Pro for the rest, 11.5–16.
+
+## Layout (393×852 pt)
+1. Top (y 58): a glass capsule with a white "M" disc, "Moura Studio" and a chevron; on the right "● Live" with a pulsing dot.
+2. Hero (y 118): "November so far", **€16,482**, "69% of your €24,000 goal · 12 days left".
+3. The tank (16, 236, 361×352): open top, straight glass walls (1 pt, white 10%), a rounded floor (radius 36) with a brighter edge, a thin glint down the left wall. A dashed tone line across it is the goal, labelled "Goal €24k" on the right; its height is the pile's height × goal ÷ revenue. Above the line, on the left, the key: three little marbles with "Starter €19 · Studio €49 · Team €149" (11.5, ink-2).
+4. Lenses (y 600, 76 pt tiles, radius 20): **MRR €18,428** "↑ 4.0% on October" (outlined when it is the lens; the other two turn white) · **New 23** "+€997 a month" · **Churn 2.3%** "9 left, −€291".
+5. Payout: "Ready to pay out **€4,312.80**" and, right, "Revolut Business ·· 4417 / Arrives Thu 19 Nov"; then a 64 pt groove (inset shadow) with a 56 pt amber marble at the left, "Slide to pay out ›››" shimmering, and a dark socket at the right end.
+
+## The pile (the signature)
+- 358 marbles to start: 162 Starter, 158 Studio, 38 Team (= €16,482). 23 are first payments; 9 belong to customers who then cancelled.
+- Physics: position-based. Each frame, twice: move by the last displacement × 0.985 plus gravity 0.2; then four rounds of pushing overlapping pairs apart (the lighter one moves more, weight = r²) and clamping to the walls, the floor and the two rounded corners. Anything that moved less than 0.045 pt did not move (friction), and when nothing moves for 50 frames the simulation sleeps. A uniform 27 pt grid finds neighbours. Settle it before the first frame.
+- **A sale** every 3–5 s: a pill drops in at the top left ("+€49 Studio · Lena Kowalczyk, Berlin", 3 s), a marble falls from a random x, knocks the pile, and on first contact glows in the tone (a halo and a ring that widens and fades over 2.2 s); only then does the revenue roll up by its price, digit by digit (800 ms, overshoot). New customers also raise New and MRR. A glass tick, lower for bigger marbles.
+- **Stir it**: a finger is a 26 pt disc the marbles cannot enter; drag and they pile up ahead of it and close behind. A tap kicks everything within 64 pt outwards. Soft clacks while they move.
+- **Lenses**: New dims every marble to 14% except the first payments, which get a white ring. Churn does the same for the nine cancelled ones: darkened, a red ring and a red bar across. MRR shows everything again. Each marble fades on its own (rate 9/s).
+- A vertical shade over the pile makes the bottom of the tank darker.
+
+## Slide to pay out
+The handle is a marble: a fixed highlight and a cat's-eye vane inside that turns with the distance (608° over the 297 pt of travel), so it visibly rolls. A tone trail fills in behind it, the label fades by 40% of the way, a tick sounds every eighth. Released before 90% it rolls back on a spring. At the end it drops into the socket (scale 0.9), a tick draws on it, "Sent. €4,312.80 is on its way." slides in, the balance rolls to €0.00; a clink and two notes (1046, 1568 Hz).
+Reduce Motion: the pile stands still and no sales fall; the handle moves without the spring.
+
+## SwiftUI notes
+A `Canvas` in `TimelineView(.animation)` drawing pre-rendered marble images (`context.resolve(Image)`) from a plain Swift simulation struct; or SpriteKit (`SKPhysicsBody(circleOfRadius:)`, an edge-loop body for the tank) with the marbles as `SKSpriteNode`s. Stirring: a `DragGesture(minimumDistance: 0)` feeding the pointer disc. Numbers: `.contentTransition(.numericText(value:))`. The slider: a `DragGesture` on the handle with `.sensoryFeedback(.selection, trigger: notch)` and `.success` on send. Live sales from a Stripe webhook over a WebSocket.
+
+## React Native
+`@shopify/react-native-skia` with `drawAtlas` for the marbles and the same simulation in a Reanimated worklet (`useFrameCallback`); `react-native-gesture-handler` for the stir and the slide.

@@ -1,0 +1,32 @@
+{
+  "catalog": {
+    "slug": "pillar-tabs",
+    "kind": "component",
+    "category": "Select"
+  },
+  "design": {
+    "slug": "pillar-tabs",
+    "title": "Pillar tabs",
+    "kind": "component",
+    "what": "design",
+    "component": "PillarTabs",
+    "file": "components/design/PillarTabs.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=pillar-tabs&part=code&key=[REDACTED]",
+    "promptUrl": null,
+    "assets": [],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=pillar-tabs&part=code&key=[REDACTED]\" -o components/design/PillarTabs.tsx"
+    ],
+    "inline": false,
+    "characters": 16048,
+    "parts": 1,
+    "prompt": false,
+    "lessons": [],
+    "tastes": [
+      "glass",
+      "select"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=pillar-tabs"
+  },
+  "instructions": "# Pillar tabs · Component from Construct Design\n\nGlass pill tabs over a field of coloured fog with a soft silhouette in it. Choose a pillar and the fog drifts into its colour, the heavy two-line title scrambles into the new words and the counter turns. Left alone, it cycles every four seconds.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=pillar-tabs\n\n## Install\nRun this from the project's root. It writes the exact file. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=pillar-tabs&part=code&key=[REDACTED]\" -o components/design/PillarTabs.tsx\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"pillar-tabs\" and what \"code\". The file comes inline.\n\n## Use it\nRender `<PillarTabs />` where it belongs, in a container with a deliberate width.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** Archivo (wide grotesk, display).\n- **Colour:** dark near-black ground #121212, ink #ffffff, one accent: orange #ff8a3d; neutrals #a9c3a2, #34483b.\n- **Shape:** radii 18px, pills.\n- **Curves:** `cubic-bezier(.2,.7,.2,1)`, `cubic-bezier(.4,0,.2,1)`.\n- **Made of:** glass, blend, grain, clip, color-mix, sound.\nFiled under **Glass with something behind it** (`glass`), **Select: the choice moves as an object** (`select`). Those rules are what to keep when you make it theirs: design_taste with taste \"glass\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (16,048 characters of code follow it in the file; read the file after the command has written it):\n\nPILLAR TABS\n\nGlass pill tabs over a soft field of coloured fog. Each tab is one pillar of\na product (Focus, Stamina, Balance, Immune). Choose one and the whole field\ndrifts into that pillar's colour (orange, sage, dusk blue, rose), the heavy\ntwo-line title scrambles into the new words, the counter turns (02/04) and\nthe sentence under it fades in. A soft silhouette stands in the fog the\nwhole time. Left alone, it cycles every 4 s and a thin bar under the pills\nfills as the clock for the next one.\n\nOne file, React only. The title face (Archivo, wide and heavy) comes from\nGoogle Fonts; it falls back to the system's heaviest sans.\n\n  <PillarTabs onChange={(i) => setPillar(i)} />\n  <PillarTabs every={6} pillars={[{ label: \"Sleep\", a: \"DEEP\", b: \"SLEEP\", line: \"…\", tone: \"#7c8cf0\", deep: \"#1a2160\" }, …]} />\n\nProps\n  pillars    the tabs: label, title lines a + b, line, tone, deep    four pillars of a daily shot\n  start      the pillar chosen at first                                 0\n  every      seconds between automatic changes                          4\n  autoplay   cycles by itself while nobody touches it; it waits 6 s\n             after any touch (set false in your app)                    true\n  onChange   called with the index when a visitor chooses a pillar\n  sound      a glass tick when a visitor chooses                       true\n\nKeyboard: Tab to the pills, ← → Home End choose.\nReduced motion: no cycling, no scramble, the colour changes at once.\nSound: silent until the visitor interacts, when `sound` is false, and when\n<html data-cd-mute=\"1\">.\n\n## Make it theirs\n\nRender it untouched once and use it. Then fit it.\n\n**Change, through the props (listed at the top of the file):**\n- **The labels and values** become real. The label says what happens (\"Pay 49 euros\", not \"Submit\").\n- **The handlers** do the real thing. Loading, success and error come from the real request, never from a timer.\n- **The demo, off.** Left alone, most components play by themselves: that is for the library. In a product pass autoplay={false} (a few files call it idle). A control that presses itself is a bug.\n- **The one colour.** Give the colour prop (accent, tone or ink) the page's colour. One, not a gradient.\n- **Sound.** Pass sound={false} where the product is silent.\n\n**Never change:** the spring and timing constants, the reduced-motion branch, the keyboard handling, the focus ring. Do not wrap it in a card with a shadow, and do not put two showpiece components in one view.\n\n**Before you say done:**\n1. Mouse, then keyboard only, then touch. Interrupt it halfway: it answers from where it is.\n2. Reduced motion on: values still change, the travel does not play.\n3. A 320px container, their dark mode, contrast on their ground.\n4. design_guide kind \"component\", topic \"review\"."
+}

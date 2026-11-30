@@ -1,0 +1,55 @@
+{
+  "catalog": {
+    "slug": "alpina",
+    "kind": "website",
+    "category": "Travel"
+  },
+  "design": {
+    "slug": "alpina",
+    "title": "Alpina",
+    "kind": "website",
+    "what": "design",
+    "component": "Alpina",
+    "file": "components/design/Alpina.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=alpina&part=code&key=[REDACTED]",
+    "promptUrl": "https://www.tobiadonadon.com/api/mcp?file=alpina&part=prompt&key=[REDACTED]",
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/alpina/plate.webp",
+        "saveTo": "public/design/websites/alpina/plate.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/alpina/train.webp",
+        "saveTo": "public/design/websites/alpina/train.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/alpina/fg.webp",
+        "saveTo": "public/design/websites/alpina/fg.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/alpina/masks.webp",
+        "saveTo": "public/design/websites/alpina/masks.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=alpina&part=code&key=[REDACTED]\" -o components/design/Alpina.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/alpina/plate.webp\" -o public/design/websites/alpina/plate.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/alpina/train.webp\" -o public/design/websites/alpina/train.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/alpina/fg.webp\" -o public/design/websites/alpina/fg.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/alpina/masks.webp\" -o public/design/websites/alpina/masks.webp"
+    ],
+    "inline": false,
+    "characters": 43246,
+    "parts": 3,
+    "prompt": true,
+    "lessons": [],
+    "tastes": [
+      "directed-photographs",
+      "world-as-metaphor",
+      "one-hot",
+      "real-3d"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=alpina"
+  },
+  "instructions": "# Alpina · Website from Construct Design\n\nA night train's first screen: a stone viaduct over an Alpine gorge at sunrise. The red train really runs across it, car by car, into the trees; mist rolls through the valley and the planes part under the pointer. Pick a date, the fare updates.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=alpina\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=alpina&part=code&key=[REDACTED]\" -o components/design/Alpina.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/alpina/plate.webp\" -o public/design/websites/alpina/plate.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/alpina/train.webp\" -o public/design/websites/alpina/train.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/alpina/fg.webp\" -o public/design/websites/alpina/fg.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/alpina/masks.webp\" -o public/design/websites/alpina/masks.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"alpina\" and what \"code\". The file comes inline in 3 parts.\n\n## Use it\nRender `<Alpina />` as the first thing on the page. It fills its container's width and is as tall as the screen (set `--design-h` on a parent to change that).\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** Archivo (wide grotesk, display) + Inter Tight (neo-grotesk, text).\n- **Colour:** light sky ground #8fa6bf, ink #1a1208, one accent: vermilion #d4321c; neutrals #ffffff, #e9e6e1.\n- **Tuned to take** (its `accent` prop): #d4321c, #1f5fae, #1f6b4f. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 14px, 20px, 22px, pills.\n- **Curves:** `cubic-bezier(.3,1.4,.5,1)`, `cubic-bezier(.2,.8,.2,1)`.\n- **Made of:** webgl, canvas, blend, grain, sound, pointer.\nFiled under **Directed photographs, one light** (`directed-photographs`), **The idea becomes a place** (`world-as-metaphor`), **One hot colour on a calm ground** (`one-hot`). Those rules are what to keep when you make it theirs: design_taste with taste \"directed-photographs\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (43,246 characters of code follow it in the file; read the file after the command has written it):\n\nALPINA · website hero\n\nThe first screen of a night-train company that runs sleepers from Zurich to\nVenice through the Alps. The picture is a real place at sunrise: a stone\nviaduct curving across a gorge, snow peaks behind, mist lying in the valley.\nIt is alive. The red train really travels across the viaduct: it is a cut-out\nlaid on the empty track and moved along the curve of the bridge, car by car,\ngetting larger as it comes towards you, and it slips behind the trees at both\nends so the loop never shows. Mist rolls through the valley and clouds drift\npast the peaks (both drawn live in WebGL over the plate), and the scene is\nbuilt in planes that part slowly on their own and more under the pointer:\nsky and peaks, the valley and the viaduct with its train, the trees in front,\nthe headline.\n\nThe one piece of product UI is the booking pill: pick a departure and the\nfare updates; \"Book\" holds the cabin (a soft two-note chime).\n\nOne file, React only. The typefaces come from Google Fonts (loaded in the CSS).\n\n  <Alpina />\n  <Alpina speed={1.4} accent=\"#1f5fae\" cta=\"See the cabins\" />\n\nProps\n  brand    the wordmark                                 \"Alpina\"\n  cta      the button in the nav                        \"Book a cabin\"\n  accent   the Book button, the selected date, focus     \"#d4321c\"\n  speed    how fast the train runs (1 = 11 m/s)         1\n  plate    the scene with an empty viaduct              \"/design/websites/alpina/plate.webp\"\n  train    the train, cut out (as it sits in the plate) \"/design/websites/alpina/train.webp\"\n  fg       the trees in front of the track, cut out     \"/design/websites/alpina/fg.webp\"\n  masks    R depth, G mist, B clouds                    \"/design/websites/alpina/masks.webp\"\n  sound    tiny synthesized sounds on interaction       true\n  onBook   called with the chosen departure when Book is pressed\n\nFills its container's width; height is var(--design-h, 100svh), never under\n640px. Responsive by container query: on a phone the picture is re-framed on\nthe viaduct and the booking pill becomes a card. The scene pauses off screen\nand in a hidden tab. Without WebGL the plate is shown still (the train still runs).\nReduced motion: no entrance, the train stands where the photo has it, nothing drifts.\nKeyboard: the date button opens a list of departures (arrows move, Enter\npicks, Escape closes). Booking resets itself after about 2.2 s so the next\nvisitor can try (remove the timeout in `book` to keep it).\nSound: silent until the visitor interacts, when `sound` is false, and when\n<html data-cd-mute=\"1\">. The AudioContext is created on the first sound.\n\n## Another stack\nFor SwiftUI, React Native or a different web framework, the full rebuild prompt: get_design with slug \"alpina\" and what \"prompt\", or `curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=alpina&part=prompt&key=[REDACTED]\" -o Alpina.prompt.md`.\n\n## Make it theirs\n\nRender it untouched once. Then change only what makes it the user's.\n\n**Change, through the props first (they are listed at the top of the file):**\n- **The words.** The headline says what their product is, in under 10 words a customer would say. The sub-line adds one fact. The button says what happens (\"Book a table\", not \"Get started\"). Names, prices and numbers shown in the scene become their real ones: uneven and believable. Never invent logos, testimonials, ratings or statistics.\n- **The one colour.** Give the accent prop their colour. Keep it to one. Check text on it still reaches 4.5:1.\n- **Sound.** Pass sound={false} unless the product wants it. It stays silent until the first gesture either way.\n- **The pictures.** Their own photographs through the picture props, at the same crop and aspect, graded like the originals. No stock, no placeholder, no drawing standing in for a photo.\n- **The brand face,** only if they have one: swap the display face, keep the text face, retune the tracking.\n\n- **A site that scrolls** (its file takes a flow prop): on a real page pass flow, so it is a normal document that the browser scrolls, and its tour is off. Without flow it scrolls inside its own box, which is right for a preview, a card or a frame. Its sections are theirs to rewrite, reorder or cut; keep at least the hero, two sections and the closing scene.\n\n**Never change:** the composition (what sits behind what, what crosses what), the spring and timing constants, the reduced-motion branch, the pause when it is off screen, the keyboard handling. Do not wrap it in a card, add a pill badge over the headline, a second headline under it, gradient text or a glow. Do not put a second showpiece beside it.\n\n**Then the rest of the page must hold its level:** four to six sections, each with its own move or image, never three feature cards by habit. design_guide kind \"website\", topic \"layout\".\n\n**Before you say done:**\n1. Look at it at 390, 768, 1280 and 1440 wide, then 320 (nothing scrolls sideways) and 1536x864.\n2. Keyboard only: every control reachable, focus visible.\n3. Reduced motion on: complete and calm.\n4. design_guide kind \"website\", topic \"review\": run the scan and score it."
+}

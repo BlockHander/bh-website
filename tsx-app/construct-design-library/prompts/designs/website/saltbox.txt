@@ -1,0 +1,65 @@
+# saltbox: surf and camp gear for rent, picked up at the beach
+
+## What it is and for whom
+
+A one-page site for a small coastal rental business: wetsuits, boards, lanterns, blankets, fins and bottles, rented by the day and left in a numbered, code-locked box above the beach. Visitors are surfers and campers on a trip who want to arrive with nothing and find their kit waiting. The page sells one idea, "your gear is already on the sand", and ends in a booking strip. The typeface is the main character: one bold, slightly quirky rounded grotesk set big in a lot of empty warm space, with every small word in a mono.
+
+## Layout at 1440 x 900 (sizes in cqi, 1cqi = 14.4px)
+
+The whole site lives in one scroll box (`overflow-y:auto`, scrollbar hidden). Five parts, top to bottom:
+
+1. **Hero, 100% of the viewport.** A full-bleed coastal photograph inside an inset frame: 0.9cqi margin on every side, radius 1.6cqi, warm off-white showing around it. The photo is `object-fit:cover`, `object-position:50% 60%`, and pushes in slowly (scale 1.002 to 1.075 over 16 s, alternate, origin on the surfer at 54% 62%). A light wash over the top 38% (paper at 34%) and a darker one over the bottom 24% (rgba(14,28,24,.22)) keep the type and the nav legible.
+   - Wordmark `saltbox`, lowercase, centred at the top (2.5cqi from the top), display face 700, 1.9cqi, tracking -0.045em, ink.
+   - The headline, centred, its top at 18.5% of the height, in the pale sky above the surfer: two lines, display 700, 6.2cqi, line height 1.02, tracking -0.04em, ink. Line one is `Your [board] is`, line two `waiting on the sand.` The bracketed noun swaps (see Motion).
+   - 14.6cqi below the headline top: a mono line, 0.86cqi, 500, uppercase, tracking 0.06em, ink at 78%: `Surf and camp gear for rent, picked up at the beach`.
+   - The pill nav, centred, 3cqi above the bottom of the viewport, kept off the surfer: five items `Home`, `How it works`, `Gear`, `Book`, `Find us` in mono 0.8cqi, 500, uppercase, tracking 0.07em; each item 2.35cqi tall with 1.25cqi side padding; the track has 0.26cqi padding and a fully round radius. On the photo the track is translucent: rgba(32,44,40,.3), a 1px inner white line at 20%, and a 12px backdrop blur (it is small, so the blur is affordable). Labels are white; the active item sits on a soft accent pill with dark ink.
+2. **How it works, paper ground.** Centred, 16.5cqi above and 15cqi below. Title in two lines, display 700, 3.75cqi, tracking -0.035em: `Surf and camp gear,` / `rented by the day`. Then a mono paragraph, 0.98cqi, line height 1.6, max width 36cqi, 2.3cqi below the title. Then a small accent link in mono caps 0.84cqi with a north-east arrow: `How pickup works`.
+3. **Gear for rent, paper ground.** 2.8cqi side margins. A header row: `Gear for rent` big and left (display 700, 4.3cqi, tracking -0.04em) and an accent pill right (`See all`, 2.5cqi tall, mono 0.8cqi 600 uppercase, white on the accent). Below, 2.2cqi down, a grid `2fr 1fr 1fr` with a 1.1cqi gap; tiles 34cqi tall, radius 1.1cqi, the photos `object-fit:cover` (the wide one at `50% 68%` so the folded wetsuit and comb sit in the middle). Under each tile: the name in display 600, 1.32cqi, and a mono spec line 0.84cqi in ink-2.
+4. **Book the box, sand ground,** with 2.4cqi rounded top corners so it arrives as a sheet. Padding 9cqi top, 9.5cqi bottom. Header row: `Book the box` big left, and a mono note right-aligned (max 25cqi): `Pay at the box. Cancel free until 20:00 the night before.` Then one strip: a paper pill 6.4cqi tall with a soft shadow, a five-column grid `1fr 1fr 1.05fr .85fr auto`, hairlines between fields. Fields: Pick up (date with previous/next chevrons), Return (date, chevrons change the number of days, 1 to 14), Pickup beach (a native select, chevron drawn over it), Surf kits (a minus/plus stepper, 1 to 8), then the accent button `Reserve 2 kits` (5.3cqi tall, display 600 1.25cqi, white). Field labels mono 0.74cqi caps in ink-2; values display 600 1.45cqi with tabular figures. Under the strip, centred mono 0.88cqi, three facts separated by small accent dots: `2 kits × 2 days × €19 = €76`, `Box 11, Praia Lontra, ready at 07:00`, `A kit is a board, a wetsuit and a wax comb`. The total and the box number update live.
+5. **Closing scene, paper ground.** The same coast photo in the same inset frame (40cqi tall), but closer: scaled 1.55 from the surfer, so she and her board stand large at the horizon. Over its sky, centred 4.6cqi from the top: `See you on the sand.` (display 700, 4.6cqi) and the accent pill `Reserve a box` (3.4cqi tall), which glides the page to the booking strip. Under the frame, a mono row of four facts spread across the width (`© 2026 saltbox`, `Boxes 1 to 40, above Praia Lontra`, `Open 07:00 to 21:00, every day`, `hola@saltbox.pt`), then the name `saltbox` set enormous (display 800, 27.5cqi, line height 0.76, tracking -0.06em, ink) and cut by the bottom edge of the page.
+
+## Fonts
+
+- Display: **Funnel Display**, weights 600, 700 and 800 (Google Fonts, variable 500..800). Chosen because its tapered joins and the little spur on b and d give it a voice at 80px without being a novelty face; set tight, it reads like a sign painted on a beach hut.
+- Everything small: **Spline Sans Mono** 400 to 600.
+- Load both with `display=swap`. Fallback stacks: `ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif` and `ui-monospace, Menlo, Consolas, monospace`.
+
+## Colour tokens
+
+- paper `#f3efe7` (warm off-white, the ground of most of the page)
+- sand `#e9e1d2` (the booking sheet)
+- ink `#14262a` (a sea-dark near black), ink-2 `#5a6462`, rule `rgba(20,38,42,.1)`
+- accent `#1d6f66` sea glass (white text on it passes 4.5:1), used for the links, the pills and the button only. Alternatives that keep the same job: coral `#c2513a`, kelp `#55602a`, tide `#26508f`.
+- soft accent for the active nav pill: `color-mix(in oklab, accent 52%, #e3f1ec)` with ink `#0f2421` on it.
+
+## Imagery (exact prompts)
+
+- `coast.webp`, 2000 x 1125: "Warm late-afternoon photograph of a bluff above a calm ocean, pale hazy sky filling the top half, sea horizon at about 52% height, a sand footpath winding in from the lower left between low ice-plant succulents, one small woman in a cream jumper and coral trousers standing at x 54% holding an upright cream surfboard, seen from behind, soft film grain, faded colours." Keep the top 45% clear for the headline and the bottom centre free of the figure for the nav.
+- `gear-1.webp`, `gear-2.webp`, `gear-3.webp`, 1000 x 1333 each, one set, warm off-white seamless paper, window light from the left, soft shadows: (1) "a black wetsuit folded in three beside a wooden wax comb", (2) "a sea-green camp lantern, lit, beside a rolled cream and green striped wool blanket with a leather strap", (3) "a pair of coral swim fins beside a brushed steel water bottle".
+
+## Motion (transform and opacity only)
+
+- **Letters settle on load.** Every letter of the hero headline is its own inline-block. Armed before the first paint, each falls in from -0.42em with a small rotation (between -8 and 8 degrees) and fades in, 1 s with a bouncy spring (a `linear()` curve with about 12% overshoot, kept in a custom property), staggered 34ms per letter from 140ms. The giant `saltbox` at the end does the same when it scrolls into view.
+- **One word swaps every 2.6 s** (board, wetsuit, lantern, blanket) while the hero is on screen. The slot is clipped with `clip-path: inset(-.06em -60% -.24em -60%)`; the old word's letters leave upward and fade (staggered 14ms), the new one's rise from 1.08em below (staggered 26ms, 0.78 s spring). Because the line is centred, its width changes: measure the left part, the slot and the right part before the swap, then FLIP them from their old x to zero with a 0.8 s spring, so the whole line glides to its new centre.
+- **The nav pill glides.** Its left and right edges are registered `@property` lengths on the track, each with a spring transition; in the direction of travel the leading edge takes 0.4 s and the trailing edge 0.66 s, so the pill stretches and gathers. The pill is drawn with transforms only: a 1000px rounded clip translated to end at the right edge, around a 1000px rounded fill translated to start at the left edge. A white ghost pill at 20% previews the item under the pointer. Labels crossfade between a white and an ink copy.
+- **The nav follows you.** It sits outside the scroll box. Once the hero is less than 12% visible the glass fades to a solid ink body; the active pill tracks the section crossing the middle of the viewport; it slides away (opacity 0, translateY 160%) when the giant name comes into view. Clicking a pill glides the page there (1.1 to 1.6 s ease in-out, scrollTop set each frame, never scrollIntoView).
+- **Gear tiles lean in.** On hover, focus, or in turn every 2.2 s when nobody is pointing: the tile rotates 1.6 degrees from its foot (left on odd, right on even), lifts 0.6cqi, the photo scales to 1.045 inside its mask, and a paper pill with the price per day pops at its top left (`€12 / day`).
+- **Reveals.** Sections are visible by default; after mount, only blocks below the fold are set to opacity 0 and 2.2cqi down, and rise in over 1 s when 15% visible.
+- **The tour.** In a card the page shows itself: rest on the hero 6.4 s, glide to each section (rest 4.4 s, 3.6 s on the last), then back to the top in 1.7 s. Any wheel, touch, press or key pauses it for 8 s.
+- **Reduced motion:** no animation or transition at all; the finished page.
+
+## Phone (390 x 844)
+
+The hero frame keeps an 8px margin and an 18px radius; the headline is 9.9cqi on the same two lines; the mono line wraps to two. The nav keeps all five items at 9.5px with 9px padding, 20px from the bottom. How it works: 96px above, title 9cqi. Gear: the wide tile spans the row (72cqi tall), the other two sit side by side (62cqi). Booking: the strip becomes a rounded card with a 2 x 2 grid of fields and a full-width button; the summary stacks. Closing: the frame is 150cqi tall, the photo scaled 1.25; the footer facts stack and centre.
+
+## Copy
+
+- Hero: `Your board is waiting on the sand.` (swap: board, wetsuit, lantern, blanket). Sub-line: `Surf and camp gear for rent, picked up at the beach`.
+- How it works: `Surf and camp gear, rented by the day`. `Book by 20:00 and we pack it overnight. From 07:00 it waits in a numbered box above the beach, opened with the code we text you. Leave it in the box when you go.` Link: `How pickup works`.
+- Gear: `Wetsuit and wax comb`, `4/3 mm, XS to XL, rinsed every night`, €12 a day. `Lantern and blanket`, `12 h of light, wool, 140 × 200 cm`, €8 a day. `Fins and steel bottle`, `Bodyboard fins, 750 ml, filled cold`, €6 a day.
+- Booking: beaches `Praia Lontra`, `Ponta Areia`, `Baía Funda`; a surf kit is €19 a day. Button `Reserve 2 kits`, then for 3 s `Held for 15 min` (the label swaps through a mask).
+- Closing: `See you on the sand.`, `Reserve a box`.
+
+## Access
+
+Real `<h1>` text for screen readers (the animated letters are aria-hidden). The nav is a `<nav>` of buttons with `aria-current`, roving tabindex, Left/Right/Home/End move it. Steppers and chevrons are buttons with labels and disable at their limits; the beach is a native select; the summary is `aria-live="polite"`. Focus rings 2px in the accent. Tap targets at least 30px on the phone.

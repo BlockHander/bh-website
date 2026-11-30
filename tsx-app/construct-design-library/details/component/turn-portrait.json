@@ -1,0 +1,46 @@
+{
+  "catalog": {
+    "slug": "turn-portrait",
+    "kind": "component",
+    "category": "Hover"
+  },
+  "design": {
+    "slug": "turn-portrait",
+    "title": "Turn portrait",
+    "kind": "component",
+    "what": "design",
+    "component": "TurnPortrait",
+    "file": "components/design/TurnPortrait.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=turn-portrait&part=code&key=[REDACTED]",
+    "promptUrl": null,
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/components/turn-portrait/portrait.webp",
+        "saveTo": "public/design/components/turn-portrait/portrait.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/components/turn-portrait/depth.webp",
+        "saveTo": "public/design/components/turn-portrait/depth.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=turn-portrait&part=code&key=[REDACTED]\" -o components/design/TurnPortrait.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/turn-portrait/portrait.webp\" -o public/design/components/turn-portrait/portrait.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/turn-portrait/depth.webp\" -o public/design/components/turn-portrait/depth.webp"
+    ],
+    "inline": false,
+    "characters": 16965,
+    "parts": 1,
+    "prompt": false,
+    "lessons": [],
+    "tastes": [
+      "one-photo-moves",
+      "dark-one-light",
+      "layered-light",
+      "hover",
+      "real-3d"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=turn-portrait"
+  },
+  "instructions": "# Turn portrait · Component from Construct Design\n\nA portrait card that turns its face to your pointer: one photograph and a depth map in a small shader, so the turn is smooth, and a warm key light crosses her cheek as she comes round. Press it and she looks away and back.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=turn-portrait\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=turn-portrait&part=code&key=[REDACTED]\" -o components/design/TurnPortrait.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/turn-portrait/portrait.webp\" -o public/design/components/turn-portrait/portrait.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/turn-portrait/depth.webp\" -o public/design/components/turn-portrait/depth.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"turn-portrait\" and what \"code\". The file comes inline.\n\n## Use it\nRender `<TurnPortrait />` where it belongs, in a container with a deliberate width.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** the page's own type.\n- **Colour:** dark near-black ground #0b0c10, ink #ffffff, one accent: vermilion #d83a16; neutrals #000000, #3a0500.\n- **Tuned to take** (its `tone` prop): #d83a16, #c22030, #e2680e. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 22px.\n- **Curves:** `cubic-bezier(.3,1.4,.5,1)`.\n- **Made of:** webgl, blend, color-mix, sound, pointer.\nFiled under **One photograph that moves** (`one-photo-moves`), **Dark, with one source of light** (`dark-one-light`), **Light built like a lens sees it** (`layered-light`). Those rules are what to keep when you make it theirs: design_taste with taste \"one-photo-moves\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (16,965 characters of code follow it in the file; read the file after the command has written it):\n\nTURN PORTRAIT\n\nA portrait card that turns its face to you. One photograph, cut out, in\nred-orange light, in front of a word set as wide as the card. Bring the\npointer in and she turns toward it, smoothly, and a warm key light crosses\nher cheek as she comes round. Press the card (or Enter) and she looks\naway and comes back, with a streak of light over the word. Left alone she\nturns by herself, slowly, away and back.\n\nIt is ONE photograph and a depth map in a small WebGL shader: every pixel\nis pulled sideways by its depth times the angle of the turn, the slopes\nare lit by a light that travels with the turn. No second photo, no\ncross-dissolve, so nothing flutters.\n\nOne file, React only, a little WebGL (no library).\n\n  <TurnPortrait word=\"STUDIO\" name=\"Ines Duarte\" role=\"Creative director\" />\n  <TurnPortrait src=\"/me.webp\" depth=\"/me-depth.webp\" tone=\"#c22030\" turn={6} />\n\nProps\n  src       the portrait: a transparent cut-out, head and shoulders   \"/design/components/turn-portrait/portrait.webp\"\n  depth     its depth map, same framing. Red: nearness, 0.5 at the axis\n            of the turn (the ears), the nose near 1. Green: 1 on the head,\n            0 on the shoulders, which stay where they are. Blur it\n            broadly: a sharp map tears.                                \"/design/components/turn-portrait/depth.webp\"\n  word      the word behind her                                        \"VERSO\"\n  name      the line bottom left                                       \"Ines Duarte\"\n  role      the small line under it                                    \"Creative director\"\n  tone      the colour of the card                                     \"#d83a16\"\n  turn      how far she turns, degrees each way                        12\n  autoplay  turns by herself while nobody is on the card               true\n  sound     a tiny tick on press                                       true\n  onSelect  called when the card is pressed\n\nKeyboard: Tab to the card; Left and Right turn her, Enter or Space plays the turn.\nReduced motion: she faces you, lit, and stays still. Without WebGL the photograph stands still.\n\n## Make it theirs\n\nRender it untouched once and use it. Then fit it.\n\n**Change, through the props (listed at the top of the file):**\n- **The labels and values** become real. The label says what happens (\"Pay 49 euros\", not \"Submit\").\n- **The handlers** do the real thing. Loading, success and error come from the real request, never from a timer.\n- **The demo, off.** Left alone, most components play by themselves: that is for the library. In a product pass autoplay={false} (a few files call it idle). A control that presses itself is a bug.\n- **The one colour.** Give the colour prop (accent, tone or ink) the page's colour. One, not a gradient.\n- **Sound.** Pass sound={false} where the product is silent.\n\n**Never change:** the spring and timing constants, the reduced-motion branch, the keyboard handling, the focus ring. Do not wrap it in a card with a shadow, and do not put two showpiece components in one view.\n\n**Before you say done:**\n1. Mouse, then keyboard only, then touch. Interrupt it halfway: it answers from where it is.\n2. Reduced motion on: values still change, the travel does not play.\n3. A 320px container, their dark mode, contrast on their ground.\n4. design_guide kind \"component\", topic \"review\"."
+}

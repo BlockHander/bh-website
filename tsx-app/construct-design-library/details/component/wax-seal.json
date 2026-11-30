@@ -1,0 +1,33 @@
+{
+  "catalog": {
+    "slug": "wax-seal",
+    "kind": "component",
+    "category": "Press"
+  },
+  "design": {
+    "slug": "wax-seal",
+    "title": "Wax seal",
+    "kind": "component",
+    "what": "design",
+    "component": "WaxSeal",
+    "file": "components/design/WaxSeal.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=wax-seal&part=code&key=[REDACTED]",
+    "promptUrl": null,
+    "assets": [],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=wax-seal&part=code&key=[REDACTED]\" -o components/design/WaxSeal.tsx"
+    ],
+    "inline": false,
+    "characters": 19557,
+    "parts": 1,
+    "prompt": false,
+    "lessons": [],
+    "tastes": [
+      "press",
+      "one-hot",
+      "self-play"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=wax-seal"
+  },
+  "instructions": "# Wax seal · Component from Construct Design\n\nA checkbox you stamp. Press and a die lands on a drop of wax; hold and more squeezes out round the edge. Let go and it lifts off a seal with a tick pressed in, still wobbling. Press the seal and it cracks in two and falls away.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=wax-seal\n\n## Install\nRun this from the project's root. It writes the exact file. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=wax-seal&part=code&key=[REDACTED]\" -o components/design/WaxSeal.tsx\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"wax-seal\" and what \"code\". The file comes inline.\n\n## Use it\nRender `<WaxSeal />` where it belongs, in a container with a deliberate width.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** the page's own type.\n- **Colour:** light white ground #ffffff, ink #000000, one accent: red #c9243f; neutrals #4b4c50, #141516, #737270.\n- **Tuned to take** (its `tone` prop): #c9243f, #26272b, #1f7a55, #2f55d4. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 24px.\n- **Curves:** `cubic-bezier(.3,1.3,.5,1)`, `cubic-bezier(.6,0,.9,.5)`.\n- **Made of:** grain, clip, sound.\nFiled under **Press: weight, then a new shape** (`press`), **One hot colour on a calm ground** (`one-hot`), **Plays by itself, no still second** (`self-play`). Those rules are what to keep when you make it theirs: design_taste with taste \"press\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (19,557 characters of code follow it in the file; read the file after the command has written it):\n\nWAX SEAL\n\nA checkbox for the things you put your name to. Press and a die comes down\non a drop of wax; the longer you hold, the more wax squeezes out from under\nit, every part of the edge on its own spring. Let go and the die lifts off\na seal with a tick pressed into it, still wobbling. Press a seal and it\ncracks in two and falls away.\n\nOne file, React only. Paste it anywhere in a React 18+ project.\n\n  <WaxSeal label=\"I agree to the terms\" defaultChecked={false} idle={false} onChange={setAgreed} />\n\nProps\n  label           what you are sealing                         \"I agree to the terms\"\n  hint            the quieter line while it is open            \"Press and hold to seal\"\n  sealedHint      the quieter line once sealed                 \"Sealed. Press to break it\"\n  checked         controlled value (leave out for uncontrolled)\n  defaultChecked  starting value when uncontrolled             true\n  onChange        called with the new value\n  tone            the colour of the wax                        \"#c9243f\"\n  hold            how long a full squeeze takes, in ms         900\n  sound           a thud as the die lands, a sticky click as it lifts, a snap when it breaks  true\n  idle            seals and breaks itself while nobody touches it (turn off in a product)     true\n\nKeyboard: Tab to it, hold Space or Enter to press, let go to seal; press\nagain to break. It is a real button with role=\"checkbox\".\nReduced motion: the wax takes its shape at once, nothing wobbles.\n\n## Make it theirs\n\nRender it untouched once and use it. Then fit it.\n\n**Change, through the props (listed at the top of the file):**\n- **The labels and values** become real. The label says what happens (\"Pay 49 euros\", not \"Submit\").\n- **The handlers** do the real thing. Loading, success and error come from the real request, never from a timer.\n- **The demo, off.** Left alone, most components play by themselves: that is for the library. In a product pass autoplay={false} (a few files call it idle). A control that presses itself is a bug.\n- **The one colour.** Give the colour prop (accent, tone or ink) the page's colour. One, not a gradient.\n- **Sound.** Pass sound={false} where the product is silent.\n\n**Never change:** the spring and timing constants, the reduced-motion branch, the keyboard handling, the focus ring. Do not wrap it in a card with a shadow, and do not put two showpiece components in one view.\n\n**Before you say done:**\n1. Mouse, then keyboard only, then touch. Interrupt it halfway: it answers from where it is.\n2. Reduced motion on: values still change, the travel does not play.\n3. A 320px container, their dark mode, contrast on their ground.\n4. design_guide kind \"component\", topic \"review\"."
+}

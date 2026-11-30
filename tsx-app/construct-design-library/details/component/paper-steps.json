@@ -1,0 +1,58 @@
+{
+  "catalog": {
+    "slug": "paper-steps",
+    "kind": "component",
+    "category": "Hover"
+  },
+  "design": {
+    "slug": "paper-steps",
+    "title": "Paper steps",
+    "kind": "component",
+    "what": "design",
+    "component": "PaperSteps",
+    "file": "components/design/PaperSteps.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=paper-steps&part=code&key=[REDACTED]",
+    "promptUrl": null,
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/components/paper-steps/sheet.webp",
+        "saveTo": "public/design/components/paper-steps/sheet.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/components/paper-steps/swimmer.webp",
+        "saveTo": "public/design/components/paper-steps/swimmer.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/components/paper-steps/diver.webp",
+        "saveTo": "public/design/components/paper-steps/diver.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/components/paper-steps/ball.webp",
+        "saveTo": "public/design/components/paper-steps/ball.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/components/paper-steps/ring.webp",
+        "saveTo": "public/design/components/paper-steps/ring.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=paper-steps&part=code&key=[REDACTED]\" -o components/design/PaperSteps.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/paper-steps/sheet.webp\" -o public/design/components/paper-steps/sheet.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/paper-steps/swimmer.webp\" -o public/design/components/paper-steps/swimmer.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/paper-steps/diver.webp\" -o public/design/components/paper-steps/diver.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/paper-steps/ball.webp\" -o public/design/components/paper-steps/ball.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/paper-steps/ring.webp\" -o public/design/components/paper-steps/ring.webp"
+    ],
+    "inline": false,
+    "characters": 17259,
+    "parts": 1,
+    "prompt": false,
+    "lessons": [],
+    "tastes": [
+      "poster-wall",
+      "hover"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=paper-steps"
+  },
+  "instructions": "# Paper steps · Component from Construct Design\n\nA pool of cut paper with loose pieces on it, animated in stop-motion: the swimmer does lengths, the diver hops, the ball is lifted, carried in steps and put down. Point at a piece and it lifts. Drag it and put it down anywhere.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=paper-steps\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=paper-steps&part=code&key=[REDACTED]\" -o components/design/PaperSteps.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/paper-steps/sheet.webp\" -o public/design/components/paper-steps/sheet.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/paper-steps/swimmer.webp\" -o public/design/components/paper-steps/swimmer.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/paper-steps/diver.webp\" -o public/design/components/paper-steps/diver.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/paper-steps/ball.webp\" -o public/design/components/paper-steps/ball.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/paper-steps/ring.webp\" -o public/design/components/paper-steps/ring.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"paper-steps\" and what \"code\". The file comes inline.\n\n## Use it\nRender `<PaperSteps />` where it belongs, in a container with a deliberate width.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** the page's own type.\n- **Colour:** light teal ground #1fa5ba (the ground is the colour), ink #10181c.\n- **Shape:** radii 8px.\n- **Made of:** clip, sound, pointer.\nFiled under **The poster wall** (`poster-wall`), **Hover: light and material, never a lift** (`hover`). Those rules are what to keep when you make it theirs: design_taste with taste \"poster-wall\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (17,259 characters of code follow it in the file; read the file after the command has written it):\n\nPAPER STEPS\n\nA sheet of cut paper on the table, a swimming pool, with four loose pieces\nlying on it: a swimmer, a diver, a beach ball and a lifebuoy. They move in\nstop-motion. Nothing glides: twelve times a second each piece is put in a\nnew place and held there. The swimmer does lengths and turns, the diver\nhops on the tiles, the lifebuoy turns, and every few seconds the ball is\nlifted off the sheet (its shadow grows), carried a little way in steps and\nput down again.\n\nPoint at a piece and it lifts. Drag it and put it down anywhere on the\nsheet: it moves in steps too, and lands with a paper tap. Leave it for a few\nseconds and it is put back.\n\n  <PaperSteps />\n  <PaperSteps fps={8} lift={1.5} />\n\nProps\n  fps       poses a second, 6 to 14                    12\n  lift      how high a piece is lifted, 1 = normal      1\n  sheet     the sheet of paper (about 4:3)              \"/design/components/paper-steps/sheet.webp\"\n  swimmer, diver, ball, ring   the four cut-outs (transparent pictures)\n  sound     a tiny paper tap when a piece lands         true\n\nThe pictures live in /design/components/paper-steps/: swap them for your own\ncut-outs (any transparent picture works as a piece).\nKeyboard: every piece is a button. Focus lifts it, the arrow keys move it a\nstep, Enter or Space makes it hop.\nReduced motion: one finished frame, no loop; pieces can still be lifted and moved.\nThe loop pauses off screen and in a hidden tab; the carried ball waits about\nsix seconds after any real touch.\nSound: silent until the visitor interacts, when `sound` is false, and when\n<html data-cd-mute=\"1\">.\n\n## Make it theirs\n\nRender it untouched once and use it. Then fit it.\n\n**Change, through the props (listed at the top of the file):**\n- **The labels and values** become real. The label says what happens (\"Pay 49 euros\", not \"Submit\").\n- **The handlers** do the real thing. Loading, success and error come from the real request, never from a timer.\n- **The demo, off.** Left alone, most components play by themselves: that is for the library. In a product pass autoplay={false} (a few files call it idle). A control that presses itself is a bug.\n- **The one colour.** Give the colour prop (accent, tone or ink) the page's colour. One, not a gradient.\n- **Sound.** Pass sound={false} where the product is silent.\n\n**Never change:** the spring and timing constants, the reduced-motion branch, the keyboard handling, the focus ring. Do not wrap it in a card with a shadow, and do not put two showpiece components in one view.\n\n**Before you say done:**\n1. Mouse, then keyboard only, then touch. Interrupt it halfway: it answers from where it is.\n2. Reduced motion on: values still change, the travel does not play.\n3. A 320px container, their dark mode, contrast on their ground.\n4. design_guide kind \"component\", topic \"review\"."
+}

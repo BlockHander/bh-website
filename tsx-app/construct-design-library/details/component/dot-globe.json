@@ -1,0 +1,33 @@
+{
+  "catalog": {
+    "slug": "dot-globe",
+    "kind": "component",
+    "category": "Drag"
+  },
+  "design": {
+    "slug": "dot-globe",
+    "title": "Dot globe",
+    "kind": "component",
+    "what": "design",
+    "component": "DotGlobe",
+    "file": "components/design/DotGlobe.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=dot-globe&part=code&key=[REDACTED]",
+    "promptUrl": null,
+    "assets": [],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=dot-globe&part=code&key=[REDACTED]\" -o components/design/DotGlobe.tsx"
+    ],
+    "inline": false,
+    "characters": 31968,
+    "parts": 2,
+    "prompt": false,
+    "lessons": [],
+    "tastes": [
+      "dark-one-light",
+      "print-and-dots",
+      "drag"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=dot-globe"
+  },
+  "instructions": "# Dot globe · Component from Construct Design\n\nThe world in dots on a ball of dark glass: cold white in the light, cobalt on the night side, the far continents showing through. Throw it: the dots smear into streaks, it ticks past a detent every 15°, the axis nods and bobs back. Alone, it throws itself.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=dot-globe\n\n## Install\nRun this from the project's root. It writes the exact file. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=dot-globe&part=code&key=[REDACTED]\" -o components/design/DotGlobe.tsx\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"dot-globe\" and what \"code\". The file comes inline in 2 parts.\n\n## Use it\nRender `<DotGlobe />` where it belongs, in a container with a deliberate width.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** the page's own type.\n- **Colour:** dark near-black ground #0b0c0f, ink #ffffff, one accent: cobalt #3d6eff; neutrals #23262e.\n- **Tuned to take** (its `tone` prop): #3d6eff, #f2f5ff, #c6f135. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii none fixed, pills.\n- **Curves:** `cubic-bezier(.2,.8,.3,1)`, `cubic-bezier(.3,1.6,.5,1)`.\n- **Made of:** canvas, grain, color-mix, sound, pointer.\nFiled under **Dark, with one source of light** (`dark-one-light`), **Print, dots and grain** (`print-and-dots`), **Drag: the finger is the physics** (`drag`). Those rules are what to keep when you make it theirs: design_taste with taste \"dark-one-light\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (31,968 characters of code follow it in the file; read the file after the command has written it):\n\nDOT GLOBE\n\nThe world in dots on a ball of dark glass: lit from the upper left in a\ncold white, falling into your accent colour on the night side, with the\nfar side's continents showing faintly through (they slide the other way,\nwhich is what makes it a ball). A few cities sit on it as crisp pins and\nroutes fly between them as hairlines: one leaves a city, arcs over the\nsurface and lands on another with a ring.\n\nGrab it and it gives a little in your hand; throw it and the dots smear\ninto streaks exactly as long as the spin is fast, it ticks past a detent\nevery 15° as it runs down, the axis nods and bobs back on a spring, and\nit eases into its slow drift again. The land is real: a 2° map of the\ncontinents is packed into a 1 KB string below, and every dot is laid out\nevenly over the sphere, so the poles don't bunch up.\n\nOne file, React only. Paste it anywhere in a React 18+ project. Put your\nown places in CITIES.\n\n  <DotGlobe tone=\"#3d6eff\" speed={8} />\n\nProps\n  tone     the accent: pins, routes, the night side     \"#3d6eff\"\n  land     the dots in the light                         \"#f2f5ff\"\n  speed    the drift, in degrees a second                8\n  label    what a screen reader hears                    \"A globe of dots with …\"\n  sound    a grab click, a detent every 15°, a whoosh when thrown   true\n  routes   lines that fly from city to city              true\n  autoplay it throws itself now and then while nobody is near       true\n\nSelf-play: left alone (and on screen) a hand you can't see takes it every\nfew seconds: it turns back a touch, is thrown, and coasts into its drift.\nNo sound. It stops the moment a pointer or the keyboard is on it and\nstarts again a couple of seconds after they leave. autoplay={false}\nswitches it off.\n\nDrawn on a canvas at the screen's pixel density. It only animates while\nit is on screen and the tab is visible, and cleans up on unmount.\n\nKeyboard: Tab to it, Left/Right spin it (it coasts like a flick),\nUp/Down tilt it. Touch: drag sideways to spin; vertical swipes still\nscroll the page.\nReduced motion: no drift, no coasting, no streaks and no pulse. It turns\nonly while you drag it or press a key.\n\n## Make it theirs\n\nRender it untouched once and use it. Then fit it.\n\n**Change, through the props (listed at the top of the file):**\n- **The labels and values** become real. The label says what happens (\"Pay 49 euros\", not \"Submit\").\n- **The handlers** do the real thing. Loading, success and error come from the real request, never from a timer.\n- **The demo, off.** Left alone, most components play by themselves: that is for the library. In a product pass autoplay={false} (a few files call it idle). A control that presses itself is a bug.\n- **The one colour.** Give the colour prop (accent, tone or ink) the page's colour. One, not a gradient.\n- **Sound.** Pass sound={false} where the product is silent.\n\n**Never change:** the spring and timing constants, the reduced-motion branch, the keyboard handling, the focus ring. Do not wrap it in a card with a shadow, and do not put two showpiece components in one view.\n\n**Before you say done:**\n1. Mouse, then keyboard only, then touch. Interrupt it halfway: it answers from where it is.\n2. Reduced motion on: values still change, the travel does not play.\n3. A 320px container, their dark mode, contrast on their ground.\n4. design_guide kind \"component\", topic \"review\"."
+}

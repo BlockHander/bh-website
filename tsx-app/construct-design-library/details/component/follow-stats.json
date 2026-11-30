@@ -1,0 +1,37 @@
+{
+  "catalog": {
+    "slug": "follow-stats",
+    "kind": "component",
+    "category": "Press"
+  },
+  "design": {
+    "slug": "follow-stats",
+    "title": "Follow stats",
+    "kind": "component",
+    "what": "design",
+    "component": "FollowStats",
+    "file": "components/design/FollowStats.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=follow-stats&part=code&key=[REDACTED]",
+    "promptUrl": null,
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/components/follow-stats/portrait.webp",
+        "saveTo": "public/design/components/follow-stats/portrait.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=follow-stats&part=code&key=[REDACTED]\" -o components/design/FollowStats.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/follow-stats/portrait.webp\" -o public/design/components/follow-stats/portrait.webp"
+    ],
+    "inline": false,
+    "characters": 16934,
+    "parts": 1,
+    "prompt": false,
+    "lessons": [],
+    "tastes": [
+      "press"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=follow-stats"
+  },
+  "instructions": "# Follow stats · Component from Construct Design\n\nA profile header on a black and white portrait: the name huge and tight, a stats row split by hairlines whose numbers roll up, and a wide gradient Follow button. Press it: the colour drains away, a +1 flies to the count, and it rolls up.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=follow-stats\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=follow-stats&part=code&key=[REDACTED]\" -o components/design/FollowStats.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/follow-stats/portrait.webp\" -o public/design/components/follow-stats/portrait.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"follow-stats\" and what \"code\". The file comes inline.\n\n## Use it\nRender `<FollowStats />` where it belongs, in a container with a deliberate width.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** the page's own type.\n- **Colour:** dark near-black ground #0b0b0b, ink #ffffff, accents: vermilion #ff3b2f, saffron #ffc046, lime #34d058; neutrals #000000, #a5a5a8, #75757a.\n- **Tuned to take** (its `from` prop): #ff3b2f, #ff2d6f, #ff8a00, #7ddc1f. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 30px, 99px, pills.\n- **Curves:** `cubic-bezier(.5,0,.75,0)`, `cubic-bezier(.3,1.35,.5,1)`.\n- **Made of:** clip, color-mix, sound.\nFiled under **Press: weight, then a new shape** (`press`). Those rules are what to keep when you make it theirs: design_taste with taste \"press\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (16,934 characters of code follow it in the file; read the file after the command has written it):\n\nFOLLOW STATS\n\nThe top of a profile, on a black-and-white portrait that fades into the\ndark: the name huge and tight, the handle, a row of stats split by\nhairlines, and one wide gradient FOLLOW button. It loads finished; the\nnumbers roll up from zero when it scrolls back into view. Press Follow: the colour drains\nout of the button to the right, the label flips to Following, a small +1\nrises from the button to the follower count, and the count rolls up by\none. Press again to unfollow and it rolls back.\n\nLeft alone it follows and unfollows by itself, slowly, and now and then\ncounts up again. It stops for six seconds whenever someone touches it.\n\nOne file, React only. Paste it anywhere in a React 18+ project.\n\n  <FollowStats name=\"Noa Lind\" handle=\"@noalind\" portrait=\"/noa.jpg\" stats={[[\"Followers\", 3218], [\"Following\", 287]]} onFollow={(on) => save(on)} />\n\nProps\n  name      the name, set huge                       \"Noa Lind\"\n  handle    under it                                 \"@noalind\"\n  portrait  the picture behind the top half (shown in black and white)\n                                                     \"/design/components/follow-stats/portrait.webp\"\n  stats     [label, number][]; the first one is the follower count\n                                                     Followers 3218, Following 287, Stills 46, Threads 12\n  from, to  the two ends of the button's gradient    \"#ff3b2f\", \"#ffc046\"\n  online    the green \"online\" dot at the top        true\n  autoplay  follows by itself while nobody touches it   true\n  onFollow  called with true / false\n  sound     two rising notes on follow, one falling on unfollow   true\n\nKeyboard: Tab to the button, Enter or Space follows. Reduced motion: the\nnumbers change in place, the button swaps without the wipe, no +1 flies.\n\n## Make it theirs\n\nRender it untouched once and use it. Then fit it.\n\n**Change, through the props (listed at the top of the file):**\n- **The labels and values** become real. The label says what happens (\"Pay 49 euros\", not \"Submit\").\n- **The handlers** do the real thing. Loading, success and error come from the real request, never from a timer.\n- **The demo, off.** Left alone, most components play by themselves: that is for the library. In a product pass autoplay={false} (a few files call it idle). A control that presses itself is a bug.\n- **The one colour.** Give the colour prop (accent, tone or ink) the page's colour. One, not a gradient.\n- **Sound.** Pass sound={false} where the product is silent.\n\n**Never change:** the spring and timing constants, the reduced-motion branch, the keyboard handling, the focus ring. Do not wrap it in a card with a shadow, and do not put two showpiece components in one view.\n\n**Before you say done:**\n1. Mouse, then keyboard only, then touch. Interrupt it halfway: it answers from where it is.\n2. Reduced motion on: values still change, the travel does not play.\n3. A 320px container, their dark mode, contrast on their ground.\n4. design_guide kind \"component\", topic \"review\"."
+}

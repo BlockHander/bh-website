@@ -1,0 +1,18 @@
+# Component: the order of work
+
+You are adding one Construct Design component to someone's interface. It is small, so the whole job is fit and feel.
+
+1. **Know the job.** What the person does with it, where it sits, what happens after. A pay button that never reaches a real payment is a toy.
+2. **Choose by behaviour.** design_taste with query and kind "component" names how the job should be driven (press, drag, select ...) and the manners, beside the components that do it best. Then search_designs with kind "component". Read the description for how it moves, then open the preview and use it. Categories say how it is driven: Hover, Press, Drag, Type, Select, Scroll, Loading, and Shader for live backgrounds. Its "Why it works" lines (in get_design) say what to keep.
+3. **Take it.** get_design, run the install command, render it untouched once.
+4. **Wire it.** Its props and callbacks are listed at the top of the file. Real labels, real values, real handlers. Loading and error states come from the real request, not from a timer.
+5. **Turn the demo off.** In the library most components play by themselves when left alone, so a visitor sees them move. In a product a button that presses itself is a bug: pass autoplay={false} (a few files call it idle). The top of the file says which.
+6. **Fit it** to the page ("Make it theirs", at the end of the get_design result): their one colour, their type, their ground. Keep its physics. The rest of the interface (its buttons, sheets, toasts, page changes) is /feel's job if FEEL is installed: it leaves this file alone.
+7. **One showpiece per screen.** A component with this much character sits among quiet neighbours. Two of them side by side cancel each other.
+8. **Check:** keyboard only, reduced motion, a 320px container, touch, their dark mode.
+9. **Review.** Topic "review".
+
+For the words on it, topic "copy". For where it sits, topic "layout". For colour and type around it, topics "color" and "type".
+
+---
+More for a component: design_guide with kind "component" and topic "platforms", "library", "review".

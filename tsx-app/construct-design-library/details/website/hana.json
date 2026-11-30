@@ -1,0 +1,45 @@
+{
+  "catalog": {
+    "slug": "hana",
+    "kind": "website",
+    "category": "Portfolio"
+  },
+  "design": {
+    "slug": "hana",
+    "title": "Hana",
+    "kind": "website",
+    "what": "design",
+    "component": "Hana",
+    "file": "components/design/Hana.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=hana&part=code&key=[REDACTED]",
+    "promptUrl": "https://www.tobiadonadon.com/api/mcp?file=hana&part=prompt&key=[REDACTED]",
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/hana/backdrop.webp",
+        "saveTo": "public/design/websites/hana/backdrop.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/hana/hana.webp",
+        "saveTo": "public/design/websites/hana/hana.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=hana&part=code&key=[REDACTED]\" -o components/design/Hana.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/hana/backdrop.webp\" -o public/design/websites/hana/backdrop.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/hana/hana.webp\" -o public/design/websites/hana/hana.webp"
+    ],
+    "inline": false,
+    "characters": 28059,
+    "parts": 2,
+    "prompt": true,
+    "lessons": [],
+    "tastes": [
+      "glass",
+      "person-in-light",
+      "real-3d",
+      "self-play"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=hana"
+  },
+  "instructions": "# Hana · Website from Construct Design\n\nA speaker's first screen: a portrait on mint paper behind a tall panel of real reeded glass. Each flute refracts her into strips with a soft blur and highlights; the panel glides across her on its own and follows the pointer. Book a talk confirms.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=hana\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=hana&part=code&key=[REDACTED]\" -o components/design/Hana.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/hana/backdrop.webp\" -o public/design/websites/hana/backdrop.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/hana/hana.webp\" -o public/design/websites/hana/hana.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"hana\" and what \"code\". The file comes inline in 2 parts.\n\n## Use it\nRender `<Hana />` as the first thing on the page. It fills its container's width and is as tall as the screen (set `--design-h` on a parent to change that).\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** Inter Tight (neo-grotesk, display) + Instrument Serif (serif, text) + JetBrains Mono (mono, figures and labels).\n- **Colour:** light lime ground #96b794, ink #0e2b22; neutrals #ffffff, #163d31.\n- **Shape:** radii 2px, pills.\n- **Curves:** `cubic-bezier(.3,1.4,.5,1)`, `cubic-bezier(.2,.7,.2,1)`.\n- **Made of:** webgl, blend, grain, sound, pointer.\nFiled under **Glass with something behind it** (`glass`), **One person, one action, one light** (`person-in-light`), **Real depth, used once** (`real-3d`). Those rules are what to keep when you make it theirs: design_taste with taste \"glass\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (28,059 characters of code follow it in the file; read the file after the command has written it):\n\nHANA · website hero\n\nThe first screen of a product leader's speaking and advisory site. A portrait\nof Hana against a mint paper backdrop, and between her and the camera a\ntall panel of reeded (fluted) glass. The glass is drawn live in WebGL: every\nflute is a little cylindrical lens that samples the picture behind it with\nits own offset, so she breaks into refracted, mirrored strips with a soft\nblur, a coloured fringe at the flute edges, a bright specular line on each\nflute, a window reflection fixed in the room and a shadow cast on the wall.\nThe panel glides slowly across her on its own; the pointer takes it (it\nfollows the pointer and glides back when the pointer leaves).\n\nDepth: four planes that part in parallax, on their own and under the\npointer: the mint backdrop, Hana (a cut-out with her own soft shadow on the\nwall), the glass, and the type in front.\n\nOne file, React only. The typefaces come from Google Fonts (loaded in the CSS).\n\n  <Hana />\n  <Hana flutes={18} drift={1.4} cta=\"Book Hana\" />\n\nProps\n  name      the wordmark                                  \"Hana Okoye\"\n  cta       the main button                               \"Book a talk\"\n  flutes    how many flutes across the glass              14\n  drift     how fast the glass glides (1 = as shown)      1\n  backdrop  the clean mint backdrop                       \"/design/websites/hana/backdrop.webp\"\n  portrait  Hana cut out, same frame, with alpha          \"/design/websites/hana/hana.webp\"\n  sound     tiny synthesized sounds on interaction        true\n  onBook    called when \"Book a talk\" is pressed\n\nFills its container's width; height is var(--design-h, 100svh), never under\n640px. Responsive by container query: on a phone the copy sits on the open\nbackdrop at the top, the portrait fills the lower part and the glass is\nnarrower. The scene pauses off screen and in a hidden tab. Without WebGL the\nportrait is shown still, without the glass.\nReduced motion: no entrance, one still frame with the glass resting on her\nshoulder, nothing drifts.\nKeyboard: the glass is a slider (Tab to it, arrows move it, Home/End).\n\"Book a talk\" confirms the request and resets after about 2.4 s so the next\nvisitor can try (remove the timeout in `book` to keep it).\nSound: silent until the visitor interacts, when `sound` is false, and when\n<html data-cd-mute=\"1\">. The AudioContext is created on the first sound.\n\n## Another stack\nFor SwiftUI, React Native or a different web framework, the full rebuild prompt: get_design with slug \"hana\" and what \"prompt\", or `curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=hana&part=prompt&key=[REDACTED]\" -o Hana.prompt.md`.\n\n## Make it theirs\n\nRender it untouched once. Then change only what makes it the user's.\n\n**Change, through the props first (they are listed at the top of the file):**\n- **The words.** The headline says what their product is, in under 10 words a customer would say. The sub-line adds one fact. The button says what happens (\"Book a table\", not \"Get started\"). Names, prices and numbers shown in the scene become their real ones: uneven and believable. Never invent logos, testimonials, ratings or statistics.\n- **The one colour.** Give the accent prop their colour. Keep it to one. Check text on it still reaches 4.5:1.\n- **Sound.** Pass sound={false} unless the product wants it. It stays silent until the first gesture either way.\n- **The pictures.** Their own photographs through the picture props, at the same crop and aspect, graded like the originals. No stock, no placeholder, no drawing standing in for a photo.\n- **The brand face,** only if they have one: swap the display face, keep the text face, retune the tracking.\n\n- **A site that scrolls** (its file takes a flow prop): on a real page pass flow, so it is a normal document that the browser scrolls, and its tour is off. Without flow it scrolls inside its own box, which is right for a preview, a card or a frame. Its sections are theirs to rewrite, reorder or cut; keep at least the hero, two sections and the closing scene.\n\n**Never change:** the composition (what sits behind what, what crosses what), the spring and timing constants, the reduced-motion branch, the pause when it is off screen, the keyboard handling. Do not wrap it in a card, add a pill badge over the headline, a second headline under it, gradient text or a glow. Do not put a second showpiece beside it.\n\n**Then the rest of the page must hold its level:** four to six sections, each with its own move or image, never three feature cards by habit. design_guide kind \"website\", topic \"layout\".\n\n**Before you say done:**\n1. Look at it at 390, 768, 1280 and 1440 wide, then 320 (nothing scrolls sideways) and 1536x864.\n2. Keyboard only: every control reachable, focus visible.\n3. Reduced motion on: complete and calm.\n4. design_guide kind \"website\", topic \"review\": run the scan and score it."
+}

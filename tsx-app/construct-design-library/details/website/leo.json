@@ -1,0 +1,49 @@
+{
+  "catalog": {
+    "slug": "leo",
+    "kind": "website",
+    "category": "Portfolio"
+  },
+  "design": {
+    "slug": "leo",
+    "title": "Leo",
+    "kind": "website",
+    "what": "design",
+    "component": "Leo",
+    "file": "components/design/Leo.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=leo&part=code&key=[REDACTED]",
+    "promptUrl": "https://www.tobiadonadon.com/api/mcp?file=leo&part=prompt&key=[REDACTED]",
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/leo/body.webp",
+        "saveTo": "public/design/websites/leo/body.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/leo/heads.webp",
+        "saveTo": "public/design/websites/leo/heads.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/leo/prints.webp",
+        "saveTo": "public/design/websites/leo/prints.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=leo&part=code&key=[REDACTED]\" -o components/design/Leo.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/leo/body.webp\" -o public/design/websites/leo/body.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/leo/heads.webp\" -o public/design/websites/leo/heads.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/leo/prints.webp\" -o public/design/websites/leo/prints.webp"
+    ],
+    "inline": false,
+    "characters": 29122,
+    "parts": 2,
+    "prompt": true,
+    "lessons": [],
+    "tastes": [
+      "one-photo-moves",
+      "person-in-light",
+      "one-hot"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=leo"
+  },
+  "instructions": "# Leo · Website from Construct Design\n\nA film photographer's first screen: his name huge in red, Leo in front of it in black and white. He turns his head to follow your pointer and glances around on his own; his prints shuffle at the bottom right. Press one to bring it up.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=leo\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=leo&part=code&key=[REDACTED]\" -o components/design/Leo.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/leo/body.webp\" -o public/design/websites/leo/body.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/leo/heads.webp\" -o public/design/websites/leo/heads.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/leo/prints.webp\" -o public/design/websites/leo/prints.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"leo\" and what \"code\". The file comes inline in 2 parts.\n\n## Use it\nRender `<Leo />` as the first thing on the page. It fills its container's width and is as tall as the screen (set `--design-h` on a parent to change that).\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** Archivo (wide grotesk, display) + Inter Tight (neo-grotesk, text) + JetBrains Mono (mono, figures and labels).\n- **Colour:** light white ground #f2f1ee, ink #111111, one accent: vermilion #e8321e; neutrals #2a2a2a, #dddddd.\n- **Tuned to take** (its `ink` prop): #e8321e, #1f3fd6, #111111. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 1px, 4px, pills.\n- **Curves:** `cubic-bezier(0.2,0.8,0.2,1)`, `cubic-bezier(0.3,1.4,0.5,1)`.\n- **Made of:** blend, grain, sound, pointer.\nFiled under **One photograph that moves** (`one-photo-moves`), **One person, one action, one light** (`person-in-light`), **One hot colour on a calm ground** (`one-hot`). Those rules are what to keep when you make it theirs: design_taste with taste \"one-photo-moves\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (29,122 characters of code follow it in the file; read the file after the command has written it):\n\nLEO · website hero\n\nThe first screen of a film photographer's portfolio, Leo Marchetti. His\nname is set huge in signal red on a pale wall, and he stands in front of it,\na black-and-white cut-out holding his camera. The idea is the glance: Leo\nturns his head to look at you. Move the pointer and he follows it, left,\ncentre, right; leave him alone and he glances slowly around the room on his\nown. The turn is real, not a skew: it plays a set of photographs of the\nsame man at different head angles, with the in-between frames morphed by\noptical flow, so his nose, beard and curls rotate like a person's.\n\nThree planes part in a slow dolly and a little more under the pointer: the\nred name at the back (with Leo's soft shadow on it), Leo, and his film\nprints at the bottom right in front. The prints shuffle on a rhythm, the\nframe counter advances with each one; hover a print to lift it, press it to\nbring it to the top (a soft shutter click).\n\nOne file, React only. The typeface (Archivo, variable width) and the mono\n(JetBrains Mono) come from Google Fonts, loaded in the CSS.\n\n  <Leo />\n  <Leo ink=\"#1f3fd6\" name=\"Leo\" />\n\nProps\n  ink       the colour of the giant name               \"#e8321e\"\n  ground    the wall                                   \"#f2f1ee\"\n  name      the first name in \"HI, I'M …\"              \"Leo\"\n  fullName  the wordmark                               \"Leo Marchetti\"\n  line      the one line about him                     (see default)\n  cta       the main button                            \"Commission\"\n  body      cut-out of the body, head zone erased      \"/design/websites/leo/body.webp\"\n  heads     sprite of the head-turn frames, left→right \"/design/websites/leo/heads.webp\"\n  prints    sprite of four prints, 2 × 2               \"/design/websites/leo/prints.webp\"\n  roll      the roll number on the counter             214\n  sound     tiny synthesized sounds on interaction     true\n  onCta     called when the main button is pressed\n\nFills its container's width; height is var(--design-h, 100svh), never under\n640px. Responsive by container query: on a phone the name stacks (\"HI, I'M\"\nover a huge \"LEO\"), Leo stands centred in front of it and the prints sit at\nthe bottom right. The loop pauses off screen and in a hidden tab.\nKeyboard: Leo is focusable, left/right arrows turn his head; each print is a\nbutton (Enter/Space brings it to the top). Reduced motion: no entrance, no\ndrift, no shuffle, he looks at the camera (and still turns to the arrows).\nSound: silent until the visitor interacts, when `sound` is false, and when\n<html data-cd-mute=\"1\">. The AudioContext is created on the first sound.\n\n## Another stack\nFor SwiftUI, React Native or a different web framework, the full rebuild prompt: get_design with slug \"leo\" and what \"prompt\", or `curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=leo&part=prompt&key=[REDACTED]\" -o Leo.prompt.md`.\n\n## Make it theirs\n\nRender it untouched once. Then change only what makes it the user's.\n\n**Change, through the props first (they are listed at the top of the file):**\n- **The words.** The headline says what their product is, in under 10 words a customer would say. The sub-line adds one fact. The button says what happens (\"Book a table\", not \"Get started\"). Names, prices and numbers shown in the scene become their real ones: uneven and believable. Never invent logos, testimonials, ratings or statistics.\n- **The one colour.** Give the accent prop their colour. Keep it to one. Check text on it still reaches 4.5:1.\n- **Sound.** Pass sound={false} unless the product wants it. It stays silent until the first gesture either way.\n- **The pictures.** Their own photographs through the picture props, at the same crop and aspect, graded like the originals. No stock, no placeholder, no drawing standing in for a photo.\n- **The brand face,** only if they have one: swap the display face, keep the text face, retune the tracking.\n\n- **A site that scrolls** (its file takes a flow prop): on a real page pass flow, so it is a normal document that the browser scrolls, and its tour is off. Without flow it scrolls inside its own box, which is right for a preview, a card or a frame. Its sections are theirs to rewrite, reorder or cut; keep at least the hero, two sections and the closing scene.\n\n**Never change:** the composition (what sits behind what, what crosses what), the spring and timing constants, the reduced-motion branch, the pause when it is off screen, the keyboard handling. Do not wrap it in a card, add a pill badge over the headline, a second headline under it, gradient text or a glow. Do not put a second showpiece beside it.\n\n**Then the rest of the page must hold its level:** four to six sections, each with its own move or image, never three feature cards by habit. design_guide kind \"website\", topic \"layout\".\n\n**Before you say done:**\n1. Look at it at 390, 768, 1280 and 1440 wide, then 320 (nothing scrolls sideways) and 1536x864.\n2. Keyboard only: every control reachable, focus visible.\n3. Reduced motion on: complete and calm.\n4. design_guide kind \"website\", topic \"review\": run the scan and score it."
+}

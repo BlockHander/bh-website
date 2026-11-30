@@ -1,0 +1,34 @@
+# Component: fit, access and other computers
+
+## Fit
+
+- Give it a container with a deliberate width, and look at it there. Do not stretch a control across a page.
+- Check it in the page's own type and on the page's own ground. The top of the file says whether it loads a face of its own.
+- Its ground: most components are drawn straight on the page, with no card. Put them on the page's ground. Do not wrap them in a white rounded box with a shadow.
+- Radii nest: inner radius = outer radius minus padding.
+- With and without a CSS reset. A project with Tailwind (or any reset) puts box-sizing: border-box on everything, caps images at max-width: 100%, sets line-height on the page and strips margins and buttons; a project without one does none of it. A library design sets all of that for itself, so it looks the same either way: when you write a piece of your own beside it, do the same (box-sizing, line-height, max-width: none on any picture you size wider than its box, your own button reset), and keep your reset weaker than your classes (inside :where()), or it squares the corners of your own buttons.
+
+## Access
+
+- A component that is a control handles the keyboard itself (Enter and Space to act, arrows to adjust, Escape to close). The exact keys are listed at the top of its file. Do not swallow them in a parent handler, and test them where you placed it.
+- Keep its focus ring, and check you can see it on your ground.
+- Keep its ARIA roles and labels. Give it a label that says what it does here ("Pay 49 euros", not "Button").
+- Targets 44px where you can, never under 24px.
+- State is never colour alone: a shape, a position or a word too.
+- Sound: components with sound take a `sound` prop. Turn it off where the product is silent. Sound stays off until the first gesture, and when the page sets data-cd-mute="1" on the html element.
+- The idle demo: pass autoplay={false} (or idle={false}) in a product. It already stops under reduced motion and when a pointer or focus arrives.
+
+## Motion
+
+Its reduced-motion branch is part of the design: values still change, the travel does not play. Keep it. Loops pause off screen. Keep that too.
+
+## Other computers
+
+- Windows at 125% and 150% scaling: look at it at 1536x864 and 1280x720. 1px hairlines, never 0.5px.
+- High Contrast removes backgrounds and shadows: the control needs a border or outline (transparent is enough) to keep its shape.
+- Touch: nothing only on hover. Drag components work with a finger, so set touch-action on your own wrappers so the page does not scroll under the drag.
+- Long labels: German runs 30 to 40% longer. Let the label wrap or widen the control. Never clip it.
+- In Next.js keep the file's first line, "use client". In other React setups, delete that line.
+
+---
+More for a component: design_guide with kind "component" and topic "process", "library", "review".

@@ -1,0 +1,59 @@
+# iPhone app: review before you say done
+
+Three passes, in this order.
+
+## 1. The scan (on screenshots and the code)
+
+**Fix every one of these:**
+
+- A greeting header. Emoji as icons or in interface copy. Sparkles beside an AI feature.
+- Indigo-to-violet gradients on large surfaces, a glow, a blurred colour blob, gradient text.
+- A centred "+" floating over the tab bar. Cards inside cards. Liquid Glass on content, or glass on glass.
+- Text under 11pt. Contrast under 4.5:1 for text and 3:1 for large text and glyphs. Small print in pale grey.
+- A hit target under 44pt. Anything clipped or colliding at 375x667 or at the largest Dynamic Type size.
+- The drawn status bar or home indicator left in a native build. Content ignoring the safe areas.
+- In the copy: em dashes, exclamation marks, Title Case, "Unlock", "Seamless", "Effortless", "Let's get started", "Oops", three-beat lists, "Continue" on a purchase.
+- On a paywall: a hidden price, exit or trial terms. No Restore. "Free" bigger than the billed amount. A countdown.
+- Fake data (1,234, 75%, John Doe), invented ratings or quotes.
+
+**Fix, or write one line on why it stays:**
+
+- No taste you can name: say which header archetype and which styles from design_taste the screen carries, and check its rules. If you cannot name one, it is the category's average.
+- A stat card with tiles and "Recent" as the first screen. A row of three equal stats.
+- More than three distinct left edges. More than seven type sizes. Weights one step apart.
+- A different pastel per tile with no owner. A tinted square behind every icon.
+- More than one shadow style per depth level. A default-reach face with no reason.
+- Everything fading up on load. A bounce on every button. No haptic on the core action.
+- The app dead under the finger: buttons with no press, sheets and toasts that blink in and out, screens that change with no direction. If FEEL is installed, /feel fixes these and leaves the screen's own motion alone.
+
+## 2. The six tests (topic "slop")
+
+Logo, squint, category, specific, feature, subtract. Then the stranger test: could someone who never heard the idea say what every element is for?
+
+## 3. The rubric
+
+Score each line 1 to 5 with one sentence of evidence pointing at something visible. Clean and correct is a 3. A 4 would ship at a top studio. A 5 goes in a portfolio. If you can start a sub-agent, give it only the screenshots, the brief and this rubric: fresh eyes grade harder than the author.
+
+| # | Line | A 5 | A 2 |
+|---|---|---|---|
+| 1 | Idea on the pixel | Cover the name and you could still guess the idea from any screen | A competent app of the category |
+| 2 | Not the average | Nothing like the top three apps, the two faces, or grey paper with one red | Shares the category's skeleton, palette or type |
+| 3 | Hierarchy | Squint: one thing lands first on every screen, the right thing | Two things compete, or nothing leads |
+| 4 | Typography | Faces with a voice, real scale contrast, tuned tracking, tabular numbers | Default faces, sizes a step apart |
+| 5 | Colour | A palette you could name, bold where it lives, every hue with a job or an owner, dark mode designed | Timid, arbitrary or confetti. Dark mode inverted |
+| 6 | Richness and joy | Something to look at and one thing that makes you smile | All text and rules |
+| 7 | Rhythm and space | Tight groups, generous breaks, few verticals, nothing cramped or stranded | Even spacing everywhere |
+| 8 | Finish | Owned colour in polished objects, cards with real depth, concentric corners, nothing a stranger cannot read | Flat surfaces, decoration with no owner, placeholder smell |
+| 9 | Native fluency | Feels like iOS 26: glass navigation, system patterns used with confidence, Dynamic Type, VoiceOver | A web page in a phone frame |
+| 10 | Signature | One interaction you would describe to a friend, with its haptic | None, or a generic animation |
+| 11 | Copy | Every string sounds like the voice. Nothing a competitor could paste. Buttons say what happens | Brochure words, explaining paragraphs |
+| 12 | Conversion (only with a paywall) | Value before price, the billed price clearest, trial in one sentence, one button, a decent exit | A feature list behind a crown, a hidden price or exit |
+
+## Pass
+
+No line under 3. At least 80% of the scored lines at 4 or more. Lines 1, 8, 9 and 11 at 4 or more, and line 12 when there is a paywall: a paywall that is merely fine costs real money.
+
+Two rounds at least, five at most. Two rounds with no change: make one structural change (a different hero, a different richness source) or stop. Report the scores as they are, and what only a real device can show: the feel in the hand, haptics, motion at 120Hz.
+
+---
+More for a iPhone app: design_guide with kind "app" and topic "process", "reference", "slop", "copy", "type", "color", "imagery", "layout", "motion", "swiftui", "android", "paywall", "library".

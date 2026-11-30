@@ -1,0 +1,33 @@
+# Pod: a podcast's Now Playing (iPhone)
+
+Build the Now Playing screen of a podcast app, on an episode of a science show called *Below the Thermocline*. The cover photograph fills the screen and sinks into the deep colour of its own water; the scrubber is cut into the episode's chapters; the transcript lights up word by word. Not a music player with a square cover in a card.
+
+Build it in **SwiftUI first** (iOS 26), then notes for React Native.
+
+## The image
+`cover.webp`, square, shown at 473×600 from the top (cropped at the sides), slowly drifting (scale 1.04 → 1.12 over 24s, alternating). Prompt: "Square podcast cover photograph, editorial, no text: a free diver seen from below floating in deep open ocean water, silhouetted against shafts of sunlight piercing the surface far above, the water a deep saturated teal that falls off to near-black blue at the bottom, tiny suspended particles, calm and vast, the diver small in the upper third. Fine film grain, no logos, no text."
+
+## Tokens
+- ground `#03171C` (the water's deepest tone; the art fades into it from y 220 to 560), ink `#F2FBFA`, ink-2 62%, ink-3 34%.
+- accent `#8FF5E4` (aqua from the light shafts): the spoken word, the current chapter's fill and number. Alternatives Sun `#FFD36B`, White.
+- Type: **Schibsted Grotesk** for the title (34pt bold, tracking −3.5%, balanced), the chapter number and the transcript (19pt semibold, 25pt lines). SF Pro for the rest (14 / 13.5 / 13 / 12.5 / 12 / 11).
+
+## Layout (393×852 pt)
+1. Toolbar at y 58: 44pt glass circles (chevron down, more), centred "Playing from / Library".
+2. At y 336: "Below the Thermocline · Ep. 42 · 14 Nov", then **The pressure at forty metres**.
+3. At y 450, the chapter line: "03" in accent with "/06" in ink-3 + "The mammalian dive reflex". The scrubber: six segments with 3pt gaps, widths proportional to the chapters (Cold open 1:35, Why we can hold our breath 11:05, The mammalian dive reflex 15:30, Forty metres down 13:40, Blackouts and buddies 10:40, Listener questions 5:42; total 58:12). Played = white 90%, the current chapter's fill = accent and taller (10pt vs 6pt); a 4×22pt white knob. Times: "23:41" left, "4:26 left in chapter · −34:31" right.
+4. Transcript at y 548: speaker "Dr. Ama Mensah" + "● Transcript"; an 88pt window that fades out well above the controls; spoken words in ink, the current word in accent, upcoming words in ink-3. The window scrolls so the spoken line stays second.
+5. Controls at y 690: a speed capsule **1×** (1.5pt outline), back 15, a 78pt ink Play/Pause disc with ground-coloured glyph, forward 30, a bookmark ("save a clip"). Bottom row, aligned to the speed, play and save columns: sleep timer, AirPlay, Up next (ink-2). "Playing from / Library" sits in a small dark glass capsule.
+
+## Motion and sound (the signature is the chapter scrub)
+- Plays on its own (the clock runs at the speed setting; ~2.6 words/s at 1×).
+- **Scrub:** press the bar and every segment grows (6 → 12pt, the current 18pt) with a spring, the knob grows to 30pt; drag and the chapter name slides up into place each time you cross a chapter, with a 30ms triangle tick at `520 + 110 × chapter` Hz (each chapter a step higher) and haptic `.selection`. The transcript switches to that chapter's speaker and words.
+- **Speed:** tap cycles 1× → 1.2× → 1.5× → 2× → 0.8×; the label slides in; a short sine glide pitched by the speed (420 × speed Hz). Everything (clock, words) follows.
+- Play/Pause: a rising/falling 50ms sine. Skip buttons rotate −12° and scale 0.88 on press. The art's drift pauses with playback.
+- Reduce Motion: no drift, no sliding labels; words still advance.
+
+## SwiftUI notes
+Background `Image` with a `LinearGradient` mask into the ground; chapters as an `HStack` of `Capsule`s with `layoutPriority`/`frame(width:)` from durations and a `DragGesture` over the stack; transcript as `Text` concatenation with per-word foreground colours inside a `ScrollViewReader`.
+
+## React Native
+`expo-image` for the art, Gesture Handler pan over a row of `View`s, Reanimated for heights, `react-native-track-player` for real playback and chapters.

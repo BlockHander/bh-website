@@ -1,0 +1,74 @@
+# Ledgerline: invoicing hero, one invoice's day on a sunlit desk
+
+Build the first screen of an invoicing app for freelancers. The promise is "Invoices your clients pay the same day", and the page proves it with one invoice's day. The scene is a bright green desk seen from above, in window light. The invoice lies in a patch of sun as a real sheet of paper. A timeline at the foot of the screen is the day. The idea you feel in the hand: **the day plays on a loop and you can drag it; the patch of sun, with its window bars and leaf shadows, travels across the desk and the paper; on the way the client opens the invoice, the PAID stamp lands, and the money rolls into the bank balance.**
+
+It is a bright picture. Nothing is veiled in black: the only darkening is a soft green shade behind the words and a gentle green base under the timeline. Nothing covers anything it was not designed to cover.
+
+## The pictures (generated, 4)
+- `desk.webp` (1536×1024), the surface, evenly lit (the sun is added in CSS). Prompt: "Top-down flat-lay photograph, camera looking straight down at an empty desktop that fills the entire frame edge to edge: a desk of ash wood stained a fresh mid-tone emerald green (like a green-stained Scandinavian desk, clearly green, not dark, not black), matte satin finish, fine straight natural wood grain and pores running horizontally, visible real wood figure. Lit by bright, soft, perfectly even daylight from a large window: uniform exposure across the whole frame, NO vignette, NO dark corners, NO hot spot, no gradients. Completely empty: no objects, no desk edges, no shadows, no text. Shot on a medium format camera, 80mm, f/8, razor sharp, true-to-life colour, fine film grain." In CSS it is graded to the wood in open shade: `filter: hue-rotate(24deg) saturate(.6) brightness(.74)`.
+- `cup.webp` (640×640, transparent). Prompt: "Top-down product photograph: one handmade stoneware espresso cup without handle on a small round matching saucer, pale grey-white glaze with fine dark speckles, filled with black coffee with a thin golden crema ring. Perfectly round, centred, isolated on a fully transparent background, no shadow, no text." Clip it to a circle in CSS (`clip-path: circle(47.5%)`) so no stray edge pixels show.
+- `leaf.webp` (1000×1000, transparent). Prompt: "One branch tip of a rubber plant (Ficus elastica) with four broad glossy dark green leaves, seen from above, isolated on a fully transparent background, no pot, no shadow." Used three times: out of focus near the lens, and as the mask of the plant's shadow on the wood and on the paper.
+- `shot-bottle.webp` (800×1000), the delivered work, shown as a print: a matte charcoal speckled ceramic bottle on a pale plaster plinth, hard diagonal sunlight, grey wall.
+
+## Layers (back to front)
+1. **The desk plane.** One flat element, 170cqi × 140cqi, centred, `rotateX(31deg) rotateZ(-9deg)` inside a stage with `perspective: 120cqi; perspective-origin: 60% 42%`. Its `font-size` is `.66cqi`, and everything on it is sized in `em`, so the whole still life scales as one. The paper's centre sits 16em right of and 1.5em above the plane's centre. On it, in order:
+   - the wood (`desk.webp`, cover, graded as above), plus a second copy blurred `.45cqi` and masked to the far 24–44% of the plane (focus falls off with distance);
+   - the print (21em × 26em, 1.1em pale border, rotated 8°, 30em right of the paper's centre and 15em above it, half under the paper);
+   - **the sun**: a layer with `mix-blend-mode: color-dodge` (light × surface, so the wood and the print glow where it falls and stay as they are outside it). In it, a "window" whose origin is 20em above the paper's centre: six panes filled `rgb(110,101,78)`, blurred 1em as a group, two columns (x −19 → 53em and 55.6 → 101.6em) by three rows (y −66 → −24, −21.4 → 37.5, 39.9 → 95.9em), so the gaps are the window bars: one upright bar right of the paper, one level bar that crosses the paper's empty lower third, and the wall's edge on the left. Above the panes, the plant's shadow: a 46em black square masked by `leaf.webp`, blurred .8em, 70%, swaying −3° ↔ 3.4° about its top right corner over 5.5 s. The whole window is transformed by the day `p` (0 → 1): `translate((.5 − p) × 22em, (p − .5) × 4em) skewX(−8° − p × 12°)`. In the morning the wall's shade lies across the left of the paper; by the afternoon the paper is in full sun and the patch reaches left of it;
+   - the cup (13em, right of the paper, below the print) with a `box-shadow` that falls down-left and grows through the day (`x: −.9em − p × 3.6em`), a small bright glint on the coffee that slides as the sun moves and shimmers (opacity .62 ↔ 1, 2.8 s), and a quarter arc of light on the rim;
+   - the paper's cast shadow: a 46em × 63em block `rgba(4,30,19,.5)`, blurred 1.5em, offset `(−.6em − p × 2.4em, 2.1em − p × .5em)`. The print's shadow follows the same rule;
+   - **the invoice**, 46em × 63em, rotated 2.5°, a real HTML sheet (below), pure white. Its last child is its own shade: a clipped layer with `mix-blend-mode: multiply`, filled `#cdd8d2`, holding a second copy of the same window with white panes and a `#c2cfc8` leaf shadow, turned back by the sheet's 2.5° and by its parallax so the edge of the light runs unbroken from the wood onto the paper. So the paper is white where the sun is on it and a cool grey where it is not, and its ink never changes colour;
+   - a warm wash and a cool wash (`soft-light`): warm `linear-gradient(100deg, rgba(255,150,40,.04), rgba(255,176,60,.2))` at opacity `p²`, cool `rgba(140,200,255,.14)` at `(1−p)²`;
+   - steam over the cup: three soft white blobs (6em × 10em, blurred .5em) rising 11em and fading, 4.5 s each, 1.5 s apart.
+2. Screen-space air: the sun itself just out of frame at the top right, a white-hot core (`radial-gradient(23cqi 15cqi at 77% -2%, rgba(255,254,244,1), rgba(255,251,228,.62) 42%, transparent 78%)`) inside a wide warm glow (`radial-gradient(54cqi 38cqi at 82% -12%, rgba(255,248,220,.8), rgba(255,238,176,.32) 42%, transparent 72%)`), and a green base under the timeline (`linear-gradient(180deg, transparent 72%, rgba(8,44,30,.46))`). No black anywhere.
+3. Near the lens: `leaf.webp`, 42cqi, top right corner, `blur(.62cqi) brightness(.8)`, swaying 3.8° over 6 s.
+4. Film grain (SVG turbulence, overlay, 10%).
+5. Text and glass: nav, copy (over a soft radial green shade, `rgba(8,46,31,.36)` at the centre, and a `0 1px 18px rgba(6,40,26,.4)` text shadow), three activity pills, the bank card, the day.
+
+## Where things sit (so nothing collides)
+- Copy: left 44px, top 13.5%, width `min(42cqi, 620px)`.
+- The paper: right of centre, clear of the headline, between the nav and the timeline.
+- Pills: a tidy column at the bottom left (left 44px, bottom 122px, 36px high, 6px apart), above "Send it again".
+- Bank card: bottom right (right 44px, bottom 122px, width `clamp(204px, 16.4cqi, 250px)`), above the end of the timeline, off the paper's corner.
+- Check 1440×810, 1440×900, 1280×720 and 390×844: no box of text or glass may touch the paper or another box.
+
+## The invoice (all text is real)
+Head: a black disc with a white dot, "Noor Haddad" (1.65em, 700) / "Photography"; right, a status pill in mono ("Sent 09:12" grey dot, "Opened 11:03" amber dot, "Paid 14:26" white on green #0c9a5b).
+"INVOICE" / "0147" (3em, 600) · Issued 18 Nov 2026 · Due On receipt.
+"BILLED TO" Casa Lume Ceramics, S.L. · Carrer de Sèneca 12, 08006 Barcelona.
+Table (Description, Qty, Rate, Amount): Product photography, autumn collection · 2 days · €1,200.00 · €2,400.00 / Retouching, 38 images · 38 · €35.00 · €1,330.00 / Studio hire and props · 1 · €550.00 · €550.00.
+Subtotal €4,280.00 · VAT, reverse charge €0.00 · **Total due €4,280.00** (2.5em, 700; reads "Paid in full" once paid).
+A black button "Pay €4,280.00 →" with "Card · Bank transfer · Apple Pay"; once paid it turns green: "✓ Paid by card", "Visa ending 4162 · receipt sent".
+Foot, mono: ledgerline.com/pay/nh-0147 · NL91 INGB 0004 4417 62.
+Paper: `linear-gradient(118deg, #fff, #fdfefc 60%, #f5f8f5)`, radius .45em, ink #0b1712, hairlines `rgba(11,23,18,.1)`.
+
+## Copy
+- Nav: "Ledgerline" (three ledger lines, the short one ends in a yellow dot) · How it works · Pricing · For studios · Log in.
+- H1: "Invoices your clients" / "pay the same day."
+- Sub: "Send a proper invoice in a minute. Clients pay by card, bank transfer or Apple Pay, and the money lands within hours."
+- Button: "Create your first invoice →" (yellow, dark ink). Beside it: "1% when you're paid. Nothing before."
+- Proof: "62%" + "of invoices sent with Ledgerline are paid the day they go out."
+- Pills (green glass, 36px, radius 12): "Sent to marta@casalume.es 09:12", "Marta opened it, saw all 38 photos 11:03", "Paid by card, Visa ending 4162 14:26" (its icon tile is yellow).
+- Bank card (green glass): "Business account · 16:05", the balance rolling from €10,412.35 to €14,649.55, "+ €4,237.20" in yellow, "Invoice 0147, after the 1% fee".
+- Foot: a glass button "Send it again", "Wed 18 Nov" over a live mono clock, then the day: 09:12 Sent · 11:03 Opened · 14:26 Paid · 16:05 In your account.
+
+## Type
+Schibsted Grotesk (Google Fonts, variable 400–900) for everything; JetBrains Mono 400/500 for times, the status pill and the invoice foot. H1 `clamp(38px, 4.15cqi, 72px)`, 600, line-height 1, tracking −.04em. Sub 16.5px/1.5. UI 13.5–15.5px.
+
+## Colour
+Ground: the green wood, about #2c6a49 in shade and a warm bright green in the sun. Text #f6faf4, secondary `rgba(236,246,238,.86)`, paper white, ink #0b1712, one accent: sun yellow #ffd83a (button, track, knob, payout). Stamp and paid states: green #0c9a5b. Glass: `rgba(9,50,34,.62)` with a 16–20px backdrop blur and a 1px white 12% inner line.
+
+## Motion
+- One number drives the scene: `p`, the day, 0 (09:12) to 1 (16:05), written to a CSS variable every frame. The window of light (on the wood and on the paper), the shadows, the glint, the washes, the track fill, the knob and the clock all read it.
+- **It loops by itself.** It starts on the payout and holds it 2.6 s, eases back to the morning in 2 s (no jump), rests 0.8 s, then walks the day: 1.8 s to each moment (ease in-out), resting 1 s on "opened", 1.5 s on "paid", 2.6 s on the payout. About 13 s a lap.
+- **It never goes still.** Even while the day rests: the plant's shadow sways on the wood and the paper, the leaf near the lens sways, steam rises from the cup, the glint on the coffee shimmers, and the camera drifts (below).
+- Steps at p = 0, ⅓, ⅔, 1. Each pill springs in at its step (`cubic-bezier(.3,1.5,.5,1)`, 500 ms). At ⅔ the stamp lands: from `scale(2.1)`, opacity 0 to `rotate(-11deg) scale(1)` in 420 ms with `cubic-bezier(.2,1.8,.35,1)`, the paper dips to .978 and back (500 ms), a green ring spreads from the stamp (700 ms). At 1 the bank card springs up and the balance rolls, one strip of 0–9 per digit, 1 s, 45 ms apart.
+- Dragging the timeline takes over and follows the pointer; on release it springs to the nearest step (k 120, damping 16). Arrow keys step, Home/End jump. 3.5 s after the last touch the loop goes on from where it was left. "Send it again" lifts the paper (0.9 s) and plays the day from 09:12.
+- **Depth, four planes.** Two numbers `mx`, `my` (−1 … 1) are the pointer's place over the hero, eased, plus a slow drift that is always there (`.42 × sin(t × .483)`, `.34 × sin(t × .37 + 1.3)`, t in seconds). The desk leans (`rotateZ` ±1.1° × mx, `rotateX` ∓1.4° × my); on it the print, the paper and the cup slide over the wood by .5em, .9em and 1.3em × mx (the taller, the more) while their shadows stay with the wood; the copy, the pills and the bank card move −.45cqi × mx; the leaf near the lens moves −2.6cqi × mx. Slow and eased: no wobble, no bounce.
+- Paused off screen and in a hidden tab (the frame loop stops and the CSS loops get `animation-play-state: paused`). Reduced motion: no autoplay, no drift, no parallax, no steam; rests on the payout; the timeline still works, instantly.
+
+## Sound (WebAudio, ≤ 60 ms each, peak gain ≤ .06)
+Only on a day the visitor started (drag, keys, "Send it again"), never before a gesture, never while `<html data-cd-mute="1">`. Sent: a sine flick 520→900 Hz. Opened: 740 then 988 Hz. Paid: a thump 150→62 Hz, then 1175 and 1568 Hz. In your account: 1318 then 1976 Hz. Going backwards: a soft 440 Hz tick.
+
+## Phone (≤ 640px container)
+Copy on top (H1 9.8cqi on two lines, sub 14.5px, button, the fee line under it) over a green shade that fades out by 44% of the height. The desk gets `font-size: 1.36cqi`, a gentler lean (`rotateX(24deg) rotateZ(-7deg)`), and the paper sits whole in the middle; the print peeks from its top left, the cup stands at its lower left, the top row of panes is dropped. The day lives in a green glass sheet along the bottom (10px from the edges, radius 24): its first row is the news, one line at a time (the pill of the current step, then at 16:05 "Business account" with the balance rolling); under it the timeline (the last stop reads "Landed"), then "Send it again" and the clock. Nothing floats over the paper.

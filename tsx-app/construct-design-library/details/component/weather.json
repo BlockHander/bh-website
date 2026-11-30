@@ -1,0 +1,62 @@
+{
+  "catalog": {
+    "slug": "weather",
+    "kind": "component",
+    "category": "Drag"
+  },
+  "design": {
+    "slug": "weather",
+    "title": "Weather",
+    "kind": "component",
+    "what": "design",
+    "component": "Weather",
+    "file": "components/design/Weather.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=weather&part=code&key=[REDACTED]",
+    "promptUrl": null,
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/components/weather/night.webp",
+        "saveTo": "public/design/components/weather/night.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/components/weather/dawn.webp",
+        "saveTo": "public/design/components/weather/dawn.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/components/weather/morning.webp",
+        "saveTo": "public/design/components/weather/morning.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/components/weather/noon.webp",
+        "saveTo": "public/design/components/weather/noon.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/components/weather/rain.webp",
+        "saveTo": "public/design/components/weather/rain.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/components/weather/dusk.webp",
+        "saveTo": "public/design/components/weather/dusk.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=weather&part=code&key=[REDACTED]\" -o components/design/Weather.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/weather/night.webp\" -o public/design/components/weather/night.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/weather/dawn.webp\" -o public/design/components/weather/dawn.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/weather/morning.webp\" -o public/design/components/weather/morning.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/weather/noon.webp\" -o public/design/components/weather/noon.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/weather/rain.webp\" -o public/design/components/weather/rain.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/weather/dusk.webp\" -o public/design/components/weather/dusk.webp"
+    ],
+    "inline": false,
+    "characters": 23791,
+    "parts": 2,
+    "prompt": false,
+    "lessons": [],
+    "tastes": [
+      "drag"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=weather"
+  },
+  "instructions": "# Weather · Component from Construct Design\n\nA day of weather on a tape. Drag or fling it: the hours slide under the needle with momentum and tick, and the sky behind is a real photograph for the hour you land on, from stars to rain to the blue hour. The temperature rolls like a counter.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=weather\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=weather&part=code&key=[REDACTED]\" -o components/design/Weather.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/weather/night.webp\" -o public/design/components/weather/night.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/weather/dawn.webp\" -o public/design/components/weather/dawn.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/weather/morning.webp\" -o public/design/components/weather/morning.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/weather/noon.webp\" -o public/design/components/weather/noon.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/weather/rain.webp\" -o public/design/components/weather/rain.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/weather/dusk.webp\" -o public/design/components/weather/dusk.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"weather\" and what \"code\". The file comes inline in 2 parts.\n\n## Use it\nRender `<Weather />` where it belongs, in a container with a deliberate width.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** the page's own type.\n- **Colour:** dark near-black ground #000000, ink #ffffff; neutrals #16212e.\n- **Shape:** radii 1px, 11px, 30px.\n- **Curves:** `cubic-bezier(.3,1.3,.5,1)`, `cubic-bezier(.3,1.3,.45,1)`.\n- **Made of:** sound, pointer.\nFiled under **Drag: the finger is the physics** (`drag`). Those rules are what to keep when you make it theirs: design_taste with taste \"drag\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (23,791 characters of code follow it in the file; read the file after the command has written it):\n\nWEATHER\n\nThe day as a strip of tape under a needle, and the real sky behind it.\nDrag anywhere (or fling it): the tape of hours slides under the needle\nwith momentum, ticks on every half hour and settles on one, and the sky\nis a photograph that changes with the hour you land on: stars, first\nlight, a clear morning, cloud building at noon, rain in the afternoon,\nthe blue hour as it clears. The temperature rolls like a counter, and the\nrain and wind readings follow. The day is a loop: keep flinging and night\ncomes round again.\n\nLeft alone, the tape runs by itself, slowly. It only does that while it is\non screen, and it hands over the moment a pointer comes over it or a\nkeyboard focuses it, picking up again 1.5s after you leave, from the hour\nyou left it at.\n\nOne file, React only. Paste it anywhere in a React 18+ project. The six sky\nphotographs are yours to replace: pass your own in `skies`.\n\n  <Weather city=\"Lisbon\" unit=\"C\" onChange={(hour) => setHour(hour)} />\n\nProps\n  city       Lisbon | Oslo | Tokyo: the name, its high and its low       \"Lisbon\"\n  unit       \"C\" | \"F\"                                                    \"C\"\n  hour       the hour it opens at, 0 to 24                                12.5\n  skies      { night, dawn, morning, noon, rain, dusk }: picture URLs     /design/components/weather/<name>.webp\n  autoplay   let the tape run by itself when nobody is touching it        true\n  sound      a fine tick on every half hour that passes the needle while\n             you drag or fling (never for the autoplay; silent under\n             <html data-cd-mute=\"1\">)                                     true\n  onChange   called with the hour (0 to 24) when it settles\n\nKeyboard: focus the tape, then ←/→ move half an hour (Shift: three hours),\nHome/End jump to midnight / 23:30. Reduced motion: no autoplay, no\nmomentum, the skies swap without a drift.\n\nThe needle and its time are white: set --wx-needle on .wx to change them.\n\n## Make it theirs\n\nRender it untouched once and use it. Then fit it.\n\n**Change, through the props (listed at the top of the file):**\n- **The labels and values** become real. The label says what happens (\"Pay 49 euros\", not \"Submit\").\n- **The handlers** do the real thing. Loading, success and error come from the real request, never from a timer.\n- **The demo, off.** Left alone, most components play by themselves: that is for the library. In a product pass autoplay={false} (a few files call it idle). A control that presses itself is a bug.\n- **The one colour.** Give the colour prop (accent, tone or ink) the page's colour. One, not a gradient.\n- **Sound.** Pass sound={false} where the product is silent.\n\n**Never change:** the spring and timing constants, the reduced-motion branch, the keyboard handling, the focus ring. Do not wrap it in a card with a shadow, and do not put two showpiece components in one view.\n\n**Before you say done:**\n1. Mouse, then keyboard only, then touch. Interrupt it halfway: it answers from where it is.\n2. Reduced motion on: values still change, the travel does not play.\n3. A 320px container, their dark mode, contrast on their ground.\n4. design_guide kind \"component\", topic \"review\"."
+}

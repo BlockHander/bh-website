@@ -1,0 +1,32 @@
+{
+  "catalog": {
+    "slug": "reading-light",
+    "kind": "component",
+    "category": "Scroll"
+  },
+  "design": {
+    "slug": "reading-light",
+    "title": "Reading light",
+    "kind": "component",
+    "what": "design",
+    "component": "ReadingLight",
+    "file": "components/design/ReadingLight.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=reading-light&part=code&key=[REDACTED]",
+    "promptUrl": null,
+    "assets": [],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=reading-light&part=code&key=[REDACTED]\" -o components/design/ReadingLight.tsx"
+    ],
+    "inline": false,
+    "characters": 21771,
+    "parts": 2,
+    "prompt": false,
+    "lessons": [],
+    "tastes": [
+      "scroll",
+      "dark-one-light"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=reading-light"
+  },
+  "instructions": "# Reading light · Component from Construct Design\n\nA statement you read by scrolling. The paragraph stays put and your scroll moves a light through it: words come up to full ink one after another, and the phrases that matter get a highlighter pulled across them. Scroll back and it un-reads.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=reading-light\n\n## Install\nRun this from the project's root. It writes the exact file. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=reading-light&part=code&key=[REDACTED]\" -o components/design/ReadingLight.tsx\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"reading-light\" and what \"code\". The file comes inline in 2 parts.\n\n## Use it\nRender `<ReadingLight />` where it belongs, in a container with a deliberate width.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** the page's own type.\n- **Colour:** dark charcoal ground #17181a, ink #8b8a87, one accent: saffron #ffe14a; neutrals #737270.\n- **Tuned to take** (its `accent` prop): #ffe14a, #9af0c2, #ffb5d2. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 2px, 14px.\n- **Curves:** `cubic-bezier(.5,0,.3,1)`.\n- **Made of:** grain, sound.\nFiled under **Scroll: the page is the timeline** (`scroll`), **Dark, with one source of light** (`dark-one-light`). Those rules are what to keep when you make it theirs: design_taste with taste \"scroll\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (21,771 characters of code follow it in the file; read the file after the command has written it):\n\nREADING LIGHT\n\nA statement you read by scrolling. The paragraph sits still, pale, and the\nscroll moves a light through it: each word comes up to full ink as the light\nreaches it, with a soft edge a few words wide. The phrases you mark get a\nhighlighter pulled across them, word by word, as a pen would. Scroll back\nand the light goes back with you.\n\nIt owns its scroll: the block is a small scroll area (wheel, touch and keys\nall work) and nothing listens to the page. Left alone it reads itself, back\nand forth, and stops the moment a pointer, a finger or a key arrives.\n\nOne file, React only. It fills its parent: give the parent a size.\n\n  <div style={{ height: 420 }}>\n    <ReadingLight text=\"We make [one thing] and we make it well.\" />\n  </div>\n\nProps\n  text      the paragraph; put [square brackets] round a phrase to highlight it\n  label     the small name above it                          \"Margin\"\n  note      the grey words beside the name                   \"Why we built it\"\n  accent    the highlighter                                   \"#ffe14a\"\n  spread    how many words wide the light's soft edge is      4\n  autoplay  read itself while nobody is there                 true\n  onRead    called once each time the last word is reached\n  sound     a soft pen tick when a highlight finishes (silent under <html data-cd-mute=\"1\">)  true\n\nKeyboard: focus it, then ↑/↓ (a tenth), Space/PageDown (half), Home/End.\nReduced motion: no autoplay and no lag; the words still follow your scroll.\n\n## Make it theirs\n\nRender it untouched once and use it. Then fit it.\n\n**Change, through the props (listed at the top of the file):**\n- **The labels and values** become real. The label says what happens (\"Pay 49 euros\", not \"Submit\").\n- **The handlers** do the real thing. Loading, success and error come from the real request, never from a timer.\n- **The demo, off.** Left alone, most components play by themselves: that is for the library. In a product pass autoplay={false} (a few files call it idle). A control that presses itself is a bug.\n- **The one colour.** Give the colour prop (accent, tone or ink) the page's colour. One, not a gradient.\n- **Sound.** Pass sound={false} where the product is silent.\n\n**Never change:** the spring and timing constants, the reduced-motion branch, the keyboard handling, the focus ring. Do not wrap it in a card with a shadow, and do not put two showpiece components in one view.\n\n**Before you say done:**\n1. Mouse, then keyboard only, then touch. Interrupt it halfway: it answers from where it is.\n2. Reduced motion on: values still change, the travel does not play.\n3. A 320px container, their dark mode, contrast on their ground.\n4. design_guide kind \"component\", topic \"review\"."
+}

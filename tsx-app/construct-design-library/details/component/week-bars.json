@@ -1,0 +1,34 @@
+{
+  "catalog": {
+    "slug": "week-bars",
+    "kind": "component",
+    "category": "Select"
+  },
+  "design": {
+    "slug": "week-bars",
+    "title": "Week bars",
+    "kind": "component",
+    "what": "design",
+    "component": "WeekBars",
+    "file": "components/design/WeekBars.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=week-bars&part=code&key=[REDACTED]",
+    "promptUrl": null,
+    "assets": [],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=week-bars&part=code&key=[REDACTED]\" -o components/design/WeekBars.tsx"
+    ],
+    "inline": false,
+    "characters": 23783,
+    "parts": 2,
+    "prompt": false,
+    "lessons": [],
+    "tastes": [
+      "print-and-dots",
+      "select",
+      "one-hot",
+      "self-play"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=week-bars"
+  },
+  "instructions": "# Week bars · Component from Construct Design\n\nA week of card spending on glass over a hot, drifting glow: the total in dots, seven bars in dim tracks. Tap a day and its bar stays bright while the dots travel to that day's amount. The round arrow starts the week over. Left alone, it walks the days.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=week-bars\n\n## Install\nRun this from the project's root. It writes the exact file. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=week-bars&part=code&key=[REDACTED]\" -o components/design/WeekBars.tsx\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"week-bars\" and what \"code\". The file comes inline in 2 parts.\n\n## Use it\nRender `<WeekBars />` where it belongs, in a container with a deliberate width.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** the page's own type.\n- **Colour:** light white ground #ffffff, ink #16171a, one accent: vermilion #ff4a1c; neutrals #45484e, #25272b, #8a7a70.\n- **Tuned to take** (its `tone` prop): #ff4a1c, #ff2e6c, #2f5bff, #3f9a4a. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 5px, 6px, 41px, 54px, pills.\n- **Curves:** `cubic-bezier(.3,1.4,.5,1)`, `cubic-bezier(.2,.8,.2,1)`.\n- **Made of:** blend, grain, clip, color-mix, sound.\nFiled under **Print, dots and grain** (`print-and-dots`), **Select: the choice moves as an object** (`select`), **One hot colour on a calm ground** (`one-hot`). Those rules are what to keep when you make it theirs: design_taste with taste \"print-and-dots\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (23,783 characters of code follow it in the file; read the file after the command has written it):\n\nWEEK BARS\n\nA week of card spending as a square of glass over a hot, drifting glow.\nThe total sits on top in dots, the seven days stand below as bars in dim\ntracks. Tap a day (or walk with the arrow keys): its bar stays bright, the\nothers step back, and the dots of the amount travel to that day's spend.\nTap it again for the whole week. The round arrow starts the week over: its\narrow flies off and the bars grow back one after another. Left alone, the\nchoice walks through the week.\n\nOne file, React only. Paste it anywhere in a React 18+ project.\n\n  <WeekBars available={8317.45} days={[{ label: \"M\", name: \"Monday\", spend: 182.4, payments: 4 }, …]} />\n\nProps\n  days       seven days: a letter, a name, the spend, the payments   a week that adds up to 1,547.88\n  available  the amount in the small line                            8317.45\n  currency   the sign in front                                       \"€\"  (\"€\" | \"$\" | \"£\")\n  title      the line at the top                                     \"Cards balance\"\n  tone       the colour of the glow                                  \"#ff4a1c\"\n  onSelect   called with the index of the day, or -1 for the week\n  sound      a tick per day, a soft sweep for the arrow              true\n  autoplay   walks through the week while nobody is on it;\n             set false in your app                                   true\n\nKeyboard: Tab to a bar, the left and right arrows walk the days, Enter or\nSpace chooses, Escape goes back to the week. Tab on to the round arrow.\nReduced motion: the glow holds still, bars and dots change at once,\nnothing plays by itself.\n\n## Make it theirs\n\nRender it untouched once and use it. Then fit it.\n\n**Change, through the props (listed at the top of the file):**\n- **The labels and values** become real. The label says what happens (\"Pay 49 euros\", not \"Submit\").\n- **The handlers** do the real thing. Loading, success and error come from the real request, never from a timer.\n- **The demo, off.** Left alone, most components play by themselves: that is for the library. In a product pass autoplay={false} (a few files call it idle). A control that presses itself is a bug.\n- **The one colour.** Give the colour prop (accent, tone or ink) the page's colour. One, not a gradient.\n- **Sound.** Pass sound={false} where the product is silent.\n\n**Never change:** the spring and timing constants, the reduced-motion branch, the keyboard handling, the focus ring. Do not wrap it in a card with a shadow, and do not put two showpiece components in one view.\n\n**Before you say done:**\n1. Mouse, then keyboard only, then touch. Interrupt it halfway: it answers from where it is.\n2. Reduced motion on: values still change, the travel does not play.\n3. A 320px container, their dark mode, contrast on their ground.\n4. design_guide kind \"component\", topic \"review\"."
+}

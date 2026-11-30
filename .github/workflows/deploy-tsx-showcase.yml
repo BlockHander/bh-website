@@ -1,0 +1,68 @@
+name: Deploy TSX showcase
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "tsx-app/**"
+      - ".github/workflows/deploy-tsx-showcase.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the website repository
+        uses: actions/checkout@v4
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tsx-app/package-lock.json
+
+      - name: Install and build the showcase
+        working-directory: tsx-app
+        run: |
+          npm ci
+          npm run build
+
+      - name: Assemble the existing site and showcase
+        run: |
+          mkdir site
+          rsync -a --exclude='/.git/' --exclude='/.github/' --exclude='/tsx-app/' ./ site/
+          mkdir -p site/tsx
+          cp -a tsx-app/dist/. site/tsx/
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

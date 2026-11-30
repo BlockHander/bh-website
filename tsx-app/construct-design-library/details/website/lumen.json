@@ -1,0 +1,50 @@
+{
+  "catalog": {
+    "slug": "lumen",
+    "kind": "website",
+    "category": "Finance"
+  },
+  "design": {
+    "slug": "lumen",
+    "title": "Lumen",
+    "kind": "website",
+    "what": "design",
+    "component": "Lumen",
+    "file": "components/design/Lumen.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=lumen&part=code&key=[REDACTED]",
+    "promptUrl": "https://www.tobiadonadon.com/api/mcp?file=lumen&part=prompt&key=[REDACTED]",
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/lumen/scene.webp",
+        "saveTo": "public/design/websites/lumen/scene.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/lumen/scene-tall.webp",
+        "saveTo": "public/design/websites/lumen/scene-tall.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/lumen/leaf.webp",
+        "saveTo": "public/design/websites/lumen/leaf.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=lumen&part=code&key=[REDACTED]\" -o components/design/Lumen.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/lumen/scene.webp\" -o public/design/websites/lumen/scene.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/lumen/scene-tall.webp\" -o public/design/websites/lumen/scene-tall.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/lumen/leaf.webp\" -o public/design/websites/lumen/leaf.webp"
+    ],
+    "inline": false,
+    "characters": 39214,
+    "parts": 2,
+    "prompt": true,
+    "lessons": [],
+    "tastes": [
+      "glass",
+      "object-in-light",
+      "one-hot",
+      "directed-photographs"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=lumen"
+  },
+  "instructions": "# Lumen · Website from Construct Design\n\nA business account for founders: a smoked-glass company card floats over a sunlit desk, tilts to your pointer and shows the light through it. Each payment ripples through the glass, matches its receipt, and moves burn, limits and runway.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=lumen\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=lumen&part=code&key=[REDACTED]\" -o components/design/Lumen.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/lumen/scene.webp\" -o public/design/websites/lumen/scene.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/lumen/scene-tall.webp\" -o public/design/websites/lumen/scene-tall.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/lumen/leaf.webp\" -o public/design/websites/lumen/leaf.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"lumen\" and what \"code\". The file comes inline in 2 parts.\n\n## Use it\nRender `<Lumen />` as the first thing on the page. It fills its container's width and is as tall as the screen (set `--design-h` on a parent to change that).\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** Inter Tight (neo-grotesk, display).\n- **Colour:** light white ground #ffffff, ink #000000, one accent: green #8df0c8; neutrals #0b3b2e, #aeb9bc, #e6ecec.\n- **Tuned to take** (its `tint` prop): #0b3b2e, #1b2229, #0f2a52. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 3px, 11px, 18px, 24px, pills.\n- **Curves:** `cubic-bezier(.3,1.5,.5,1)`, `cubic-bezier(.3,1.6,.5,1)`.\n- **Made of:** glass, blend, grain, 3d, color-mix, sound, pointer.\nFiled under **Glass with something behind it** (`glass`), **One object in the light** (`object-in-light`), **One hot colour on a calm ground** (`one-hot`). Those rules are what to keep when you make it theirs: design_taste with taste \"glass\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (39,214 characters of code follow it in the file; read the file after the command has written it):\n\nLUMEN · website hero\n\nThe first screen of a business account for founders: a card for every\nteammate and tool, each with its own limit, receipts that match themselves,\nand a runway number that moves with every payment.\n\nThe scene is a real desk by a window: a photographed plate (plaster wall,\nstone desk, hard morning light in bars), a card of smoked glass floating\nover the desk, and a branch out of focus right in front of the lens. The\ncard is drawn in CSS, so it is real glass: the wall's light shows through\nit, blurred; its rim is lit; a highlight slides across as it tilts toward\nyour pointer; and it throws a tinted shadow on the stone. The three planes\nslide apart a little as you move.\n\nEvery few seconds (or when you tap the card) a payment lands: rings ripple\nthrough the glass, the payment slides out under the card and its receipt\nmatches itself, this month's burn rolls up, the limit of that tool or\nteammate fills, and the runway shortens by exactly what the payment cost.\n\nOne file, React only. Inter Tight from Google Fonts (in the CSS).\n\n  <Lumen />\n  <Lumen holder=\"Lucas Berg\" company=\"Fieldnote\" tint=\"#1b2430\" />\n\nProps\n  scene      the desk, landscape                    \"/design/websites/lumen/scene.webp\"\n  sceneTall  the desk, portrait (phones)            \"/design/websites/lumen/scene-tall.webp\"\n  leaf       the branch near the lens (cut-out)     \"/design/websites/lumen/leaf.webp\"\n  brand      the wordmark                           \"Lumen\"\n  holder     name on the card                       \"Maya Okafor\"\n  company    company on the card                    \"Northwind Labs\"\n  tint       the colour of the glass                \"#0b3b2e\"\n  cta        the main button                        \"Open an account\"\n  sound      a glass chime on a payment you make, a tick on the switch (after a gesture, honours the gallery mute)  true\n  onCta      called when the button is pressed\n\nFills its container's width; height is var(--design-h, 100svh), never under\n640px. Container queries recompose it for a phone. Reduced motion: the card\nand the light hold still; payments still land, without the roll.\n\n## Another stack\nFor SwiftUI, React Native or a different web framework, the full rebuild prompt: get_design with slug \"lumen\" and what \"prompt\", or `curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=lumen&part=prompt&key=[REDACTED]\" -o Lumen.prompt.md`.\n\n## Make it theirs\n\nRender it untouched once. Then change only what makes it the user's.\n\n**Change, through the props first (they are listed at the top of the file):**\n- **The words.** The headline says what their product is, in under 10 words a customer would say. The sub-line adds one fact. The button says what happens (\"Book a table\", not \"Get started\"). Names, prices and numbers shown in the scene become their real ones: uneven and believable. Never invent logos, testimonials, ratings or statistics.\n- **The one colour.** Give the accent prop their colour. Keep it to one. Check text on it still reaches 4.5:1.\n- **Sound.** Pass sound={false} unless the product wants it. It stays silent until the first gesture either way.\n- **The pictures.** Their own photographs through the picture props, at the same crop and aspect, graded like the originals. No stock, no placeholder, no drawing standing in for a photo.\n- **The brand face,** only if they have one: swap the display face, keep the text face, retune the tracking.\n\n- **A site that scrolls** (its file takes a flow prop): on a real page pass flow, so it is a normal document that the browser scrolls, and its tour is off. Without flow it scrolls inside its own box, which is right for a preview, a card or a frame. Its sections are theirs to rewrite, reorder or cut; keep at least the hero, two sections and the closing scene.\n\n**Never change:** the composition (what sits behind what, what crosses what), the spring and timing constants, the reduced-motion branch, the pause when it is off screen, the keyboard handling. Do not wrap it in a card, add a pill badge over the headline, a second headline under it, gradient text or a glow. Do not put a second showpiece beside it.\n\n**Then the rest of the page must hold its level:** four to six sections, each with its own move or image, never three feature cards by habit. design_guide kind \"website\", topic \"layout\".\n\n**Before you say done:**\n1. Look at it at 390, 768, 1280 and 1440 wide, then 320 (nothing scrolls sideways) and 1536x864.\n2. Keyboard only: every control reachable, focus visible.\n3. Reduced motion on: complete and calm.\n4. design_guide kind \"website\", topic \"review\": run the scan and score it."
+}

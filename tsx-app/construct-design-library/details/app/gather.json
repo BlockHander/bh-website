@@ -1,0 +1,59 @@
+{
+  "catalog": {
+    "slug": "gather",
+    "kind": "app",
+    "category": "Social"
+  },
+  "design": {
+    "slug": "gather",
+    "title": "Gather",
+    "kind": "app",
+    "what": "design",
+    "component": "Gather",
+    "file": "components/design/Gather.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=gather&part=code&key=[REDACTED]",
+    "promptUrl": "https://www.tobiadonadon.com/api/mcp?file=gather&part=prompt&key=[REDACTED]",
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/apps/gather/table.webp",
+        "saveTo": "public/design/apps/gather/table.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/apps/gather/face-1.webp",
+        "saveTo": "public/design/apps/gather/face-1.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/apps/gather/face-2.webp",
+        "saveTo": "public/design/apps/gather/face-2.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/apps/gather/face-3.webp",
+        "saveTo": "public/design/apps/gather/face-3.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/apps/gather/me.webp",
+        "saveTo": "public/design/apps/gather/me.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=gather&part=code&key=[REDACTED]\" -o components/design/Gather.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/gather/table.webp\" -o public/design/apps/gather/table.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/gather/face-1.webp\" -o public/design/apps/gather/face-1.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/gather/face-2.webp\" -o public/design/apps/gather/face-2.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/gather/face-3.webp\" -o public/design/apps/gather/face-3.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/gather/me.webp\" -o public/design/apps/gather/me.webp"
+    ],
+    "inline": false,
+    "characters": 41255,
+    "parts": 3,
+    "prompt": true,
+    "lessons": [],
+    "tastes": [
+      "light-as-data",
+      "self-play",
+      "directed-photographs"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=gather"
+  },
+  "instructions": "# Gather · App screen from Construct Design\n\nToday's feed for small local circles. A photograph fades into its own colour above a white pill that squeezes into a tick; two cards run with slow rivers of blurred colour; the feed coasts and rubber-bands; a red dot lands on Inbox. It plays itself.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=gather\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=gather&part=code&key=[REDACTED]\" -o components/design/Gather.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/gather/table.webp\" -o public/design/apps/gather/table.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/gather/face-1.webp\" -o public/design/apps/gather/face-1.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/gather/face-2.webp\" -o public/design/apps/gather/face-2.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/gather/face-3.webp\" -o public/design/apps/gather/face-3.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/gather/me.webp\" -o public/design/apps/gather/me.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"gather\" and what \"code\". The file comes inline in 3 parts.\n\n## Use it\nIt is one 393×852 iPhone screen. In a React or web project, render `<Gather />`. For a native app it is the specification: get the rebuild prompt (get_design with what \"prompt\") and build from that, SwiftUI first.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** Inter Tight (neo-grotesk, display).\n- **Colour:** dark near-black ground #0d0e10, ink #ffffff, one accent: orange #f39c39; neutrals #000000, #d9d49b, #3a4231.\n- **Tuned to take** (its `tint` prop): #3a4231, #2f3a44, #4a3a30. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 14px, 25px, 40px, 52px, pills.\n- **Curves:** `cubic-bezier(.5,0,.8,.4)`, `cubic-bezier(.3,1.4,.5,1)`.\n- **Made of:** canvas, glass, blend, grain, clip, color-mix, sound, pointer.\nFiled under **The condition is the light** (`light-as-data`), **Plays by itself, no still second** (`self-play`), **Directed photographs, one light** (`directed-photographs`). Those rules are what to keep when you make it theirs: design_taste with taste \"light-as-data\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (41,255 characters of code follow it in the file; read the file after the command has written it):\n\nGATHER · iPhone app screen (Social)\n\nThe \"today\" feed of an app for small local circles: suppers, runs, studios.\nThree tall cards on a near-black ground, one of them cut off by the tab bar,\nso the feed reads as something that scrolls.\n\n  the feed        really scrolls: drag it and it follows your finger, let go\n                  and it coasts, pull past either end and it rubber-bands back.\n                  The photograph slides a little slower than its card\n  the supper      a photograph that fades into its own colour, so the type\n                  sits on colour and not on a black gradient. \"Add to\n                  calendar\" squeezes into a tick and opens again as \"Added\",\n                  and the time chip rolls from the hour to how long is left.\n                  Press again to undo\n  the river       the other two cards are filled with slow bands of blurred\n                  colour, drawn in code on a tiny canvas (52×50) and scaled\n                  up. Point at one and the bands bend round you; press and a\n                  ring travels out\n  the tab bar     five tabs: the line icon fills and gives a small spring,\n                  the heading rolls over, the cards come up again in a new\n                  order. A red dot lands on Inbox and clears when you open it\n\nLeft alone it plays itself (the feed glides down and back, the supper is\nadded and undone, the dot lands), without a sound, and stops for six seconds\nafter any real touch. Everything pauses off screen.\n\nOne file, React only; Inter Tight from Google Fonts; one photograph and four\nfaces in /design/apps/gather/.\n\n  <Gather />\n  <Gather river=\"rose\" tint=\"#2f3a44\" autoplay={false} />\n\nProps\n  river      the colours of the second card: \"dusk\" | \"rose\" | \"moss\"     \"dusk\"\n  tint       the colour the photograph fades into                         \"#3a4231\"\n  photo      the supper's photograph                                      \"/design/apps/gather/table.webp\"\n  faces      three faces for the people going                             [\"/design/apps/gather/face-1.webp\", …]\n  me         the face on the Profile tab                                  \"/design/apps/gather/me.webp\"\n  autoplay   play itself when left alone                                  true\n  sound      a tick on the tabs, two notes on \"Add to calendar\"           true\n\nRoot is the 393×852 screen with its own status bar and home indicator.\nKeyboard: Tab to the feed (↑ ↓ PageUp PageDown Home End scroll it), to each\nbutton, and to the tab bar (← → move between tabs). Reduced motion: the\nrivers hold still, the feed jumps instead of gliding, nothing plays itself.\n\n## Another stack\nFor SwiftUI, React Native or a different web framework, the full rebuild prompt: get_design with slug \"gather\" and what \"prompt\", or `curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=gather&part=prompt&key=[REDACTED]\" -o Gather.prompt.md`.\n\n## Make it theirs\n\nThis is one 393x852 iPhone screen written in React. In a React or web project it runs as it is. **In a native app it is the specification:** call get_design again with what \"prompt\" and build from that, SwiftUI first (design_guide kind \"app\", topic \"swiftui\").\n\n**Change:**\n- **The content** becomes their real data in a mid-use state: some done, one overdue, one new. Uneven, believable numbers. Names from their world.\n- **The one colour.** Give the tone or accent prop their colour and one role (the action, or \"today\", or \"done\").\n- **Currency, units, language** through the props.\n- **The demo, off.** Some screens show themselves when left alone. In a product that stops: pass autoplay={false} where the file has it, or remove the idle demo.\n- **The words** in their voice. Labels say what the thing is. No greeting header, no cheering.\n\n**Never change:** the interaction the screen is built around (its trigger, its physics, its timing), the one-hero hierarchy, the 44pt targets. Do not add a tab bar with a \"+\" in the middle, a stack of cards, emoji icons or a gradient background.\n\n**In a native build:** delete the drawn status bar and home indicator (the system draws them) and respect the safe areas. Every synthesized tick or click becomes a haptic. Liquid Glass only on the navigation layer.\n\n**Before you say done:**\n1. The smallest phone (375x667): the core object and the primary action are still there.\n2. The largest Dynamic Type size: nothing truncates into nonsense.\n3. Dark mode designed, not inverted. VoiceOver labels on icon-only controls. Reduce Motion: cross-fades, no information lost.\n4. design_guide kind \"app\", topic \"review\": run the scan and score it."
+}

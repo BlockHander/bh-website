@@ -1,0 +1,31 @@
+{
+  "catalog": {
+    "slug": "magnetic-button",
+    "kind": "component",
+    "category": "Hover"
+  },
+  "design": {
+    "slug": "magnetic-button",
+    "title": "Magnetic button",
+    "kind": "component",
+    "what": "design",
+    "component": "MagneticButton",
+    "file": "components/design/MagneticButton.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=magnetic-button&part=code&key=[REDACTED]",
+    "promptUrl": null,
+    "assets": [],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=magnetic-button&part=code&key=[REDACTED]\" -o components/design/MagneticButton.tsx"
+    ],
+    "inline": false,
+    "characters": 17733,
+    "parts": 1,
+    "prompt": false,
+    "lessons": [],
+    "tastes": [
+      "hover"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=magnetic-button"
+  },
+  "instructions": "# Magnetic button · Component from Construct Design\n\nA call-to-action that leans toward your pointer before you reach it. The label and arrow travel further than the body, it lands with a soft magnetic thunk, and when you move away it springs home with a small settle.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=magnetic-button\n\n## Install\nRun this from the project's root. It writes the exact file. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=magnetic-button&part=code&key=[REDACTED]\" -o components/design/MagneticButton.tsx\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"magnetic-button\" and what \"code\". The file comes inline.\n\n## Use it\nRender `<MagneticButton />` where it belongs, in a container with a deliberate width.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** the page's own type.\n- **Colour:** dark charcoal ground #17181a, ink #ffffff; neutrals #000000.\n- **Tuned to take** (its `tone` prop): #17181a, #0a66ff, #e5484d, #1f8a5b. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii none fixed, pills.\n- **Curves:** `cubic-bezier(.3,1.5,.5,1)`, `cubic-bezier(.3,1.4,.5,1)`.\n- **Made of:** grain, color-mix, sound, pointer.\nFiled under **Hover: light and material, never a lift** (`hover`). Those rules are what to keep when you make it theirs: design_taste with taste \"hover\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (17,733 characters of code follow it in the file; read the file after the command has written it):\n\nMAGNETIC BUTTON\n\nA call-to-action that leans toward your pointer before you reach it. Come\nnear and the button is pulled after the cursor on a spring; the label and\nthe arrow travel a little further than the body, so it reads as layers,\nand the shadow stays behind as if the button lifted off the page. Move\naway and it springs home with a small settle. On the button itself the\narrow nudges forward and a soft light follows the pointer.\n\nOne file, React only. Paste it anywhere in a React 18+ project.\n\n  <MagneticButton label=\"Get started\" onClick={() => router.push(\"/signup\")} />\n\nProps\n  label      the button text                                   \"Get started\"\n  tone       the button colour                                 \"#17181a\"\n  strength   how hard it pulls, 0 to 100                        50\n  onClick    called on click, Enter or Space\n  autoplay   while nobody is on it, a ghost pointer circles and\n             the button reaches after it                       true\n  sound      a soft catch when the pointer lands on it,\n             a click when pressed                              true\n\nThe pull is measured only inside the block's own area, which fills its\ncontainer (give the parent a size; on its own it keeps at least 64px of\nfield around the button), so it never listens to the whole page. Keyboard: Tab to it and\nthe arrow nudges, as on hover. Touch: press and the button reaches for your\nfinger, let go and it settles. Reduced motion: no pull, no bounce.\n\n## Make it theirs\n\nRender it untouched once and use it. Then fit it.\n\n**Change, through the props (listed at the top of the file):**\n- **The labels and values** become real. The label says what happens (\"Pay 49 euros\", not \"Submit\").\n- **The handlers** do the real thing. Loading, success and error come from the real request, never from a timer.\n- **The demo, off.** Left alone, most components play by themselves: that is for the library. In a product pass autoplay={false} (a few files call it idle). A control that presses itself is a bug.\n- **The one colour.** Give the colour prop (accent, tone or ink) the page's colour. One, not a gradient.\n- **Sound.** Pass sound={false} where the product is silent.\n\n**Never change:** the spring and timing constants, the reduced-motion branch, the keyboard handling, the focus ring. Do not wrap it in a card with a shadow, and do not put two showpiece components in one view.\n\n**Before you say done:**\n1. Mouse, then keyboard only, then touch. Interrupt it halfway: it answers from where it is.\n2. Reduced motion on: values still change, the travel does not play.\n3. A 320px container, their dark mode, contrast on their ground.\n4. design_guide kind \"component\", topic \"review\"."
+}

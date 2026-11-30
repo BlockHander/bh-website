@@ -1,0 +1,31 @@
+{
+  "catalog": {
+    "slug": "swipe-deck",
+    "kind": "component",
+    "category": "Drag"
+  },
+  "design": {
+    "slug": "swipe-deck",
+    "title": "Swipe deck",
+    "kind": "component",
+    "what": "design",
+    "component": "SwipeDeck",
+    "file": "components/design/SwipeDeck.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=swipe-deck&part=code&key=[REDACTED]",
+    "promptUrl": null,
+    "assets": [],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=swipe-deck&part=code&key=[REDACTED]\" -o components/design/SwipeDeck.tsx"
+    ],
+    "inline": false,
+    "characters": 30484,
+    "parts": 2,
+    "prompt": false,
+    "lessons": [],
+    "tastes": [
+      "drag"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=swipe-deck"
+  },
+  "instructions": "# Swipe deck · Component from Construct Design\n\nFive app ideas to sort. Drag the top card and it tilts with your hand while a Keep or Skip stamp fades in; throw it off with a swish, or let go and it springs back. The card behind rises to meet you. Out of cards? Shuffle again.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=swipe-deck\n\n## Install\nRun this from the project's root. It writes the exact file. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=swipe-deck&part=code&key=[REDACTED]\" -o components/design/SwipeDeck.tsx\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"swipe-deck\" and what \"code\". The file comes inline in 2 parts.\n\n## Use it\nRender `<SwipeDeck />` where it belongs, in a container with a deliberate width.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** the page's own type.\n- **Colour:** dark charcoal ground #17181a, ink #ffffff, accents: green #2f9e5f, vermilion #e5484d; neutrals #1f2a3d.\n- **Shape:** radii 10px, 22px, pills.\n- **Curves:** `cubic-bezier(.3,1.4,.5,1)`, `cubic-bezier(.2,.65,.35,1)`.\n- **Made of:** grain, clip, color-mix, sound, pointer.\nFiled under **Drag: the finger is the physics** (`drag`). Those rules are what to keep when you make it theirs: design_taste with taste \"drag\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (30,484 characters of code follow it in the file; read the file after the command has written it):\n\nSWIPE DECK\n\nA stack of cards to sort with a flick. Drag the top card: it tilts with\nyour hand (the other way if you grabbed it low), a \"Keep\" or \"Skip\" stamp\nfades in by direction, and the card behind rises to meet it. Throw it past\nthe threshold (or flick it fast) and it flies off; let go short and it\nsprings back, carrying your speed. When the deck runs out, \"Shuffle again\"\ndeals a fresh one.\n\nOne file, React only. Paste it anywhere in a React 18+ project.\n\n  <SwipeDeck onSwipe={(card, dir) => save(card.id, dir === \"right\")} />\n\nProps\n  cards      the cards: { id, title, note, shape }       five app ideas\n             shape is one of \"leaf\" | \"moon\" | \"split\" | \"bow\" | \"route\"\n  palette    \"paper\" | \"night\" | \"fruit\"                 \"paper\"\n  threshold  how far to drag before it counts, in px     100\n  autoplay   sorts itself while nobody's there           true\n  onSwipe    called with (card, \"left\" | \"right\")\n  sound      a swish when you throw a card (brighter for Keep), a soft knock when\n             it springs back, a riffle on Shuffle (never for the autoplay;\n             silent under <html data-cd-mute=\"1\">)              true\n\nAutoplay: while it's on screen and nobody's pointing at it or focused in\nit, it throws a card every couple of seconds and shuffles when it runs out.\nA hover or a focus takes over at once; it waits 1.5s after you leave.\n\nKeyboard: focus the top card and press ← to skip, → to keep; the Skip and\nKeep buttons do the same. Each sort is announced. Touch: horizontal drags\nsort, vertical swipes still scroll the page.\nReduced motion: cards leave and arrive with a quick fade, no springs.\n\n## Make it theirs\n\nRender it untouched once and use it. Then fit it.\n\n**Change, through the props (listed at the top of the file):**\n- **The labels and values** become real. The label says what happens (\"Pay 49 euros\", not \"Submit\").\n- **The handlers** do the real thing. Loading, success and error come from the real request, never from a timer.\n- **The demo, off.** Left alone, most components play by themselves: that is for the library. In a product pass autoplay={false} (a few files call it idle). A control that presses itself is a bug.\n- **The one colour.** Give the colour prop (accent, tone or ink) the page's colour. One, not a gradient.\n- **Sound.** Pass sound={false} where the product is silent.\n\n**Never change:** the spring and timing constants, the reduced-motion branch, the keyboard handling, the focus ring. Do not wrap it in a card with a shadow, and do not put two showpiece components in one view.\n\n**Before you say done:**\n1. Mouse, then keyboard only, then touch. Interrupt it halfway: it answers from where it is.\n2. Reduced motion on: values still change, the travel does not play.\n3. A 320px container, their dark mode, contrast on their ground.\n4. design_guide kind \"component\", topic \"review\"."
+}

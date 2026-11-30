@@ -1,0 +1,70 @@
+# Rota: shift scheduling for restaurant groups
+
+Build a landing page for **Rota**, a scheduling tool for groups of 2 to 12 restaurants: it reads tonight's bookings (covers) against the rota hour by hour, shows where the floor or the kitchen is short, and sends open shifts to the people who are free. The audience is an operations lead or a group's general manager on a laptop at 4pm, before service. The page's argument is the product itself: **the hero IS the dashboard, running by itself.** Everything is quiet light grey, near-black ink and one hot colour (tomato) that only ever means "busy" or "act".
+
+## Layout at 1440x900
+
+One scroller: a hero and four short blocks on three grounds (soft grey, warm paper, near-black), then grey again with a photographic closing panel.
+
+1. **Hero (grey, exactly one screen).** Thin nav (brand mark + "Rota" left, four quiet links, "Log in" and a black pill "Book a demo" right). Below it one row: the headline on the left in two lines ("Every shift covered" in ink / "before the doors open." in grey), and on the right a 28cqi column with a three-line lede, a tomato pill CTA "Start a free rota" with a white circle arrow, and a mono caption "FREE FOR 30 DAYS, EVERY VENUE". Then the **dashboard**, 86% of the width (1238px), centred, its top at about 250px, its bottom about 40px above the fold. A small pill "LIGHT MODE" with a tomato sun disc sits ON the dashboard's top edge, centred, half above it (a float); clicking it switches the board to dark mode. The next section's paper sheet peeks 35px at the bottom of the screen.
+2. **Who is short (paper #f2ede6).** Arrives as a sheet with 40px rounded top corners sliding over the hero (negative margin, soft upward shadow). Two columns: 31cqi of text (mono label "02 · WHO IS SHORT", headline "See who is short / before Friday does.", paragraph, a live sentence "This week at Canal St: 2 gaps left, 8 people asked, 0 group chats.", then three gap rows: day + time, "2 servers short", who it was offered to, initials of the people, a status tag Open / Offered / Filled) and a large white card with the heat grid: venue tabs (Canal St, Market Hall, Harbour, Old Town), 7 days x 12 hours (11am to 10pm, cells about 53x39px), a legend Calm / Busy / Rush / Short with thresholds (under 70, 70 to 130, 130 and up covers an hour).
+3. **After close (near-black #141210, a faint tomato glow top right).** Text column left (label "03 · AFTER CLOSE", "Close-out at 1am / looks like this.", paragraph, three points with icon tiles: Tips by the hour, Tomorrow sent tonight, Late finishes logged). On the right, the same dashboard in dark mode at 74% scale, running off the right edge of the page by about 7% (an object crossing the edge), a "DARK MODE" pill with a moon disc on its top edge.
+4. **Pricing (grey).** "One price per venue. / Everyone on the rota is free." and a Monthly / Yearly -15% segmented switch with a sliding white thumb. Three cards: One venue €49 a month (light), Group €36 a venue a month (black card, tomato price, "Most groups" pill), Estate "Let's talk" (light). Prices roll to the yearly figures (€42, €31).
+5. **Closing scene.** A 34cqi tall, 2.4cqi rounded panel filled with the glow photograph, darkened from the left. Bottom left: mono "FRIDAY, 5:12PM", a huge white two-line "Doors at six. / Rota done by five.", a tomato CTA and a glass button "Book a 20 minute demo". Top right, a floating black chip with a tomato tick, bobbing slowly: "Friday rota sent · 212 people · 4 venues · 0 gaps". A one-line footer below (mark, "Shift scheduling for restaurant groups", "© 2026 Rota Labs").
+
+## The dashboard (the signature)
+
+Built entirely in em with its font-size set to 1cqi, so it scales as one object. Board #ebeae8 with a 1.9em radius and a soft long shadow, cards #f5f5f4 with a 1.15em radius; behind each card's top edge a lighter rounded "ghost tab" peeks 0.5em. Top bar: mark + "Rota", pill tabs (Today active in tomato on the board colour, Rota, Venues, People, Payroll), search and bell circles (a tomato dot), the manager's avatar. Then "Overview" in light 1.55em with a date chip "Friday, 27 November" and "All 4 venues" on the right.
+
+Grid of four columns (three equal, one 1.62x) and three rows (8.8em, 13em, 9.2em), gap 0.8em:
+
+- **Stat cards (row 1).** "Covers tonight 1,248" on the glow photograph (white text, a translucent tomato chip "+12.4%"), "Open shifts 6" (chip "-3 today"), "Labour to sales 24.6%" (chip "target 26%"). A small black icon tile, the label in 1.02em, the figure in 1.42em semibold, three small dashes bottom right in tomato, pink and cream.
+- **Floor heat (row 2, three columns).** 4 service hours (9pm, 8pm, 1pm, 12pm) x 14 days. Grey cells, pink for busy, tomato for rush, 0.42em radius. Chip "Fortnight".
+- **Events this week (row 3).** Days Mon 23 to Sun 29 across, 5pm / 7pm / 9:30pm down, faint day hairlines, one horizontal line with a dot at its start, and a tomato pill "Private dinner · 40" with two overlapping avatars and a white "+3".
+- **Week filled (column 4, rows 1-2).** "Week filled 87%" and a split bar of three rounded blocks: Confirmed (tomato), Swapped (pink), Open (cream), each with its percentage above. Under it the **checklist stack**: a near-black card "Before Friday service" with a counter chip "1/5", five tasks (title 0.66em, note 0.52em grey, a round check on the right), and two ghost cards peeking above it, each smaller and lighter.
+- **On the floor now (column 4, row 3).** "86 across 4 venues", a "+4" pill, four small bars, one per venue.
+
+Dark mode: board #191715, cards #22201d, cells #2e2b28, ink #f2efea; the hot colour stays at full strength, and the checklist card flips to cream (#efebe5) with dark text so the composition keeps its anchor. Dark copy: "Saturday, 28 November · 23:40", Covers today 1,512, Shifts closing 17, Tips to split €3,940, "Late heat" (11pm to 8pm), "Close-out done", lists "Close-out, Canal St" (Count the tills, Split tips by hours worked, Log Oskar's late finish, Send Sunday's rota, Lock the walk-in) and "Close-out, Harbour", a timeline "After close" from 22:00 to 04:00 with "Deep clean · 4", "Still on the floor 23".
+
+## Fonts
+
+Geist (Google Fonts, 300 to 700) for everything; Geist Mono 500 for labels. Hero headline 3.6cqi (52px), weight 500, tracking -0.055em, line-height 0.98, second line grey. Section headlines 3.3cqi, -0.05em. Closing line 5.6cqi, -0.06em. Body 0.95 to 1.02cqi, line-height 1.45 to 1.5. Mono labels 0.74cqi, 0.08em tracking, uppercase. Figures always tabular.
+
+## Colour tokens
+
+- ground #e3e2df (the hero gets a white radial light top right that breathes over 9 s, and a faint tomato haze bottom left), paper #f2ede6, dark #141210
+- ink #1a1918, ink-2 #6f6b67, rule 9% ink
+- hot (prop `heat`) #e4472b tomato; alternatives amber #e8861a, berry #d2335f
+- pink = color-mix(in oklab, hot 42%, #fdf1ee); cream = color-mix(in oklab, hot 14%, #fff6ea). Every tint is mixed from the one hot colour.
+- Heat steps: calm grey, busy pink, rush hot. A gap ("short") is a dashed ink ring around the cell, never a fourth colour.
+
+## Imagery
+
+- `glow.webp`, square 900x900 (1600 if you can, it also fills the closing panel): "Macro photograph of a curved piece of clear glass forming an S-shaped ribbon, lit from behind by a warm orange-amber light against near-black, shallow depth of field, glossy highlights along the glass edge, deep shadows, no text." In the first stat card (object-fit cover, a slow 9 s push to scale 1.12) and as the closing panel (12 s push).
+- `face-1.webp`, `face-2.webp`, 400x400: two staff portraits on a plain grey wall, soft window light (a man with dark curly hair and a beard in a navy shirt; a woman with long brown hair in a cream knit). Small circular avatars only (the manager in the top bar, two people on the event pill). People named in the copy are shown as initials, never with a face that might not match the name.
+
+## Motion (timings and easings)
+
+One clock per board, a **beat every 1.2 s**, ticking only while the board is on screen, the tab is visible and nobody touched it in the last 6 s. On each beat something visible changes:
+
+- The fortnight **fills column by column**: each cell's colour is an ::after that springs from scale 0.35 to 1 (0.6 s, cubic-bezier(.3,1.55,.45,1), staggered 40 ms per row); after 14 columns it holds 6 beats and starts again. A dark tooltip follows the newest column's busiest cell ("Sat 21 Nov · 9pm, 136 covers · 13 on, Marco, Oskar, Rui +10", with a "1 short" tag when there is one). Hover any cell to see who is on.
+- The **checklist ticks** every second beat (the check pops from scale 0.5 with a spring). When all five are done it holds one tick, then the card **flies back** (translateY -0.6em, scale 0.8, fade) while the ghost behind it slides forward and a new ghost fades in at the back (0.8 s, cubic-bezier(.3,1.2,.4,1)). Ghost shading is a white overlay at 20% and 36% opacity, never an animated background. Click a task to tick it yourself.
+- **Open shifts** drops by one with each tick; **Week filled** and its split numbers follow. Covers rise by a few every two beats, the floor count drifts by one or two. Every figure counts up from 0 over 1.3 s (ease-out cubic) when its section arrives and rolls over 0.7 s to each new value, written straight into the text node.
+- The **event pill slides** one day column every three beats (translateX by whole columns, a 1 s spring); a thin tomato "now" line crosses the timeline continuously every 21 s.
+- The split bar blocks grow in from the left once (0.9 s, staggered 120 ms).
+
+Who is short runs its own 1.3 s story: the first gap row turns "Offered" (black ring, tomato tag, "Offered to Ines, Marco, Leah"), its cell's dashed ring turns solid and pulses and the tooltip reads "Need 9, have 7 · 144 covers"; next beat it is "Filled" (green tag, the task struck through, "Ines took it · 9 of 9 on", the ring springs out to scale 1.25 and fades); then the next gap. After all three it holds and moves to the next venue tab. Clicking a row or a dashed cell fills it.
+
+The page tours itself: rest 6 s on the hero, glide 1.1 to 1.6 s (ease in-out cubic, scrollTop set every frame) to each section, rest 4.4 s, and from the end back to the top in 1.7 s. Any wheel, touch, press or key stops it for 8 s. Content is visible by default; below-the-fold blocks rise 2.2cqi and fade in once (0.8 to 0.9 s, cubic-bezier(.2,.8,.2,1)) when they reach the viewport. Animate only transform and opacity, one requestAnimationFrame loop. A 45 ms triangle blip on clicks (after the first user gesture, never when muted).
+
+## The phone (390x844)
+
+Recomposed, not shrunk: nav keeps the brand and "Book a demo"; headline 10.4cqi over three lines; lede and CTA stacked. The dashboard goes full width with its font-size at 3.3cqi and its grid becomes two columns: the glow card across both, the other two stat cards side by side, then heat (still 14 columns, 1.7em rows), timeline, week filled with the stack, and the floor card, each full width; two tabs only. Who is short stacks the text, the gap rows (initials hidden) and the heat card (venue tabs stretched across). The dark board sits below its text, full width. Pricing cards stack. The closing panel becomes a tall portrait (150cqi) with the line at the bottom and the "rota sent" chip at the top left.
+
+## Copy
+
+As above. Lede: "Rota plans the floor and the kitchen for restaurant groups. Covers come in from your bookings, shifts go out to the people who want them, and you see who is short before service." Who is short: "Rota reads tonight's bookings against the rota, hour by hour. A dashed cell is a gap. It goes out to the people who are free and qualified, and the first yes fills it." After close: "The same board after the last table, in dark mode for a dark pass. Tills, tips split by the hours people really worked, and Sunday's rota sent before anyone finds their coat." Points: "Every euro split by time on the floor, not by who asked loudest." "The rota goes out at close, so nobody texts at 9am." "Past 1am, a cab note is written for whoever closes."
+
+## Access
+
+Every chip, tab, toggle and task is a real button (tasks role="checkbox" with aria-checked; the mode label aria-pressed; billing a radiogroup; venues a tablist). Heat grids are focusable: arrow keys move a highlighted cell and its tooltip (aria-live), Enter fills a gap in the large grid. Colour is never the only signal: steps are named Calm / Busy / Rush and gaps are dashed rings. Focus rings in the hot colour, 2px. With reduced motion everything stands finished: grids full, numbers final, no tour, no breathing light, no pushes.

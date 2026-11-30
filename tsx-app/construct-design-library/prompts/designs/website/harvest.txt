@@ -1,0 +1,39 @@
+# Harvest: the shop hero of a farm-to-door vegetable box
+
+Build the first screen of a weekly vegetable box from local farms ("Harvest"). Not a poster: a scene. A kraft box stands on an oak table in a market garden at sunrise, this week's produce drops into it with weight, and the list beside it IS the box: untick something and it hops out onto the table, tick it and it jumps back in. The price follows. Subscribe stamps the delivery label on the box.
+
+## The pictures (four, all generated, directed like one shoot: low sun from the upper left, behind the scene)
+1. `scene.webp` (1536×1024): "An empty weathered dark oak farm table top fills the bottom third of the frame, seen straight-on from slightly above, wood grain sharp in the foreground, the table's far edge a clean horizontal line. Behind it, completely out of focus: a market garden at sunrise, rows of vegetable beds, a glasshouse far away, morning mist, low warm sun from the upper left with soft rays through the haze. Deep green shadows, golden light raking across the table. Upper half dark, soft, uncluttered. Nothing on the table. 50mm f/1.8, fine grain." The table's far edge is at 69.1% of the height.
+2. `box.webp` (1233×812, alpha): an open plain kraft produce box, front view, about 20° from above, no print. Its front wall starts at 55.4% of its height.
+3. `produce.webp` (1680×840, alpha): one sprite, 4×2 cells of 420 px, each piece centred: rainbow carrots, beetroot, romanesco, heirloom tomato / leek, pear, radishes, aubergine. Cut with a hard alpha so there is no halo.
+4. `vine.webp` (alpha): a tomato branch entering from the top right, leaves and a truss of cherry tomatoes. Used blurred, near the lens.
+
+## Planes, back to front
+- **Far**: the scene photo, bottom-anchored cover (30% closer on a phone), scaled 1.06. It slides ±11px sideways against the pointer. Above it a blurred conic gradient of three warm shafts from 14%/14% (screen blend), swaying −2.5° to 3° over 16 s.
+- **Mid**: the same photo again, clipped to the table (everything under the far edge), so the field can slide behind it. On it the box, 44.5cqi wide (max 720px), centred at 55.5%, standing 30% of the table's depth above the bottom. Stack: box image (brightness .86), the eight pieces, the box again clipped to its front wall (brightness .8), then over the front wall two gradients cut to the box's own shape with `mask-image`: shade deepening to the right and down (multiply) and a warm rim on the left and along the top edge (screen). Under the box: a long shadow skewed 42° toward the viewer and right, a thin contact shadow, a small orange bounce on the left.
+- **Air**: a canvas, screen blend, 90 pollen specks drifting up and right, brighter inside the diagonal shaft, each shifted by the pointer according to its depth.
+- **Near**: the vine, 47cqi wide at the top right, blur 7px, brightness .62, swaying ±1.5° over 9 s, moving ±23px with the pointer (the most).
+- A soft dark shade behind the text, and 13% film grain (SVG turbulence, overlay).
+
+## Copy and layout (1440×900)
+- Nav (26px / 44px in): sprout mark in yolk + "Harvest" (22px 700); This week's box · The growers · How it works · Gift a box (14.5px 500); "Log in" right.
+- Left column from 13.5%: kicker with a pulsing green dot "Week 48 box · order by Monday 23:00" (14px). Headline, two lines: "Vegetables picked Tuesday," white / "at your door Thursday." yolk. clamp(38px, 4.5cqi, 72px), weight 600, line-height .98, tracking −0.042em. Sub (16px, max 348px): "One box from 14 growers within 80 km of Bristol. Take out what you won't eat and the price follows. Skip any week." Button: yolk pill 54px "Subscribe" with a dark capsule inside "€28.50 a week". Under it: "2,318 Bristol households get one. No contract."
+- Right, top 17%, 286px: a dark glass panel (rgba(9,17,12,.62), blur 18px, hairline, radius 16). "In your box" + "7 of 8"; eight checkbox rows (18px box, yolk when ticked, the tick springs in; name 14px 500, farm 12px, price right, struck through when out): Rainbow carrots · Ashcombe Farm €3.60, Leeks · Wick Lane €3.40, Breakfast radishes · Ashcombe Farm €2.90, Beetroot · Hollow Oak €3.20, Romanesco · Cleeve Hill €5.40, Heirloom tomato · Glasshouse Co-op €5.20, Aubergine · Glasshouse Co-op €4.80, Concorde pears · Long Ashton Orchard €5.50 (unticked at the start: the pear waits on the table). Then a two-way switch "Every week / Every 2 weeks" and "Delivery on Thursday is free" + the total.
+
+## The motion (the signature): a small ballistic simulation
+Units are box widths, gravity 5.2/s². Every piece has a resting pose in the box (x, y, size, angle) and one on the table (centre, table line, 62–68% size, lying or upright).
+- **Packing**, when the hero comes into view: each ticked piece starts above the top of the hero, spun 160–335° away, released 350 ms + 170 ms × index. It falls, its spin easing into the resting angle, lands, bounces with restitution .32 then .22 (three contacts at most) with a decaying wobble.
+- **Untick**: the piece is thrown so it reaches its place on the table in .78 s (vx = distance / T, vy = drop / T − ½gT), in front of everything, lands with one small bounce, and a contact shadow fades in under it. **Tick**: thrown back in .74 s; in front on the way up, behind the front wall once it starts to come down.
+- At rest in the box the leaves sway ±1.2° on a 1.4 s sine, out of phase.
+- **Press the box**: every resting piece hops and settles.
+- **Subscribe**: the button turns leaf green and reads "Reserved for Thursday 26 November", the box shakes, and a white delivery label ("Harvest · wk 48 / Thu 26 Nov / 7 items · €28.50" and a barcode) is stamped on the front wall (scale 1.7 → 1 with overshoot, rotated −3°).
+- Paused off screen. Reduced motion: packed from the start, pieces change place without flight, no pollen drift, no parallax.
+
+## Sound
+A soft thud per landing: a sine from 150–190 Hz to 62 Hz in 50 ms, peak gain .02–.06 by impact speed, at most one every 45 ms. The stamp adds a triangle knock 880 → 420 Hz, 35 ms. WebAudio, created on the first click or key, silent before one and while `html[data-cd-mute="1"]`.
+
+## Type and colour
+Bricolage Grotesque (one family, 400–700). Ground #0a140f, text #f4f7f1, dim rgba(236,243,234,.72), yolk #ffd23f (button, ticks, second headline line), leaf #8fe36c (dot, reserved state). The produce is the rest of the colour.
+
+## Responsive (container queries)
+Under 1180px: nav links and farm names hide, panel 240px. Under 640px: headline 9.1cqi over three lines at the top, the box 96cqi wide on the table, the list becomes one scrolling row of chips (white when ticked) above a full-width button with the price on the right; a piece you take out is tossed off the picture instead of landing on the table.

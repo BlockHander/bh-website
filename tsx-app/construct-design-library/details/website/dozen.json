@@ -1,0 +1,59 @@
+{
+  "catalog": {
+    "slug": "dozen",
+    "kind": "website",
+    "category": "Agency"
+  },
+  "design": {
+    "slug": "dozen",
+    "title": "Dozen",
+    "kind": "website",
+    "what": "design",
+    "component": "Dozen",
+    "file": "components/design/Dozen.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=dozen&part=code&key=[REDACTED]",
+    "promptUrl": "https://www.tobiadonadon.com/api/mcp?file=dozen&part=prompt&key=[REDACTED]",
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/dozen/founder-1.webp",
+        "saveTo": "public/design/websites/dozen/founder-1.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/dozen/founder-2.webp",
+        "saveTo": "public/design/websites/dozen/founder-2.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/dozen/founder-3.webp",
+        "saveTo": "public/design/websites/dozen/founder-3.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/dozen/founder-4.webp",
+        "saveTo": "public/design/websites/dozen/founder-4.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/dozen/stage.webp",
+        "saveTo": "public/design/websites/dozen/stage.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=dozen&part=code&key=[REDACTED]\" -o components/design/Dozen.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/dozen/founder-1.webp\" -o public/design/websites/dozen/founder-1.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/dozen/founder-2.webp\" -o public/design/websites/dozen/founder-2.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/dozen/founder-3.webp\" -o public/design/websites/dozen/founder-3.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/dozen/founder-4.webp\" -o public/design/websites/dozen/founder-4.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/dozen/stage.webp\" -o public/design/websites/dozen/stage.webp"
+    ],
+    "inline": false,
+    "characters": 37011,
+    "parts": 2,
+    "prompt": true,
+    "lessons": [],
+    "tastes": [
+      "poster-wall",
+      "owned-palette",
+      "directed-photographs"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=dozen"
+  },
+  "instructions": "# Dozen · Website from Construct Design\n\nA six-week accelerator as a poster wall on black. Eight colour blocks slide and re-stack to say its three acts (ship, sell, pitch); one word is cut from a demo-day photo. Stat tiles switch the act, founders stand out of their tiles, the pointer shoves blocks.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=dozen\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=dozen&part=code&key=[REDACTED]\" -o components/design/Dozen.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/dozen/founder-1.webp\" -o public/design/websites/dozen/founder-1.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/dozen/founder-2.webp\" -o public/design/websites/dozen/founder-2.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/dozen/founder-3.webp\" -o public/design/websites/dozen/founder-3.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/dozen/founder-4.webp\" -o public/design/websites/dozen/founder-4.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/dozen/stage.webp\" -o public/design/websites/dozen/stage.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"dozen\" and what \"code\". The file comes inline in 2 parts.\n\n## Use it\nRender `<Dozen />` as the first thing on the page. It fills its container's width and is as tall as the screen (set `--design-h` on a parent to change that).\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** Big Shoulders Display (condensed, display) + JetBrains Mono (mono, figures and labels).\n- **Colour:** dark near-black ground #0b0b0e, ink #ffffff, one accent: green #19b85c.\n- **Curves:** `cubic-bezier(.3,1.32,.42,1)`, `cubic-bezier(.3,1.6,.45,1)`.\n- **Made of:** clip, sound, pointer.\nFiled under **The poster wall** (`poster-wall`), **Every hue has an owner** (`owned-palette`), **Directed photographs, one light** (`directed-photographs`). Those rules are what to keep when you make it theirs: design_taste with taste \"poster-wall\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (37,011 characters of code follow it in the file; read the file after the command has written it):\n\nDOZEN · website hero\n\nThe first screen of a six-week accelerator for solo founders, set like a\nposter wall: flat blocks of colour on black, one heavy condensed face, and\nfounders photographed in black and white, cut out and pasted onto colour.\nThe headline is modular. Eight blocks (five words, a note, a run of\nchevrons, a tally of twelve) are laid in three courses like bricks, and\nthey rearrange to say the programme's three acts:\n  SHIP IT IN TWO WEEKS.  /  SELL TO YOUR FIRST HUNDRED.  /  PITCH IT TO FORTY FUNDS.\nOn each change the blocks slide to their new places and overshoot a little,\ncrossing over one another with a hard shadow; the words roll in from below;\nthe tally recounts; every founder's tile shows what they did in that act.\nOne word is always cut out of a photograph of demo day.\nThe three stat tiles under the headline are the acts: press one. Left\nalone it walks through them. The pointer shoves the blocks (they lean away\nand spring back) and pushes the chevrons along. The founders on the bottom\nrow stand taller than their tiles and rise when you point at them.\n\nOne file, React only. Big Shoulders Display and JetBrains Mono come from\nGoogle Fonts (loaded in the CSS).\n\n  <Dozen />\n  <Dozen act={1} onCta={() => router.push(\"/apply\")} />\n\nProps\n  founder1…founder4   black-and-white cut-outs, waist up (alpha, 2:3)   \"/design/websites/dozen/founder-1.webp\" …\n  stage               the demo-day photograph the cut-out word shows   \"/design/websites/dozen/stage.webp\"\n  brand               the wordmark                                      \"Dozen\"\n  cta                 the word on the action tile                       \"Apply\"\n  act                 which act it opens on (0 ship, 1 sell, 2 pitch)   0\n  onCta               called when the action tile is pressed\n  sound               a knock as the blocks land, a tick per act        true\n\nKeyboard: the three acts are buttons (aria-pressed), the action tile is a\nbutton. Sound starts only after a first click or key press and is silent\nwhile the gallery is muted (html[data-cd-mute=\"1\"]).\nFills its container's width; height is var(--design-h, 100svh), never under\n640px. Under 640px wide it is recomposed as a two-column board. Paused off\nscreen. Reduced motion: the blocks change place at once and nothing moves\nby itself. The \"sent\" state of the action tile clears itself after 1.9 s\nso the next visitor can try it.\n\n## Another stack\nFor SwiftUI, React Native or a different web framework, the full rebuild prompt: get_design with slug \"dozen\" and what \"prompt\", or `curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=dozen&part=prompt&key=[REDACTED]\" -o Dozen.prompt.md`.\n\n## Make it theirs\n\nRender it untouched once. Then change only what makes it the user's.\n\n**Change, through the props first (they are listed at the top of the file):**\n- **The words.** The headline says what their product is, in under 10 words a customer would say. The sub-line adds one fact. The button says what happens (\"Book a table\", not \"Get started\"). Names, prices and numbers shown in the scene become their real ones: uneven and believable. Never invent logos, testimonials, ratings or statistics.\n- **The one colour.** Give the accent prop their colour. Keep it to one. Check text on it still reaches 4.5:1.\n- **Sound.** Pass sound={false} unless the product wants it. It stays silent until the first gesture either way.\n- **The pictures.** Their own photographs through the picture props, at the same crop and aspect, graded like the originals. No stock, no placeholder, no drawing standing in for a photo.\n- **The brand face,** only if they have one: swap the display face, keep the text face, retune the tracking.\n\n- **A site that scrolls** (its file takes a flow prop): on a real page pass flow, so it is a normal document that the browser scrolls, and its tour is off. Without flow it scrolls inside its own box, which is right for a preview, a card or a frame. Its sections are theirs to rewrite, reorder or cut; keep at least the hero, two sections and the closing scene.\n\n**Never change:** the composition (what sits behind what, what crosses what), the spring and timing constants, the reduced-motion branch, the pause when it is off screen, the keyboard handling. Do not wrap it in a card, add a pill badge over the headline, a second headline under it, gradient text or a glow. Do not put a second showpiece beside it.\n\n**Then the rest of the page must hold its level:** four to six sections, each with its own move or image, never three feature cards by habit. design_guide kind \"website\", topic \"layout\".\n\n**Before you say done:**\n1. Look at it at 390, 768, 1280 and 1440 wide, then 320 (nothing scrolls sideways) and 1536x864.\n2. Keyboard only: every control reachable, focus visible.\n3. Reduced motion on: complete and calm.\n4. design_guide kind \"website\", topic \"review\": run the scan and score it."
+}

@@ -1,0 +1,42 @@
+{
+  "catalog": {
+    "slug": "alarm-cards",
+    "kind": "component",
+    "category": "Press"
+  },
+  "design": {
+    "slug": "alarm-cards",
+    "title": "Alarm cards",
+    "kind": "component",
+    "what": "design",
+    "component": "AlarmCards",
+    "file": "components/design/AlarmCards.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=alarm-cards&part=code&key=[REDACTED]",
+    "promptUrl": null,
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/components/alarm-cards/portrait.webp",
+        "saveTo": "public/design/components/alarm-cards/portrait.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/components/alarm-cards/frost.webp",
+        "saveTo": "public/design/components/alarm-cards/frost.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=alarm-cards&part=code&key=[REDACTED]\" -o components/design/AlarmCards.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/alarm-cards/portrait.webp\" -o public/design/components/alarm-cards/portrait.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/alarm-cards/frost.webp\" -o public/design/components/alarm-cards/frost.webp"
+    ],
+    "inline": false,
+    "characters": 21237,
+    "parts": 2,
+    "prompt": false,
+    "lessons": [],
+    "tastes": [
+      "press"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=alarm-cards"
+  },
+  "instructions": "# Alarm cards · Component from Construct Design\n\nFrosted glass cards over a portrait, one per alarm, the next one cut off at the edge. Press a round key: it springs, the card's frost dims and the time greys. The next alarm to ring glows red. Swipe the row; left alone, it switches and drifts.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=alarm-cards\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=alarm-cards&part=code&key=[REDACTED]\" -o components/design/AlarmCards.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/alarm-cards/portrait.webp\" -o public/design/components/alarm-cards/portrait.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/alarm-cards/frost.webp\" -o public/design/components/alarm-cards/frost.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"alarm-cards\" and what \"code\". The file comes inline in 2 parts.\n\n## Use it\nRender `<AlarmCards />` where it belongs, in a container with a deliberate width.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** the page's own type.\n- **Colour:** dark near-black ground #0c0d0d, ink #ffffff, one accent: vermilion #ff3d24; neutrals #000000, #a9c4ba.\n- **Tuned to take** (its `accent` prop): #ff3d24, #2f6bff, #9ccc16, #ff3d7f. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 36px, 42px, pills.\n- **Curves:** `cubic-bezier(.3,1.4,.5,1)`, `cubic-bezier(.2,.8,.2,1)`.\n- **Made of:** color-mix, sound, pointer.\nFiled under **Press: weight, then a new shape** (`press`). Those rules are what to keep when you make it theirs: design_taste with taste \"press\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (21,237 characters of code follow it in the file; read the file after the command has written it):\n\nALARM CARDS\n\nA row of frosted glass cards over a portrait, one per alarm, the next one\ncut off at the edge. The round key on each card switches its alarm: the key\nsprings, the card's frost goes from bright to dim and the time greys. The\nnext alarm that will ring takes the accent. Swipe the row sideways (or use\nthe arrow keys); left alone, a card switches now and then and the row\ndrifts a card along and back.\n\nThe glass is drawn, not a backdrop-filter: every card carries a second,\nblurred copy of the picture, lined up with the sharp one behind it and\npushed back by as much as the row has moved, so it frosts the same in every\nbrowser and never tears while it slides.\n\nOne file, React only. Paste it anywhere in a React 18+ project.\n\n  <AlarmCards onToggle={(i, on) => save(i, on)} />\n  <AlarmCards alarms={[{ label: \"Gym\", time: \"06:30\", on: true }, …]} accent=\"#2f6bff\" />\n\nProps\n  alarms     the cards: { label, time, on }[], in the order\n             they ring                                        four of them\n  accent     the colour of the next alarm                     \"#ff3d24\"\n  onToggle   called with (index, on) when a key is pressed\n  portrait   the picture (407×310 shown; the eyes near the\n             top edge)                                        \"/design/components/alarm-cards/portrait.webp\"\n  frost      the same picture, blurred. Leave it out with\n             your own picture and it is blurred live          \"/design/components/alarm-cards/frost.webp\"\n  sound      a note up for on, down for off                   true\n  autoplay   switches and drifts by itself, silently, while\n             nobody is on it; set false in your app           true\n\nKeyboard: Tab through the round keys (Enter or Space switches); Left and\nRight move the row a card. Reduced motion: the picture holds still, cards\nchange without sliding far, nothing plays by itself.\nThe pictures live in /design/components/alarm-cards/: swap them for yours.\n\n## Make it theirs\n\nRender it untouched once and use it. Then fit it.\n\n**Change, through the props (listed at the top of the file):**\n- **The labels and values** become real. The label says what happens (\"Pay 49 euros\", not \"Submit\").\n- **The handlers** do the real thing. Loading, success and error come from the real request, never from a timer.\n- **The demo, off.** Left alone, most components play by themselves: that is for the library. In a product pass autoplay={false} (a few files call it idle). A control that presses itself is a bug.\n- **The one colour.** Give the colour prop (accent, tone or ink) the page's colour. One, not a gradient.\n- **Sound.** Pass sound={false} where the product is silent.\n\n**Never change:** the spring and timing constants, the reduced-motion branch, the keyboard handling, the focus ring. Do not wrap it in a card with a shadow, and do not put two showpiece components in one view.\n\n**Before you say done:**\n1. Mouse, then keyboard only, then touch. Interrupt it halfway: it answers from where it is.\n2. Reduced motion on: values still change, the travel does not play.\n3. A 320px container, their dark mode, contrast on their ground.\n4. design_guide kind \"component\", topic \"review\"."
+}

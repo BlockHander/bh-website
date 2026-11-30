@@ -1,0 +1,31 @@
+{
+  "catalog": {
+    "slug": "seat-stepper",
+    "kind": "component",
+    "category": "Press"
+  },
+  "design": {
+    "slug": "seat-stepper",
+    "title": "Seat stepper",
+    "kind": "component",
+    "what": "design",
+    "component": "SeatStepper",
+    "file": "components/design/SeatStepper.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=seat-stepper&part=code&key=[REDACTED]",
+    "promptUrl": null,
+    "assets": [],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=seat-stepper&part=code&key=[REDACTED]\" -o components/design/SeatStepper.tsx"
+    ],
+    "inline": false,
+    "characters": 21052,
+    "parts": 2,
+    "prompt": false,
+    "lessons": [],
+    "tastes": [
+      "press"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=seat-stepper"
+  },
+  "instructions": "# Seat stepper · Component from Construct Design\n\nA quantity stepper whose digits roll like an odometer, up when you add and down when you take away, with a tick per seat. Hold to repeat, faster the longer you hold; at the limit the number shakes with a dull knock. The price line rolls along.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=seat-stepper\n\n## Install\nRun this from the project's root. It writes the exact file. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=seat-stepper&part=code&key=[REDACTED]\" -o components/design/SeatStepper.tsx\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"seat-stepper\" and what \"code\". The file comes inline in 2 parts.\n\n## Use it\nRender `<SeatStepper />` where it belongs, in a container with a deliberate width.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** the page's own type.\n- **Colour:** dark near-black ground #000000, ink #ffffff, one accent: vermilion #e5484d; neutrals #17181a, #737270, #e8e8e7.\n- **Tuned to take** (its `tone` prop): #17181a, #0a84ff, #30c35a. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii none fixed, pills.\n- **Curves:** `cubic-bezier(.3,1.6,.5,1)`, `cubic-bezier(.3,1.25,.5,1)`.\n- **Made of:** grain, clip, color-mix, sound.\nFiled under **Press: weight, then a new shape** (`press`). Those rules are what to keep when you make it theirs: design_taste with taste \"press\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (21,052 characters of code follow it in the file; read the file after the command has written it):\n\nSEAT STEPPER\n\nA quantity stepper whose digits roll like an odometer: up when you add,\ndown when you take away, and 9 → 10 turns the wheels the way a real\ncounter would while the new digit slides in. Hold a button and it repeats,\nfaster the longer you hold. Hit the limit and the number gives a small\nshake instead of moving. The price line underneath rolls along with it.\n\nOne file, React only. Paste it anywhere in a React 18+ project.\n\n  <SeatStepper label=\"Seats\" price={19} defaultValue={3} max={10} onChange={setSeats} />\n\nProps\n  label         what you're counting                          \"Seats\"\n  value         controlled value (leave out for uncontrolled)\n  defaultValue  starting value when uncontrolled              3\n  min, max      the limits                                    1, 10\n  price         unit price for the line underneath (0 hides it)  19\n  currency      symbol before prices                          \"€\"\n  tone          the + button's colour                        \"#17181a\"\n  onChange      called with the new value\n  autoplay      add and remove a few seats while nobody is using it   true\n  sound         a tick per step (pitch follows the count), a dull knock at a limit\n                (silent under <html data-cd-mute=\"1\">)            true\n\nKeyboard: Tab to − or +, Enter or Space steps (hold to repeat); arrow keys\nstep from either button. The new total is announced politely.\nReduced motion: digits change in place, and the limit flashes instead of shaking.\n\n## Make it theirs\n\nRender it untouched once and use it. Then fit it.\n\n**Change, through the props (listed at the top of the file):**\n- **The labels and values** become real. The label says what happens (\"Pay 49 euros\", not \"Submit\").\n- **The handlers** do the real thing. Loading, success and error come from the real request, never from a timer.\n- **The demo, off.** Left alone, most components play by themselves: that is for the library. In a product pass autoplay={false} (a few files call it idle). A control that presses itself is a bug.\n- **The one colour.** Give the colour prop (accent, tone or ink) the page's colour. One, not a gradient.\n- **Sound.** Pass sound={false} where the product is silent.\n\n**Never change:** the spring and timing constants, the reduced-motion branch, the keyboard handling, the focus ring. Do not wrap it in a card with a shadow, and do not put two showpiece components in one view.\n\n**Before you say done:**\n1. Mouse, then keyboard only, then touch. Interrupt it halfway: it answers from where it is.\n2. Reduced motion on: values still change, the travel does not play.\n3. A 320px container, their dark mode, contrast on their ground.\n4. design_guide kind \"component\", topic \"review\"."
+}

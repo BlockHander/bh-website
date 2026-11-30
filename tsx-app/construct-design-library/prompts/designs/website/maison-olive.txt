@@ -1,0 +1,55 @@
+# Maison Olive: rebuild brief
+
+## What it is, for whom
+
+A one-page site for **Maison Olive**, a hair and beauty studio on Rua da Escola Politécnica in Príncipe Real, Lisbon: cuts and styling, colour and balayage, treatments, brows and lashes, bridal. The visitor knows what she wants and wants to book it tonight without phoning. The page shows the work, the people and the prices, and books a stylist and a slot in place. No gold foil, no stock smiles.
+
+## Layout at 1440
+
+Full-width sections, content in a 1440 wrap with a 4.4% gutter (64 px). A 68 px nav floats over the hero in cream; past 40 px of scroll it turns into a frosted cream bar with espresso text and a filled Book button.
+
+## Type
+
+- **Jost** (Google Fonts, 300 to 500). Display at 300 to 400 with tight tracking (-0.035em to -0.045em). Body 400 at 17 px. Labels 12 to 14 px, uppercase, tracked +0.08em to +0.2em, weight 500.
+- **Cormorant Garamond** italic 400 to 500 for one word per headline (you, visit, journal, hands, by) and the monograms.
+- At 1440: wordmark 15% of the width (216 px), "our work" 14.5%, titles 4.1 to 5.6%.
+
+## Colour tokens
+
+cream `#f1ebe0` (page), bone `#e8dfd0`, sand `#d6c2a3`, **olive `#8a8461` (the accent)**, deep olive `#5b5a3d`, khaki `#a49c74`, espresso `#2a2420`, ink `#1f1a16`, muted `#5e544b`. The accent swaps to clay `#a0705a` or slate `#6a7480`; derive deep from it (62% accent into ink).
+
+## Sections in order
+
+1. **Hero**, full viewport. A close-up portrait fills it under a soft espresso gradient. Centred, the wordmark "maison olive" in cream. Under it a hairline runs from the left edge to a tag "Hair · Colour · Beauty · Príncipe Real, Lisboa". Bottom: a two-line lede, a cream pill "Book an appointment" and the phone number.
+2. **Studio**, olive ground. A tall braid photo, a wide photo of a stylist cutting, the headline "Hair that looks like *you*, on your best day.", a paragraph and a link "See services and prices".
+3. **Stats**, cream. "at maison olive," with a paragraph and five service chips; a 2x2 grid of counters (12 years, 5 stylists, 140 colours a week) and an espresso cell with stars and 4.9.
+4. **Booking**, bone. "book your *visit*" with a note (no card needed, pay in the studio). The widget below; the section is sticky, so the next one slides over it.
+5. **Our work**, pinned for 1.22 screens on a ground split olive (top 46%) and cream. Eight photos start scattered, tilted and scaled, and assemble into a 4x2 grid as you scroll; captions ("Lived-in blonde · Inês") fade in only when the grid has formed. "our work" sits below, its tracking tightening.
+6. **The journal**: four 3:4 story cards (colour, brows, bridal, treatments), each with a read time.
+7. **The house ritual**, deep olive: a square product photo and "Three oils. *No silicone.* Nothing you can't pronounce." with three numbered products and prices.
+8. **Team**: "five pairs of *hands*" and five cards, each a coloured monogram circle, name, italic role, specialities.
+9. **Reviews**: "4.9 out of five, from 1,284 reviews" with stars, then a slow marquee of italic quote cards.
+10. **Visit**, sand: "come *by*", address, transit, an hours table with Sunday and Monday closed, Book and phone; the studio interior.
+11. **Footer**, espresso: the wordmark across the full width in sand, then links and copyright.
+
+## The booking widget and its demo
+
+A rounded 22 px card in three columns (1.2 : 1.05 : 0.86). **01 Service**: four category tabs in a bone pill track (the selected one espresso); four rows of name, duration, price and a 38 px round toggle (plus, or a filled olive tick that turns a full turn). **02 Stylist**: "Any" plus five monogram radios. **03 Day**: eight December day tiles; Sunday and Monday struck through and disabled. **04 Time**: eight slot pills; slots taken for the chosen stylist are struck and disabled. **Your visit**, espresso: chosen services with prices, stylist, when, and Time and Total that count to the new sum in 700 ms on every change; Confirm is disabled until a service, day and time exist. Confirm wipes up a deep olive panel: a tick, "You're booked.", the full sentence, a reference and "Book another visit".
+
+Demo, when it scrolls in: a 26 px espresso cursor with a cream halo glides (260 to 290 ms, ease in-out) and presses Colour, Balayage, Gloss and tone, Inês, Thursday 11, 11:00, Confirm; each press squeezes the cursor and the target for 80 ms. A real press stops it.
+
+## Imagery
+
+Five photos, warm window light, honey and olive grade, soft grain, unposed. Hero: an extreme close-up of a freckled face, gold nose ring, fingertip at the lip. Braid: a loose blonde braid over sun-browned shoulders, vertical. Stylist: cream linen, cutting long wavy hair by an arched mirror. Products: three amber droppers and a wooden comb on travertine against olive. Interior: travertine counter, olive velvet chairs, round brass mirrors. Nobody smiles into the lens.
+
+## Motion
+
+Hero: the photo settles from scale 1.32 and 70% brightness over 2.2 s (cubic-bezier(.19,1,.22,1)); the wordmark tracks from +0.1em to -0.045em over 1.9 s; the line draws at 0.75 s; the rest fades up by 1.2 s. Headlines rise word by word from masks (1 s, 70 ms stagger). Photos clip-reveal and drift on a light parallax; counters run 1.8 s; the marquee moves 38 px/s. Everything else animates transform, opacity and clip-path only; the two tracking moves (the wordmark, "our work") change letter-spacing on a single nowrap line.
+
+## Phone
+
+At 390: the wordmark breaks onto two lines at 27% of the width, left aligned; nav links hide behind the Book button; the widget stacks into one column with tabs in a 2x2 grid; the collage becomes a 2x4 grid over 1.7 screens; journal cards swipe sideways; team cards go two across.
+
+## Voice and access
+
+Copy: short, warm, specific. Every control is a real button; stylists, days and times are radios with state; disabled slots say "taken". Reduced motion shows everything finished and still, the collage assembled.

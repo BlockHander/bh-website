@@ -1,0 +1,51 @@
+# Lump: send and get paid on one screen (iPhone)
+
+Build the pay screen of Lump, the money app of a one-person company. Sending money and asking for it are the same screen, and it never navigates: it changes state. Near-black ground, ONE flat loud colour, a big soft blob as the content, type used as graphics, one large white disc. Refuse the fintech default: no keypad, no card stack, no list of rows, no gradients, no shadows.
+
+Build it in **SwiftUI first** (iOS 26), then notes for React Native.
+
+## Tokens
+- Ground `#0B0B0D`, paper `#F6F6F4`, dim `#8B8B93`. One tone, **`#FF5FA2`** (flat pink): the blob, the amount, the selected person, the line. Everything that sits on the tone is ground-black. No other colour.
+- Type: **Funnel Display** (Google Fonts), all lowercase. Mode words 60/58, weight 400, tracking −5%. The amount 190 pt, weight 500, line height 0.8. Monogram 70, weight 500, tracking −6%. Name 26/500. Small text 13–13.5 in dim. Status bar in SF.
+
+## Layout (393×852 pt), compose state
+1. y 62: a two-lobe glyph in the tone and "lump" (17, semibold); right, "€12,406.20 ready".
+2. y 98: the switch is two stacked words, **send** and **get paid**. The active one is paper, the other paper at 24% and scaled 0.94.
+3. The blob: centre (120, 358), about 190 pt across, in the tone, with the person's monogram ("hn") in black on it. Under it (y 470) the name "halima ncube" and "photographer · cape town".
+4. y 548: five small shapes (39 pt, the same five-lobe shapes at 19%), dark `#1E1E23` with a monogram; the chosen one is in the tone, lifted 5 pt.
+5. Bottom left: a white disc, 92 pt, at (20, 666), with a thin (1.5 pt) arrow pointing up-right for send, down-left for get paid. Beside it "lands in / seconds" (19) and "no fee".
+6. The amount is the right edge: "€1,840" turned 90° counter-clockwise, reading upwards from y 778, its baseline 3 pt from the right edge. It is fitted: scale = min(1, 656 ÷ its width).
+7. One long thin line (1.1 pt, tone at 55%) comes in from the left at y 300, passes over the blob, runs straight down x 240.5 beside the amount, turns under the disc and ends as a 64 pt ring around it. A 23 pt ring with two chevrons rides the straight part: its height is amount ÷ limit.
+
+## The blob (the signature)
+Five lobes per person (x, y, radius from the centre):
+- hn `(−40,−38,46) (44,−44,38) (−38,46,40) (44,40,48) (0,0,24)`
+- sb `(−44,−44,50) (−12,−10,44) (16,14,44) (46,44,52) (−58,−62,22)`
+- tv `(0,−50,48) (−48,30,50) (48,30,50) (0,6,42) (0,−86,18)`
+- po `(−14,12,72) (56,−56,34) (−70,62,24) (−14,12,50) (72,−78,16)`
+- kp `(−46,−48,42) (−48,2,44) (−42,50,44) (10,54,44) (56,46,42)`
+
+It is a metaball: field = Σ (r²/d²)², the skin is where the field is 1 (so one lobe alone is a circle of its radius and near lobes grow a neck). Sample the field on a 3 pt grid over the lobes' box, find the skin on every grid edge by interpolating `1 − field^(−¼)`, chain the crossings into loops (marching squares), smooth with quadratic curves through the midpoints, fill flat.
+Every lobe is on a spring to its place (stiffness 150, damping 9; radius 210/10), so:
+- it breathes: each target drifts ±3.4 pt on slow sines, radius ±2.8%;
+- choosing another person changes the targets and the shape flows over with a wobble;
+- a touch pushes the lobes away from the finger (impulse 150 ÷ (1 + d/60)) and squeezes their radius; holding and pulling drags the nearest lobes with the finger (weight 0.85·e^(−d²/2·62²)); letting go snaps back;
+- every 5–7 s it gets a small poke by itself.
+
+## The amount wheel
+Drag anywhere on the right third: 5 pt of travel is one notch of €10, up is more. On release with speed it keeps rolling and slows (velocity × e^(−3.4t)). Each digit is a column of 0–9 that slides to its place (420 ms, overshoot). While it moves the number stretches up to 7% along its length. Limits: €10 to the balance (send) or €20,000 (get paid). A tick per notch, its pitch rising with the amount (760 → 2260 Hz).
+
+## Sending
+Press the disc:
+1. 0–780 ms: every lobe's radius is multiplied by 1 → 12 (ease in-out cubic): the blob swells until its colour is the whole screen. The arrow flies off the disc.
+2. At 42% the amount turns black and swings: rotation −90° → 0° on a loose spring (stiffness 74, damping 7.4, so it overshoots and settles), while its corner moves to (20, 166) and it scales to fit 353 pt.
+3. Landed, all in black on the tone: the word **sent** where "send" was; the amount flat under it; a black blob (the same lobes at 84%, 22 pt lower) pops in under the monogram, which turns to the tone; a thin ring at the right with "0.8 / seconds"; a black bubble (radius 36, bottom-left corner 7) "it has landed", "halima has it. ref LMP-48213", "€10,566.20 left to spend"; a tick draws on the white disc; a black disc with the word "done" beside it.
+4. Done (or 5 s): the colour shrinks back into the blob in 660 ms and the amount swings back to the edge.
+Get paid is the same with "asked", "14 / days to pay", "the pay link is out".
+Sound: a low thump and three rising notes on press, three bell notes (784, 1175, 1568 Hz) when it lands. Reduce Motion: no breathing, the colour and the amount change place at once.
+
+## SwiftUI notes
+Draw the blob in a `Canvas` inside `TimelineView(.animation)`; keep the lobes and springs in an `@Observable` model stepped each frame, and build a `Path` from the marching-squares loops (or use `Canvas` with `addFilter(.alphaThreshold)` + `.blur` over plain circles for the same union). The amount: `Text` with `.contentTransition(.numericText(value:))`, `.rotationEffect(.degrees(angle), anchor: .topLeading)` driven by a `spring(response: 0.7, dampingFraction: 0.45)`. The wheel: `DragGesture` with `.sensoryFeedback(.selection, trigger: amount)`; momentum from `predictedEndTranslation`. Landing: `.sensoryFeedback(.success, trigger: landed)`.
+
+## React Native
+`@shopify/react-native-skia`: a `Path` rebuilt per frame from a Reanimated shared value in `useFrameCallback`; `react-native-gesture-handler` `Pan` for the wheel and the pull; `withSpring` for the swing.

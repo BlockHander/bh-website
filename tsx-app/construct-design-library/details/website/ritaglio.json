@@ -1,0 +1,83 @@
+{
+  "catalog": {
+    "slug": "ritaglio",
+    "kind": "website",
+    "category": "Studio"
+  },
+  "design": {
+    "slug": "ritaglio",
+    "title": "Ritaglio",
+    "kind": "website",
+    "what": "design",
+    "component": "Ritaglio",
+    "file": "components/design/Ritaglio.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=ritaglio&part=code&key=[REDACTED]",
+    "promptUrl": "https://www.tobiadonadon.com/api/mcp?file=ritaglio&part=prompt&key=[REDACTED]",
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/ritaglio/pool.webp",
+        "saveTo": "public/design/websites/ritaglio/pool.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/ritaglio/swimmer.webp",
+        "saveTo": "public/design/websites/ritaglio/swimmer.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/ritaglio/floater.webp",
+        "saveTo": "public/design/websites/ritaglio/floater.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/ritaglio/diver.webp",
+        "saveTo": "public/design/websites/ritaglio/diver.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/ritaglio/ball.webp",
+        "saveTo": "public/design/websites/ritaglio/ball.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/ritaglio/ring.webp",
+        "saveTo": "public/design/websites/ritaglio/ring.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/ritaglio/umbrella.webp",
+        "saveTo": "public/design/websites/ritaglio/umbrella.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/ritaglio/lido.webp",
+        "saveTo": "public/design/websites/ritaglio/lido.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/ritaglio/market.webp",
+        "saveTo": "public/design/websites/ritaglio/market.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/ritaglio/parade.webp",
+        "saveTo": "public/design/websites/ritaglio/parade.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=ritaglio&part=code&key=[REDACTED]\" -o components/design/Ritaglio.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/ritaglio/pool.webp\" -o public/design/websites/ritaglio/pool.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/ritaglio/swimmer.webp\" -o public/design/websites/ritaglio/swimmer.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/ritaglio/floater.webp\" -o public/design/websites/ritaglio/floater.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/ritaglio/diver.webp\" -o public/design/websites/ritaglio/diver.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/ritaglio/ball.webp\" -o public/design/websites/ritaglio/ball.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/ritaglio/ring.webp\" -o public/design/websites/ritaglio/ring.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/ritaglio/umbrella.webp\" -o public/design/websites/ritaglio/umbrella.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/ritaglio/lido.webp\" -o public/design/websites/ritaglio/lido.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/ritaglio/market.webp\" -o public/design/websites/ritaglio/market.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/ritaglio/parade.webp\" -o public/design/websites/ritaglio/parade.webp"
+    ],
+    "inline": false,
+    "characters": 34419,
+    "parts": 2,
+    "prompt": true,
+    "lessons": [],
+    "tastes": [
+      "poster-wall",
+      "type-is-the-picture"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=ritaglio"
+  },
+  "instructions": "# Ritaglio · Website from Construct Design\n\nA paper-cut animation studio. Beside two huge words on black lies a pool of cut paper, and its pieces move in stop-motion: the swimmer does lengths, the diver hops, the ball is lifted and carried in steps. Pick any piece up and put it down.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=ritaglio\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=ritaglio&part=code&key=[REDACTED]\" -o components/design/Ritaglio.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/ritaglio/pool.webp\" -o public/design/websites/ritaglio/pool.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/ritaglio/swimmer.webp\" -o public/design/websites/ritaglio/swimmer.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/ritaglio/floater.webp\" -o public/design/websites/ritaglio/floater.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/ritaglio/diver.webp\" -o public/design/websites/ritaglio/diver.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/ritaglio/ball.webp\" -o public/design/websites/ritaglio/ball.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/ritaglio/ring.webp\" -o public/design/websites/ritaglio/ring.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/ritaglio/umbrella.webp\" -o public/design/websites/ritaglio/umbrella.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/ritaglio/lido.webp\" -o public/design/websites/ritaglio/lido.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/ritaglio/market.webp\" -o public/design/websites/ritaglio/market.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/ritaglio/parade.webp\" -o public/design/websites/ritaglio/parade.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"ritaglio\" and what \"code\". The file comes inline in 2 parts.\n\n## Use it\nRender `<Ritaglio />` as the first thing on the page. It fills its container's width and is as tall as the screen (set `--design-h` on a parent to change that).\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** Archivo (wide grotesk, display).\n- **Colour:** dark near-black ground #0e0d0c, ink #f3ecdc, one accent: vermilion #e9462f; neutrals #ffffff.\n- **Tuned to take** (its `accent` prop): #e9462f, #f5c63c, #8ed3ae, #f29ab5. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 10px, 99px, pills.\n- **Made of:** grain, sound, pointer.\nFiled under **The poster wall** (`poster-wall`), **The type is the picture** (`type-is-the-picture`). Those rules are what to keep when you make it theirs: design_taste with taste \"poster-wall\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (34,419 characters of code follow it in the file; read the file after the command has written it):\n\nRITAGLIO · website hero\n\nThe first screen of a paper-cut animation studio. A black field carries an\noval tag, two huge words in a wide heavy face, one line and a button. Beside\nit stands the film that is on the table right now: a swimming pool made of\ncut paper, and six loose pieces lying on it (a swimmer, a girl floating, a\ndiver, a beach ball, a lifebuoy, a sun umbrella).\n\nThe paper moves the way the studio moves it: in stop-motion. Nothing glides.\nTwelve times a second every piece is put in a new place and held there: the\nswimmer does lengths and turns, the diver hops on the tiles, the ball bobs\nand turns, and every so often a piece is lifted off the sheet (its shadow\ngrows), carried a little way in steps and put down again. A frame counter in\nthe corner counts the poses. The asterisk turns one notch at a time and the\nheadline arrives as cut letters that land one by one.\n\nThe pointer is a hand: the piece under it lifts, and you can drag it and put\nit down anywhere on the sheet (it moves in steps too, with a paper tap when\nit lands). Left alone for a few seconds, the animator puts it back.\n\nOne file, React only. The typeface (Archivo, with its width axis) comes from\nGoogle Fonts, loaded in the CSS.\n\n  <Ritaglio />\n  <Ritaglio line1=\"made by\" line2=\"Hand\" accent=\"#f5c63c\" fps={8} />\n\nProps\n  brand     the wordmark                              \"Ritaglio\"\n  tag       the oval tag, \" / \" breaks the line       \"Paper-cut / animation studio\"\n  line1     the headline's first word(s)              \"paper\"\n  line2     the headline's second word(s)             \"Moves\"\n  lede      the line under it                         \"A stop-motion studio in Bologna. …\"\n  cta       the button                                \"Watch the reel\"\n  accent    the colour of the oval tag                \"#e9462f\"\n  fps       poses a second, 6 to 14                   12\n  pool      the sheet the film lies on                \"/design/websites/ritaglio/pool.webp\"\n  swimmer, floater, diver, ball, ring, umbrella       the six cut-outs (transparent)\n  lido, market, parade                                three square stills for the film list\n  sound     a tiny paper tap when a piece lands       true\n  onCta     called when the button is pressed\n\nFills its container's width; height is var(--design-h, 100svh), never under\n640px. Responsive by container query: on a phone the sheet lies across the\ntop and the black field with the words sits under it.\nThe scene pauses off screen and in a hidden tab. Self-play (the lifted\npiece) waits about six seconds after any real touch.\nReduced motion: one finished frame, no entrance, no loop; pieces can still\nbe lifted and moved.\nKeyboard: every piece is a button. Focus lifts it, the arrow keys move it a\nstep, Enter or Space makes it hop.\nSound: silent until the visitor interacts, when `sound` is false, and when\n<html data-cd-mute=\"1\">. The AudioContext is created on the first sound.\n\n## Another stack\nFor SwiftUI, React Native or a different web framework, the full rebuild prompt: get_design with slug \"ritaglio\" and what \"prompt\", or `curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=ritaglio&part=prompt&key=[REDACTED]\" -o Ritaglio.prompt.md`.\n\n## Make it theirs\n\nRender it untouched once. Then change only what makes it the user's.\n\n**Change, through the props first (they are listed at the top of the file):**\n- **The words.** The headline says what their product is, in under 10 words a customer would say. The sub-line adds one fact. The button says what happens (\"Book a table\", not \"Get started\"). Names, prices and numbers shown in the scene become their real ones: uneven and believable. Never invent logos, testimonials, ratings or statistics.\n- **The one colour.** Give the accent prop their colour. Keep it to one. Check text on it still reaches 4.5:1.\n- **Sound.** Pass sound={false} unless the product wants it. It stays silent until the first gesture either way.\n- **The pictures.** Their own photographs through the picture props, at the same crop and aspect, graded like the originals. No stock, no placeholder, no drawing standing in for a photo.\n- **The brand face,** only if they have one: swap the display face, keep the text face, retune the tracking.\n\n- **A site that scrolls** (its file takes a flow prop): on a real page pass flow, so it is a normal document that the browser scrolls, and its tour is off. Without flow it scrolls inside its own box, which is right for a preview, a card or a frame. Its sections are theirs to rewrite, reorder or cut; keep at least the hero, two sections and the closing scene.\n\n**Never change:** the composition (what sits behind what, what crosses what), the spring and timing constants, the reduced-motion branch, the pause when it is off screen, the keyboard handling. Do not wrap it in a card, add a pill badge over the headline, a second headline under it, gradient text or a glow. Do not put a second showpiece beside it.\n\n**Then the rest of the page must hold its level:** four to six sections, each with its own move or image, never three feature cards by habit. design_guide kind \"website\", topic \"layout\".\n\n**Before you say done:**\n1. Look at it at 390, 768, 1280 and 1440 wide, then 320 (nothing scrolls sideways) and 1536x864.\n2. Keyboard only: every control reachable, focus visible.\n3. Reduced motion on: complete and calm.\n4. design_guide kind \"website\", topic \"review\": run the scan and score it."
+}

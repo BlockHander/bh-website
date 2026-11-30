@@ -1,0 +1,33 @@
+{
+  "catalog": {
+    "slug": "glass-deck",
+    "kind": "component",
+    "category": "Drag"
+  },
+  "design": {
+    "slug": "glass-deck",
+    "title": "Glass deck",
+    "kind": "component",
+    "what": "design",
+    "component": "GlassDeck",
+    "file": "components/design/GlassDeck.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=glass-deck&part=code&key=[REDACTED]",
+    "promptUrl": null,
+    "assets": [],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=glass-deck&part=code&key=[REDACTED]\" -o components/design/GlassDeck.tsx"
+    ],
+    "inline": false,
+    "characters": 39292,
+    "parts": 2,
+    "prompt": false,
+    "lessons": [],
+    "tastes": [
+      "glass",
+      "drag",
+      "owned-palette"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=glass-deck"
+  },
+  "instructions": "# Glass deck · Component from Construct Design\n\nGlass cards to sort with a flick. Clouds of deep colour drift inside each one, bending at the rim like real glass. Drag the top card: it clicks as it crosses the line and whooshes when thrown. Left alone, it sorts itself.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=glass-deck\n\n## Install\nRun this from the project's root. It writes the exact file. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=glass-deck&part=code&key=[REDACTED]\" -o components/design/GlassDeck.tsx\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"glass-deck\" and what \"code\". The file comes inline in 2 parts.\n\n## Use it\nRender `<GlassDeck />` where it belongs, in a container with a deliberate width.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** the page's own type.\n- **Colour:** light white ground #ffffff, ink #000000, accents: ink blue #061445, cobalt #1640e0, cobalt #5d8bff; neutrals #17181a, #dfe8ff, #3a0806.\n- **Shape:** radii 3px, pills.\n- **Curves:** `cubic-bezier(.2,.65,.35,1)`, `cubic-bezier(.3,1.3,.5,1)`.\n- **Made of:** canvas, grain, 3d, clip, sound, pointer.\nFiled under **Glass with something behind it** (`glass`), **Drag: the finger is the physics** (`drag`), **Every hue has an owner** (`owned-palette`). Those rules are what to keep when you make it theirs: design_taste with taste \"glass\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (39,292 characters of code follow it in the file; read the file after the command has written it):\n\nGLASS DECK\n\nA stack of glass cards to sort with a flick. Each card is a slab of deep,\nsaturated glass with clouds of colour drifting inside it like ink in water;\nthey bend at the rounded rim, with a faint colour fringe, the way they\nwould through real glass. Drag the top card: it tilts with your hand and turns a little in\n3D, a \"Keep\" or\n\"Skip\" badge fades in by direction, and the card behind rises to meet it.\nThrow it past the threshold (or flick it fast) and it flies off; let go\nshort and it springs back, carrying your speed. When the deck runs out,\n\"Shuffle again\" deals a fresh one. It clicks as the drag crosses the\nline where it will count, and lets out a short whoosh when thrown.\n\nOne file, React only. Paste it anywhere in a React 18+ project.\n\n  <GlassDeck onSwipe={(card, dir) => save(card.id, dir === \"right\")} />\n\nProps\n  cards      the cards: { id, title, note, meta }        five app ideas\n  palette    \"vivid\" | \"ocean\" | \"silver\"                \"vivid\"\n  threshold  how far to drag before it counts, in px     100\n  autoplay   sorts itself while nobody's there           true\n  onSwipe    called with (card, \"left\" | \"right\")\n  sound      ticks and a whoosh on your own sorts (never on autoplay)  true\n\nAutoplay: while it's on screen and nobody's pointing at it or focused in\nit, it throws a card every couple of seconds and shuffles when it runs out.\nA hover or a focus takes over at once; it waits 1.5s after you leave.\n\nKeyboard: focus the top card and press ← to skip, → to keep; the Skip and\nKeep buttons do the same. Each sort is announced. Touch: horizontal drags\nsort, vertical swipes still scroll the page.\nReduced motion: cards leave and arrive with a quick fade, no springs, and\nthe smoke holds still.\nThe bending rim is an SVG filter (a displacement map drawn once on a\ncanvas); without it the cards keep their glass edge and colour.\n\n## Make it theirs\n\nRender it untouched once and use it. Then fit it.\n\n**Change, through the props (listed at the top of the file):**\n- **The labels and values** become real. The label says what happens (\"Pay 49 euros\", not \"Submit\").\n- **The handlers** do the real thing. Loading, success and error come from the real request, never from a timer.\n- **The demo, off.** Left alone, most components play by themselves: that is for the library. In a product pass autoplay={false} (a few files call it idle). A control that presses itself is a bug.\n- **The one colour.** Give the colour prop (accent, tone or ink) the page's colour. One, not a gradient.\n- **Sound.** Pass sound={false} where the product is silent.\n\n**Never change:** the spring and timing constants, the reduced-motion branch, the keyboard handling, the focus ring. Do not wrap it in a card with a shadow, and do not put two showpiece components in one view.\n\n**Before you say done:**\n1. Mouse, then keyboard only, then touch. Interrupt it halfway: it answers from where it is.\n2. Reduced motion on: values still change, the travel does not play.\n3. A 320px container, their dark mode, contrast on their ground.\n4. design_guide kind \"component\", topic \"review\"."
+}

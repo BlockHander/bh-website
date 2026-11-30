@@ -1,0 +1,87 @@
+> For a component, "motion" is covered by the website guide "motion". Here it is.
+
+# Website: motion
+
+Motion explains change. Nothing moves that did not change, except one signature moment people remember.
+
+## Rules
+
+- **Content is visible by default.** Never hide content in CSS and wait for JavaScript to reveal it: a slow device, a crawler or a screenshot sees blank sections.
+- **Reduced motion.** Wrap anything bigger than a fade in @media (prefers-reduced-motion: no-preference). Marquees and parallax stop completely. Every library design already has a reduced-motion branch: keep it.
+- **Durations.** 120 to 200ms for feedback, 250 to 400ms for transitions, longer only for a cinematic moment.
+- **Easing.** No linear and no default ease for movement. A strong ease-out for entrances: cubic-bezier(.2,.8,.2,1). Springs for physical things, written as a linear() easing kept in a custom property (some build tools drop a literal linear() inside the animation shorthand, and every rule after it).
+- **Interruptible.** Hover and press answer instantly and reverse from where they are.
+- **Cheap.** Animate transform and opacity only. Pause loops that are off screen. Nothing that causes layout every frame.
+- **The moment it opens.** The first painted frame is already a finished design: sizes set so the fallback font matches the web font (no jump when it swaps), the hero picture with width, height and fetchpriority high, nothing blank while the script mounts. Entrances arm only after mount and start from a state that already looks good. No animated blur, no backdrop-filter over a large or moving area, one requestAnimationFrame loop at most, a full-screen canvas at a device pixel ratio of 1.5 or less (2 for small ones). A page that stutters or shows blocks for its first second is judged by that second.
+
+## The signature
+
+One interaction someone would describe to a friend, born from the idea, done perfectly. A bakery menu where today's loaves strike through as they sell out. A museum shop where the object turns as the pointer crosses it.
+
+The hero you took **is** the signature. One per page. Do not add a second showpiece beside it, and do not wrap it in an entrance animation of your own.
+
+Not a signature: fade-up on scroll, a hover lift, a marquee, a typing effect, a cursor follower.
+
+## A hero that plays by itself
+
+A hero that moves with nobody touching it is judged in the first two seconds, on a feed, in a film or in a grid of other sites. Rules from the library's own films (the first cut of a nine-site film came back as "too little motion, and all too slow"):
+
+- **No still second.** In any one second something on the screen must visibly change: a card arrives, a word is written, a light crosses, an object turns. A loop that plays 1 s and holds 3 s reads as a still picture.
+- **One change every 1.6 to 2.5 s,** not every 4 to 5 s. A carousel step, a slide, a word: 1.6 to 2 s each. Holds are 0.5 to 0.8 s, long enough to read one short line, no longer.
+- **Something continuous under the steps:** a slow push on the photograph (scale 1.02 to 1.16 over 5 s), a drift between the planes, a breathing light. Steps alone leave dead air between them.
+- **Big enough to see small.** Motion must read when the page is a third of a phone screen: move things by 2% of the width or more, tilt a window 6 degrees, not 1. A 3 px parallax is invisible there.
+- **The pointer adds, it never pauses.** Moving the pointer may steer the scene; only a click or a drag may hold the self-play, and for a few seconds.
+- **Measure it.** Record 10 s, compare frames four times a second, and count the seconds with no change: the count must be 0. Then look at eight stills side by side: if two neighbours look the same, it is too slow.
+
+Faster is not frantic: keep the easing (ease-out, springs), cut the waiting. A full-screen flash on every beat is out; soften strobes to a quarter.
+
+## A figure that moves, from one photograph
+
+A head that turns, a chin that lifts, a hand that reaches: in the library these are one photograph, never a video and never two photographs dissolved into each other (a dissolve between two faces flutters, and reads as broken).
+
+- **The method:** a transparent cut-out and a depth map of it (any monocular depth model; white is near), drawn in a small WebGL shader. Each pixel is pulled sideways by (depth - axis) x angle for a turn, or up and down for a nod, in two passes so the pull uses the depth of where it lands. The slopes of the depth map are lit by 1 + slope x angle, so the light moves with the turn.
+- **Prepare the depth map or it tears:** set the axis of the turn (the spine, the neck) to mid grey. Fade the relief to nothing at what must not move (shoulders, a cuff). Carry each value about 40px past the outline. Blur it by about 1% of the width. A sharp map rips at the nose and the fingers at 8 degrees; a soft one turns like one object.
+- **Small angles, slow, eased:** 8 to 14 degrees of yaw, 10 to 12 of pitch, one move in 2.5 to 4 s, a hold, the way back. Ease in and out of rest. Hair, a braid or a sleeve may follow a little late.
+- **One action per figure,** and the scene answers it: he looks up and the whole hero comes into light. She turns and a glint crosses her glasses. The hands touch and a spark is born.
+- **The pointer steers it** by a few degrees and never stops it. Without WebGL the plain photograph stands; with reduced motion, the finished, lit pose.
+
+## Light with depth
+
+A glare is what makes these heroes feel photographed. It is built in layers, like a lens sees it, never as one white blob:
+
+1. a small hot core (near white, 1 to 2% of the width) at the source,
+2. a soft bloom around it in the scene's own colour (10 to 30% of the width, screen or plus-lighter),
+3. one thin streak through the core, horizontal, fading at both ends,
+4. the light landing on things: the slopes of the figure brighten on the side of the source, the headline's glow rises, glass edges catch a highlight, the ground lifts a few percent.
+
+It arrives in 300 to 600 ms, settles over 1.5 to 2.5 s, and is tied to the action (the touch, the turn, the look). One source of light per scene. Grain at 2 to 4% over everything keeps the gradients from banding.
+
+## A page that shows itself
+
+A long page in a card, a feed or a film cannot wait for a wheel. The library's scrolling sites carry a tour:
+
+- The hero plays its signature once (4 to 6 s). Then the page glides to the next section (1.1 to 1.6 s, ease in and out, by setting scrollTop each frame; never scroll-behavior: smooth and never scrollIntoView, which move the page around it), rests while that section's own motion plays (2.5 to 4 s), and goes on. From the end it returns to the top in one long move.
+- Any wheel, touch, press or key stops the tour; it goes on a few seconds after the last one, from where the visitor is.
+- Reveals read the box that scrolls (IntersectionObserver with that box as root), so the same sections work inside a card and as a real page.
+- Inside a card on a page that scrolls, close the box to the wheel (overflow-y: hidden; the tour still sets scrollTop) and take overscroll-behavior: contain off it. A box that contains its overscroll swallows the wheel even when it cannot scroll, and the page around it stands still under the pointer.
+- On the user's real site, pass the design's flow prop: the page then scrolls as a normal document and the tour is off.
+
+## The designs' own feel
+
+Each design's timing lives in constants near the top of its file: spring stiffness and damping, durations, how far things travel. They were tuned by hand on the real thing. Change the words, the colour and the pictures. Leave the physics.
+
+Everything around them (press, sheets, dialogs and menus, toasts, page changes, drag) is FEEL's job: run /feel if it is installed. It knows the library's files by their first comment and does not touch their motion.
+
+## Tools worth using
+
+- View Transitions for page and state changes (Firefox falls back to an instant change, which is fine).
+- Scroll-driven animations (animation-timeline: view()) behind @supports, with a good static version.
+- @starting-style for things that appear (dialogs, popovers).
+- GSAP or Motion only if the project already has them.
+
+## Before you say done
+
+Scrub the signature at five moments and look at each frame: is every one of them a good still? Turn reduced motion on: is the page complete and calm? Leave the tab and come back: did the loop pause and resume without a jump?
+
+---
+More for a component: design_guide with kind "component" and topic "process", "platforms", "library", "review".

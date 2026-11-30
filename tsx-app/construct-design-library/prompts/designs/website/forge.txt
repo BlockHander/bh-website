@@ -1,0 +1,28 @@
+# Forge: AI coding agent launch hero
+
+Build the first screen of a coding-agent product on a pure white ground. The product moment is drawn in code, but shot like a film: the repository lies on a floor that runs away from the viewer to a white horizon, and every line the agent writes is typed in white-hot and cools to ink like forged metal. No dark dev-tool look, no screenshots, no images.
+
+## Layers (back to front)
+1. **The code floor (the signature).** A wide sheet (150% of the hero width, centred) in CSS 3D: parent `perspective: 760px; perspective-origin: 50% -20%`, the sheet `transform-origin: bottom; rotateX(64deg)`, starting at 40% of the hero height and bleeding off the bottom. It holds ~40 rows of real code in three panes laid side by side (grid 1fr / 1.5fr / 1fr) with 1.5px hairline borders (#e2e5e8) that converge to the horizon:
+   - left: a test file (`describe("cartTotal"…`, `it("survives two webhooks at once"…`) in pale grey;
+   - middle: the file being fixed, `cart/total.ts` (`export async function cartTotal(cartId: string) {` …), with line numbers (#d6d9dd), keywords in ink #1e2126 weight 500, the rest #a2a7ae, strings #6b7280;
+   - right: the terminal (`$ pnpm test cart`, `✓ cart/total.test.ts > survives two webhooks 41ms` with the ✓ in #1fae5b, `Tests 412 passed (412)`, `→ pull request #2481 opened`).
+   Rows scroll slowly away from the viewer (24 rows a minute; translateY on the list each frame, recycle the far row to the near end).
+2. **The strike.** Every 3.6 s the agent picks the row 9 from the near edge: the old line is struck through (2px #e2553a line-through, gutter "−"), then 0.56 s later it is replaced by a new line (e.g. `await using lock = await lockCart(cartId);`) typed two characters every 28 ms behind an orange caret, gutter "+". The new line's background runs an 8 s cooling keyframe: #fffdf0 with a big yellow glow → #ffd84a → #ff8a1f (white text) → #e33a1a → transparent with ink text. At the same moment a warm radial pool (rgba(255,170,40,.42) fading out) blooms on the floor under the row over 3.4 s, 16 sparks (3px, #fffbe6 → #ffc13a → #ff5a1f, orange glow) burst up from the line's start, and an anvil ping sounds (two sine partials 2380 + 3570 Hz, 60 ms, peak gain .03).
+3. **Haze:** white from the top to 44%, fading to clear by 74%, plus soft white at the left and right edges, so the floor dissolves into the horizon.
+4. **Content.**
+
+## Content
+- Nav: an anvil mark + "Forge" (Mona Sans 720, wdth 112, 19px); links Product · Docs · Pricing · Changelog (#5b5f66, 14.5px); "Sign in" right.
+- Headline, two lines, the second indented 9% of the width: "The coding agent" / "that ships the fix." Mona Sans 760, `font-variation-settings: "wdth" 116`, clamp(50px, 7.3cqi, 128px), line-height .9, tracking -0.05em, ink #0d0e10. Lines rise 24px with a 100 ms stagger.
+- Under it, aligned to the indent, a row: the line "Forge reads your whole repo, writes the change, runs your tests until they pass and opens the pull request. You review one diff, not forty prompts." (16px, #3c3f45, max 430px) and a black 46px button "Start a run →" (radius 12, springy press) with "GitHub, GitLab or your terminal".
+- **Run console** (bottom right, 330px, radius 16, #0e0f11 at .95, Geist Mono 12.5px): "● run 7f3a · main" and a timer; the task in Mona Sans 16px ("Fix the flaky checkout test"); six steps that tick one every 2.2 s (Read 214 files → Found a race in cart/total.ts → Wrote the fix in 3 files → 412 tests passed → Opened pull request #2481 → Deployed to production): done steps get a check, the current one a pulsing orange dot; then "Merged #2481 · 4m 12s" in green, a hold, and the next task. Three task buttons (Flaky test · Apple Pay · React 19) restart the run with a click sound; each step ticks softly (2.1 kHz, 35 ms) and the last plays a rising chime.
+
+## Type and colour
+Mona Sans (display and UI) + Geist Mono (code and console). White #ffffff, ink #0d0e10, greys from #5b5f66 to #eceef0; heat only in the cooling lines: #fffdf0, #ffd84a, #ff8a1f, #e33a1a, caret #ff5a1f.
+
+## Motion and pointer
+The camera turns with the pointer: eased (lerp .07) rotateX ±2° and rotateZ ±2.5°, perspective-origin shifts 8%, back to rest on leave. rAF paused off screen (IntersectionObserver). Sounds only after a gesture and silent when `document.documentElement.dataset.cdMute === "1"`. Reduced motion: the floor holds still with one line frozen orange, the console shows a finished run.
+
+## Responsive (container queries)
+≤1100px: links hide, headline 9cqi without indent, the line and button stack. ≤640px: headline 9.8cqi (wdth 100), the floor starts at 34% with 330% width and bigger rows, the console spans the bottom and shows only the current step.

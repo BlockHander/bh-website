@@ -1,0 +1,96 @@
+{
+  "catalog": {
+    "slug": "cusp",
+    "kind": "website",
+    "category": "Agency"
+  },
+  "design": {
+    "slug": "cusp",
+    "title": "Cusp",
+    "kind": "website",
+    "what": "design",
+    "component": "Cusp",
+    "file": "components/design/Cusp.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=cusp&part=code&key=[REDACTED]",
+    "promptUrl": "https://www.tobiadonadon.com/api/mcp?file=cusp&part=prompt&key=[REDACTED]",
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/cusp/hand-a.webp",
+        "saveTo": "public/design/websites/cusp/hand-a.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/cusp/depth-a.webp",
+        "saveTo": "public/design/websites/cusp/depth-a.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/cusp/hand-b.webp",
+        "saveTo": "public/design/websites/cusp/hand-b.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/cusp/depth-b.webp",
+        "saveTo": "public/design/websites/cusp/depth-b.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/cusp/dune.webp",
+        "saveTo": "public/design/websites/cusp/dune.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/cusp/statue.webp",
+        "saveTo": "public/design/websites/cusp/statue.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/cusp/svc-identity.webp",
+        "saveTo": "public/design/websites/cusp/svc-identity.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/cusp/svc-web.webp",
+        "saveTo": "public/design/websites/cusp/svc-web.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/cusp/svc-product.webp",
+        "saveTo": "public/design/websites/cusp/svc-product.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/cusp/svc-motion.webp",
+        "saveTo": "public/design/websites/cusp/svc-motion.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=cusp&part=code&key=[REDACTED]\" -o components/design/Cusp.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/cusp/hand-a.webp\" -o public/design/websites/cusp/hand-a.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/cusp/depth-a.webp\" -o public/design/websites/cusp/depth-a.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/cusp/hand-b.webp\" -o public/design/websites/cusp/hand-b.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/cusp/depth-b.webp\" -o public/design/websites/cusp/depth-b.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/cusp/dune.webp\" -o public/design/websites/cusp/dune.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/cusp/statue.webp\" -o public/design/websites/cusp/statue.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/cusp/svc-identity.webp\" -o public/design/websites/cusp/svc-identity.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/cusp/svc-web.webp\" -o public/design/websites/cusp/svc-web.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/cusp/svc-product.webp\" -o public/design/websites/cusp/svc-product.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/cusp/svc-motion.webp\" -o public/design/websites/cusp/svc-motion.webp"
+    ],
+    "inline": false,
+    "characters": 68119,
+    "parts": 4,
+    "prompt": true,
+    "lessons": [
+      "Two hands that touch are two photographs, each a transparent cut-out with its own depth map. Anchor each at its leading fingertip (transform-origin there) and pull it back along its own arm by 7 to 9% of the width while apart, so the tips meet at one fixed point.",
+      "Give a touch three beats: a slow approach to 90%, a held breath a finger's width apart for half a second, then the last 8% in 0.2 s. The light is born on that last beat, never before, so the wait is what makes it land.",
+      "A glare has depth when it is layered around its subject: a wide soft bloom BEHIND the hands, then a small bloom, a hairline streak about 60% of the width, a faint ghost ring off axis and a white core IN FRONT, added with plus-lighter.",
+      "Let the spark light what is near it: in the shader, brighten slopes of the depth map that face the spark, falling off with distance, and raise a blurred white copy of the headline with the same value. One number drives hands, type and field.",
+      "Decay light in two stages: 58% of it gone in 0.36 s, the rest over 1.7 s. A flash that only fades fast looks like a glitch; the long tail is what reads as glow settling."
+    ],
+    "tastes": [
+      "dark-one-light",
+      "layered-light",
+      "person-in-light",
+      "warm-dark",
+      "routed-line",
+      "the-tour",
+      "owned-palette",
+      "real-3d",
+      "directed-photographs"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=cusp"
+  },
+  "instructions": "# Cusp · Website from Construct Design\n\nA studio site in red light. Two hands reach for each other, touch, and a glare is born at the fingertips: a bloom, a lens streak, light up the fingers and into the serif headline. Then it scrolls: a statement, a red dune, three tilted cards, services, figures.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=cusp\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=cusp&part=code&key=[REDACTED]\" -o components/design/Cusp.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/cusp/hand-a.webp\" -o public/design/websites/cusp/hand-a.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/cusp/depth-a.webp\" -o public/design/websites/cusp/depth-a.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/cusp/hand-b.webp\" -o public/design/websites/cusp/hand-b.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/cusp/depth-b.webp\" -o public/design/websites/cusp/depth-b.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/cusp/dune.webp\" -o public/design/websites/cusp/dune.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/cusp/statue.webp\" -o public/design/websites/cusp/statue.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/cusp/svc-identity.webp\" -o public/design/websites/cusp/svc-identity.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/cusp/svc-web.webp\" -o public/design/websites/cusp/svc-web.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/cusp/svc-product.webp\" -o public/design/websites/cusp/svc-product.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/cusp/svc-motion.webp\" -o public/design/websites/cusp/svc-motion.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"cusp\" and what \"code\". The file comes inline in 4 parts.\n\n## Use it\nIt is a whole short page: the hero and its sections, in one file. On a real page render `<Cusp flow />`: it is then a normal document the browser scrolls, and its tour (the page scrolling itself to show its sections) is off. Without `flow` it is as tall as the screen and scrolls inside its own box (set `--design-h` on a parent to change the height), which suits a preview or a frame. Rewrite, reorder or cut its sections; keep the hero, at least two sections and the closing scene.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** Newsreader (serif, display) + Inter (neo-grotesk, text).\n- **Colour:** dark near-black ground #070505, ink #ffffff, accents: oxblood #7c0a09, vermilion #ff6a2c, vermilion #f2331c; neutrals #000000, #2a0303, #eaded8.\n- **Tuned to take** (its `spark` prop): #fff1dc, #ffb84d, #bfe2ff. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii none fixed, pills.\n- **Curves:** `cubic-bezier(.2,.7,.2,1)`, `cubic-bezier(.3,1.4,.5,1)`.\n- **Made of:** webgl, glass, blend, grain, clip, color-mix, sound, pointer, tour.\nFiled under **Dark, with one source of light** (`dark-one-light`), **Light built like a lens sees it** (`layered-light`), **One person, one action, one light** (`person-in-light`). Those rules are what to keep when you make it theirs: design_taste with taste \"dark-one-light\" has them in full, beside its sibling designs.\n\n## Why it works\nWhat this design taught, the things to keep when you make it theirs:\n- Two hands that touch are two photographs, each a transparent cut-out with its own depth map. Anchor each at its leading fingertip (transform-origin there) and pull it back along its own arm by 7 to 9% of the width while apart, so the tips meet at one fixed point.\n- Give a touch three beats: a slow approach to 90%, a held breath a finger's width apart for half a second, then the last 8% in 0.2 s. The light is born on that last beat, never before, so the wait is what makes it land.\n- A glare has depth when it is layered around its subject: a wide soft bloom BEHIND the hands, then a small bloom, a hairline streak about 60% of the width, a faint ghost ring off axis and a white core IN FRONT, added with plus-lighter.\n- Let the spark light what is near it: in the shader, brighten slopes of the depth map that face the spark, falling off with distance, and raise a blurred white copy of the headline with the same value. One number drives hands, type and field.\n- Decay light in two stages: 58% of it gone in 0.36 s, the rest over 1.7 s. A flash that only fades fast looks like a glitch; the long tail is what reads as glow settling.\n\n## What is in the file\nFrom the comment at its top (68,119 characters of code follow it in the file; read the file after the command has written it):\n\nCUSP · website (a hero and a short scroll)\n\nA brand and product studio, in red light. The first screen is a rounded\nred field with a hot glow high in the middle; one hand reaches down from\nthe upper left, another up from the lower right. They come toward each\nother, hold a finger's width apart, and touch. At that instant a glare is\nborn at the fingertips: a white core, a bloom, a thin lens streak, light\nrunning up the fingers, into the serif headline and over the whole field.\nIt settles, the hands part, and it begins again (about 8 s).\n\nEach hand is ONE photograph (a transparent cut-out) and a depth map, drawn\nin a small WebGL shader: every pixel is pulled by its depth, so the hand\nleans toward the pointer like a real one, and the slopes that face the\nspark take its light. Without WebGL the photographs themselves move.\n\nUnder the hero, five short sections on near black: a statement that comes\nin line by line over a row of client names, a red dune in a rounded frame\nand three tilted cards (\"which one is you?\"), four services with a\nphotograph each, three figures that count up, and a closing red scene\nwith a marble head and the last button.\n\nOne file, React only, a little WebGL (no library). Typefaces from Google\nFonts (loaded in the CSS): Newsreader for the display lines, Inter for the\nrest.\n\n  <Cusp />\n  <Cusp flow tour={false} onCta={(which) => router.push(\"/\" + which)} />\n\nProps\n  brand      the name in the nav                               \"Cusp\"\n  links      the three nav links                               [\"Practice\", \"Work\", \"Notes\"]\n  cta        the light button (nav and closing)                \"Start a project\"\n  headline   two lines                                         [\"Every good idea is\", \"one touch from real\"]\n  sub        the small line under it                           \"That last inch is our work.\"\n  since      bottom left of the hero                           \"Since 2017\"\n  place      bottom right of the hero                          \"Lisbon, PT\"\n  tally      the count beside the client names (figure, two lines)   [\"40+\", \"founding teams\", \"started with us\"]\n  thumbs     one photograph per service row                    four\n  statement  the lines of section two                          four lines\n  partners   the names in the row under it                     six names\n  stages     the three cards: title (two lines) and a line     three\n  services   the rows: a name and its short list               four\n  figures    value, suffix, label, line                        three\n  closing    the small line and the big one (the middle word\n             of the big one is set in italic)                  [\"Enough about us.\", \"What are you\", \"making?\", \"\"]\n  handA, depthA, handB, depthB   the two cut-outs and their depth maps\n  dune, statue                   the two section photographs\n  spark      the colour of the light                           \"#fff1dc\"\n  pace       how fast the hero runs, 1 = one touch every 8 s   1\n  tour       shows itself: scrolls down section by section and\n             returns when nobody touches it                    true\n  flow       for a real page: the document scrolls, not the box (see below)   false\n  sound      a tiny tick when YOU make the hands touch         true\n  onCta      called with \"start\" or \"explore\"\n\nSizes and scrolling. By default it is a box: width 100%, height\nvar(--design-h, 100svh), never under 640px, and it scrolls INSIDE itself\n(the element with data-design-scroll; a parent may close that with\n--design-scroll: hidden, as a gallery card does). With `flow` it is a\nnormal page instead: the root grows to its content, the hero is 100svh,\nthe document scrolls, the tour is off and the reveals watch the viewport.\nResponsive by container query: under 640px every section is recomposed as\none column (the hands come from the top and the bottom).\n\nThe tour stops for 8 s on any wheel, touch, press or key, then goes on from\nwhere you left the page. Everything pauses off screen and in a hidden tab.\nReduced motion: one finished frame (the hands touching, the light on), no\ntour, every section shown. Keyboard: the nav, the buttons, the fingertips\n(a real button: Enter or Space makes them touch), the cards and the service\nrows are all reachable.\n\n## Another stack\nFor SwiftUI, React Native or a different web framework, the full rebuild prompt: get_design with slug \"cusp\" and what \"prompt\", or `curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=cusp&part=prompt&key=[REDACTED]\" -o Cusp.prompt.md`.\n\n## Make it theirs\n\nRender it untouched once. Then change only what makes it the user's.\n\n**Change, through the props first (they are listed at the top of the file):**\n- **The words.** The headline says what their product is, in under 10 words a customer would say. The sub-line adds one fact. The button says what happens (\"Book a table\", not \"Get started\"). Names, prices and numbers shown in the scene become their real ones: uneven and believable. Never invent logos, testimonials, ratings or statistics.\n- **The one colour.** Give the accent prop their colour. Keep it to one. Check text on it still reaches 4.5:1.\n- **Sound.** Pass sound={false} unless the product wants it. It stays silent until the first gesture either way.\n- **The pictures.** Their own photographs through the picture props, at the same crop and aspect, graded like the originals. No stock, no placeholder, no drawing standing in for a photo.\n- **The brand face,** only if they have one: swap the display face, keep the text face, retune the tracking.\n\n- **A site that scrolls** (its file takes a flow prop): on a real page pass flow, so it is a normal document that the browser scrolls, and its tour is off. Without flow it scrolls inside its own box, which is right for a preview, a card or a frame. Its sections are theirs to rewrite, reorder or cut; keep at least the hero, two sections and the closing scene.\n\n**Never change:** the composition (what sits behind what, what crosses what), the spring and timing constants, the reduced-motion branch, the pause when it is off screen, the keyboard handling. Do not wrap it in a card, add a pill badge over the headline, a second headline under it, gradient text or a glow. Do not put a second showpiece beside it.\n\n**Then the rest of the page must hold its level:** four to six sections, each with its own move or image, never three feature cards by habit. design_guide kind \"website\", topic \"layout\".\n\n**Before you say done:**\n1. Look at it at 390, 768, 1280 and 1440 wide, then 320 (nothing scrolls sideways) and 1536x864.\n2. Keyboard only: every control reachable, focus visible.\n3. Reduced motion on: complete and calm.\n4. design_guide kind \"website\", topic \"review\": run the scan and score it."
+}

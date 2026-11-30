@@ -1,0 +1,37 @@
+{
+  "catalog": {
+    "slug": "volt",
+    "kind": "app",
+    "category": "Travel"
+  },
+  "design": {
+    "slug": "volt",
+    "title": "Volt",
+    "kind": "app",
+    "what": "design",
+    "component": "Volt",
+    "file": "components/design/Volt.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=volt&part=code&key=[REDACTED]",
+    "promptUrl": "https://www.tobiadonadon.com/api/mcp?file=volt&part=prompt&key=[REDACTED]",
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/apps/volt/car.webp",
+        "saveTo": "public/design/apps/volt/car.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=volt&part=code&key=[REDACTED]\" -o components/design/Volt.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/volt/car.webp\" -o public/design/apps/volt/car.webp"
+    ],
+    "inline": false,
+    "characters": 26902,
+    "parts": 2,
+    "prompt": true,
+    "lessons": [],
+    "tastes": [
+      "object-in-light"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=volt"
+  },
+  "instructions": "# Volt · App screen from Construct Design\n\nAn EV app at night: the car stands on a dark floor with its reflection, a sheen passing over the paint. The battery is 50 cells that fill as it charges, with a draggable limit; the lock flashes the headlights, climate spins the fan, chargers scroll.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=volt\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=volt&part=code&key=[REDACTED]\" -o components/design/Volt.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/volt/car.webp\" -o public/design/apps/volt/car.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"volt\" and what \"code\". The file comes inline in 2 parts.\n\n## Use it\nIt is one 393×852 iPhone screen. In a React or web project, render `<Volt />`. For a native app it is the specification: get the rebuild prompt (get_design with what \"prompt\") and build from that, SwiftUI first.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** Space Grotesk (geometric, display).\n- **Colour:** dark near-black ground #0e1013, ink #ffffff, one accent: teal #35d6ff; neutrals #000000, #1a1e24.\n- **Tuned to take** (its `accent` prop): #35d6ff, #c8ff3d, #ff6b5a. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 2px, 3px, 12px, 22px, pills.\n- **Curves:** `cubic-bezier(.3,1.3,.45,1)`.\n- **Made of:** glass, blend, grain, clip, color-mix, sound, pointer.\nFiled under **One object in the light** (`object-in-light`). Those rules are what to keep when you make it theirs: design_taste with taste \"object-in-light\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (26,902 characters of code follow it in the file; read the file after the command has written it):\n\nVOLT · iPhone app screen (Travel)\n\nThe home screen of an electric car's companion app, at night in the\ngarage. The car stands in the middle on a dark floor with its reflection\nunder it, a slow sheen of light passing over the paint. Under it, the\nbattery as a row of 50 cells that fill as it charges: the percentage and\nthe range count up on their own, a current runs along the lit cells, and a\nlimit marker (drag it, or ←/→) sets where charging stops.\n\nTap the lock and the headlight bar flashes twice with two soft clunks.\nTurn climate on and the fan spins up while the cabin temperature climbs to\nthe target you set with − and +. Below, nearby chargers scroll sideways,\neach with its live free stalls.\n\nOne file, React only. Space Grotesk comes from Google Fonts.\n\n  <Volt />\n  <Volt name=\"Pearl\" charge={64} accent=\"#35d6ff\" />\n\nProps\n  name      the car's name                           \"Pearl\"\n  charge    battery % when the screen opens           78\n  accent    the charge colour                        \"#35d6ff\"\n  image     the car, cut out                         \"/design/apps/volt/car.webp\"\n  sound     clunks, ticks and the fan (after a tap)  true\n\nRoot is the 393×852 screen with its own status bar and home indicator.\nKeyboard: the limit marker is a slider (←/→ 5 %); every control is a button.\nReduced motion: no sheen, no current, numbers jump.\n\n## Another stack\nFor SwiftUI, React Native or a different web framework, the full rebuild prompt: get_design with slug \"volt\" and what \"prompt\", or `curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=volt&part=prompt&key=[REDACTED]\" -o Volt.prompt.md`.\n\n## Make it theirs\n\nThis is one 393x852 iPhone screen written in React. In a React or web project it runs as it is. **In a native app it is the specification:** call get_design again with what \"prompt\" and build from that, SwiftUI first (design_guide kind \"app\", topic \"swiftui\").\n\n**Change:**\n- **The content** becomes their real data in a mid-use state: some done, one overdue, one new. Uneven, believable numbers. Names from their world.\n- **The one colour.** Give the tone or accent prop their colour and one role (the action, or \"today\", or \"done\").\n- **Currency, units, language** through the props.\n- **The demo, off.** Some screens show themselves when left alone. In a product that stops: pass autoplay={false} where the file has it, or remove the idle demo.\n- **The words** in their voice. Labels say what the thing is. No greeting header, no cheering.\n\n**Never change:** the interaction the screen is built around (its trigger, its physics, its timing), the one-hero hierarchy, the 44pt targets. Do not add a tab bar with a \"+\" in the middle, a stack of cards, emoji icons or a gradient background.\n\n**In a native build:** delete the drawn status bar and home indicator (the system draws them) and respect the safe areas. Every synthesized tick or click becomes a haptic. Liquid Glass only on the navigation layer.\n\n**Before you say done:**\n1. The smallest phone (375x667): the core object and the primary action are still there.\n2. The largest Dynamic Type size: nothing truncates into nonsense.\n3. Dark mode designed, not inverted. VoiceOver labels on icon-only controls. Reduce Motion: cross-fades, no information lost.\n4. design_guide kind \"app\", topic \"review\": run the scan and score it."
+}

@@ -1,0 +1,32 @@
+{
+  "catalog": {
+    "slug": "profile-card",
+    "kind": "component",
+    "category": "Hover"
+  },
+  "design": {
+    "slug": "profile-card",
+    "title": "Profile card",
+    "kind": "component",
+    "what": "design",
+    "component": "ProfileCard",
+    "file": "components/design/ProfileCard.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=profile-card&part=code&key=[REDACTED]",
+    "promptUrl": null,
+    "assets": [],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=profile-card&part=code&key=[REDACTED]\" -o components/design/ProfileCard.tsx"
+    ],
+    "inline": false,
+    "characters": 18997,
+    "parts": 1,
+    "prompt": false,
+    "lessons": [],
+    "tastes": [
+      "warm-dark",
+      "hover"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=profile-card"
+  },
+  "instructions": "# Profile card · Component from Construct Design\n\nA handle chip that grows into the profile it stands for. Point at it and the chip swells into the card: the face slides down and doubles, the handle drops under the name, the cover unrolls. Follow rolls the count up by one.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=profile-card\n\n## Install\nRun this from the project's root. It writes the exact file. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=profile-card&part=code&key=[REDACTED]\" -o components/design/ProfileCard.tsx\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"profile-card\" and what \"code\". The file comes inline.\n\n## Use it\nRender `<ProfileCard />` where it belongs, in a container with a deliberate width.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** the page's own type.\n- **Colour:** dark warm black ground #2a1b14, ink #ffffff, one accent: coral #ff7a6b; neutrals #111214, #f4c6a3, #737270.\n- **Tuned to take** (its `cover` prop): #c6f135, #5cc8ff, #ff8fc8, #ffd23f. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 17px, 24px, 26px, pills.\n- **Curves:** `cubic-bezier(.5,0,.3,1)`, `cubic-bezier(.3,1.32,.5,1)`.\n- **Made of:** sound.\nFiled under **Warm dark** (`warm-dark`), **Hover: light and material, never a lift** (`hover`). Those rules are what to keep when you make it theirs: design_taste with taste \"warm-dark\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (18,997 characters of code follow it in the file; read the file after the command has written it):\n\nPROFILE CARD\n\nA handle chip that grows into the profile it stands for. Point at it (or\ntap it) and the chip itself swells into the card: the little face slides\ndown and doubles in size, the handle drops under the name, the cover\nunrolls behind them and the rest arrives in a short cascade. Nothing is\nswapped; every piece of the chip is carried across. Follow squashes into\nFollowing and the follower count rolls up by one. Leave, and it folds\nback into the chip faster than it opened.\n\nOne file, React only. Paste it anywhere in a React 18+ project.\n\n  <ProfileCard handle=\"maya.codes\" name=\"Maya Chen\" onFollow={(on) => save(on)} />\n\nProps\n  handle     without the @                               \"maya.codes\"\n  name       shown on the card                           \"Maya Chen\"\n  bio        one or two short lines        \"Design engineer at Loop. Fewer screens, happier people.\"\n  followers  the count before you follow                 18642\n  following  how many they follow                        412\n  cover      the cover colour                            \"#c6f135\"\n  delay      how long to point before it opens, in ms    250\n  autoplay   opens, follows and folds by itself while nobody is touching it   true\n  onFollow   called with true / false when you toggle Follow\n  sound      a pop when you follow, a softer drop when you unfollow\n             (silent under <html data-cd-mute=\"1\">)      true\n\nKeyboard: Tab to the chip and it opens; Tab again reaches Follow; Escape\nfolds it and puts you back on the chip. Touch: tap the chip to open it,\ntap the card to fold it. Reduced motion: it changes in place.\n\n## Make it theirs\n\nRender it untouched once and use it. Then fit it.\n\n**Change, through the props (listed at the top of the file):**\n- **The labels and values** become real. The label says what happens (\"Pay 49 euros\", not \"Submit\").\n- **The handlers** do the real thing. Loading, success and error come from the real request, never from a timer.\n- **The demo, off.** Left alone, most components play by themselves: that is for the library. In a product pass autoplay={false} (a few files call it idle). A control that presses itself is a bug.\n- **The one colour.** Give the colour prop (accent, tone or ink) the page's colour. One, not a gradient.\n- **Sound.** Pass sound={false} where the product is silent.\n\n**Never change:** the spring and timing constants, the reduced-motion branch, the keyboard handling, the focus ring. Do not wrap it in a card with a shadow, and do not put two showpiece components in one view.\n\n**Before you say done:**\n1. Mouse, then keyboard only, then touch. Interrupt it halfway: it answers from where it is.\n2. Reduced motion on: values still change, the travel does not play.\n3. A 320px container, their dark mode, contrast on their ground.\n4. design_guide kind \"component\", topic \"review\"."
+}

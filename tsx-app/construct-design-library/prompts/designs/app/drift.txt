@@ -1,0 +1,43 @@
+# Drift: last night as a landscape (iPhone)
+
+Build the morning screen of a sleep tracker called Drift. The whole screen is one landscape painted in code. The front ridge *is* the night's sleep: awake is a peak, REM a high shoulder, light sleep the hills, and deep sleep the valleys, where still water lies. A small light rides the ridge at the minute you are looking at, and the sky is that minute's sky. You scrub the night by dragging the land. No navy-and-violet sleep look, no bar hypnogram, no rings, no stock photo.
+
+Build it in **SwiftUI first** (iOS 26), then notes for React Native.
+
+## The night (464 min, 23:18 → 07:02)
+Awake 9 · Light 16 · Deep 44 · Light 12 · REM 11 · Light 22 · Deep 38 · Light 14 · REM 19 · Awake 4 · Light 26 · Deep 31 · Light 18 · REM 27 · Light 24 · Deep 23 · Light 15 · REM 31 · Awake 5 · Light 21 · REM 34 · Light 17 · Awake 3. Totals: Deep 2 h 16, REM 2 h 02, Light 3 h 05, Awake 21 min, asleep 7 h 23. Score 86.
+
+## Tokens
+- Sky by fraction of the night (top / middle / horizon): start `#031620 / #083240 / #287076`; 40% `#010B12 / #04202C / #165662`; 62% `#041A26 / #103E4E / #4E807E`; 80% `#0C2E42 / dusty rose-slate / apricot`; end `#1E4C68 / rose / pale gold`. Dawn colour (the horizon, the light you carry, a lit stage): `#FFB27A`. Alternatives Rose `#FF9F9A`, Sun `#FFD27A`.
+- Land: near-black petrol `#020F15`, warming to `#141823` at dawn. Each farther range is mixed further towards the horizon colour (30%, 52%, 74% dark) and fades to mist at its foot.
+- Text: white `#F3F7F8`, 66% and 44% for secondary. A 16% film grain over everything.
+- Type: SF Pro; the clock in SF Pro Rounded Light 88, tracking −3.5%, tabular. Stage 17 semibold; note 14.5; kicker 13; bar values 15 semibold over 11 labels.
+
+## Layers, back to front (393×852 pt)
+1. Sky gradient to y 650. 150 stars that twinkle and thin out towards morning; a shooting star every 11s.
+2. The moon (22pt disc, five faint maria, soft teal halo) crossing left to right on an arc as the night passes; at the end the sun's glow and a 21pt disc rising behind the far range.
+3. Three ranges at y ≈ 430–600 (ridged noise for the far two, rolling for the near), with parallax 0.10 / 0.22 / 0.42 of the front; three slow wisps of mist.
+4. Water: a flat band at y 667 reflecting the sky, with a few moving glints under the moon. The front ridge covers it everywhere except where deep sleep drops below it.
+5. The front ridge: altitude per stage (awake 0.95, REM 0.67, light 0.43, deep 0.05 of 196pt above y 706), blurred into slopes, with rough ground that gets smoother the deeper the sleep; small pines on the light and REM hills; a 1pt lit crest. The land before bedtime and after waking is high plateau.
+6. The light: a 4pt white core, an 8.5pt ring, a warm glow, a pool of warm light on the ground under it, a short dotted tether above. It sits on the ridge (or on the water) with a spring, so it bobs as the land passes.
+7. Hours staked along the ground at y 729 ("05:00", quarter-hour ticks between).
+
+## Chrome
+- y 60: a Liquid Glass pill, a ring filling to 86 + "**86** Sleep score"; right, a 44pt glass calendar button.
+- y 122, centred: "Last night · Tue 17 Nov", the clock **05:09**, then a four-bar depth glyph + "Light sleep · 54 bpm", then one line about the moment ("Easy to wake, body cooling down."; "Deep sleep, 44 minutes. The longest stretch of the night."; "Awake for four minutes. You won't remember it.").
+- Bottom: a glass capsule with the four stage totals and a 60pt round glass button.
+
+## Behaviour
+- **Scrub:** drag the land sideways, 3.1pt a minute, with momentum (velocity decays e^−2.4t) and a rubber band at both ends; it comes to rest on a whole minute. The clock is an odometer geared to the land: a wheel turns only while its minute goes by. Sky, moon, stars and the far ranges all follow.
+- **Stage:** tap Deep, REM, Light or Awake: a glass thumb slides under it, every stretch of that stage lights up along the crest in the dawn colour with a soft glow, and the camera flies (spring, slight overshoot) to the next stretch; the label counts "REM 2/5". Tap again for the next one.
+- **Whole night:** the round button squeezes all 464 minutes into the screen width (spring, 5% overshoot); the ridge becomes the night's silhouette with four lakes, the readout swaps to **7 h 23 min** "Asleep · 23:18 to 07:02". Drag across it and the light follows your finger and the clock comes back.
+- **Idle:** it drifts towards morning at about 2 minutes a second, then glides back to bedtime.
+
+## Sound and haptics
+A 35ms sine for each quarter of an hour that passes under your hand, pitched by altitude (300 Hz in deep sleep, 800 Hz awake) with a `.selection` haptic: scrubbing plays the night. Stage: two notes a fifth apart. Zoom: a falling or rising blip. Peak 0.045; silent before the first touch.
+
+## SwiftUI notes
+`Canvas` inside `TimelineView(.animation)`; keep camera minute, velocity and zoom as state you integrate each frame. `DragGesture` for the scrub (use its predicted end velocity). `.glassEffect()` on the pill, the stage bar and the buttons, `sensoryFeedback(.selection, trigger:)` on the quarter-hour index. Reduce Motion: no drift, twinkle or flight; it jumps where you ask.
+
+## React Native
+`@shopify/react-native-skia` for the landscape, Reanimated `withDecay` for the scrub and `withSpring` for the zoom, `expo-haptics`.

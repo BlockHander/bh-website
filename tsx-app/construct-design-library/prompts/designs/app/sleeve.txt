@@ -1,0 +1,34 @@
+# Sleeve: record collector's player (iPhone)
+
+The player and crate screen of an app for people who collect vinyl. The idea: **the screen is the turntable.** The record you are playing sits half out of its painted sleeve, spinning at 33⅓, and a brass tonearm rides the groove, creeping from the outer edge toward the label as the side plays. Warm, dark, tactile: a listening room at night, not a streaming app (no blurred-cover background, no big square artwork with prev/play/next under it).
+
+Build it in **SwiftUI first** (iOS 26), notes for React Native at the end.
+
+## Pictures
+Three abstract painted sleeves, square, no text (included, 720×720): `cover-c.webp` sea-green and teal watercolour washes over a sand band; `cover-a.webp` a cobalt half circle crossed by a thin rust line on bone gouache; `cover-b.webp` ochre impasto with one heavy black stroke and a small red sun. Prompt pattern: "An abstract painted album cover, square, no text, no letters, no logo. <medium>: <shapes and colours>, <paper or canvas texture>, slight print wear." Three more sleeves are drawn in code (red concentric rings on bone; a cream diagonal band and a thin red line on black; green over pink with a pale circle), so the crate reads as many labels.
+
+## Tokens
+- ground `#16110E` with a warm lift `#2A1F18` (radial, top-left); ink `#F3EADF`, ink-2 66%, ink-3 50%.
+- brass `#D6A35C`: the one accent (tonearm, pivot, played part of the side, play button, selected tab, the ring on the record in the crate). Alternatives: silver `#C9C4BC`, copper `#D07A52`.
+- Each record has a centre-label colour taken from its sleeve (teal `#2F7A70`, cobalt `#24389C`, saffron `#D99A17`…).
+- Type: **Big Shoulders Display** ExtraBold, uppercase, 46pt, for the track title only; SF Pro for the rest (20 bold section, 17 semibold toolbar, 15, 13, 12, 10 tab labels). Tabular figures for times.
+
+## Layout (393×852)
+1. Status bar in white. Toolbar (y 56): "Now spinning · Side B" left (the side in ink-3); a 44pt glass queue button right.
+2. The deck: sleeve 210×210 at (18, 116), radius 3, inner shadow on its right edge (the opening), deep drop shadow. The record (224pt) sits *under* the sleeve at (158, 109), so ~60% of it shows: fine grooves (repeating radial gradient), three darker track gaps (radius 39, 74, 96), a 76pt label with "SIDE B" / spindle hole / "33⅓ RPM" in 7pt tracked caps, and a static light sheen (conic gradient) that does not turn while the record does.
+3. The tonearm: pivot at (372, 140) on a dark plinth, just clear of the record's edge and under the toolbar, a counterweight above, a 3.6pt brass tube down to an angled headshell. Rotation: −9° when lifted (off the record), 4° → 18° while playing, mapped to how far into the side you are.
+4. Info (y 352): "Track 2 of 4" (13), **UNDERTOW** (46pt condensed), "Low Tide Hymns · Maren Oduya, 1974" (15).
+5. The side (y 464): four segments sized by track length (4:12, 5:07, 3:48, 6:21), 3pt gaps; the current one thicker; played part in brass. Elapsed and remaining under it. A 60pt brass play/pause circle to the right.
+6. The crate (y 552): "From the crate" (20 bold) and "412 records"; a horizontal, snapping shelf of 104pt sleeves with title (13 semibold) and artist (12); the playing one is lifted 6pt with a brass ring. It runs off the right edge.
+7. Floating glass tab bar: Spin, Crate, Wants, plus a 62pt glass search circle. Home indicator.
+
+## Motion
+- The record turns once every 1.8s (33⅓ rpm) while the needle is down; it stops where it is when lifted.
+- Drop the needle (tap the arm, the record or the brass button): the arm swings in with a slightly bouncy spring (0.7s, delay 0.12s), `.sensoryFeedback(.impact(weight: .light))` as it lands. Lift: it swings back to −6°.
+- Change record (tap a sleeve in the crate): the arm lifts; at 0.26s the record slides 140pt left into its sleeve (0.45s, ease-in); at 0.76s the sleeve and label change; at 1.06s the record slides back out (0.5s, ease-out); at 1.56s the needle drops. The shelf item lifts with a spring.
+- Tap a segment of the side: the arm jumps to that groove.
+- SwiftUI: `TimelineView(.animation)` for the rotation angle (only advances while playing), `.rotationEffect(anchor: .init(x: 372/393, y: 140/340))` for the arm, `matchedGeometryEffect` between the crate thumbnail and the sleeve, `ScrollView(.horizontal)` with `.scrollTargetBehavior(.viewAligned)`.
+- Reduce Motion: no spin, no slides; states change with a cross-fade.
+
+## React Native
+Reanimated for the rotation (`withRepeat(withTiming(360, { duration: 1800, easing: linear }))`, cancelled on lift) and the arm (`withSpring`), `react-native-svg` for the arm and grooves, `FlatList horizontal snapToInterval={118}` for the crate, `expo-blur` for the tab bar.

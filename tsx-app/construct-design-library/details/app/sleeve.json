@@ -1,0 +1,50 @@
+{
+  "catalog": {
+    "slug": "sleeve",
+    "kind": "app",
+    "category": "Music"
+  },
+  "design": {
+    "slug": "sleeve",
+    "title": "Sleeve",
+    "kind": "app",
+    "what": "design",
+    "component": "Sleeve",
+    "file": "components/design/Sleeve.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=sleeve&part=code&key=[REDACTED]",
+    "promptUrl": "https://www.tobiadonadon.com/api/mcp?file=sleeve&part=prompt&key=[REDACTED]",
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/apps/sleeve/cover-a.webp",
+        "saveTo": "public/design/apps/sleeve/cover-a.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/apps/sleeve/cover-b.webp",
+        "saveTo": "public/design/apps/sleeve/cover-b.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/apps/sleeve/cover-c.webp",
+        "saveTo": "public/design/apps/sleeve/cover-c.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=sleeve&part=code&key=[REDACTED]\" -o components/design/Sleeve.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/sleeve/cover-a.webp\" -o public/design/apps/sleeve/cover-a.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/sleeve/cover-b.webp\" -o public/design/apps/sleeve/cover-b.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/sleeve/cover-c.webp\" -o public/design/apps/sleeve/cover-c.webp"
+    ],
+    "inline": false,
+    "characters": 23748,
+    "parts": 2,
+    "prompt": true,
+    "lessons": [],
+    "tastes": [
+      "warm-dark",
+      "screen-is-the-thing",
+      "dark-one-light",
+      "object-in-light"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=sleeve"
+  },
+  "instructions": "# Sleeve · App screen from Construct Design\n\nA record collector's player: the record spins half out of its painted sleeve and a brass tonearm rides the groove, creeping inward as the side plays. Tap the arm to lift the needle; tap a sleeve in the crate and the records swap.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=sleeve\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=sleeve&part=code&key=[REDACTED]\" -o components/design/Sleeve.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/sleeve/cover-a.webp\" -o public/design/apps/sleeve/cover-a.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/sleeve/cover-b.webp\" -o public/design/apps/sleeve/cover-b.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/sleeve/cover-c.webp\" -o public/design/apps/sleeve/cover-c.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"sleeve\" and what \"code\". The file comes inline in 2 parts.\n\n## Use it\nIt is one 393×852 iPhone screen. In a React or web project, render `<Sleeve />`. For a native app it is the specification: get the rebuild prompt (get_design with what \"prompt\") and build from that, SwiftUI first.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** Big Shoulders Display (condensed, display).\n- **Colour:** dark near-black ground #16110e, ink #ffffff, one accent: vermilion #c2412d; neutrals #1f4d3a, #000000, #2f7a70.\n- **Tuned to take** (its `brass` prop): #d6a35c, #c9c4bc, #d07a52. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 2px, 3px, 12px, 20px, pills.\n- **Curves:** `cubic-bezier(.3,1.25,.45,1)`, `cubic-bezier(.25,.9,.3,1)`.\n- **Made of:** glass.\nFiled under **Warm dark** (`warm-dark`), **The screen is the thing** (`screen-is-the-thing`), **Dark, with one source of light** (`dark-one-light`). Those rules are what to keep when you make it theirs: design_taste with taste \"warm-dark\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (23,748 characters of code follow it in the file; read the file after the command has written it):\n\nSLEEVE · iPhone app screen (Music)\n\nA record collector's player. The record you are playing sits half out of\nits painted sleeve, spinning at 33⅓, and a brass tonearm rides the groove:\nit starts at the outer edge of the side and creeps inward as the side plays,\nthe way a real one does. Under it, the side as a ribbon of its four tracks\n(tap one to drop the needle there), and the crate: a shelf of sleeves you\nswipe through.\n\nTap the tonearm or the brass button to lift or drop the needle (the record\nslows to a stop, the arm swings off). Tap a sleeve on the shelf and the\nrecord goes back into its sleeve, the new sleeve slides in, and its record\ncomes out and starts to play.\n\nOne file, React only. Big Shoulders Display comes from Google Fonts.\n\n  <Sleeve />\n  <Sleeve brass=\"#c9c1b4\" covers={[\"/a.webp\", \"/b.webp\", \"/c.webp\"]} />\n\nProps\n  covers    the three painted sleeves (the other three are drawn in CSS)\n            [\"/design/apps/sleeve/cover-c.webp\", \".../cover-a.webp\", \".../cover-b.webp\"]\n  brass     the metal of the arm and the one accent             \"#d6a35c\"\n  autoplay  drop the needle a moment after it appears          true\n\nRoot is the 393×852 screen with its own status bar and home indicator.\nKeyboard: every control is a button; the shelf scrolls with Tab/arrows.\nReduced motion: no spin, no slides; the arm and the sleeves just change.\n\n## Another stack\nFor SwiftUI, React Native or a different web framework, the full rebuild prompt: get_design with slug \"sleeve\" and what \"prompt\", or `curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=sleeve&part=prompt&key=[REDACTED]\" -o Sleeve.prompt.md`.\n\n## Make it theirs\n\nThis is one 393x852 iPhone screen written in React. In a React or web project it runs as it is. **In a native app it is the specification:** call get_design again with what \"prompt\" and build from that, SwiftUI first (design_guide kind \"app\", topic \"swiftui\").\n\n**Change:**\n- **The content** becomes their real data in a mid-use state: some done, one overdue, one new. Uneven, believable numbers. Names from their world.\n- **The one colour.** Give the tone or accent prop their colour and one role (the action, or \"today\", or \"done\").\n- **Currency, units, language** through the props.\n- **The demo, off.** Some screens show themselves when left alone. In a product that stops: pass autoplay={false} where the file has it, or remove the idle demo.\n- **The words** in their voice. Labels say what the thing is. No greeting header, no cheering.\n\n**Never change:** the interaction the screen is built around (its trigger, its physics, its timing), the one-hero hierarchy, the 44pt targets. Do not add a tab bar with a \"+\" in the middle, a stack of cards, emoji icons or a gradient background.\n\n**In a native build:** delete the drawn status bar and home indicator (the system draws them) and respect the safe areas. Every synthesized tick or click becomes a haptic. Liquid Glass only on the navigation layer.\n\n**Before you say done:**\n1. The smallest phone (375x667): the core object and the primary action are still there.\n2. The largest Dynamic Type size: nothing truncates into nonsense.\n3. Dark mode designed, not inverted. VoiceOver labels on icon-only controls. Reduce Motion: cross-fades, no information lost.\n4. design_guide kind \"app\", topic \"review\": run the scan and score it."
+}

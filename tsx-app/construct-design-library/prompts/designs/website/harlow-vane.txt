@@ -1,0 +1,49 @@
+# Harlow & Vane: rebuild brief
+
+## What it is, for whom
+
+The homepage of **Harlow & Vane LLP**, an independent Boston law firm (est. 1987, 141 State Street, 46 lawyers) that litigates and closes deals for founder-led companies and their families. The visitor has just been served, sued or offered a deal: they must learn who these lawyers are, whether they win, and how to reach a partner. Tone: quiet, exact. No gavels, no scales.
+
+## Layout and type at 1440
+
+12 columns, 24 px gutters, side padding 4cqi. Each section has a small "● Label" in columns 1 to 3 and content in 4 to 12; section padding 7.2cqi.
+- **Bodoni Moda** (Google Fonts, opsz axis, 400): hero name 12.9cqi (186 px), line height 0.92, -0.025em; section heads 5.5cqi, -0.018em, in wine with italic words in the accent; figures at opsz 18.
+- **Inter Tight** (300 to 800): text 17 px / 1.55, leads 24 px, labels 13 px uppercase tracked 0.08 to 0.14em.
+
+## Colour
+
+ox `#2a0e10` (practices, footer, form head), wine `#5e1f22` (heads, partner ground), **accent `#8e3a3a`** (italics, dots, toggles, selected slot, switch; or navy `#2f4a7a`, moss `#4f6a3a`), cream `#f6f1e7`, paper `#fbf8f2`, card `#f1eadd`, ink `#191414`, stone `#675d56`, rose on dark `#e2a99f`.
+
+## Sections
+
+1. **Hero** (1.32 screens, pinned): a grayscale courthouse behind; "EST. 1987 · 141 STATE STREET, BOSTON" top right; a dark card inset (17% top, 4cqi sides, 7% bottom) with the hand-and-pen photo under a darkening gradient. Inside: nav (H&V monogram, four links, the phone), a 400 px lede, an outlined serif pill "Request a consultation →", and "Harlow & Vane" on one line, the ampersand italic rose. Scrolling shrinks the insets to zero (full bleed) and zooms the courthouse 10%.
+2. **The firm** (paper): "Thirty-nine years of *quiet, decisive* counsel.", a lead, two short columns, four counted figures between rules (39 years, 46 lawyers, $1.2B, 87%).
+3. **Practices** (ox): "Five practices. *One bench.*" A table (No., Practice, Lead partner, Lawyers) of five rows with a 32 px accent plus square. One row open at a time: paragraph, pill tags, "Discuss a dispute →".
+4. **Two-tone scene** (cream, 1.45 screens, pinned): "We try *cases.* / We close *deals.*" at 9.4cqi, and three photo strips on the right drifting up at three speeds. Each strip holds a cream copy of the headline placed exactly over the real one, so the type turns cream wherever a photo covers it. The two lines slide apart by 11cqi. Captioned strips.
+5. **Managing partner** (wine): portrait (5:6, slow parallax), the quote "We prepare every matter as if it will go to trial. *That is usually why it doesn't.*", her name, three credential rows, "Meet all nineteen partners →".
+6. **The record**: "The record, *plainly stated.*" Four cards ($48.5M, $310M, *Dismissed*, 212 homes), a sentence each, an accent caption (practice · year), then "Prior results do not guarantee a similar outcome."
+7. **Insights**: three rows (date, category, serif title with a drawn underline on hover, minutes).
+8. **Consultation**: sticky left copy "Tell us what is *at stake.*", three numbered steps, the emergency line; right, the form card.
+9. **Footer** (ox): four columns, then "Harlow & Vane" centred at 13.6cqi, legal lines.
+
+## The widget and its demo
+
+Matter chips (six), a time-sensitive Yes/No switch, a textarea with a 0 / 280 count, name, email, phone (optional), the next ten weekdays as date tiles, twelve half-hour slots with taken ones struck through, a conflict-check note, "Request consultation →". Inline validation focuses the first bad field. Submit shows "Sending securely…" for 0.65 s, then a confirmation: a drawn seal, "Thank you, Daniel.", reference HV-YYMM-NNNN, matter, call time, priority, "Add to calendar" (a real .ics) and "Start another request".
+
+Demo, once when the form scrolls in: a cursor glides (ease in-out, about 360 ms, a ring pings per press) to Commercial litigation, flips the switch, types "Our supplier cut us off and is holding $2.4M of receivables." at 46 characters a second, picks the third day and its first free morning slot, autofills the contact fields, submits and lands on the confirmation. Any press or key in the form stops it.
+
+## Imagery
+
+Warm, low-key, documentary, slightly desaturated. `hero`: a partner's hand in a navy pinstripe suit with a burgundy fountain pen over a manila file, dim tungsten light. `court`: a courthouse portico from below, Corinthian columns, cloudy sky, in grayscale. `library`: a marble bust in a dark wood library. `team`: a lawyer in a dark suit in a glass corridor, soft daylight. `partner`: a woman in her sixties, short silver hair, charcoal blazer, lobby window light. Strips and portrait take a light sepia; the darker strips brightness 0.7.
+
+## Motion
+
+The card opens from a slit (clip-path inset 48% to 0, 1.3 s, cubic-bezier(.16,1,.3,1)), the photo settles from scale 1.24 (2 s), the name rises word by word from masks (1.2 s, 110 ms stagger). Heads rise per word, text fades up 42 px (1.1 s, expo out), counters run 1.8 s, accordion rows open in 0.9 s. Scroll effects use transform and opacity only, plus the hero card's insets.
+
+## Phone (390)
+
+The card insets 12 px; the nav keeps monogram and phone; lede and pill stack; the name breaks "Harlow &" / "Vane" at 20cqi. Figures go 2 by 2, the table hides partner and headcount, the scene puts its headline over full-width strips, the form goes one column (five days and six slots per row). A slim ox bar with the name and "Consultation" slides in after the hero.
+
+## Voice and access
+
+Short declarative sentences, numbers instead of adjectives. One h1. Rows, chips, days, slots and the switch are buttons with aria-pressed or aria-expanded; errors are tied to their fields. Reduced motion shows everything finished and skips the demo.

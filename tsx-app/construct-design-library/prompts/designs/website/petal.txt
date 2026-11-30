@@ -1,0 +1,45 @@
+# Petal · skincare hero
+
+The first screen of a skincare brand, petal & co. The picture is a summer beauty portrait: a young woman with freckles, half her face hidden behind blush peonies, low sun behind her top left. It is built in depth and drawn live, so it reads as footage: her face is the far plane, the peonies are a separate cut-out plane in front of her that sways in a slow breeze, a warm beam of light sweeps across the frame, loose petals drift past the lens (some behind the headline, some in front of it, out of focus), and the italic word "spring." writes itself on, breathes, and every 12 s lifts off and writes itself on again. The one piece of product UI is a serum card whose Add to bag works.
+
+## Images
+
+1. **Portrait** (landscape 1536×1024, gpt-image class model): "Beauty editorial photograph, close-up of a young woman with freckles and soft natural makeup, half her face hidden behind large pale pink and blush peony flowers in the foreground, warm afternoon sunlight with gentle lens flare, shallow depth of field, shot on 85mm f1.4, film grain, her eye looking into the camera, subject on the right half."
+   - `plate.webp`: upscaled to 2880×1920 (Lanczos, then unsharp 1.45 × image − 0.45 × 1.3 px blur), cwebp q86.
+   - `mask.webp` (2880×1920, red channel): the peonies. Made with Apple Vision's foreground instance mask (it lifts the woman, not the flowers); the peonies are the connected non-woman region on the left, minus the sun-bokeh corner (a hand polygon, feathered 6 px).
+   - `under.webp`: the portrait with the peonies painted out (OpenCV Telea inpaint at half size, radius 12, blended in under the mask), so when the peonies sway the strip revealed behind their edge is skin, not a ghost.
+2. **Petals** (square, transparent): "Studio macro photograph of four loose single peony petals, pale blush pink fading to a creamy white base, gently curled, fine translucent veins, soft daylight from the upper left, isolated on a transparent background, a loose 2×2 grid, not touching, no stems, no shadows, no text." Cleaned (largest alpha component per quadrant) into an 800×800 2×2 sheet `petals.webp`.
+3. **Product** (portrait): "Product photograph for a premium skincare brand: one 30 ml frosted blush-pink glass serum bottle with a matte white dropper cap, no label, on a pale pink stone plinth, one loose peony petal beside it, warm window light from the left, pale blush seamless background, 100 mm macro." Cropped to 5:6, 480×576, `serum.webp`.
+
+## Layers (back to front)
+
+1. **Still**: the plate as a CSS background (cover, inset −2.5%), shown until WebGL draws, kept if WebGL is missing.
+2. **WebGL canvas** (WebGL1, DPR ≤ 2, one full-screen triangle strip, three texture reads a pixel). The plate is mapped like `cover` with 4.5% overscan and a focus point (desktop 50% 50%, phone 60% 45%).
+   - Face plane: `under` at uv + parallax × (.0028, .0022).
+   - Peony plane: uv + parallax × (.0085, .0065), the near-lens corner (bottom left) a further 80%. The bunch leans from its stems: rotate around a pivot below the bottom-left corner (.04, 1.18) by `−breeze × (.017 sin .6t + .0075 sin(.97t + 1.3) + .004)` rad; each bloom drifts on its own by `(sin(4.3y + .47t)·sin(3.1x − .29t), sin(3.7x − 2.1y + .38t)) × .0028`; the pointer's movement adds a push through a critically damped spring (ω 3.2, no overshoot), stronger near the cursor. Sample plate + mask at the displaced uv and mix.
+   - Light: a warm beam slanted (0.42, 1) sweeping left → right every 9 s (centre x from −.3 to 1.3 of the width), screen-blended: halo rgb(1, .72, .48) × .3, core rgb(1, .9, .74) × .3, a red-orange fringe on its trailing side rgb(1, .38, .22) × .16; the peonies glow a little more in it (translucent petals). With a pointer the beam leans halfway toward it. The sun top left flickers through leaves (three slow sines). Soft vignette, film grain ±1.4% at 24 fps.
+   - Entrance (1.4 s, cubic out): the frame settles from 5% closer and sun-washed.
+3. **Shade**: `linear-gradient(90deg, rgba(64,22,22,.46), rgba(64,22,22,.16) 40%, transparent 60%)` plus 20% at the top for the nav.
+4. **Mid petals** (2D canvas, DPR ≤ 1.5): three small petals (4–7% of the width, pre-blurred 5–8 px, warmed with rgba(255,176,128,.32) source-atop), drifting left → right and down on 11/14/19 s loops, turning over (x-scale |cos|) and rotating slowly. Positions are a pure function of time, so every moment looks like any other.
+5. **Type plane**: moves with the pointer (−14 px, −9 px at the edges).
+6. **Near petals** (2D canvas over the type): two big petals (13–17%), blurred 10–14 px, on 13/17 s loops, parallax ×46 px.
+7. **Nav and the card.**
+
+## Copy
+
+- Nav: "petal & co" (Instrument Serif 26 px), Shop · Rituals · Journal (Inter Tight 500 14 px, white 85%), pill "Bag (0)" white on #3a1515 text, 13.5 px; the count pops when you add.
+- Headline (left 56 px, top 150 px): "Skin that feels / like" Inter Tight 500, 84 px, line-height .98, tracking −.05em, white with a 30 px warm text shadow at 18%; "spring." Instrument Serif italic 104 px, tracking −.02em, #ffd6dc.
+- Card (left 56, bottom 48, white, radius 18, padding 10/12): product shot 70×84 radius 12; "Peony Barrier Serum" 600 15 px; "30 ml · ceramides + peony" 13 px 60%; "€42" 600 20 px tabular; pill "Add to bag" #3a1515, 15 px, padding 14/24.
+
+## Motion
+
+- Entrance: nav fades in (.35 s), headline lines mask-rise (0.9 s, .15/.28 s), "spring." writes on: an SVG text stroke (1.3 px, dasharray 420) draws for 1.15 s from .4 s while a soft-edged mask wipes left → right; the fill fades in at 1.05 s and the stroke fades out by 1.85 s. The card rises at .75 s. All done by 1.9 s.
+- "spring." breathes (6 s, scale 1 → 1.022 and a 22 px blush glow) and catches the beam: its fill is a gradient (accent → #fffaf2 → accent) whose bright band is placed where the beam is. Every 12 s (from 7.5 s) it lifts off left → right (.66 s), the outline writes again, and the fill returns.
+- Pointer: planes part (face 4 px, peonies 12 px, type 14 px, near petals 46 px), the bunch is pushed by the cursor's movement, the beam leans toward it. With no pointer, a slow dolly (sin .23t, sin .17t) moves the planes.
+- Add to bag: a two-note pop (520 → 780 Hz, then 1040 Hz, ≤ .06 gain), the label slides up to "✓ Added" on #c2185b, the bag count pops; it resets after 1.8 s.
+
+## Responsive
+
+- ≤ 1100 px: headline 72 px.
+- ≤ 640 px (phone 390×844): the plate is re-framed at 60% 45% (her eye, nose and lips, the peonies' edge on the left); the nav loses its links; headline 54 px at top 96 px; the card spans the width at the bottom (16 px gutters) with the button pushed right; the shade runs top to bottom instead.
+- Reduced motion: no entrance, no rewrite, one still frame, no petals.

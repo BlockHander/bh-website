@@ -1,0 +1,77 @@
+# Stoke: one screen per thing at home (iPhone)
+
+Build the main screen of Stoke, a smart-home app with one idea: every thing in the house gets one screen, and the screen IS the thing. A tall rounded panel fills the phone. Under it a rail of names (the one in the middle is the thing you are looking at) and a dark bar with three keys drawn in dots. No lists, no cards, no tab bar. Black everywhere the thing does not shine.
+
+Four things: **Lamp, Fireplace, Kettle, Bath**. It opens on Fireplace.
+
+Build it in **SwiftUI first** (iOS 26), then notes for React Native and the web.
+
+## Tokens
+- Ground `#000000`. Bar `#1C1C1C` with a 1 pt inner hairline, white 5%. Names: chosen `#FFFFFF`, others `#7B7B7B`. Secondary text white 56%.
+- Chip: white 13% fill, radius 7, text white 94%. Hot chip: fill `#C8F04A`, text `#10160A`.
+- Type: **Inter Tight** 400 and 500 (Google Fonts). Status bar in SF.
+- Numbers are set in a **dot font**: every glyph is 5 dots wide and 7 tall (the degree sign 3 wide), one dot of space between glyphs, each lit dot a filled circle of radius 0.43 × pitch. Only lit dots are drawn.
+- Radii: panel 47 at the top (it follows the phone's corners), 40 at the bottom. Bar 34 at the top, 46 at the bottom.
+- Curves: spring `cubic-bezier(.3, 1.4, .5, 1)` for things that land (SwiftUI `.spring(response: 0.5, dampingFraction: 0.62)`), ease-out `cubic-bezier(.2, .8, .2, 1)` for things that slide.
+
+## Layout (393×852 pt)
+1. **Status bar** 0–54, white, over the panel.
+2. **Panel** x 6, y 6, 381×650, clipped. A 1 pt inner hairline, white 7%, and a soft shade over its top 22% (black 50% to clear) so the status bar and the header always read.
+3. **Rail** y 664–740. Names stand 100 pt apart, centred; the chosen one is in the middle. Names 15.5 pt; the chosen one is scaled 1.3 (not a bigger font size, so nothing reflows). The rail goes round: after Bath comes Lamp. Its two ends fade out over the outer 13%, so the names two places away are cut off and dim.
+4. **Bar** x 6, y 740, 381×106. Three keys, 72×64 each, 12 pt from the top, 22 pt from the sides:
+   - left: ten dots, two rows of five (dot 5 pt, 7 pt apart). "Next thing".
+   - middle: the home key, a white rounded triangle like a guitar pick, 48×44: `M24 3.5C30.6 3.5 45 26.5 45 33.5 45 39.5 38.5 41.5 24 41.5S3 39.5 3 33.5C3 26.5 17.4 3.5 24 3.5Z`. "Boost".
+   - right: a plus made of nine dots. "Add a thing". Pressed, it turns 45° into a cross, and back after 1.8 s.
+5. **Home indicator** white, 134×5, 8 pt from the bottom, over the bar.
+
+## Fireplace (the signature)
+The whole panel is the fire. It is not a video and not a picture: a tiny image, **44×76**, is worked out every frame, one number per pixel for how hot it is (0 to 1), read off a ramp of colours, stretched over the panel (112% × 108%, so the blur has no soft border) and blurred 9 pt, saturation 1.08. Thirty frames a second.
+
+Ramp (heat → colour): 0 `#000000`, .10 `#1A0302`, .26 `#5C0705`, .44 `#C4100A`, .58 `#F01E0A`, .70 `#FF4C0C`, .80 `#FF8A12`, .89 `#FFBA3C`, .96 `#FAD68E`, 1 `#F7E0B4`.
+
+For a pixel at `u` (0 left, 1 right) and `v` (0 floor, 1 top), at time `t` seconds, with `level` between 0.42 and 1.04:
+- shimmer: `u += 0.05·sin(6.4v − 0.9t + 3u) + 0.022·sin(14.2v − 1.7t + 2)`
+- the front, where the heat ends: `front = level · (0.86 + 0.13·sin(5.1u + 0.5t) + 0.09·sin(9.3u − 0.83t + 1.7) + 0.05·sin(14.9u + 1.31t + 4.1))`
+- `heat = max(0, 1 − v/front)^0.92`
+- plus seven soft tongues, each a Gaussian that climbs from the floor to the front over and over (`p = (t·speed + offset) mod 1`, centre height `p · front · 1.04`, strength × `sin(πp) · (1 − 0.45p)`), five bright and two dark. [x, width, height, strength, speed, offset]: [.20,.19,.20,.25,.050,.00] [.76,.19,.24,.32,.043,.37] [.48,.22,.20,.20,.058,.71] [.90,.14,.22,.25,.037,.18] [.08,.15,.20,.19,.047,.55] [.62,.16,.17,−.20,.027,.83] [.30,.19,.15,−.18,.021,.29]. Each sways ±0.07 across.
+
+In SwiftUI: a `TimelineView(.animation)` drawing a `CGImage` built from that array into a `Canvas`, or the same maths as a Metal `colorEffect` shader; then `.blur(radius: 9)`.
+
+**The scale.** A column of temperatures in the dot font (pitch 3.5) at the right edge, right-aligned 24 pt in, centred on y 366, 58 pt apart: 17° to 29°. The one in the middle is set: scale 1.24 and white 100%. One step away: scale 1, 50%. Two: 34%. Three: 18%. Further: gone. Higher values are above. Drag it and it follows the finger; a flick carries on (up to three steps); a spring (stiffness 190, damping 24) brings it to rest on a value. Every value that passes the middle ticks. `level = 0.42 + (index / 12) · 0.62`, and the drawn level follows it softly (7% of the gap per frame), so the fire grows and sinks behind the number.
+
+Header, top left at (24, 62): "Living room" (16/500), then "Room is 21°, reaching 23° by 19:06" (13.5, white 56%; the time is 18:52 plus 7 minutes for every degree above the room's 21°; at or below 21°: "Room is 21°, holding it there").
+
+## Bath
+The same field as water, slower (time × 0.55). Ramp: 0 `#000000`, .10 `#010610`, .26 `#031A3E`, .44 `#083E8A`, .58 `#1264D6`, .70 `#288EEE`, .80 `#54B6F4`, .89 `#8ED6F0`, .96 `#C8ECEE`, 1 `#E4F6F0`. Scale 32° to 44°. Header: "Upstairs bath" / "Filling, 9 min to 38°".
+
+## Lamp
+The field is the light itself: a pool around a point at (43%, 50%), radius `0.15 + 0.27·level` of the panel's width, strength `0.5 + 0.52·level`, with a faint halo three times as wide. Ramp: 0 `#000000`, .10 `#100802`, .28 `#462406`, .46 `#9E5810`, .62 `#E2922E`, .76 `#FCBE62`, .88 `#FFDEA8`, .96 `#FFF0D6`, 1 `#FFF8EC`. Scale 10% to 100% in tens. Header: "Reading lamp" / "2730 K, bright enough to read" (2100 K + 9 K per per cent; under 60%: "low for the evening").
+
+## Kettle
+A photograph, 381 wide, pinned to the bottom of the panel, on black. It floats: ±5 pt up and down and ±0.7° over 7 s.
+
+> Studio product photograph on a pure black background: a single matte black gooseneck pour-over kettle with a thin curved spout and a slim arched handle, floating in mid-air, tilted slightly as if weightless, seen from a three-quarter angle. It is lit only from below by a vivid lime-green light: a soft lime rim light on the underside of the kettle body and along the spout, and a low haze of glowing lime-green mist rising from the bottom edge of the frame, brightest at the very bottom and fading into pure black by the middle of the frame. The upper third of the frame is pure black and empty. A few fine dust specks catch the green light. Vertical composition: the kettle is centred horizontally, sits a little below the middle of the frame and takes about half of the frame width. Real photograph, 85mm lens, soft haze, fine film grain, no text, no logo, no table, no floor line, no reflections.
+
+Over it, an extra glow from below (an ellipse of `#CEFF5C` fading out, blended as screen) whose strength is the water's heat.
+
+The sentence, top left at (22, 68), 20 pt, line height 28, 9 pt between lines, with values set as dot chips (pitch 2.9, chip 28 high):
+- "The water's at `62°` now."
+- "Boil it again for the second pot."
+- "Ready in `1 MIN 40`"
+
+The big reading, centred, 78 pt above the panel's bottom, dot font pitch 7.4: a drop (5×7: `00100 00100 01010 01010 10001 10001 01110`) and `62°`. It is a button. Tap it and it boils: the number counts up a degree every 52 ms to 100°, the glow rises with it, line two reads "On its way for the second pot." and line three "Now `BOILING`" (hot chip). At 100°: "Pour it over the second pot." and "It's `READY`".
+
+## Changing thing
+Swipe the rail (a long pull passes two names), swipe the panel (one page), tap a name, or the left key. The track slides 100 pt on the spring in 620 ms, the new name grows as the old one shrinks, the panels cross-fade in 520 ms and the new header and scale slide in 26 pt from the side they came from.
+
+The home key springs (squash to 1.12 × 0.78, stretch to 0.92 × 1.14, settle, 620 ms) and gives a boost: the fire or the water flares (level + 0.22, fading over a second), the lamp pulses, the kettle boils.
+
+## Alive
+The fire never stops. Left alone, every 2.2 s the screen does one thing by itself, silently: the fireplace goes up three degrees, then down four, then the rail slides to the kettle, which boils; then the bath, then the lamp, and round again. Any touch stops this for six seconds.
+
+Sound: a 14 ms sine tick per step of the scale (1500 Hz, rising with the value), a soft low tap when the rail moves, two rising notes when the kettle is ready. Haptics on iOS: `.selection` per step, `.impact(.soft)` on the home key.
+
+Reduced motion: the field holds one frame (it still answers the scale), nothing slides far, nothing plays by itself.
+
+## React Native and the web
+React Native: draw the field with Skia (`Canvas` + a runtime shader with the same maths) and `Blur`; the scale and the rail with Reanimated shared values and `Gesture.Pan`. Web: a 44×76 `<canvas>` with `putImageData`, stretched in CSS under `filter: blur(9px)`; the scale carries one CSS variable (which value is in the middle) and every value computes its place, size and opacity from it with `calc()`, `min()` and `clamp()`.

@@ -1,0 +1,38 @@
+# Brasa: a one-brand shop's product page (iPhone)
+
+Build the product page of the Brasa app, a brand that sells one thing: enamelled cast-iron cocottes. The screen is a photo studio painted in the pot's own colour. You swipe the pot itself to change colour, drag a ruler to change size, add it and a small pot flies into the bag, then press and hold to pay. Refuse the shop default: no white page with a square photo, thumbnails, a size dropdown and a sticky bar.
+
+Build it in **SwiftUI first** (iOS 26), then notes for React Native.
+
+## Pictures (3, cut out on transparent)
+One per colour, same angle. Prompt: "Studio product photograph of a round enamelled cast-iron dutch oven with its lid on, two loop side handles and a small polished brass knob. [Deep pine green / Pale butter yellow / Dusty rose pink] glossy enamel, cream enamel edge at the lid seam. Three-quarter view from slightly above, centred, whole pot visible. Soft large key light from the upper left. No text, no logo, no props, no shadow. Transparent background." Crop each to the pot, 880 px wide, bottoms aligned.
+
+## Tokens
+- Three rooms, each a wall and a floor meeting softly at 44% of the height, with a key light at 34% / 30%:
+  - Pine: wall `#14503A → #124A35`, floor `#0D3929 → #0B3023`, light `#2F7A56`; ink `#F2F6EC`; button `#F2F6EC` on `#0C2A1F`; fill `#2A8A5C`.
+  - Butter: wall `#F2D04C → #EFCA40`, floor `#E3BA2C → #DCB226`, light `#FBE88F`; ink `#2A2103`; fill `#D9A81E`.
+  - Rosa: wall `#F0B4C2 → #ECABBA`, floor `#E298AA → #DC90A3`, light `#FBDDE4`; ink `#430D21`; fill `#CF5F80`.
+- Type: **Unbounded** for the wordmark (15, 700, tracked 20%), the title "Cocotte" (38, 600, −4.5%), the prices (26 / 17, 500), the ruler numbers and the size numeral behind the pot (188, 800, −7.5%, ink at 10%). Everything else SF Pro 12.5–17.
+- Spring for things that land: `cubic-bezier(.3,1.45,.45,1)`; in SwiftUI `.spring(response: 0.5, dampingFraction: 0.62)`.
+
+## Layout (393×852 pt)
+1. Top (y 58): glass back button, BRASA, glass bag button with a count badge.
+2. The numeral (the size in cm) centred at y 122, behind the pot.
+3. The pot: 325×237 pt at (34, 182), scaled by size (0.84 / 0.96 / 1.07 / 1.17) from its base. Under it a pool of light on the floor (a white oval, 20% fading out), a soft oval shadow that breathes (5 s), a blurred mirror image fading out in the floor, steam off the lid (three blurred wisps, 4.4 s), and a band of light that crosses the enamel every 7 s (masked by the picture, soft-light). The next colour peeks in at the screen edge, 70% size.
+4. Swatches at y 462 (18 pt dots, the chosen one ringed) and the colour's name.
+5. "Enamelled cast iron · N°2", **Cocotte**, the price on the right; one line: "Poured in one piece in Avilés. Oven to table, any hob, 30-year guarantee."
+6. Size (y 632): "Size" and "4.2 L · serves 4"; a 64 pt glass ruler, one tick per centimetre from 14 to 38 (20 pt apart), long ticks and numbers at 20 / 24 / 28 / 32, a fixed notch in the middle, edges faded.
+7. Add to bag: a 62 pt capsule, 40 pt from the bottom, with the price on the right.
+
+## Interactions
+- **Swipe the pot** (signature): the pots sit on a turntable 250 pt apart; dragging moves them 1:1, tilts them 5° and shrinks the ones off-centre; the rooms cross-fade by the same fraction, so the colour of the whole screen follows your finger. Let go: it keeps its speed and settles on the nearest colour on a spring (stiffness 210, damping 21), rubber-banding past the ends. A low tick as each colour locks. Left alone for six seconds, the pot leans towards the next colour and springs back.
+- **Drag the ruler**: same physics, 80 pt per size. The pot grows on the spring, the numeral behind it and both prices roll digit by digit like an odometer (700–900 ms, staggered), the capacity line swaps. A tick per stop, higher for bigger.
+- **Add to bag**: a 130 pt copy of the pot leaves the big one and arcs into the bag in 700 ms (x eases in, y eases out, shrinking to 12%); the badge pops; 450 ms later the bag sheet rises.
+- **The bag sheet**: an inset glass sheet (8 pt margins, radius 44) over a scrim: thumbnail on the room's colour, "Cocotte 24 cm", "Pine green · 4.2 L", "€189.00", rows Arrives / To / Card, then **Hold to pay €189.00** (62 pt, black). Press and hold: the colour's fill sweeps across in 1.2 s, a ring closes, ticks rise in pitch every 200 ms, the label says "Keep holding". Let go early and it empties in 320 ms. Held to the end: three-note chime (880, 1320, 1760 Hz), a tick draws in the ring, "Paid. It's on its way.", and the sheet leaves after 2.3 s.
+- Reduce Motion: no steam, no light band, no flight; values change without springs.
+
+## SwiftUI notes
+`DragGesture` on the stage writing a `@State var turn: Double`, released with `withAnimation(.interpolatingSpring(stiffness: 210, damping: 21, initialVelocity: v))`; each pot offset/rotated/scaled from `i − turn`, each room's opacity `1 − |i − turn|`. Prices and the numeral with `.contentTransition(.numericText(value:))`. The flight: `matchedGeometryEffect` between the pot and the bag icon, or a `keyframeAnimator` with separate x and y tracks. The sheet: `.sheet` with `.presentationDetents([.height(372)])` and the system glass background. Hold: `onLongPressGesture(minimumDuration: 1.2, pressing:)` driving a `trim` on the ring and a `scaleEffect(x:)` on the fill; `sensoryFeedback(.success)` on completion. Real payment: `PayWithApplePayButton`.
+
+## React Native
+Reanimated `useSharedValue` for the turn and the ruler with `withSpring({ velocity })`, `react-native-gesture-handler` pan gestures, `@gorhom/bottom-sheet` for the bag.

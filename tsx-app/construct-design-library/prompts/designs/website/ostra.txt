@@ -1,0 +1,29 @@
+# Ostra · archive fashion store hero
+
+The first screen of an online store for rare and archive designer pieces, pre-owned and checked by hand in Milan. A close, warm, low-key portrait fills the whole screen; in front of it the name OSTRA runs edge to edge across the lower two thirds in a heavy condensed vermilion; a white handwritten word lies across the name at a slant and writes itself, one word after another. Two tiny white uppercase lines, one above the name and one below. A nav of four small words and a mark. Nothing else: no cards, no buttons with fills.
+
+## Image
+`portrait.webp` (1536×1024, cover, anchored to the top). Prompt (landscape, gpt-image class): "Editorial fashion photograph, landscape frame, of a woman in her late twenties with Mediterranean features and olive skin, long dark brown loosely wavy hair falling over her shoulders on both sides, one tiny plain gold stud earring, looking straight into the lens with a calm, intense, unsmiling expression, lips closed. Unusual high crop: the top edge of the frame cuts across her forehead just above her eyebrows, so her eyes sit at the very top of the frame, her mouth at one third of the frame height, her chin at about forty percent, and below it her neck, collarbones and bare shoulders with thin straps of a dark rust silk slip dress fill the lower half. Centred. One warm tungsten key light from the front left, the right side of her face and body falls into soft deep shadow, warm amber highlights on the cheekbone, nose and collarbone, dark warm brown background. Burnt orange, rust, amber and dark chocolate. Medium format, 80mm, f/2.8, subtle film grain, real skin texture with visible pores, natural unretouched skin, minimal makeup. No text, no logo, no hands."
+The crop matters: eyes at the top edge and the mouth above one third, so the name (which starts at about 30% of the height) covers the chin and shoulders, not the mouth.
+
+## Layers (back to front)
+1. Ground `#2a1209`.
+2. Portrait: `object-fit: cover; object-position: 50% 0`, `saturate(1.08) contrast(1.04)`, in a wrapper 2% larger than the hero on every side (for parallax).
+3. Light sweep over the portrait only: a 104° band, `transparent 38%, rgba(255,150,80,.12) 45%, rgba(255,196,140,.26) 50%, rgba(255,150,80,.12) 55%, transparent 62%`, `mix-blend-mode: screen`.
+4. Grade: `radial-gradient(90% 80% at 46% 22%, transparent 35%, rgba(22,7,2,.55))` plus a vertical `rgba(20,6,2,.35)` at the top (under the nav) and `rgba(26,8,3,.5)` at the bottom.
+5. Name: OSTRA, Anton 400, `#e0392b`, line-height 1, tracking −0.004em, fitted in JS to 99.4% of the hero width (about 44cqw font size), its baseline 58 px + 1.5% above the bottom, each letter in its own overflow-hidden box.
+6. Hand: an SVG (viewBox 1000×380, 84cqw wide) centred on the name, `rotate(-11deg)`, text in Hurricane 250 units, white fill with a 3.2 px white stroke under it (`paint-order: stroke`) so the brush reads heavier.
+7. Small type, all Inter Tight, white. Nav at 24 px from the top, 30 px sides, 14/500: "Archive pieces, checked by hand" left; the mark centred (a 22 px white disc with an off-centre hole, a pearl dot beside it); "Sign in / Register", "Wishlist", "Bag (4)" right, 44 px apart. Above the name, centred, 13/500 uppercase +0.02em: "Pre-owned designer fashion, authenticated in Milan". Bottom row 24 px from the bottom: "Shop the edit ↗" left (13/600 uppercase, 1 px underline), "Ships from our atelier in 48 hours to 31 countries" centred, "Drop 31 · 412 pieces" right at 80%.
+
+## Motion
+- The hand writes itself (the signature): an SVG mask. A thick white stroke (21% of the font size) zigzags up and down across the word from its bottom left to its right in steps of 12.5% of the font size, revealed with `stroke-dashoffset` over 1400 ms on `p − 0.55·sin(2πp)/2π`; a second straight stroke along the descenders follows 210 ms behind; the mask is softened by a 3.4-unit blur, so the front is slanted and wobbly like a pen. It holds 2.5 s, fades 480 ms while rising 10 px, and the next word writes: Archive, Unworn, Signed, Rare. The first frame shows Archive already written.
+- The name: each letter rises from its mask once on load (translateY 108% → 0, 1.05 s, `cubic-bezier(.2,.9,.25,1)`, 75 ms apart), then breathes, `scaleY(1 → 1.009)` from the baseline over 5.5 s, nearly in step.
+- The portrait pushes in, `scale(1.02 → 1.085)` from 50% 8% over 26 s, alternate. The light sweep crosses every 9 s (4.1 s to cross, then rests).
+- Parallax: the portrait moves −10/−7 px, the name +8/+6 px with the pointer (−1…1, eased over 320 ms); with no pointer both drift on slow sines.
+- Add: clicking the name or "Shop the edit" puts a piece in the bag: "Bag (5)", the digit pops from below (scale 1.45, red, then white, 520 ms spring), a soft two-note pop plays, and the hand writes "Yours" next. Self-play adds one every third word, silently (the count wraps back to 4 after 8).
+- Everything pauses off screen and in a hidden tab. Reduced motion: one finished frame, Archive written, no rise, push, sweep or parallax; adding still counts.
+
+## Phone (≤ 640 px wide)
+The portrait starts 6% down, its top fading in over 44 px (so her eyes clear the nav), and covers the rest: her face fills the width. Nav 11 px: the tagline on two lines, the mark, "Bag (4)" only. The name stays edge to edge and is stretched to `scaleY(1.42)` from its baseline, 86 px above the bottom; the hand is 98% of the width. The two lines and the bottom row stack: the shipping line, then "Shop the edit" left and "Drop 31 · 412 pieces" right.
+
+Colours: vermilion `#e0392b`, ground `#2a1209`, white. The name colour and the slant are props.

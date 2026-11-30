@@ -1,0 +1,54 @@
+> For a component, "android" is covered by the iPhone app guide "android". Here it is.
+
+# Android: the same screen, native on Android
+
+The library's app screens are iPhone screens. On Android keep the idea, the look, the content and the signature, and change the platform's conventions. Check the current Jetpack Compose and Material documentation for any API you are not sure of.
+
+## What changes
+
+| On iPhone | On Android |
+|---|---|
+| Drawn status bar and home indicator | Delete. Draw edge to edge behind the system bars and pad with WindowInsets (Android 15 enforces edge to edge) |
+| Back by the top-left chevron and the edge swipe | The system back gesture, with predictive back. A top app bar with a back arrow on deeper screens |
+| A floating Liquid Glass tab bar | A navigation bar of 3 to 5 destinations, or the design's own floating bar kept with insets. Glass is Apple's: use a solid or tonal surface, a blur only where RenderEffect exists (Android 12) with a solid fallback |
+| The action in a capsule in the thumb zone | The same, or a floating action button bottom right when one action owns the screen. Never a "+" in the middle of the bar |
+| Points | dp for size, sp for text. A 393pt iPhone is about a 411dp phone. Targets 48dp |
+| SF Pro, Expanded, Compressed | The brand face bundled in res/font or downloaded from Google Fonts. Roboto Flex has width and weight axes when you need the system's own voice |
+| Continuous corners | RoundedCornerShape, or a custom squircle shape when the look depends on it |
+| Haptics through UIKit | HapticFeedbackConstants: CLOCK_TICK or SEGMENT_TICK for steps, CONFIRM and REJECT for results |
+
+## Tokens into Material 3
+
+Map the design's roles, do not let a template pick them: ground to background and surface, raised to surfaceContainer, ink to onSurface, ink-2 to onSurfaceVariant, accent to primary, text on the accent to onPrimary, rule to outlineVariant. Dynamic colour (wallpaper colours) off for a brand app, or for the chrome only. Decide and write it down.
+
+## From the React file to Compose
+
+| In the React file | In Compose |
+|---|---|
+| A requestAnimationFrame loop with spring constants | Animatable with spring(dampingRatio, stiffness), or withFrameNanos for a drawn scene |
+| A pointer drag | Modifier.pointerInput with detectDragGestures, the velocity handed to the release spring |
+| A number that rolls | AnimatedContent with a slide per digit, tabular figures (fontFeatureSettings "tnum") |
+| A card that grows into its detail | SharedTransitionLayout with sharedElement |
+| An SVG or canvas drawing | Canvas and DrawScope. A photograph stays a photograph |
+| The reduced-motion branch | Animator duration scale at 0 (Settings.Global.ANIMATOR_DURATION_SCALE): cross-fades only |
+| A synthesized tick | The haptic above |
+| Keyboard handling | focusable, onKeyEvent, and semantics with a role and state |
+
+Springs, never timed curves, exactly as on iPhone (topic "motion"). Expo and React Native: Reanimated withSpring and react-native-edge-to-edge. Flutter: SpringSimulation and SafeArea.
+
+## Type and text
+
+- Text in sp so it follows the user's font size. Test at 200% font scale: rows reflow, nothing truncates into nonsense.
+- The display face for display only. Body and controls in the text face.
+- The same scale contrast as on iPhone (topic "type"): a 48 to 96 display moment against 12 to 14 metadata.
+
+## Paywall
+
+Google Play Billing. Prices from ProductDetails (formattedPrice), never typed. The billed amount is the clearest price on the screen, the trial in one sentence with what happens after, how to cancel in Google Play, a visible way out. Topic "paywall" holds for everything else.
+
+## Check before you say done
+
+A 360dp phone and a large one. Gesture navigation and three-button navigation (the bottom inset differs). Dark theme designed, not inverted. TalkBack: a label on every icon-only control. 200% font scale. Screenshot each key screen beside the library's preview: judged against the design, not against "it compiles".
+
+---
+More for a component: design_guide with kind "component" and topic "process", "platforms", "library", "review".

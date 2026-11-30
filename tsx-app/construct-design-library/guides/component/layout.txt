@@ -1,0 +1,80 @@
+> For a component, "layout" is covered by the website guide "layout". Here it is.
+
+# Website: layout and depth
+
+## The first screen
+
+At 1440x900 and at 390x844 it carries three things: **evidence** (the product working, the food, the building, the price), **what it is** in words a stranger gets in five seconds, and **the one action**. It does not need a pill, two buttons, small print, a logo strip or three stats.
+
+The hero you took from the library already does this. Do not put a nav the height of a banner over it, and do not add a second headline under it.
+
+## Three planes
+
+Plan every screen and every major section as three planes:
+
+| Plane | What | Examples |
+|---|---|---|
+| Ground | the field | a colour, a dusk gradient, a full-bleed photo, grain |
+| Subject | what the section is about | the headline, the product, a cut-out, a photo |
+| Float | what crosses or sits on the subject | a card over the headline, an object crossing the section edge, a label on the photo |
+
+Ground and subject alone are a layout. The float makes it a composition. A headline in one column and a picture in the other, nothing touching, is the split hero: avoid it.
+
+## Moves that create depth
+
+1. A content card laid over the middle of a staggered headline.
+2. Type behind the subject: the headline sits behind a cut-out copy of the image. The headline stays real text.
+3. Type over a photo, with contrast measured on the pixels.
+4. An object crossing the edge into the next section.
+5. A cut-out standing on a cropped block of the hot colour, breaking out above it.
+6. A stack or fan of cards with real offsets, the front one readable.
+7. A perspective rail: the centre card flat and lit, the outer ones turned away and dimmer.
+8. One lit object (a glass orb, a glowing card) in a quiet interface.
+9. The routed line: one hairline runs across the hero through small pill labels, each stage showing its work (a faded request, a list typing, a ranked list), ending on a finished card. The process is the picture.
+10. The product as the hero: the whole dashboard on a soft ground, alive (numbers count, cells fill, a pill slides along a timeline), with a short headline beside or above it. For tools people use all day this is the strongest evidence. The whole working product at full size, never a soft white card with a slice of a dashboard as decoration (topic "imagery").
+11. The poster frame: the picture inside a frame whose top and bottom bands are notched like a ticket, small mono rows, corner badges of rotating circular text, a numbered rail. The frame is the brand.
+
+One move on the first screen. A different move in at least two other sections.
+
+## Below the first screen
+
+- Four to six sections. Each answers a question the visitor has at that point. Cannot name the question: delete the section.
+- Each section gets its own move or its own image. Never more than two sections in a row of type and rules only.
+- Moves that work: a full-bleed photo band with one word across it. One enormous number with a tiny caption. A horizontal rail of objects. A poster break (one line, one colour, the whole viewport). The product in a real setting. A pinned object that changes as text scrolls past.
+- A list is fine when the content is a list. Give each row a thumbnail of its own object.
+
+## The long page, as the best studios build it
+
+The library's taste for a whole page comes from long studio, product and portfolio sites: a hero that is a scene, then many short sections, each a different kind of thing. The sites marked as scrolling in the library (search "scrolling site") are built this way, hero and sections in one file. Rules they share:
+
+- **The hero is a scene with one living subject:** a person, two hands, an object, a sky. The words sit in it (behind the subject, beside the face, never over it). Everything else on the first screen is small furniture: a thin nav, a mono label, one pill button, a glass card, a row of small marks.
+- **The ground changes when the subject changes.** Red hero, near-black statement, pale grey proof, black work, a colour panel to close. Two or three grounds for the whole page, alternated; never one grey from top to bottom, never a new colour every section.
+- **A new section arrives as an object:** a sheet with big rounded top corners sliding over the hero, a striped band, a full-bleed photograph, a panel in the hot colour. Not a hairline and a heading.
+- **One kind of thing per section, and a different kind each time:** one statement in large type. Three tilted cards. A numbered list with a thumbnail per row. Four pills in a row. One enormous black card. A ring with light on its rim. A marquee between two quiet sections. Count the kinds: six sections, at least five kinds.
+- **Big type does the talking, in two tones:** the claim in full ink, the rest of the sentence in grey. One italic serif word in a grotesk line, or the first word italic, only where the brand's voice has it.
+- **Numbers are few and huge:** three or four figures, counted up once when reached, each with a five-word caption. Not a dashboard.
+- **The page ends on a scene again:** the hero's light or subject returns in a closing panel with the one action. A footer of four link columns is not an ending.
+- **Every section moves once when reached, and its still is finished:** figures count, a line draws, cards straighten, a ring lights. Nothing waits invisible for a script.
+- **Length:** the references run to fifteen screens. Ship five or six sections that each earn their place; cut the rest.
+
+## Grid, rhythm, boxes
+
+- Every left edge lands on one of four or five verticals.
+- Text sets the measure (65ch). Images and product shots break out to full width. One 1200px column for everything looks like a template.
+- A spacing scale of six to eight steps (4, 8, 12, 16, 24, 40, 64, 104, 168). Tight inside a group (4 to 8), 24 to 40 between groups, 104 to 168 between sections on desktop (64 to 104 on a phone). More space above a heading than below it. One generous rest per page.
+- Group with space first, hairlines second, boxes last. A box is earned when the thing is an object or it floats. No boxes in boxes. Inner radius = outer radius minus padding.
+
+## The phone is recomposed, not stacked
+
+- A staggered headline keeps two offsets, not four. The card overlaps its lower half.
+- Type over a photo stays over the photo. The photo grows taller.
+- An object crossing an edge still crosses it, smaller.
+- A rail becomes a swipeable row with the centre card at 78% of the width and its neighbours peeking.
+- Tap targets 44px where possible, 24px at the least. Use svh or dvh, never 100vh. Never width: 100vw (it includes the scrollbar on Windows). Nothing only on hover.
+
+## The stranger test
+
+Every element makes sense to someone who never heard the idea. The idea is felt in the material, the colour, the type and the motion. It is never illustrated with a prop that needs explaining.
+
+---
+More for a component: design_guide with kind "component" and topic "process", "platforms", "library", "review".

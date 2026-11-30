@@ -1,0 +1,31 @@
+{
+  "catalog": {
+    "slug": "tear-stub",
+    "kind": "component",
+    "category": "Drag"
+  },
+  "design": {
+    "slug": "tear-stub",
+    "title": "Tear stub",
+    "kind": "component",
+    "what": "design",
+    "component": "TearStub",
+    "file": "components/design/TearStub.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=tear-stub&part=code&key=[REDACTED]",
+    "promptUrl": null,
+    "assets": [],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=tear-stub&part=code&key=[REDACTED]\" -o components/design/TearStub.tsx"
+    ],
+    "inline": false,
+    "characters": 22602,
+    "parts": 2,
+    "prompt": false,
+    "lessons": [],
+    "tastes": [
+      "drag"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=tear-stub"
+  },
+  "instructions": "# Tear stub · Component from Construct Design\n\nA ticket you confirm by tearing it. Drag the stub and it hinges off from the top, ticking hole by hole; let go early and it swings back. Pull past the line or flick it and it rips free, tumbling at your speed, and the ticket takes its stamp.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=tear-stub\n\n## Install\nRun this from the project's root. It writes the exact file. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=tear-stub&part=code&key=[REDACTED]\" -o components/design/TearStub.tsx\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"tear-stub\" and what \"code\". The file comes inline in 2 parts.\n\n## Use it\nRender `<TearStub />` where it belongs, in a container with a deliberate width.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** the page's own type.\n- **Colour:** dark near-black ground #000000, ink #ffffff, accents: saffron #ffd60a, green #1f8a5b; neutrals #17181a, #737270, #a3a2a0.\n- **Tuned to take** (its `tone` prop): #ffd60a, #2f6bff, #17181a. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 7px, 13px, 18px.\n- **Curves:** `cubic-bezier(.3,1.6,.45,1)`, `cubic-bezier(.3,1.8,.5,1)`.\n- **Made of:** grain, sound, pointer.\nFiled under **Drag: the finger is the physics** (`drag`). Those rules are what to keep when you make it theirs: design_taste with taste \"drag\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (22,602 characters of code follow it in the file; read the file after the command has written it):\n\nTEAR STUB\n\nA ticket you confirm the way you would at the door: by tearing it. Drag\nthe coloured stub and it hinges away from the top, the perforation\nticking hole by hole under your hand. Let go early and it swings back on\na loose spring. Pull past the line, or flick it, and it rips free: the\nstub drops and tumbles with the speed you gave it, the ticket recoils,\nslides to the middle and takes a stamp.\n\nAfter a moment a fresh stub slides in and clicks on, so the demo can be\nplayed again (remove that timer in your app). Left alone it tears itself,\nsilently, and swings back the moment a pointer arrives.\n\nOne file, React only. Paste it anywhere in a React 18+ project.\n\n  <TearStub from=\"Lisbon\" to=\"Porto\" seat=\"14C\" onConfirm={() => book()} />\n\nProps\n  from, to   the route                                     \"Lisbon\", \"Porto\"\n  when       the line above it                             \"Sat 21 Nov · IC 523\"\n  departs    departure time                                \"08:40\"\n  seat       the seat, on both halves                      \"14C\"\n  tone       the stub's colour (its ink adapts)            \"#ffd60a\"\n  autoplay   tear itself when nobody is touching it        true\n  sound      a tick per perforation, a rip, a stamp        true\n  onConfirm  called once, when the stub comes off\n\nKeyboard: focus the stub; → or ↓ tears a little more, ← mends it,\nEnter or Space tears it off. Reduced motion: no self-play; the stub is\nsimply removed.\n\n## Make it theirs\n\nRender it untouched once and use it. Then fit it.\n\n**Change, through the props (listed at the top of the file):**\n- **The labels and values** become real. The label says what happens (\"Pay 49 euros\", not \"Submit\").\n- **The handlers** do the real thing. Loading, success and error come from the real request, never from a timer.\n- **The demo, off.** Left alone, most components play by themselves: that is for the library. In a product pass autoplay={false} (a few files call it idle). A control that presses itself is a bug.\n- **The one colour.** Give the colour prop (accent, tone or ink) the page's colour. One, not a gradient.\n- **Sound.** Pass sound={false} where the product is silent.\n\n**Never change:** the spring and timing constants, the reduced-motion branch, the keyboard handling, the focus ring. Do not wrap it in a card with a shadow, and do not put two showpiece components in one view.\n\n**Before you say done:**\n1. Mouse, then keyboard only, then touch. Interrupt it halfway: it answers from where it is.\n2. Reduced motion on: values still change, the travel does not play.\n3. A 320px container, their dark mode, contrast on their ground.\n4. design_guide kind \"component\", topic \"review\"."
+}

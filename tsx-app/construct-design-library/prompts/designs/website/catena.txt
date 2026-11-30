@@ -1,0 +1,84 @@
+# Catena: a crypto swap app's site, with a glass chain for a hero
+
+Build a short scrolling landing page for Catena, a phone app for swapping and holding digital assets ("catena" is Italian for chain). Black page, one orange, a clean geometric sans. A hero and four numbered sections, about 4.7 screens tall at 1440 wide. Every word, number and name below is invented for this product; replace them with real ones and never invent proof for a real business.
+
+## Type and colour
+- Display: Red Hat Display 400 and 500 (300 for the big figures). Text: Manrope 400, 500, 600. Both from Google Fonts. Root line height 1.35.
+- Grounds: #000 (hero, /02, /03, the closing), #121212 (/01, /04). Cards on #121212 are #1f1f1f. Muted words in headings #8b8b8b. Accent #ff7a1a, pale accent #ffd2b3. Body text white, small card text #e4e4e4.
+- Everything is sized from the page's width (1 unit = 1% of it; 14.4px at 1440), so the page scales as one piece.
+
+## The hero (one screen, never under 640px tall)
+
+### The chain
+There are no pictures in the hero: the chain is real 3D, raymarched in a fragment shader on one full-size canvas (raw WebGL, no library). Orthographic camera, half the frame's height = 1 unit, y up.
+
+- A link is a rounded oval of tube: straight run 0.29 each side, bend radius 0.24, tube radius 0.09. Its distance function: `q = (p.x, max(|p.y| - 0.29, 0), p.z); d = length(vec2(length(q.xy) - 0.24, q.z)) - 0.09`.
+- Seven links (three to five are in the frame) sit on a circle of radius 1.6 centred at (0.3, -0.77): the chain rises from the foot of the frame at the left, arches over the headline and leaves at the right edge. It is placed so that no link ever crosses the paragraph and button at the top left, at any angle of its roll: words never sit under a moving bright rim. Neighbours are 0.76 apart along the chord (93% of taut). Each link's long axis follows the circle; each is rolled about that axis by `roll + i * 90°`, so neighbours are always a quarter turn apart as on a real chain. The whole chain is tilted back 0.2 rad about a horizontal axis.
+- `roll = 0.5 + 0.24 * t` (radians): the chain turns slowly as one object.
+- Cost: for each pixel, test its distance to each link's centre against 0.64 and march only those links. Outside every circle no march runs. The buffer is as sharp as the screen shows it (displayed width times the device pixel ratio, ratio capped at 2), never over 2200px wide; in a small preview it is small. At 1440 by 900 on a 2x screen (2200 by 1375) it holds 60 frames a second.
+- Glass: march through it. At each surface hit, land exactly on the surface (three short correcting steps, or rings appear at the bends), shade, flip the sign of the distance, step 0.004 and go on, up to six surfaces. So the far wall of a tube and the link behind show through. Minimum step 0.0011, hit at 0.001, 112 steps at most.
+- Shading at a hit, with `v = |n·view|` and `f = 1 - v`. Everything is multiplied by `e = smoothstep(0.02, 0.3, v)`: the very edge of a tube turns away from the eye and goes dark, as real glass does, which also leaves no stair steps on the outline. Outside faces: colour `pal(u)` times `(f^1.6 * 0.42 + f^3 * 1.25 + f^6 * 3.4)`, plus the studio reflected in the surface times `(0.2 + 0.8 f^3)`, plus a glossy band from one key light (direction (0.25, 0.8, 0.55), power 22, strength 0.8). Inside faces (the far wall, seen through the near one): a second, softer rim, `pal(u + 0.12)` times `(f^2.2 * 0.8 + f^6 * 1.5)`.
+- The studio is broad and soft, never thin lines (thin reflections read as scratches): a long box overhead (`smoothstep(0.38, 0.86, r.y)`), a strip to the left, a faint glow from the floor. As a link rolls, the box's reflection slides round its tube.
+- The body: when a ray leaves a tube, add a faint `pal(u)` that deepens with the thickness of glass it crossed, `(1 - exp(-len * 5.5)) * 0.085`, and dim what lies behind by `exp(-len * 2.2)`. This is what makes a link read as glass in a frame where the glare is nowhere near it.
+- `u` is how far along the chain the point is, 0 where it enters to 1 where it leaves (its angle on the circle between -1.45 and 1.0 rad). `pal(u)`: orange (1, .56, .05) at 0, red orange (1, .27, .04) at 0.3, hot pink (1, .10, .42) at 0.5, violet (.62, .13, .98) at 0.7, blue (.05, .28, 1) at 0.94. The colour also slides across each tube like a thin film: `u + 0.13 n.y - 0.08 n.x + 0.2 (f^1.7 - 0.35)`.
+- A pixel the chain only grazes gets its share of the rim (track the smallest distance along the ray), so the outline has no stair steps.
+- Tone map `1 - exp(-1.15 c)`.
+
+### The glare
+A white-hot point of light travels along the chain, 0.42 units in front of it.
+- On the glass: within about 0.6 units of it the rims go white (specular power 60 times 3.2, plus the fresnel terms times 1.5 and 2), in the local colour mixed 78% to white.
+- On the black: a small white core (gaussian, radius about 0.035), a bloom in the local colour (two gaussians, about 0.2 and 0.7), and one thin horizontal streak through the core (0.015 high, about 0.6 wide, so it never reaches the words at the left).
+- Its path: one pass takes 4.6 s, then 1.8 s of rest (the chain keeps turning). It moves link to link with a slight dwell on each: position = (i + 0.35 f + 0.65 smoothstep(f)) / 5. It fades in over 0.55 s and out over 0.7 s.
+- The first frame: the glare is overhead (u = 0.5) and stays there for three seconds before the passes begin. A still picture of exactly that frame lies under the canvas (one for wide frames, one for a phone) and is what shows before WebGL draws, and without WebGL.
+- When the glare is overhead the headline and the white chip catch it: a pink-white glow, up to 3.2 units of blur at 55%.
+- The pointer: the chain leans toward it by depth (up to 0.16 rad sideways, 0.12 up and down, smoothed over 0.35 s) and the glare goes to the point of the chain nearest the pointer and stays lit. Six seconds after the pointer stops, it travels by itself again.
+
+### The furniture (all small, in the corners)
+- Top left: the mark (two interlocked rounded rectangles in orange) and "Catena", 1.3 units.
+- Top centre: a dark tab (#161616) hanging from the top edge with slanted sides and rounded lower corners, 30.5 wide by 4.45 high, holding "Swap · Hold · Fees · Help" at 1.26 units; the first is underlined.
+- Top right: a small pill switch with a sun and a moon (it only flips its knob and dims the hero by a third) and a white pill button "Get the app" with an orange arrow.
+- Left, 11% down: "Swap, send and hold twelve assets from the phone in your pocket." (1.16 units, 14.4 wide) and an outlined pill "Download".
+- Centre, 37% down: the headline, two centred lines, Red Hat Display 500 at 4.62 units, line height 1.07, tracking -0.012em: "Swap in one tap." / "Hold it yourself."
+- Under it: a white chip, "312k+" (counts up once from 181) over "wallets opened".
+- Bottom left: a glass card 16.2 by 13.4, radius 2.1, a 1px white edge at 72%, a red-orange glow in its lower right corner, blur behind it: "One fee, shown before you tap." / a round white arrow button / "Flat 0.25%" at 2.08 units / "Median swap 2.4 s · 99.2%".
+- Right, 15.5% down: a vertical counter "/ 01 —— / 03" and three square thumbnails (4.9 units, radius 0.95), each a close render of one part of the chain; the one the glare is on brightens and grows 6%.
+- Bottom right: a pill "—— 2026", "New: recurring swaps, every Monday at the open." with "See how", and a rounded picture of two links (9.5 by 6.1).
+- Bottom centre: "scroll down" and a round button with a double chevron that nods; it scrolls to /01.
+
+## /01 The app (ground #121212, 54 units tall)
+- Top left "/01" (the slash orange). Heading, uppercase, Red Hat Display 400 at 2.02 units, two tones: "ONE SCREEN" grey, "TO SWAP, SEND AND HOLD" white. Under it: "Two amounts and one button. Nothing else on the way."
+- Four dark cards (#1f1f1f, radius 1.25) stepping up toward the phone, strung on one thin line (white at 22%, rounded corners) that leaves the phone at the height of its swap button, runs down, under cards 04 and 03, up under 02 and ends at 01: the cards are the links of a chain. Each has a title, a white numbered disc and two lines: 01 "Yours alone: The keys are made on the phone and stay in its secure chip. We never hold them." 02 "Price lock: The rate you see holds for 30 seconds. After that it asks you again." 03 "Read the fee: 0.25% and the network cost, both shown before you confirm." 04 "On a schedule: Pick an amount and a weekday. The swap runs at the open, every week."
+- The phone, drawn in code (18.6 by 38.6, black bezel, white screen): status bar, "Swap" with a back disc and an avatar, "Move money" over three chips with icons (Send, Swap in orange, Hold), a grey tile "You pay 0.4200 ETH", an orange tile "You get 1,318.44 USDC", a round white swap button on the seam between them, a rule box "Network cost, about $0.25", a chart disc, Buy and Swap pills and a bell disc, a floating tab bar with five icons, the home bar. No text under 8px at 1440 wide, nothing left as an empty outline.
+- It swaps by itself every 2.6 s: the two amounts change places (one drops in from above, one rises from below, 0.62 s with a slight overshoot) and the button's arrows turn half a circle. Each swap sends an orange pulse (a short glowing dash) from the phone along the line in 1.4 s, and each card's number disc turns orange and swells by 30% as the pulse passes under it (04 at 0.38 s, 03 at 0.7 s, 02 at 0.97 s, 01 at 1.4 s). A tap on the button does the same and holds the self-play for 6 s.
+- Right: "Swap on the train, check it at lunch, move it home by evening. All from one screen." and an orange pill "Download".
+
+## /02 The promises (black, 50 units tall)
+- Heading: "FOUR PROMISES" white, "WE PUT IN WRITING" grey. Left: "Each one is a line in the terms, not a slogan. Break one and the swap is on us." and "Read the terms".
+- Right: four outlined pills (1px white, fully rounded, about 23 by 13) lying against each other at -27°, 28°, 70° and 0°, their words level: "Your keys never / leave the phone", "A rate that holds / for 30 seconds", "One flat fee, / shown first", "At your bank / the next working day", each in two balanced lines. Red Hat Display 400 at 1.72 units.
+- They are thrown in from 40% further apart and 14 to 26° off, and settle on under-damped springs (stiffness 62, damping 9.5), then breathe by a fifth of a unit. One is filled white with black words; its neighbours are pushed up to 1.25 units away from it. The fill walks to the next every 2.1 s; pointing at one fills it and holds the walk for 6 s. Arrow keys move it.
+
+## /03 The figures (black, 51 units tall)
+- Heading: "FROM THE LEDGER," white, "NOT A FORECAST" grey. Left: "4.1 million swaps between July and September. Every figure here is in the public report." and "Open the report".
+- Right, standing on one line: three glowing blocks, 15.2, 19.6 and 23.8 units square, radius 32%. Each is one radial gradient: black in a hollow a little below the middle, through dark brown to the orange at the rim, with an outer glow and a dashed white doorway at its foot. Above each, right aligned with a thin rule down its side: "19%" less paid in fees than on a card, "34%" of all volume is on a schedule, "47%" faster to settle than a year ago (figures in Red Hat Display 300 at 4.3 units).
+- When the section arrives the blocks grow from their feet (scale 0.34 to 1 in 1.25 s with a little overshoot, 0.16 s apart) and the figures count up over 1.5 s. A soft highlight breathes on each block's top.
+
+## /04 The split, and the close (#121212, then black)
+- Heading: "SET THE SPLIT ONCE," grey, "CATENA KEEPS IT" white. Left: "Choose how much stays in stable assets. When the market moves it, we move it back." and "Try the split".
+- A dark card (#1f1f1f, radius 2.2) with a ring gauge: a thick orange arc from seven o'clock clockwise (280° at most), a white bead at its head, three small discs with icons riding behind the head at fixed steps (0.27 rad behind it, then 0.235 apart: on a short arc they wait in line on the stub, never on top of each other), a pale stub before the start, "62%" and "kept stable" in the middle. Under it: "Drag the ring. The rest follows the market." It is a slider (drag, arrows, Home, End); left alone it eases between 62, 44, 71 and 55.
+- Right of it, a column 32 wide: four small cards in two rows with orange numbered discs: "Rebalanced weekly: Every Monday, back to your split, in one swap." "Spare change: Round up card payments and send the cents in." "Pause any time: One switch. No notice, no fee to stop." "One tap out: Move all of it to your bank in one go, any day." Under them one wide card that says what the split means: "On a balance of $12,000" and "62 / 38", a bar whose orange part is the ring's value, and two sums that follow it, "Stable $7,440" and "With the market $4,560".
+- The close, on black: the picture of two links, large and faded behind (55%, masked to an oval), over it "Open a wallet in / ninety seconds." at the headline's size and the white "Get the app" button.
+- Footer, one line: the mark and name, "Digital assets can lose value. Catena is not a bank.", "Terms · Privacy · © 2026 Catena Labs".
+
+## Arriving
+Headings and paragraphs below the fold rise 2.2 units and fade in over 0.8 to 1 s when their section is a third in view; cards follow 0.11 s apart. Nothing is hidden unless a script is there to show it, and every section replays when it comes back into view.
+
+## The tour, and a real page
+- In a box (a preview, a card), the page scrolls inside itself and shows itself: 5.6 s on the hero, then a glide to each section's top (1.3 s, ease in and out, by setting the box's scrollTop each frame), 3.5 s on each, so every heading is in view where it rests; after /04 a short last glide shows what is left of the page, 3.8 s there, then back to the top in 1.7 s. Any wheel, touch, press or key stops it for 8 s; it then goes on from where the page is. Never use smooth scrolling or scrollIntoView for this.
+- As a real page, the document scrolls, the hero is one screen tall, the tour is off, and the sections watch the viewport.
+- Reduced motion: one still frame of the chain with the glare overhead, no tour, no self-play, every section in its final state.
+
+## A phone (under 700px wide)
+One column, 5% margins. The chain hangs smaller in the upper half (links at 43%, a tighter circle of radius 0.8 centred at (0.1, -0.2)). The tab, the switch, the thumbnails, the "new" block and the scroll hint are gone. The headline sits at 46% of the height at 9.9% of the width; under it the chip, the paragraph centred, and the glass card across the foot. Sections stack: number, heading (6.3%), paragraph, button, then the object. The four cards become a list above the phone (the line is gone); the pills stand in a column, turned -10°, 8°, -7°, 9°; the blocks keep their row at 23, 28.5 and 33% of the width with their captions right aligned; the ring fills its card; the four small cards and the balance card become a list.
+
+## Other stacks
+In any web framework the shader, its uniforms and the springs carry over as they are. In SwiftUI, draw the chain with a Metal fragment shader in a `TimelineView` (the same distance function and shading), the sections with native views, the pills with `spring(response: 0.8, dampingFraction: 0.6)`, the ring with a `Circle().trim` and a drag gesture.

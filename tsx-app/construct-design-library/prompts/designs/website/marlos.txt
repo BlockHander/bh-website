@@ -1,0 +1,54 @@
+# Marlo's: rebuild brief
+
+## What it is, for whom
+
+A one-page site for **Marlo's**, a neighbourhood bistro and wine bar on boulevard Saint-Laurent in Mile End, Montréal, open seven nights with brunch at the weekend. The visitor is a local or a visitor deciding where to eat tonight: they want to know it is open, what it costs, what it looks like and whether there is a table. The page answers all four and books the table in place. Tone: warm, short, a little wry ("Order the pavlova. Order two.").
+
+## Type
+
+- **Instrument Serif** 400 (and italic) for headlines, prose, dishes and prices. Body 19 px, line height 1.45. Section heads 88 to 132 px at 1440, tracking -0.02em, line height 0.86 to 0.92; the second half of each head in italic oxblood ("Seven nights, *two mornings.*").
+- **Barlow Condensed** 600 for every label: kickers, tabs, facts, slot captions, the ticket. Uppercase, 14 to 17 px, tracked +0.14em to +0.28em.
+- **Archivo** 800 at font-stretch 125% for the wide wordmark and the buttons (14 px, +0.06em, uppercase).
+- **Pinyon Script** for the name in the lockup and the nav logo.
+- Margins clamp(20px, 4.4cqi, 64px); content max 1320 px.
+
+## Colour tokens
+
+tobacco `#24160f`, walnut `#3a2418`, caramel `#b8772f`, brass `#c9a45c`, cream `#f3ead8`, paper `#f8f2e6`, ink `#1b1410`, live green `#7fd18c`. **Accent: oxblood `#8c1d18`**, the colour of every action (Book a table, tabs, the held time, Hold my table) and the ground of private dining. Its tints (tab hover 10%, highlighted dish 7%, notice 8%, focus ring 15%) are mixed from the accent so a swap (bottle green `#23503c`, bistro blue `#1f3f6b`) carries through.
+
+## Sections, in order (1440 x 900)
+
+1. **Hero** (full height, tobacco): a candlelit caramel banquette with glasses. A centred lockup 740 px wide: two nested diamonds (cream, then brass) and a coupe outline draw themselves, the script name wipes in left to right, four corner labels fade in (Marlo's, bistro, bar à vin / Monday to Sunday / 7/7, 5 to 11pm / Mile End, Montréal). Bottom left an italic line; bottom right "Tonight · tables from 17:00 · Reserve" with a pinging green dot. The nav is transparent with "Mile End · Montréal" left, five links, an outlined "Book a table"; past 40 px it becomes a cream bar with the script logo and a solid oxblood button.
+2. **The room** (790 px): the dining room at night, MARLO'S in Archivo fitted to the full content width, a rule, five facts in caps, then a two-line lede and "See tonight's menu".
+3. **Cards** (paper): one centred sentence about the kitchen, a small diamond, then two 450 px photo cards, Food menu and Drinks menu, with a dark pill "View the menu" that opens the matching tab.
+4. **The menu** (cream, 1.25fr / 1fr): "The menu" and three outlined tabs. Left, five dishes with a dotted leader, price, italic description; right, one photograph that crossfades per dish with a caption tag.
+5. **Reserve a table** (walnut): head, lede, an empty ticket slot and three policy rows on the left; the widget card (640 px, paper, radius 18) on the right.
+6. **Seven nights, two mornings** (pinned, 160% of the screen): five photographs of different shapes slide sideways while a 01 / 05 count ticks, ending on an oxblood card "Your table is waiting." with an arrow to the booking.
+7. **Press**: an ink marquee of four italic quotes with brass sources, 55 px a second.
+8. **Private dining** (oxblood, 1fr / 1fr): "Private dining *for eighteen.*", three facts with brass numbers (18 seated, $85, 1 sommelier), copy, a cream button and a phone; the banquette photo clips in on the right.
+9. **Find us in Mile End**: hours in a ruled list, address and phone, and a drawn street map whose streets stroke in, with a pulsing pin.
+10. **Footer** (ink): four columns and the name fitted across the width, letters rising one by one.
+
+## The widget and its demo
+
+Party stepper (1 to 8), fourteen day chips (weekends in red caps), twelve times 17:00 to 22:30. A time is open, full (dashed, hatched) or last tables (a caramel dot). Picking a full time opens a notice: "20:00 is full on Fri 4 Dec. Join the waitlist?" with Join waitlist and "Take 20:30". Seating (banquette, bar, window), occasion, name, phone. Errors answer in place. Holding prints a ticket down from the slot over 1.4 s: party, date, time, seat, name, a barcode and a code like ML-0412-2030-4B, and "Held until fifteen minutes past 20:30. Reply C to cancel."
+
+When the section scrolls in, a cursor books by itself: plus twice, this Friday, 20:00 (full), the notice, Take 20:30, Banquette, types "Camille Roy" and "514 555 0199" at 30 ms a letter, Hold my table. Moves glide 180 to 360 ms, in-out; any real press stops it.
+
+The menu highlights a dish every 2.4 s (an underline fills meanwhile), then the next tab; hover or click takes over.
+
+## Imagery
+
+Warm tungsten, deep shadows, no faces. Hero: a caramel leather banquette, round table, wine glasses and amber tumblers, low side light. Room: oxblood booths, brass tables with candles, pendants, the bar behind. Dish: seared albacore in amber broth, white bowl on travertine, hard light. Coupe: a pale martini on worn wood in raking sun. Dessert: pavlova with berries in stoneware. Plates: brunch from above on marble.
+
+## Motion
+
+Expo ease cubic-bezier(0.16, 1, 0.3, 1). Nav drops in at 0.35 s; the photo settles from 1.16 scale over 2.2 s while a black veil fades; diamonds draw in 1.3 s from 0.15 s; the hero lines rise at 1.15 s and 1.4 s. Heads rise word by word. Only transform and opacity move, plus the lockup and map strokes.
+
+## Phone (390)
+
+Nav: script logo and a small Book a table. The lockup fills the width; facts in two columns; cards stack; the menu photo sits above the list; the widget spans the width; the track keeps sliding sideways; private dining stacks; the footer goes two by two.
+
+## Access
+
+One h1. Tabs are a tablist with arrow keys; days, times and seats are radio groups. The form never leaves the page. Reduced motion shows everything finished and still.

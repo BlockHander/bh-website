@@ -1,0 +1,55 @@
+{
+  "catalog": {
+    "slug": "touch-spark",
+    "kind": "component",
+    "category": "Hover"
+  },
+  "design": {
+    "slug": "touch-spark",
+    "title": "Touch spark",
+    "kind": "component",
+    "what": "design",
+    "component": "TouchSpark",
+    "file": "components/design/TouchSpark.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=touch-spark&part=code&key=[REDACTED]",
+    "promptUrl": null,
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/components/touch-spark/hand-a.webp",
+        "saveTo": "public/design/components/touch-spark/hand-a.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/components/touch-spark/depth-a.webp",
+        "saveTo": "public/design/components/touch-spark/depth-a.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/components/touch-spark/hand-b.webp",
+        "saveTo": "public/design/components/touch-spark/hand-b.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/components/touch-spark/depth-b.webp",
+        "saveTo": "public/design/components/touch-spark/depth-b.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=touch-spark&part=code&key=[REDACTED]\" -o components/design/TouchSpark.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/touch-spark/hand-a.webp\" -o public/design/components/touch-spark/hand-a.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/touch-spark/depth-a.webp\" -o public/design/components/touch-spark/depth-a.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/touch-spark/hand-b.webp\" -o public/design/components/touch-spark/hand-b.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/touch-spark/depth-b.webp\" -o public/design/components/touch-spark/depth-b.webp"
+    ],
+    "inline": false,
+    "characters": 22626,
+    "parts": 2,
+    "prompt": false,
+    "lessons": [],
+    "tastes": [
+      "dark-one-light",
+      "layered-light",
+      "hover",
+      "real-3d"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=touch-spark"
+  },
+  "instructions": "# Touch spark · Component from Construct Design\n\nTwo hands in a red tile, reaching for each other. Move toward the middle and they close in with you; where the fingertips meet a glare is born: a bloom, a lens streak, light up the fingers. Press and they touch at once. Left alone, they do it themselves.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=touch-spark\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=touch-spark&part=code&key=[REDACTED]\" -o components/design/TouchSpark.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/touch-spark/hand-a.webp\" -o public/design/components/touch-spark/hand-a.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/touch-spark/depth-a.webp\" -o public/design/components/touch-spark/depth-a.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/touch-spark/hand-b.webp\" -o public/design/components/touch-spark/hand-b.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/touch-spark/depth-b.webp\" -o public/design/components/touch-spark/depth-b.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"touch-spark\" and what \"code\". The file comes inline in 2 parts.\n\n## Use it\nRender `<TouchSpark />` where it belongs, in a container with a deliberate width.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** the page's own type.\n- **Colour:** dark near-black ground #070505, ink #fff1dc, one accent: vermilion #c41410; neutrals #000000, #2a0303.\n- **Tuned to take** (its `spark` prop): #fff1dc, #ffb84d, #bfe2ff. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 22px, pills.\n- **Curves:** `cubic-bezier(.3,1.4,.5,1)`, `cubic-bezier(.2,.7,.2,1)`.\n- **Made of:** webgl, blend, color-mix, sound, pointer.\nFiled under **Dark, with one source of light** (`dark-one-light`), **Light built like a lens sees it** (`layered-light`), **Hover: light and material, never a lift** (`hover`). Those rules are what to keep when you make it theirs: design_taste with taste \"dark-one-light\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (22,626 characters of code follow it in the file; read the file after the command has written it):\n\nTOUCH SPARK\n\nA red tile with two hands in it, reaching for each other. Bring the\npointer toward the middle and they close in with it; where the fingertips\nmeet, a glare is born: a white core, a bloom, a thin lens streak, and its\nlight runs up the fingers. Press (or Enter / Space) and they touch at once.\nLeft alone, they do it by themselves every few seconds.\n\nEach hand is one photograph (a transparent cut-out) and a depth map, drawn\nin a small WebGL shader: the slopes that face the spark take its light, and\nthe hand leans toward the pointer by depth. Without WebGL the photographs\nthemselves move.\n\n  <TouchSpark />\n  <TouchSpark spark=\"#ffd08a\" caption=\"Almost\" onTouch={() => setReady(true)} />\n\nProps\n  handA, depthA   the hand from the upper left and its depth map\n  handB, depthB   the hand from the lower right and its depth map\n  spark           the colour of the light                         \"#fff1dc\"\n  field           the red of the tile                             \"#c41410\"\n  caption         the small line while they are apart             \"Come closer\"\n  done            the small line at the touch                     \"There.\"\n  reach           how far apart they rest, 0.5 to 1.5             1\n  autoplay        touches by itself when nobody is near           true\n  sound           a tiny tick at a touch you caused               true\n  onTouch         called at every touch\n\nSize: fills its box up to 400 x 280 (a 10:7 tile); everything inside is\nsized from the tile's own width.\nKeyboard: the tile is a button; Enter or Space makes them touch.\nReduced motion: the hands rest touching with the light on, nothing moves.\nThe touch resets itself (the hands part again), so the next visitor can try.\n\n## Make it theirs\n\nRender it untouched once and use it. Then fit it.\n\n**Change, through the props (listed at the top of the file):**\n- **The labels and values** become real. The label says what happens (\"Pay 49 euros\", not \"Submit\").\n- **The handlers** do the real thing. Loading, success and error come from the real request, never from a timer.\n- **The demo, off.** Left alone, most components play by themselves: that is for the library. In a product pass autoplay={false} (a few files call it idle). A control that presses itself is a bug.\n- **The one colour.** Give the colour prop (accent, tone or ink) the page's colour. One, not a gradient.\n- **Sound.** Pass sound={false} where the product is silent.\n\n**Never change:** the spring and timing constants, the reduced-motion branch, the keyboard handling, the focus ring. Do not wrap it in a card with a shadow, and do not put two showpiece components in one view.\n\n**Before you say done:**\n1. Mouse, then keyboard only, then touch. Interrupt it halfway: it answers from where it is.\n2. Reduced motion on: values still change, the travel does not play.\n3. A 320px container, their dark mode, contrast on their ground.\n4. design_guide kind \"component\", topic \"review\"."
+}

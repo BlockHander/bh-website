@@ -1,0 +1,46 @@
+# Kin: blood-testing clinic hero
+
+Build the first screen of a clinic that reads 112 blood markers twice a year and goes through them with you on a call. Dark, cold, cinematic. The only colour is the blood itself. The idea you feel in the hand: **a beam of light reads along a tube of blood, and you can drag it yourself.**
+
+## The photos (generated)
+Two crops of one shoot, because the phone gets the tube standing up.
+
+`tube.webp` (1536×1024, desktop). Prompt: "Cinematic macro product photograph for a premium blood-testing clinic. One single clear glass blood collection tube lies perfectly horizontal across the frame, spanning from about 12% to 88% of the image width, its long axis exactly level and centred slightly below the vertical middle. It is filled with deep ruby-crimson blood that glows from within where cold light passes through it, a thin crisp meniscus line and one tiny air bubble. Stopper: a smooth matte graphite-grey rubber cap on the right end. No label, no sticker, no printing, no text. The tube rests on a sheet of dark smoked glass, with a soft mirror reflection of the tube beneath it. Background: deep cold blue-black, almost black, with a very faint cool steel-blue gradient haze behind the tube. Lighting: one narrow cold-white strip light from above and behind, a crisp specular highlight running the length of the glass, ruby light spilling softly onto the smoked glass. Top 40% of the frame is empty dark space. Shot on medium format, 100mm macro, f/8, razor sharp, very fine film grain, clinical, quiet luxury, minimal. No hands, no people, no text, no logos."
+
+`tube-tall.webp` (1024×1536, phone): the same prompt with the tube standing vertical at 62% of the width, from 30% to 92% of the height, cap on top, top 28% empty.
+
+Both are `cover`, centred. The code knows where the blood sits in each image (wide: x 150→1215 px, centre line y 613, glass 200 px tall; tall: y 652→1300, centre x 643, glass 130 px wide) and recomputes those positions with cover-fit maths on every resize (ResizeObserver), so the beam and the scale land exactly on the glass at any size. Expose them as CSS variables: `--kn-a0` (start of the blood along the tube), `--kn-len`, `--kn-c` (the tube's centre line), `--kn-t` (its thickness), and `--kn-p` (0–1, where the beam is).
+
+## Layers (back to front)
+1. The photo; it comes up from `brightness(.4)`, opacity 0 over 2.2 s.
+2. The beam, `mix-blend-mode: screen`: a 230 px wide column centred at `a0 + p·len`, 2.1× the glass height, a 1 px white hairline (85%) down its middle over a radial glow `rgba(255,140,150,.7)` → `rgba(255,40,70,.3)` 45% → transparent; masked to fade at top and bottom. Where it passes, the blood glows.
+3. A shade: top 0–24% `rgba(5,8,12,.55)`→0, bottom 72–100% 0→`.7`.
+4. The reading, riding the beam (`translateX(a0 + p·len)`): 34 px to the right of the hairline, flipping to the left side (`translateX(calc(-100% - 34px))`, 0.7 s spring `cubic-bezier(.3,1.25,.4,1)`) once the beam passes 56% of the tube. Above the glass: "005 / 112  HEART" (12 px, 500, panel name uppercase 11 px tracking .12em) and the marker name (22 px, 600, width 110%). Over the blood: the value at `clamp(76px, 9.6cqi, 168px)`, weight 300, width 112%, tracking −.06em, tabular figures, with its unit at 18 px. A flagged marker's name turns red. On each new marker the value flips in (opacity .55, +8 px → rest, 280 ms).
+5. The scale: 112 ticks, one per biomarker, spread exactly along the blood just under the tube. 1 × 9 px at 34% white; flagged markers 13 px in red; the current one 2 × 28 px white (red if flagged), springing (`cubic-bezier(.3,1.5,.5,1)`, 350 ms). It's a `role="slider"`.
+6. Text: nav, headline, side copy, and the strip at the bottom.
+
+## Copy
+- Nav: "Kin" (two overlapping circles, 1.5 px stroke) · What we test · Physicians · Clinics · Pricing · Sign in.
+- H1: "A full read" / "of your blood." (second line at 42% white).
+- Side: "112 biomarkers from one morning draw in Marylebone, read with you by a physician on a 30-minute call. Twice a year."
+- Button: "Book your first draw · £390 →" (light on dark). Link: "See all 112 markers".
+- Bottom strip: status ("In range" / "Low" / "High" with a dot), a 340 px range track (optimal band at 50% white, knob 14 px springing to the value with `cubic-bezier(.34,1.5,.5,1)` 750 ms, labels min · "optimal 40–80" · max), the physician's note, "Sample 4417 · drawn 08:12 · Marylebone".
+- Data: one patient's 112 believable results across Heart, Metabolism, Liver, Kidney, Electrolytes, Thyroid, Hormones, Blood cells, Iron, Vitamins, Minerals, Fatty acids, Inflammation, Immunity, Pancreas, Muscle, Clotting, Metals, Ageing, each with value, unit, optimal band and scale. Five are flagged (Ferritin, Vitamin D, Omega-3 index, Omega-6/3, hs-CRP). Notes for the eight worth a conversation: ApoB "Down 9 since September", HbA1c "Steady for two years", hs-CRP "Up 0.6 after a cold in February", Vitamin D "Up 14 since you started 2,000 IU", Ferritin "Just under the band · we'll talk iron", Omega-3 index "Up from 4.8 · keep the sardines", Testosterone "Same as March", Biological age "3.8 years younger than your passport". The rest say "In range at both draws this year" or "On the list for your physician call".
+
+## Type
+Mona Sans (Google Fonts, variable `wdth 75..125, wght 200..900`), one family used at different widths: headline 500 at width 118%, `clamp(54px, 7.4cqi, 128px)`, line-height .9, tracking −.05em; reading value 300 at 112%; labels 12–14 px at 100%; tabular figures for every number.
+
+## Colour
+Ground #05080c, text #eef2f6, secondary rgba(222,230,238,.62), red #ff3347 for flags only. The blood in the photo is the only large colour. No glow on the button.
+
+## Motion
+- The beam eases toward the pointer (lerp .16 per frame) when a person is reading; anywhere over the hero, mouse x maps to the tube (touch: drag on the scale). Arrow keys step one marker, Page Up/Down ten, Home/End.
+- Left alone for 2.6 s, it tours the eight notable markers: a slow glide (lerp .045, about 1.4 s), then a 3.4 s rest on each (the first rest is longer).
+- Paused off screen (IntersectionObserver) and when the tab is hidden.
+- Reduced motion: no loop; the beam rests on ApoB; keys still jump the beam marker by marker.
+
+## Sound
+A glassy tick per marker crossed while a person is reading (not during the tour): a sine 2350→2150 Hz over 50 ms, peak gain .035; a lower 1180→1020 Hz at .05 for a flagged marker, so you hear the flags as you scrub. Throttled to one per 34 ms. The AudioContext is created on the first click/tap/key; silent before that, when `sound={false}`, and while `<html data-cd-mute="1">`.
+
+## Phone (≤640 px container)
+The tall photo; the tube stands at ~68% of the width. Headline 12.4cqi at the top, the side copy full-width under it (14 px), then the beam runs top to bottom along the tube as a horizontal light, the scale stands to the right of the tube as 112 short horizontal ticks, and the reading rides down the left side of the tube right-aligned (name 16 px, value 52 px, unit under it). The button goes full width at the bottom (52 px tall). The bottom strip and the extra nav links are hidden.

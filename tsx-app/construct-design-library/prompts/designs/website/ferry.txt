@@ -1,0 +1,71 @@
+# Ferry: rebuild brief
+
+## What it is, for whom
+
+A one-page site for **Ferry**, a company that sells AI agents for customer support to online shops and other teams that answer a lot of tickets. The buyer is a head of support or an operations lead. The page has to show, before anyone reads a word, that an agent takes a real ticket from "a customer wrote in" to "a reply went out", and that it shows its working on the way. Tone: calm, exact, a little dry. No hype words, no robots, no sparkles.
+
+The page is a hero plus four sections on three alternating grounds: cream, near-black, cream, near-black, and a closing scene on the accent.
+
+## Type
+
+- **Schibsted Grotesk** (Google Fonts, 400 to 800). Headlines 700 to 800 with very tight tracking (-0.05em to -0.07em), line height 0.84 to 0.98. Body 400 to 500.
+- **Martian Mono** (400, 500) for every label: stage pills, captions, the typed record, the ranked list, stats captions, the footer. Always uppercase, tracked +0.06em, small (9 to 11 px at 1440).
+- Fallbacks: "Helvetica Neue", Arial, system-ui; ui-monospace, Menlo, Consolas. Load with display=swap.
+- At 1440 wide (1 cqi = 14.4 px): hero headline 8.85 cqi (127 px), section heads 4.7 cqi, closing line 13.4 cqi, body 1.1 cqi, labels 0.62 to 0.72 cqi. Size everything in container units so the layout holds at any width.
+
+## Colour tokens
+
+- ground cream `#f2eee4`, paper (cards) `#fbf9f4`
+- ink `#121210`, ink-2 `#67635a`, ink-3 `#a49f93`, rule `rgba(18,18,16,.13)`
+- dark ground `#0f0f0d`, dark surface `#1b1a17`, light text on dark `#f4f0e6`, muted on dark `#9a958a`
+- **accent, signal vermilion `#ff4b1f`**: the harbour-flag and lifebuoy colour. It has one job on the page: "this is what needs attention" (the running stage, the dropped ticket, the problem bar). It becomes the ground of the closing scene. Text on it is ink. If the accent is swapped (violet `#5b3bff`, jade `#00a37a`), compute the text colour on it by contrast.
+- ok green `#21c46b` for ticks and the live dot only.
+
+## Hero (cream, 1440 x 900)
+
+1. **Nav**, 26 px from the top, 64 px side margins: a 27 px rounded-square mark (ink, with a small vermilion hull and a cream mast stroke) and "Ferry" in 800; centred links (Agents, How it works, Pricing, Customers, Docs) at 14 px; "Sign in" and a black pill "Book a demo".
+2. **The route**, a strip from y 104 to y 504, laid out in its own 1440 x 400 unit box. A hairline runs from off-screen left to off-screen right with rounded right-angle steps: y 40 to x 392, down to y 150 to x 748, up to y 40 to x 1090, down to y 110 and out. Under it, a dashed copy of the same line in ink at 26% so the unlit route is always visible. A faint dot grid (1 px dots every 23 px, masked to the strip) sits behind.
+3. **Four pills on the line**, mono caps with a small index and a dot: 01 TICKET IN (x 64, y 40), 02 READ HISTORY (x 420, y 150), 03 DECIDE (x 776, y 40), 04 REPLY SENT (x 1118, y 110). States: waiting (cream, ink-20% outline, grey text), active (filled ink, cream text, blinking vermilion dot), done (ink outline, ink text, vermilion dot).
+4. **Each stage shows its work under its pill**:
+   - 01: the customer's email card (300 px wide, paper at 70%, hairline border): avatar initials, "Maya Reyes", "EMAIL · 09:41", subject "Lovely sweater, wrong size", three lines of body. It sits at 50% opacity until the ticket is picked up.
+   - 02: "CUSTOMER RECORD" and five mono lines that type character by character, each starting with a vermilion ↳: order 48213 · oatmeal knit, S · €89 / delivered 25 Nov · signed by Maya / size M in stock · 14 left / customer since 2023 · 0 returns / policy: free exchange, 30 days. Before typing, each line is a pale skeleton bar.
+   - 03: "OPTIONS, RANKED / SCORE" and four rows with a score and a thin bar that grows to its score: Ship M today, collect S 0.93 / Return label first 0.66 / Refund in full 0.41 / Ask for a photo 0.12. The top row then turns into a black chip with a vermilion bar.
+   - 04: a dashed placeholder "DRAFTING REPLY", then the reply card (258 px wide, paper, soft shadow) rises into it: the parcel photo on top (121 px tall, cover, a slow push), a vermilion mono tag "SIZE M · SHIPS TODAY", "TO MAYA · RE: WRONG SIZE", the reply "Done, Maya: a medium leaves today, tracking by 5 pm. Keep the small in its tissue and the courier collects it on Friday.", and a footer with a green tick "SENT IN 41 S" and "NO HAND-OFF".
+5. **Headline** under the strip, left at 59 px, top 538 px: "The support team," / "multiplied" with the full stop in vermilion. To its right, under the first line's end (x 841, y 671): the paragraph "Ferry's agents read every ticket, check the order, choose the fix and write the reply in your voice. Your people keep the conversations that need a person." and two pills: black "Book a demo →" and outlined "Watch a ticket resolve".
+6. **Foot rule** at the bottom: four mono items (green live dot "LIVE · 1,204 TICKETS SOLVED THIS HOUR", "FIRST REPLY, MEDIAN 41 S", "WORKS INSIDE YOUR HELP DESK", "SCROLL").
+
+## Hero motion (the signature)
+
+The first paint is the finished state: every pill done, every stage filled, the reply card in place. After 2.6 s it resets (everything fades to waiting in 0.45 s), then plays the ticket: stage 1 for 1.5 s, stage 2 for 2.1 s (the record types at 14 ms a character, a vermilion caret blinks at the end), stage 3 for 1.7 s (bars grow over 0.8 s, staggered 110 ms; the top row turns black after 0.55 s), stage 4 for 1.4 s (the card rises 20 px and settles with a slight overshoot, cubic-bezier(.3,1.3,.5,1)), then holds finished. Each segment of the line draws in 0.85 s (cubic-bezier(.45,0,.2,1)) as its stage starts, in vermilion while it is the running one, ink once done. The photo pushes in slowly all the time (scale 1.02 to 1.12 over 7 s, alternate). A pill click jumps to that stage and holds the loop for 6 s. A "pace" multiplier scales every duration.
+
+## Section 2, the long way round (near-black)
+
+Mono kicker "02 / THE LONG WAY ROUND" with a vermilion square; head "Every ticket takes the long way round." in cream and "Ferry gives each one a lane." in muted grey. A 1312 x 480 drawing: six round channel buttons down the left (email, chat, phone, @, box, star), and from each a wandering thin cream line (42% opacity) that crosses the others, with small cream nodes and five vermilion-ringed crosses, four with mono notes (REASSIGNED TWICE, WAITING 2 DAYS, WRONG MACRO, REOPENED). The lines reach a solid vermilion panel (x 800 to 1312, radius 22) and inside it converge into three straight ink lanes labelled ANSWERED BY FERRY / FIXED IN THE ORDER SYSTEM / HANDED TO A PERSON, WITH NOTES, each ending in a green tick. Small ink dots travel each lane forever (2.6 s, staggered). On first view the tangle draws in 1.5 s, crosses pop, then the lanes draw and the ticks pop one by one. Pointing at a channel isolates its line and names it in a small cream tag. Under it, a rule and three figures (71% / 41 s / −38%) with short captions, and an invented logo row (Pell & Co, norrow, Kitebox, Saltwork, umber home, Lune) set in different weights of the same faces.
+
+## Section 3, under the deck (cream)
+
+Left column (38 cqi): kicker, head "Three layers. One teammate who never forgets.", and a numbered mono list: 01 INBOX TOOLS, 02 DECISIONS, 03 CUSTOMER MEMORY; the active row is ink with a vermilion number and shows one line of explanation. Right: an isometric stack (rotateX 57°, rotateZ -45°, preserve-3d, no perspective) of three 24 cqi plates with thin side faces: the top plate paper with six channel tiles, the middle plate sand with a node graph and one route, the bottom plate near-black with record rows. Plates separate as the section scrolls in (the gap goes from 1.4 to 9.8 cqi, eased), the active plate lifts a further 1.6 cqi with a vermilion outline and its key marks turn vermilion. The active layer steps every 2.3 s; hover or click picks one.
+
+## Section 4, ask it why (near-black)
+
+Left: head "Ask why. Get the chart and the fix.", a paragraph about Ferry explaining its week, and two question buttons. Right: a dark chat panel (radius 26, hairline border): header "FERRY · INSIGHTS" and a live count; the question in a cream bubble on the right; three bobbing dots; the agent's answer; a bar card "SOLVED ON THE FIRST REPLY, BY REASON" with five bars in pale sand and one in vermilion labelled THE PROBLEM (Damaged in transit 31%); a follow-up line and two chips (the first filled vermilion). Steps: question, dots (0.9 s), answer, bars grow (0.9 s, staggered 90 ms), follow-up and chips; hold 4.2 s; then the second question (hand-offs by reason, the problem bar Wholesale quote 82%).
+
+## Closing (vermilion ground)
+
+The route returns as one ink hairline across the full width with the four pills outlined on it and a dot crossing it every 6 s. Then "Tickets in." / "Answers out." at 13.4 cqi, weight 800, the second line indented 14.6 cqi. A black pill "Book a demo →" and two mono lines "PRICED PER SOLVED TICKET. / LIVE ON YOUR HELP DESK IN NINE DAYS." A mono footer under a hairline.
+
+## Imagery
+
+One photograph, `variant.webp` (1400 x 1050): an open kraft shipping box on a cream surface in soft window light from the left, a folded oatmeal knit sweater in white tissue paper, one eucalyptus sprig on top, long soft shadows. Prompt: "overhead three-quarter view of an open kraft cardboard shipping box on a warm cream tabletop, a neatly folded oatmeal wool knit sweater nested in crumpled white tissue paper, a single eucalyptus sprig laid on the sweater, soft morning window light from the left, long gentle shadows, muted warm palette, editorial product photography, no logos, no text". Crop it with object-fit: cover at 50% 52%.
+
+## Phone (390 x 844)
+
+Recomposed, not shrunk. Nav: mark, name and a small "Book a demo" pill. The headline sets on three lines at 14 cqi, then the paragraph and one button. At the bottom: the four pills in a 2 x 2 grid and one slot under them that shows only the current stage (the email, the typing record, the ranked list or the reply card with the photo at left), crossfading as the loop runs. Sections stack to one column at 5 cqi margins; the tangle keeps its drawing at full width with a one-line caption under it; the stack sits above its list; the chat panel spans the width; the closing line wraps to four lines at 21.5 cqi.
+
+## The page in a card, and as a page
+
+Everything scrolls in one inner box. Left alone it tours itself: 6.2 s on the hero, a 1.1 to 1.6 s eased glide to each section, 4.4 s rest, back to the top; any wheel, touch, press or key pauses the tour for 8 s. As a real homepage it scrolls the document and the tour is off.
+
+## Access and care
+
+One h1. Every pill, channel, layer and question is a button with a name; arrow keys walk the stages and layers. The chat is aria-live. With reduced motion everything is shown finished and still. Loops pause off screen and in a hidden tab. Only transform and opacity animate (plus the hairlines' dash offset). A quiet 45 ms triangle tick on clicks, never before the first gesture, muted when the host says so.

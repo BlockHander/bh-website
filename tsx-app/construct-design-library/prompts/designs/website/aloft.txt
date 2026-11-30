@@ -1,0 +1,47 @@
+# Aloft: a money app seen from above (website hero)
+
+Build the first screen of **Aloft**, a personal money app that shows everything you own on one page and answers questions about it. One screen at 1440×900, no scroll. The mood: a clear sky at altitude, a refined light serif, glass, and one event that repeats: the sun breaks through.
+
+## Type and colour
+
+- Headlines: **Newsreader** 300 (Google Fonts, optical size axis on), the first word in italic 300. Tracking −0.038em (−0.045em on the italic word), line height 1.0. The headline is 96px on a 1440 frame.
+- Text: **Geist** 400/500, 17px lead in white at 80%, 15px captions.
+- Labels, nav items and every button: **Geist Mono** 500, uppercase, 11.5px, tracking 0.1em to 0.14em.
+- Ground `#0f1113`. Sky blues `#1c4f96` to `#4a92d4`. Glass: white at 12 to 17% with a 1px white border at 20 to 28% and a 1px white inner top edge at 30 to 40%, `backdrop-filter: blur(16–18px) saturate(1.3)`. Offer chip: `#ceeeff` with `#0d3a5c` text. Sunlight: `rgba(255,236,200)`, warmer as `warmth` goes from 0 to 1. Ice blue for small accents: `#bfe6ff`.
+- Size everything from one unit: `--u: calc(100cqi / 1440)` on the hero, every length `calc(n * var(--u))`. On a phone set `--u: calc(100cqi / 390)` and recompose.
+
+## Pictures (generate; they must look like real photographs)
+
+1. `sky.webp` (far plate, landscape): "Photograph looking up and out at a deep blue afternoon sky from high altitude, only a few thin high cirrus streaks and a faint haze, no large clouds, the sun just outside the top right corner so the top right is brighter and slightly warm white, the lower third fading to a darker deeper blue. Medium format, natural colour, very subtle grain. No birds, no planes, no land, no text."
+2. `cloud-far.webp` (transparent): "Visual effects plate: a real photograph of five separate white cumulus clouds of different sizes, isolated on a pure flat black background. Lit from the top right, bright white upper right edges, soft blue grey undersides, wispy borders. Clouds in the upper left, far right middle, lower left and lower right; the centre empty black." Then make the alpha from the brightness with a floor, or the edge keeps a dark ragged fringe: `alpha = smooth(clamp((luma − 0.07) × 3.2))`, blurred 1.5 px and pulled in a touch (`alpha × 1.12 − 0.1`); colour = pixel ÷ alpha, and within 9 px of the outline pulled to white (a lit rim); lift the shading by 30%.
+3. `cloud-near.webp` (transparent): keyed softly from "large soft out of focus foreground clouds, veils of mist close to the camera, along the bottom edge and rising in the two lower corners, upper half empty black" (alpha = smooth(clamp((luma − 0.035) × 1.75)) blurred 2 px; colour a cool white `rgb(244,249,255)` keeping 45% of the modelling, so it never turns beige over blue).
+
+## The screen
+
+Layers, back to front: the sky plate (3% larger than the frame); the far clouds (130% wide, drifting 17% of their width and back over 110 s); the light (below); the near clouds (144% wide along the bottom, masked to nothing at their top edge, drifting ±7% over 80 s the other way); a fade to `#0f1113` over the last third; then the nav and the copy.
+
+Nav: a glass bar inset 24px, 58px tall, radius 12: mark and "Aloft" in Newsreader 23px; centred glass chips "PRODUCT +", "FOR COUPLES", "JOURNAL"; "LOG IN"; a white button "GET STARTED →".
+
+Copy, centred: chip "FIRST 90 DAYS FREE"; headline "*See* it all from above"; "**Aloft is the view over all your money.** Every account, every holding and every bill on one calm page, and a straight answer when you ask."; white button "GET STARTED →"; the glass question bar (600×78, radius 39, text 21px, a 50px round send button); under it a slot that shows either "One view. Any question." or the answer chip (dark glass pill, mark + answer); two laurels drawn in SVG: "Ledger Review · BEST MONEY APP 2026" and "Northern Design Annual · FINALIST, FINANCE 2026".
+
+**The signature, one loop of 8.4 s.** One number `g` (0.2 to 1) is the light; every layer reads it.
+- 0.4 s: the bar types a question (46 ms a letter): "Can I stop working at 58?", "What did the summer really cost us?", "Is the flat in Lisbon within reach?", "Where does my pay go by Friday?"
+- 1.9 to 3.7 s: `g` rises with a smoothstep. A warm bloom at the top right (radial, screen blend) goes from 30% to 100% opacity and from 0.8× to 1.14×; soft rays (a blurred conic gradient masked to a circle round the sun) fade in and turn 5°; two faint lens ghosts (a soft thin ring, a small mint dot) slide along the diagonal; both cloud layers brighten by 20 to 26%; the headline gets a warm glow of up to 52px.
+- 2.3 to 3.6 s: one highlight crosses the glass bar. 2.5 s: the send button turns white and presses. 2.9 s: the answer chip rises 12px into place ("Yes. At 57 and 4 months, on today's plan.", "€6,840 in all, 12% over last year.", "Yes. In six years, the spring you turn 40.", "62% is gone: rent, the loan, two cards.").
+- 5.3 to 7.9 s: `g` falls. 7.7 s the answer leaves, 8.0 s the bar clears. Next question.
+The first painted frame is the lit, answered state (the loop starts at 3.9 s). The pointer leans the planes by depth (sky 0.4%, far clouds 1.1%, near clouds 2.6% of the width, copy 5px the other way), smoothed at 6% a frame.
+
+## Root, motion, props
+
+- The root fills its container's width; height `var(--design-h, 100svh)`, never under 640px; `container-type: inline-size; overflow: hidden`. The hero lies inside it at `inset: 0`. Nothing scrolls.
+- Size from the container (`cqi`), never vh/vw, so the 1440×900 stage scaled into a card works.
+- Props: `warmth` (0 to 1, default 0.6) and `pace` (0.5 to 1.5, default 1) change a mounted hero on the next frame: the loop advances by each frame's time × pace, so a new pace changes the speed and keeps the loop's place; read both through a ref, never once on mount. `autoplay` (default true): without it the hero rests lit and answered, and plays one round when the send button is pressed. The send button asks the next question at once, with a small tick (silent under `<html data-cd-mute="1">`).
+- Everything pauses off screen (IntersectionObserver on the root: stop the frame loop, pause the CSS animations). Reduced motion: no loop; the hero is shown lit with a question answered.
+
+## Phone (390 wide)
+
+`--u` becomes width ÷ 390. Nav: mark, name and the white button only. Headline 62px on two balanced lines, the bar full width at 62px, one laurel only; the cloud layers are 330% wide so one cloud sits behind the nav and the mist fills the bottom; the sun is larger and further out to the right.
+
+## Both worlds
+
+The page must look the same with or without a CSS reset such as Tailwind's preflight: set `box-sizing: border-box` on the root and everything in it, `line-height: normal` on the root, `max-width: none` on every image you size wider than its box (the cloud layers), `margin: 0` on headings and paragraphs, and your own button reset (font, letter-spacing, border, background, padding, appearance).

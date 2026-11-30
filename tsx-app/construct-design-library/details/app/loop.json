@@ -1,0 +1,49 @@
+{
+  "catalog": {
+    "slug": "loop",
+    "kind": "app",
+    "category": "Social"
+  },
+  "design": {
+    "slug": "loop",
+    "title": "Loop",
+    "kind": "app",
+    "what": "design",
+    "component": "Loop",
+    "file": "components/design/Loop.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=loop&part=code&key=[REDACTED]",
+    "promptUrl": "https://www.tobiadonadon.com/api/mcp?file=loop&part=prompt&key=[REDACTED]",
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/apps/loop/clementine.webp",
+        "saveTo": "public/design/apps/loop/clementine.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/apps/loop/dog.webp",
+        "saveTo": "public/design/apps/loop/dog.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/apps/loop/ferry.webp",
+        "saveTo": "public/design/apps/loop/ferry.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=loop&part=code&key=[REDACTED]\" -o components/design/Loop.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/loop/clementine.webp\" -o public/design/apps/loop/clementine.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/loop/dog.webp\" -o public/design/apps/loop/dog.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/loop/ferry.webp\" -o public/design/apps/loop/ferry.webp"
+    ],
+    "inline": false,
+    "characters": 33760,
+    "parts": 2,
+    "prompt": true,
+    "lessons": [],
+    "tastes": [
+      "colour-field",
+      "screen-is-the-thing",
+      "directed-photographs"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=loop"
+  },
+  "instructions": "# Loop · App screen from Construct Design\n\nA photo journal you leaf through as a pile of prints. Flick the top one and it flies off with your speed and tucks under while the screen's colour flows to the next; double-tap slaps a heart sticker on; a button fans the pile like cards.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=loop\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=loop&part=code&key=[REDACTED]\" -o components/design/Loop.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/loop/clementine.webp\" -o public/design/apps/loop/clementine.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/loop/dog.webp\" -o public/design/apps/loop/dog.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/loop/ferry.webp\" -o public/design/apps/loop/ferry.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"loop\" and what \"code\". The file comes inline in 2 parts.\n\n## Use it\nIt is one 393×852 iPhone screen. In a React or web project, render `<Loop />`. For a native app it is the specification: get the rebuild prompt (get_design with what \"prompt\") and build from that, SwiftUI first.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** SF Pro (the system stack).\n- **Colour:** dark vermilion ground #f0641a (the ground is the colour), ink #ffffff, one accent: red #e5335b; neutrals #e9e9e6, #d2d2ce, #121214.\n- **Tuned to take** (its `accent` prop): #ff2d55, #1f6bff, #17181a. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 2px, 7px, 8px, 10px, pills.\n- **Curves:** `cubic-bezier(.3,1.36,.5,1)`, `cubic-bezier(.3,.7,.3,1)`.\n- **Made of:** glass, blend, grain, color-mix, sound, pointer.\nFiled under **The ground is the colour** (`colour-field`), **The screen is the thing** (`screen-is-the-thing`), **Directed photographs, one light** (`directed-photographs`). Those rules are what to keep when you make it theirs: design_taste with taste \"colour-field\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (33,760 characters of code follow it in the file; read the file after the command has written it):\n\nLOOP · iPhone app screen (Social)\n\nA photo journal for six close friends, one print each a day, that you leaf\nthrough as a pile of prints instead of scrolling a feed. Today's prints lie\nin the middle of the screen with white borders, real edges and shadows. The\nwhole screen takes its colour from the print on top, and who took it, where\nand what they wrote is set large on that colour.\n\nFlick the top print: it follows your finger, keeps the speed and direction\nyou gave it, spins off and tucks under the pile while the next one rises and\nthe colour flows over. Double-tap it (or press the heart) and a heart sticker\nis slapped onto the print and stays on it. The fan button spreads the pile\nlike a hand of cards; tap any print to bring it to the top. The camera button\npulls your own empty print up; its shutter takes today's picture.\n\nLeft alone it leafs itself every few seconds and friends' hearts land on\ntheir own (silently). It stops the moment you touch it.\n\nOne file, React only. System font.\n\n  <Loop />\n  <Loop accent=\"#1f6bff\" group=\"Flat 4B\" />\n\nProps\n  accent  the colour of the heart stickers                      \"#ff2d55\"\n  group   the name of the loop                                  \"Sunday lot\"\n  photos  the three pictures (2:3 or 3:4, portrait)              /design/apps/loop/…\n  sound   paper flick, sticker slap, riffle, shutter            true\n\nRoot is the 393×852 screen with its own status bar and home indicator.\nKeyboard: focus the pile, ← → leaf, Enter or Space stamps, F fans; in the\nfan Tab to a print and Enter brings it up. The three buttons do the same.\nReduced motion: prints change places without flying; nothing plays itself.\n\n## Another stack\nFor SwiftUI, React Native or a different web framework, the full rebuild prompt: get_design with slug \"loop\" and what \"prompt\", or `curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=loop&part=prompt&key=[REDACTED]\" -o Loop.prompt.md`.\n\n## Make it theirs\n\nThis is one 393x852 iPhone screen written in React. In a React or web project it runs as it is. **In a native app it is the specification:** call get_design again with what \"prompt\" and build from that, SwiftUI first (design_guide kind \"app\", topic \"swiftui\").\n\n**Change:**\n- **The content** becomes their real data in a mid-use state: some done, one overdue, one new. Uneven, believable numbers. Names from their world.\n- **The one colour.** Give the tone or accent prop their colour and one role (the action, or \"today\", or \"done\").\n- **Currency, units, language** through the props.\n- **The demo, off.** Some screens show themselves when left alone. In a product that stops: pass autoplay={false} where the file has it, or remove the idle demo.\n- **The words** in their voice. Labels say what the thing is. No greeting header, no cheering.\n\n**Never change:** the interaction the screen is built around (its trigger, its physics, its timing), the one-hero hierarchy, the 44pt targets. Do not add a tab bar with a \"+\" in the middle, a stack of cards, emoji icons or a gradient background.\n\n**In a native build:** delete the drawn status bar and home indicator (the system draws them) and respect the safe areas. Every synthesized tick or click becomes a haptic. Liquid Glass only on the navigation layer.\n\n**Before you say done:**\n1. The smallest phone (375x667): the core object and the primary action are still there.\n2. The largest Dynamic Type size: nothing truncates into nonsense.\n3. Dark mode designed, not inverted. VoiceOver labels on icon-only controls. Reduce Motion: cross-fades, no information lost.\n4. design_guide kind \"app\", topic \"review\": run the scan and score it."
+}

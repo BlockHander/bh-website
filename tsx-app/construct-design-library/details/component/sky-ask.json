@@ -1,0 +1,45 @@
+{
+  "catalog": {
+    "slug": "sky-ask",
+    "kind": "component",
+    "category": "Type"
+  },
+  "design": {
+    "slug": "sky-ask",
+    "title": "Sky ask",
+    "kind": "component",
+    "what": "design",
+    "component": "SkyAsk",
+    "file": "components/design/SkyAsk.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=sky-ask&part=code&key=[REDACTED]",
+    "promptUrl": null,
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/components/sky-ask/noon.webp",
+        "saveTo": "public/design/components/sky-ask/noon.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/components/sky-ask/dusk.webp",
+        "saveTo": "public/design/components/sky-ask/dusk.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=sky-ask&part=code&key=[REDACTED]\" -o components/design/SkyAsk.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/sky-ask/noon.webp\" -o public/design/components/sky-ask/noon.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/sky-ask/dusk.webp\" -o public/design/components/sky-ask/dusk.webp"
+    ],
+    "inline": false,
+    "characters": 16309,
+    "parts": 1,
+    "prompt": false,
+    "lessons": [],
+    "tastes": [
+      "dark-one-light",
+      "glass",
+      "layered-light",
+      "type"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=sky-ask"
+  },
+  "instructions": "# Sky ask · Component from Construct Design\n\nA glass question field over a slice of real sky. Ask, and the day turns: the sun comes up, a band of light crosses the glass, the sky changes from noon to dusk and the answer rises as the light leaves. A real field: type your own and press Enter.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=sky-ask\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=sky-ask&part=code&key=[REDACTED]\" -o components/design/SkyAsk.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/sky-ask/noon.webp\" -o public/design/components/sky-ask/noon.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/components/sky-ask/dusk.webp\" -o public/design/components/sky-ask/dusk.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"sky-ask\" and what \"code\". The file comes inline.\n\n## Use it\nRender `<SkyAsk />` where it belongs, in a container with a deliberate width.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** the page's own type.\n- **Colour:** dark near-black ground #0f1113, ink #ffffff, one accent: cobalt #2a63ad; neutrals #000000, #bfe6ff.\n- **Shape:** radii 18px, 24px, 30px, pills.\n- **Curves:** `cubic-bezier(.4,0,.2,1)`, `cubic-bezier(.2,.8,.2,1)`.\n- **Made of:** glass, blend, sound.\nFiled under **Dark, with one source of light** (`dark-one-light`), **Glass with something behind it** (`glass`), **Light built like a lens sees it** (`layered-light`). Those rules are what to keep when you make it theirs: design_taste with taste \"dark-one-light\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (16,309 characters of code follow it in the file; read the file after the command has written it):\n\nSKY ASK\n\nA glass question field over a slice of real sky, where the sky is the\nanswer's stage. Ask, and the day turns: the sun comes up in the corner,\none band of light crosses the glass, the photograph behind it changes\nfrom noon to dusk (and back with the next question), and the answer\nrises under the field just as the light leaves it. Left alone it asks a\nquestion of its own every few seconds. It is a real field: click it,\nwrite your own question and press Enter, and the same light answers you.\n\nOne file, React only. It carries two photographs:\n/design/components/sky-ask/noon.webp and dusk.webp.\n\n  <SkyAsk onAsk={async (q) => (await advisor(q)).short} />\n\nProps\n  noon         the photograph at midday                      \"/design/components/sky-ask/noon.webp\"\n  dusk         the photograph at the end of the day          \"/design/components/sky-ask/dusk.webp\"\n  start        the sky it opens on, \"noon\" or \"dusk\"         \"noon\"\n  placeholder  the empty field                               \"Ask about your money\"\n  asks         what it asks by itself, with the answers      four of them\n  onAsk        called with a question sent by hand; return (or\n               resolve to) a string to show as the answer;\n               otherwise the next demo answer is shown\n  pace         how fast the light and the demo run           1\n  sound        a soft tick when a question is sent by hand   true\n  autoplay     asks by itself while nobody is in the field;\n               set false in your app                         true\n\nThe answer to your own question clears itself after 5 s so the next\nvisitor can try it (remove the timeout in `ask` to keep it).\nKeyboard: Tab to the field, type, Enter sends. Escape gives it back.\nReduced motion: one sky, one finished question and its answer; sending\nstill changes the sky, without the sweep.\n\n## Make it theirs\n\nRender it untouched once and use it. Then fit it.\n\n**Change, through the props (listed at the top of the file):**\n- **The labels and values** become real. The label says what happens (\"Pay 49 euros\", not \"Submit\").\n- **The handlers** do the real thing. Loading, success and error come from the real request, never from a timer.\n- **The demo, off.** Left alone, most components play by themselves: that is for the library. In a product pass autoplay={false} (a few files call it idle). A control that presses itself is a bug.\n- **The one colour.** Give the colour prop (accent, tone or ink) the page's colour. One, not a gradient.\n- **Sound.** Pass sound={false} where the product is silent.\n\n**Never change:** the spring and timing constants, the reduced-motion branch, the keyboard handling, the focus ring. Do not wrap it in a card with a shadow, and do not put two showpiece components in one view.\n\n**Before you say done:**\n1. Mouse, then keyboard only, then touch. Interrupt it halfway: it answers from where it is.\n2. Reduced motion on: values still change, the travel does not play.\n3. A 320px container, their dark mode, contrast on their ground.\n4. design_guide kind \"component\", topic \"review\"."
+}

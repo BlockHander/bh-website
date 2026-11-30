@@ -1,0 +1,60 @@
+# Alba: an alarm you set by its light (iPhone)
+
+Build the one screen of Alba, an alarm and wind-down app. The alarm time stands on the left in dots the size of a fingertip, hours over minutes. On the right, half off the screen, is a wheel of the whole day, and the light of the screen comes out of that wheel: turn it to a night hour and the screen is indigo and nearly black, turn it towards morning and it goes magenta, coral, then yellow-white. A glass card at the bottom starts the wind-down. Refuse the clock-app default: no list of alarms with toggles, no round analogue face, no drawn sun or horizon.
+
+Build it in **SwiftUI first** (iOS 26), then notes for React Native.
+
+## Tokens
+- Ground `#040407`. Text white; secondary white 60 to 64%. Type: **Instrument Sans** 500 for "Tomorrow", the card title (20) and the wheel numerals (13.5); 400 for the rest (13.5 to 18); 600 for the time left.
+- The light has three colours (core, mid, far) and a reach (0 to 1), set by the alarm hour and interpolated in RGB between these moments. D is the dawn colour, default `#FF5A2A`:
+
+| Hour | Core | Mid | Far | Reach |
+|---|---|---|---|---|
+| 00:00 | `#4A38FF` | `#1D1280` | `#0A2A60` | 0.12 |
+| 03:30 | `#6C38FF` | `#2C1284` | `#083656` | 0.16 |
+| 05:00 | `#D83DDC` | `#62189F` | `#1D1B7C` | 0.40 |
+| 06:00 | D mixed 55% with `#FF2E7E` | `#B3198E` | `#3B1B9C` | 0.66 |
+| 07:00 | D | D mixed 65% with `#FF2E7E` | `#7C20B2` | 0.88 |
+| 08:30 | D mixed 70% with `#FFE14A` | D | `#D92B6C` | 1.00 |
+| 11:00 | `#FFF0B0` | D mixed 70% with `#FFC13A` | D mixed 50% with `#FF7A3A` | 0.95 |
+| 15:00 | `#FFF3CF` | `#FFB84D` | `#FF7F52` | 0.90 |
+| 18:30 | D mixed 40% with `#FF2E7E` | `#B31A5E` | `#47158C` | 0.60 |
+| 21:00 | `#7C3EFF` | `#2D1280` | `#0B2A60` | 0.20 |
+
+## The light (drawn, never an image)
+Four radial gradients under one 28 pt blur, then a grain (fractal noise, base frequency 0.85, two octaves, a 200 pt tile in overlay blend at 50%):
+1. far colour: a 960×1020 ellipse from (-150, -210), solid to 22% of its radius, then fading to nothing;
+2. mid colour: a circle centred 100 pt left of the wheel's centre, diameter 660 + reach × 220, solid to 40%;
+3. core: a circle on the wheel's centre (566, 279), diameter 540 + reach × 260, solid to 56%;
+4. mid colour again at 50%: a 620×420 ellipse low on the left (from -230, 600) that drifts a little towards the finger.
+They breathe: the core scales 0.955 to 1.05 over 6.5 s (1.6 s while the wheel turns), the mid circle drifts ±16 pt over 9 s, the far ellipse 30 pt over 13 s. A dark fade over the top 120 pt keeps the status bar readable.
+
+## The dots
+A 5×7 map, 1 = lit, rows top to bottom:
+- 0 `01110 10001 10001 10001 10001 10001 01110` · 1 `00100 01100 00100 00100 00100 00100 01110` · 2 `01110 10001 00001 00010 00100 01000 11111`
+- 3 `11110 00001 00001 01110 00001 00001 11110` · 4 `00010 00110 01010 10010 11111 00010 00010` · 5 `11111 10000 11110 00001 00001 10001 01110`
+- 6 `00110 01000 10000 11110 10001 10001 01110` · 7 `11111 00001 00010 00100 01000 01000 01000` · 8 `01110 10001 10001 01110 10001 10001 01110`
+- 9 `01110 10001 10001 01111 00001 00010 01100` · `:` one column, rows 3 and 5.
+The time: dot 17 pt on a 23 pt pitch, one empty column between the two digits; hours at (27, 112), minutes 25.5 pt under them (each row of digits is 247×155). The wind-down countdown uses the same map at 5.5 on 7.5.
+
+## Layout (393×852 pt)
+1. y 70: "**Tomorrow** Thu 19 Nov" (15.5).
+2. The time, as above: `06` over `40`.
+3. The wheel: centre (566, 279), radius 280, so only a left-bulging arc is on screen. A 62 pt band of dark glass (`#080510` at 30%, hairline white edges) carries a tick every 5 minutes pointing inwards (5 pt, 10 pt on the quarter, 19 pt on the hour) and the hour in two digits 40 pt in, turned so it reads level where it passes nine o'clock. 24 hours go once round: one hour is 15°. Earlier is up. A fixed white needle with a small arrowhead crosses the band at nine o'clock: what stands under it is the alarm. The wheel fades out towards the top and bottom of its arc.
+4. y 486: "Rings in **8 h 59 m**" (18) and under it "In bed by 22:55 for 7 h 45 m" (14, white 60%); right, a 66×38 glass switch with a 30 pt white knob that glows when on.
+5. y 558: seven 46×48 buttons M T W T F S S, each with a 7 pt lamp over the letter (lit white with a glow, or a hairline circle).
+6. Bottom, 14 pt margins, 44 pt from the edge: the wind-down card, dark glass, radius 36, 152 pt tall: "Wind-down" (20) and "45 min, starts by itself at 22:10"; a 58 pt white disc with a play triangle on the right; under a hairline, three items with small lamps: "Lights to 20%", "Do not disturb", "Rain, 30 min".
+The status bar's 9:41 is read as the evening; the alarm rings tomorrow.
+
+## What you can do
+- **Turn the wheel.** Drag anywhere on the arc: the wheel follows the angle of your finger round its centre (1° = 4 minutes), keeps the speed of a flick (target = nearest five minutes to position + velocity × 0.22 s, then a spring, stiffness 120, damping 17). While it turns the dots are 80% size and switch fast (3 ms a dot), the time left updates, the light moves through the table above, and every five minutes ticks (a noise click that rises through the hour, plus a 990 Hz note on the hour).
+- **It lands.** When the wheel settles the time is set: every lit dot pops from 10% to full on a spring (620 ms) with a white ring that widens to 12 pt and fades, each dot 28 ms after the one before, running diagonally through the hours and then the minutes. Three notes: 660, 880, 1320 Hz, 70 ms apart.
+- **The switch.** Off: the dots become hollow rings (1.8 pt, white 72%), the light drops to 28%, the wheel to half, the line reads "Alarm off". On: the time lands again.
+- **Wind-down.** The disc starts it: the card grows to 260 pt on a spring, the days fade away, the screen dims by a third, the title becomes "Winding down / Lights out at 22:26", a countdown in small dots (`45:00`, one second at a time, each dot switching on its own) appears over a scale of one hairline per minute (passed ones white, the current one tall and pulsing), and the three items light up one after the other 620 ms apart, each with a tick. The disc is now a stop square.
+- Reduce Motion: the wheel jumps, the dots do not pop, the light stands still.
+
+## SwiftUI notes
+The light: four `Ellipse().fill(RadialGradient(...))` in a `ZStack` under `.blur(radius: 28)`, colours from a small function of the alarm minute; breathe with `TimelineView(.animation)`. The wheel: a `Canvas` drawing 288 ticks and 24 numerals, rotated by the alarm minute × 0.25°; a `DragGesture` on the arc turned into an angle with `atan2`, its end velocity fed to `.spring(response: 0.55, dampingFraction: 0.78)`. Dots: a `Grid` of `Circle`s; the landing is a `keyframeAnimator` per dot with `.delay(Double(k) * 0.028)`. `.sensoryFeedback(.selection, trigger: alarmMinute / 5)` on the wheel and `.success` when it lands. The card: `.glassEffect()` and a height animated with `.spring(response: 0.5, dampingFraction: 0.7)`. Real behaviour: AlarmKit for the alarm, HomeKit and Focus filters for the three wind-down items.
+
+## React Native
+`react-native-reanimated` (`withDecay` then `withSpring` on one shared value for the alarm minute), `react-native-gesture-handler` for the arc, `@shopify/react-native-skia` for the light (radial gradients plus a blur and a noise shader), the wheel and the dots.

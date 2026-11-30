@@ -1,0 +1,52 @@
+# Gassa: an Italian soda shop whose first screen is the campaign board
+
+Build the first screen of a direct-to-consumer soda brand ("Gassa", Catania: pressed Sicilian citrus, 4 g of sugar, sold by the crate). There is no hero image with text beside it. The hero IS a board of flush poster tiles in flat, loud colour, the way a brand's visual-identity sheet looks: the name, the can, the flavour turned ninety degrees, rows of slanted bars, photographs cropped hard, big numbers, the price. Three of the tiles are the shop: pick a flavour, pick a crate, add to bag. The board behaves like a split-flap display.
+
+## The pictures (five files)
+1. `can.webp` (alpha, about 780×1530): "Product photograph for an ad campaign: one single plain matte WHITE aluminium 330 ml soda can standing upright, perfectly front-on at eye level, completely blank: no label, no text, no logo. Fine cold condensation droplets. Brushed silver top rim and closed pull tab. Crisp hard studio light from the upper left, a darker soft shadow side on the right. Transparent background." Cropped tight to the can.
+2. `friends.webp` (portrait): "35mm film campaign photograph in the style of a 1990s Italian summer drink advertisement, direct flash in hard midday sun: a young woman with wet slicked-back dark hair and narrow black sunglasses, laughing with her head tilted back, plain white ribbed tank top, deep saturated cloudless blue sky, seen slightly from below, cropped tight on head and shoulders. No text, no logos."
+3. `dive.webp` (portrait): "35mm film campaign photograph, hard Mediterranean midday sun: a swimmer in plain red shorts mid-air jumping off a pale concrete sea platform, knees tucked, arms flung wide, seen from behind and below against a huge flat deep-blue sky, a strip of turquoise sea at the bottom. No text."
+4. `citrus.webp` (square, black and white): "Top-down macro: halved citrus fruits packed edge to edge, cut faces up, filling the frame, hard sun, very high contrast, fine grain."
+5. `glass.webp` (square, black and white): "Top-down in hard sun: a tall ribbed glass of sparkling soda with ice and a citrus wheel on glossy white tiles, a long sharp shadow full of light caustics."
+No type in any picture: every letter is set in code.
+
+## One can, five flavours
+The can is three stacked layers: the white photo; a flat colour with `mix-blend-mode: multiply`, masked to the can (the same file as `mask-image`, intersected with a vertical gradient that leaves the silver lid and base untinted: 5.6% to 95.6%); and the type (the wordmark set vertically up the can, the flavour and "33 cl" small near the base). It leans 5°, turns ±5° with the pointer and throws a hard, unblurred shadow (`drop-shadow(… 0 rgba(4,6,22,.42))`).
+The grey photographs are printed in two inks: `grayscale(1) contrast(1.25)` under a `multiply` layer in the flavour's own colour and a `lighten` layer in its deep colour.
+
+## Palettes (a flavour = five flat colours; a = its colour, b = deep, c = light second, d = hot, e = white; ax/dx = ink on a/d)
+- Limone: a #ffd21f, b #16245e, c #7cc8ee, d #e8341f, e #fff (ax navy, dx white)
+- Arancia: a #e8341f, b #3b0f24, c #ffb3c8, d #ffd21f (ax white, dx #3b0f24)
+- Pompelmo: a #ff8fb4, b #0e4636, c #ffd84a, d #e8341f (ax #0e4636, dx white)
+- Lime: a #14a35a, b #0d2748, c #ff9fc0, d #ffd21f (ax white, dx #0d2748)
+- Bergamotto: a #6fc6f2, b #1a1f6b, c #d6f25a, d #f0452a (ax #1a1f6b, dx white)
+
+## The board (1440×900: a 56px white nav, then 8 columns × 3 rows of flush tiles, 180×281 each)
+Row 1: brand (a: "GASSOSA ITALIANA", the wordmark, "CATANIA EST. 2024", three slanted bars) · bars (c, bars in b and e) · the can, 2×2 (b, three rows of big bars in a/e behind it, "N°01" top left, "33 CL / 4 G SUGAR / 22% FRUIT" bottom right; this tile sits a little above the board with a hard shadow) · the flavour name, 1×2 (d, set vertically bottom to top, sized to fill the tile) · headline, 2×1 (a) · photo (white frame: the picture bleeds top and right, a caption under it, the wordmark vertical in d on the left strip).
+Row 2: photo, full bleed with a caption label · number (e: "4g of sugar a can" / "22% pressed fruit" / "0 syrups, dyes or sweeteners") · the picker, 2×1 (e) · bars (b, bars in a and d).
+Row 3: bars (d) · photo (b frame) · price (a: "A crate of 12", "€28", "€2.33 a can") · the flavour name five times, one solid and four in outline (e) · "4.8 from 2,140 reviews" with five slanted bars as the rating (c) · the buying tile, 2×1 (d) · "48h from the press to your door" (c).
+Type inside a tile is sized in container units of the tile (`container-type: size`), so every tile scales as one piece.
+
+## Copy
+- Nav: GASSA + three red bars · Shop · Flavours · The groves · Stockists · "Free shipping on 12 and 24 · pressed Monday, at your door Thursday" · a navy "Bag 0" block at the right edge.
+- Headline: "Italian soda, / turned up." Sub: "Pressed Sicilian citrus, hard bubbles, 4 g of sugar. Twelve cold cans at your door from €28." Then "Pick yours ↓" (the arrow nods).
+- Picker: "Pick a flavour  N° 01 / 05"; five chips (the flavour's colour, a row of small bars, its first two letters); the chosen chip lifts off and leaves a hard block of shadow. Under it the name and a line ("Limone  Siracusa lemon and sea salt. Sharp, dry, very cold." / "Arancia  Blood orange off the slopes of Etna. Bittersweet." / "Pompelmo  Pink grapefruit and a little rosemary. Dry finish." / "Lime  Lime, crushed mint, a pinch of salt. Loud and green." / "Bergamotto  Calabrian bergamot. Floral, and a little bitter."). "Crate of  6 · 12 · 24" (€16, €28, €49).
+- Buying tile: "12 × Limone · 33 cl" / "ADD TO BAG" / "€28 →". Pressed, it flaps to "IN THE BAG" on the deep colour ("Pressed Monday, at your door Thursday", a tick) for 1.9 s and the nav counter bumps.
+
+## Motion (the signature: a split-flap board)
+- **A flap**: a tile changing face keeps the old face for 0.6 s in three clipped copies. The old top half (`clip-path: inset(0 0 50% 0)`) falls `rotateX(0 → -90deg)` in 250 ms, darkening to 50%; the new bottom half lands `rotateX(90deg → -9deg → 0)` in 330 ms starting at 230 ms; the old bottom half stays under it; a 2px hinge line shows while it turns. `perspective: 900px` per tile.
+- **Rhythm**: the board holds still for its first five seconds (and 2.6 s after any touch); then every 1.5 s one tile flaps to its next face, in a fixed order (bars patterns: three rows / one row of tall two-colour bars / five thin rows; the numbers; the photographs, each taking the one picture not on the board; the solid line of the repeated name). Every fourth beat two single tiles lift (scale 1.09, −3° and +2.5°, hard shadow), trade places over 0.82 s (`cubic-bezier(.7,0,.2,1)`), and drop.
+- **Repaint**: picking a flavour flaps every tile to the new palette in a wave from the picker: delay = distance in tiles × 78 ms. The picker itself does not flap.
+- **Bars**: rows of bars are a horizontally repeating gradient inside a `skewX(-24deg)` box; each striped tile has an offset with velocity. Moving the pointer adds its horizontal speed (×11 on the tile under it, ×1.1 elsewhere); the velocity decays (e^−2.2t), so bars slide and coast. Alternate rows move in opposite directions. A slow drift keeps them alive.
+- **Pointer**: the tile under it lifts (scale 1.035, −0.6°, hard shadow); photographs shift ±3% inside their frames.
+- **Load**: every tile swings down from its top edge, 42 ms apart.
+
+## Sound
+A flap is a card hitting its stop: 30 ms of noise through a band-pass (1.7–2.6 kHz) over a triangle knock 210 → 120 Hz, peak .022 (the board's own beats) or .05 (your wave). A chip: square 520 → 390 Hz, 40 ms. The bag: two sines, 587 then 880 Hz. WebAudio, created on the first click or key, silent before one and while `html[data-cd-mute="1"]`.
+
+## Type
+Anton (the only display face: wordmark, names, numbers, headline), Barlow Condensed 500–700 for everything small (uppercase, tracking .09em, 10–13.5px on tiles; 16.5px in the nav; the sub line 600 at about 17px).
+
+## Responsive (container queries)
+Under 1180px the shipping line leaves the nav; under 900px the links do. Under 640px the board is recomposed as 2 columns × 12 half-rows: the can (1×4) beside the wordmark strip and one photo (1×3); the headline (2×3); a strip of bars beside the price; the picker (chips without bars, name and line, crate sizes); the buying tile. No tiles trade places on the phone.
+Reduced motion: tiles change face at once, nothing moves by itself, no parallax.

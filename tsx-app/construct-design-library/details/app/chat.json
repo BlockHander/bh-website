@@ -1,0 +1,45 @@
+{
+  "catalog": {
+    "slug": "chat",
+    "kind": "app",
+    "category": "Social"
+  },
+  "design": {
+    "slug": "chat",
+    "title": "Chat",
+    "kind": "app",
+    "what": "design",
+    "component": "Chat",
+    "file": "components/design/Chat.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=chat&part=code&key=[REDACTED]",
+    "promptUrl": "https://www.tobiadonadon.com/api/mcp?file=chat&part=prompt&key=[REDACTED]",
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/apps/chat/table.webp",
+        "saveTo": "public/design/apps/chat/table.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/apps/chat/floor.webp",
+        "saveTo": "public/design/apps/chat/floor.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=chat&part=code&key=[REDACTED]\" -o components/design/Chat.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/chat/table.webp\" -o public/design/apps/chat/table.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/chat/floor.webp\" -o public/design/apps/chat/floor.webp"
+    ],
+    "inline": false,
+    "characters": 32611,
+    "parts": 2,
+    "prompt": true,
+    "lessons": [],
+    "tastes": [
+      "screen-is-the-thing",
+      "owned-palette",
+      "object-in-light",
+      "colour-field"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=chat"
+  },
+  "instructions": "# Chat · App screen from Construct Design\n\nA group chat arranged around its plan: a table from above, each friend a seat. Spin the table like a lazy Susan to change the time and the seats follow who can make it; tap I'm in and your puck sits down; lines land large, with no bubbles.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=chat\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=chat&part=code&key=[REDACTED]\" -o components/design/Chat.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/chat/table.webp\" -o public/design/apps/chat/table.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/chat/floor.webp\" -o public/design/apps/chat/floor.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"chat\" and what \"code\". The file comes inline in 2 parts.\n\n## Use it\nIt is one 393×852 iPhone screen. In a React or web project, render `<Chat />`. For a native app it is the specification: get the rebuild prompt (get_design with what \"prompt\") and build from that, SwiftUI first.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** SF Pro (the system stack).\n- **Colour:** dark cobalt ground #1848c6 (the ground is the colour), ink #ffffff, one accent: saffron #ffd83d; neutrals #000000, #d5d9df.\n- **Tuned to take** (its `accent` prop): #ffd83d, #ff7a66, #8df0c8. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 10px, 12px, 20px, 27px, pills.\n- **Curves:** `cubic-bezier(.3,1.4,.5,1)`, `cubic-bezier(.3,1.2,.4,1)`.\n- **Made of:** glass, grain, sound, pointer.\nFiled under **The screen is the thing** (`screen-is-the-thing`), **Every hue has an owner** (`owned-palette`), **One object in the light** (`object-in-light`). Those rules are what to keep when you make it theirs: design_taste with taste \"screen-is-the-thing\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (32,611 characters of code follow it in the file; read the file after the command has written it):\n\nCHAT · iPhone app screen (Social)\n\nA group chat arranged around the plan it is making, instead of a list of\nbubbles. The plan is dinner on Saturday, so the middle of the screen is the\ntable, seen from above in the sun on a floor of blue tiles. Each friend is a\nseat: whoever is in sits at the table and lights their part of its rim,\nwhoever can't make it drifts off. There are no bubbles: what is being said\nnow is set large under the table, its speaker's puck flying down from their\nseat to lead the line, and older lines sink and fade below.\n\nSpin the table like a lazy Susan (it keeps your speed and clicks into the\nnext time): 19:30, 20:00, 20:30, 21:00. The time rolls, and the seats follow\nwho can make that hour. Tap \"I'm in\" and your puck takes its seat. Tap a\nquick reply, or type one, and it lands as the line. Tap a friend to hear\ntheir last line again.\n\nLeft alone the friends keep talking, and now and then one of them turns the\ntable to another time. It stops the moment you touch it.\n\nOne file, React only. System font.\n\n  <Chat />\n  <Chat accent=\"#ff6b57\" />\n\nProps\n  accent  you, the chosen time, the lit rim, send                \"#ffd83d\"\n  table   the table from above (square, transparent)             /design/apps/chat/table.webp\n  floor   the tiled floor (square, 4×4 tiles, repeats)            /design/apps/chat/floor.webp\n  sound   detent clicks, a seat taken, a line landing            true\n\nRoot is the 393×852 screen with its own status bar and home indicator.\nKeyboard: Tab to the table, ← → turn it one time; the seats, replies and\nthe message field are real controls (Enter sends).\nReduced motion: the table jumps to the time, nothing flies, nobody talks\non their own.\n\n## Another stack\nFor SwiftUI, React Native or a different web framework, the full rebuild prompt: get_design with slug \"chat\" and what \"prompt\", or `curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=chat&part=prompt&key=[REDACTED]\" -o Chat.prompt.md`.\n\n## Make it theirs\n\nThis is one 393x852 iPhone screen written in React. In a React or web project it runs as it is. **In a native app it is the specification:** call get_design again with what \"prompt\" and build from that, SwiftUI first (design_guide kind \"app\", topic \"swiftui\").\n\n**Change:**\n- **The content** becomes their real data in a mid-use state: some done, one overdue, one new. Uneven, believable numbers. Names from their world.\n- **The one colour.** Give the tone or accent prop their colour and one role (the action, or \"today\", or \"done\").\n- **Currency, units, language** through the props.\n- **The demo, off.** Some screens show themselves when left alone. In a product that stops: pass autoplay={false} where the file has it, or remove the idle demo.\n- **The words** in their voice. Labels say what the thing is. No greeting header, no cheering.\n\n**Never change:** the interaction the screen is built around (its trigger, its physics, its timing), the one-hero hierarchy, the 44pt targets. Do not add a tab bar with a \"+\" in the middle, a stack of cards, emoji icons or a gradient background.\n\n**In a native build:** delete the drawn status bar and home indicator (the system draws them) and respect the safe areas. Every synthesized tick or click becomes a haptic. Liquid Glass only on the navigation layer.\n\n**Before you say done:**\n1. The smallest phone (375x667): the core object and the primary action are still there.\n2. The largest Dynamic Type size: nothing truncates into nonsense.\n3. Dark mode designed, not inverted. VoiceOver labels on icon-only controls. Reduce Motion: cross-fades, no information lost.\n4. design_guide kind \"app\", topic \"review\": run the scan and score it."
+}

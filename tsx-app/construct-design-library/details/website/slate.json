@@ -1,0 +1,52 @@
+{
+  "catalog": {
+    "slug": "slate",
+    "kind": "website",
+    "category": "Studio"
+  },
+  "design": {
+    "slug": "slate",
+    "title": "Slate",
+    "kind": "website",
+    "what": "design",
+    "component": "Slate",
+    "file": "components/design/Slate.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=slate&part=code&key=[REDACTED]",
+    "promptUrl": "https://www.tobiadonadon.com/api/mcp?file=slate&part=prompt&key=[REDACTED]",
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/slate/house.webp",
+        "saveTo": "public/design/websites/slate/house.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/slate/sky.webp",
+        "saveTo": "public/design/websites/slate/sky.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/slate/clouds.webp",
+        "saveTo": "public/design/websites/slate/clouds.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=slate&part=code&key=[REDACTED]\" -o components/design/Slate.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/slate/house.webp\" -o public/design/websites/slate/house.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/slate/sky.webp\" -o public/design/websites/slate/sky.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/slate/clouds.webp\" -o public/design/websites/slate/clouds.webp"
+    ],
+    "inline": false,
+    "characters": 38087,
+    "parts": 2,
+    "prompt": true,
+    "lessons": [],
+    "tastes": [
+      "type-is-the-picture",
+      "world-as-metaphor",
+      "dark-one-light",
+      "glass",
+      "layered-light",
+      "directed-photographs"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=slate"
+  },
+  "instructions": "# Slate · Website from Construct Design\n\nAn architecture studio shows one house. Its name stands huge in the sky behind the roof while the camera drifts, cloud and rain pass, a band of light crosses the rock and the glass corner glows. A glass card springs between three points on the house.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=slate\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=slate&part=code&key=[REDACTED]\" -o components/design/Slate.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/slate/house.webp\" -o public/design/websites/slate/house.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/slate/sky.webp\" -o public/design/websites/slate/sky.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/slate/clouds.webp\" -o public/design/websites/slate/clouds.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"slate\" and what \"code\". The file comes inline in 2 parts.\n\n## Use it\nRender `<Slate />` as the first thing on the page. It fills its container's width and is as tall as the screen (set `--design-h` on a parent to change that).\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** Montserrat (geometric, display) + Pinyon Script (script, one-word accent).\n- **Colour:** dark near-black ground #08090b, ink #ffffff; neutrals #efe6d6, #14161a, #000000.\n- **Tuned to take** (its `tone` prop): #efe6d6, #f7f7f3, #f3c98f. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 3px, 22px, 26px, pills.\n- **Curves:** `cubic-bezier(.3,1.4,.5,1)`, `cubic-bezier(.6,.1,.2,1)`.\n- **Made of:** glass, blend, clip, color-mix, sound, pointer.\nFiled under **The type is the picture** (`type-is-the-picture`), **The idea becomes a place** (`world-as-metaphor`), **Dark, with one source of light** (`dark-one-light`). Those rules are what to keep when you make it theirs: design_taste with taste \"type-is-the-picture\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (38,087 characters of code follow it in the file; read the file after the command has written it):\n\nSLATE · website hero\n\nThe first screen of an architecture studio showing one house. A long, low\nhouse of dark timber stands on black rock above a fjord, one corner of\nglass lit from inside, under a heavy sky with a single break of light. The\nhouse's name is set very large across the sky BEHIND the house, so the\nroof cuts into the letters, and a script word lies in front of the roof.\n\nThe page is weather and depth. The picture is three layers (sky, name,\nhouse) and the camera never stands still: it drifts sideways on a slow\nloop, so the name slides behind the roof. Cloud moves across the sky, mist\ncrosses the mountain, a band of light travels over the rock and the glass\ncorner glows as it passes, and a thin rain falls in front of everything.\nThree points on the house pulse in turn; a glass card springs from one to\nthe next, draws its hairline and rewrites itself.\n\nOne file, React only. The typefaces come from Google Fonts (loaded in the CSS).\n\n  <Slate />\n  <Slate word=\"FJELL\" weather={1.5} onCta={() => openBrief()} />\n\nProps\n  brand      the studio's name                           \"Nordhus\"\n  word       the house's name, set behind the house      \"SLATE\"\n  script     the word written in front of the roof       \"house\"\n  cta        the action at the top right                 \"Start a house\"\n  house      the house and its ground, cut out (alpha)   \"/design/websites/slate/house.webp\"\n  sky        the sky, the mountain and the water         \"/design/websites/slate/sky.webp\"\n  clouds     a strip of cloud that tiles sideways        \"/design/websites/slate/clouds.webp\"\n  tone       the colour of the type                      \"#efe6d6\"\n  weather    how fast the weather moves (1 = calm storm) 1\n  rain       a thin rain in front of the picture         true\n  autoplay   the card walks the three points by itself   true\n  sound      a tick when you choose a point              true\n  onCta      called when the action is pressed\n\nFills its container's width; height is var(--design-h, 100svh), never under\n640px. Responsive by container query: on a phone the house fills the lower\ntwo thirds, the name runs behind its roof at a size that fits, and the card\nis a sheet at the bottom.\nThe pointer moves the camera. Point at a hotspot (or Tab to it) and the card\nstays there; the walk starts again six seconds after you leave.\nKeyboard: each hotspot is a button; on one, the arrow keys step to the next.\nEverything pauses off screen and in a hidden tab.\nReduced motion: one finished frame, no drift, no weather; the hotspots\nstill work, without travel.\nSound: silent until the visitor interacts, when `sound` is false, and when\n<html data-cd-mute=\"1\">. The walk itself never makes a sound.\n\n## Another stack\nFor SwiftUI, React Native or a different web framework, the full rebuild prompt: get_design with slug \"slate\" and what \"prompt\", or `curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=slate&part=prompt&key=[REDACTED]\" -o Slate.prompt.md`.\n\n## Make it theirs\n\nRender it untouched once. Then change only what makes it the user's.\n\n**Change, through the props first (they are listed at the top of the file):**\n- **The words.** The headline says what their product is, in under 10 words a customer would say. The sub-line adds one fact. The button says what happens (\"Book a table\", not \"Get started\"). Names, prices and numbers shown in the scene become their real ones: uneven and believable. Never invent logos, testimonials, ratings or statistics.\n- **The one colour.** Give the accent prop their colour. Keep it to one. Check text on it still reaches 4.5:1.\n- **Sound.** Pass sound={false} unless the product wants it. It stays silent until the first gesture either way.\n- **The pictures.** Their own photographs through the picture props, at the same crop and aspect, graded like the originals. No stock, no placeholder, no drawing standing in for a photo.\n- **The brand face,** only if they have one: swap the display face, keep the text face, retune the tracking.\n\n- **A site that scrolls** (its file takes a flow prop): on a real page pass flow, so it is a normal document that the browser scrolls, and its tour is off. Without flow it scrolls inside its own box, which is right for a preview, a card or a frame. Its sections are theirs to rewrite, reorder or cut; keep at least the hero, two sections and the closing scene.\n\n**Never change:** the composition (what sits behind what, what crosses what), the spring and timing constants, the reduced-motion branch, the pause when it is off screen, the keyboard handling. Do not wrap it in a card, add a pill badge over the headline, a second headline under it, gradient text or a glow. Do not put a second showpiece beside it.\n\n**Then the rest of the page must hold its level:** four to six sections, each with its own move or image, never three feature cards by habit. design_guide kind \"website\", topic \"layout\".\n\n**Before you say done:**\n1. Look at it at 390, 768, 1280 and 1440 wide, then 320 (nothing scrolls sideways) and 1536x864.\n2. Keyboard only: every control reachable, focus visible.\n3. Reduced motion on: complete and calm.\n4. design_guide kind \"website\", topic \"review\": run the scan and score it."
+}

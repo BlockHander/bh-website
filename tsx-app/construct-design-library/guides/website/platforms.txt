@@ -1,0 +1,45 @@
+# Website: everyone's computer
+
+Most pages are checked on one MacBook in one browser. Most visitors are on Windows at 125% or 150% scaling with classic scrollbars, or on a phone.
+
+## Widths to render and look at
+
+| Width | Why |
+|---|---|
+| 390x844 | the phone, about half the traffic |
+| 768 | the tablet, where layouts break quietly |
+| 1280x720 | a 1080p laptop at 150% scaling |
+| 1440x900 | the designer's desktop |
+| 1536x864 | a 1080p screen at 125%, the most common desktop there is |
+| 320 | reflow: nothing may scroll sideways |
+| 1920 and up | does it hold, or float in a sea |
+
+On a short viewport (about 700px tall) the first screen still holds the headline and the action.
+
+## What changes off the Mac
+
+- **Fonts.** system-ui is Segoe UI on Windows, Roboto on Android, Ubuntu or DejaVu on Linux, each with different widths. A label that fits on a Mac wraps on Windows. Load your faces as web fonts with metric-matched fallbacks. Helvetica does not exist on Windows (you get Arial).
+- **Scrollbars** take 15 to 17px on Windows and Linux. width: 100vw then scrolls sideways: use 100%. Add scrollbar-gutter: stable on html. Dark page: color-scheme: dark.
+- **Fractional scaling** blurs half-pixel borders: 1px hairlines, never 0.5px.
+- **High Contrast** (forced colours): backgrounds and shadows vanish. Every control needs a border or outline (transparent is fine).
+- **Firefox:** feature-detect scroll-driven animations, watch backdrop-filter cost and :has()-heavy layouts.
+- **Safari and iPhone:** svh and dvh instead of 100vh, sticky inside overflow containers, env(safe-area-inset-*) for fixed bars.
+- **Touch** has no hover. Keyboard users need a visible focus ring on every ground, the hot colour included. Show Ctrl on Windows and the command key on a Mac.
+- **Text length.** German and Dutch run 30 to 40% longer. Let labels wrap. Never a fixed-width label.
+
+## Accessible by construction
+
+Semantic HTML and one h1. A label on every input. A name on every icon button. Visible focus. Targets 24px at least, 44px where you can. lang on html. Alt text that says what the picture shows, empty alt on decoration. Contrast measured (topic "color").
+
+## Shipping
+
+- Hero image preloaded and sized. Fonts preloaded and subset. Nothing large below the fold loaded eagerly. No layout shift.
+- In Next.js the design file keeps its first line, "use client". Render it from a server page as usual.
+- A favicon, a 180px touch icon, a 1200x630 social card, a title and description in the page's voice.
+
+## What you cannot see from here
+
+Glyph shapes and ClearType on real Windows, real GPU performance, touch latency, screen readers. Say so in your report when they matter.
+
+---
+More for a website: design_guide with kind "website" and topic "process", "reference", "slop", "copy", "type", "color", "imagery", "layout", "motion", "phone", "library", "review".

@@ -1,0 +1,39 @@
+{
+  "catalog": {
+    "slug": "scan",
+    "kind": "app",
+    "category": "Productivity"
+  },
+  "design": {
+    "slug": "scan",
+    "title": "Scan",
+    "kind": "app",
+    "what": "design",
+    "component": "Scan",
+    "file": "components/design/Scan.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=scan&part=code&key=[REDACTED]",
+    "promptUrl": "https://www.tobiadonadon.com/api/mcp?file=scan&part=prompt&key=[REDACTED]",
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/apps/scan/receipt.webp",
+        "saveTo": "public/design/apps/scan/receipt.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=scan&part=code&key=[REDACTED]\" -o components/design/Scan.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/scan/receipt.webp\" -o public/design/apps/scan/receipt.webp"
+    ],
+    "inline": false,
+    "characters": 30648,
+    "parts": 2,
+    "prompt": true,
+    "lessons": [],
+    "tastes": [
+      "screen-is-the-thing",
+      "dark-one-light",
+      "layered-light"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=scan"
+  },
+  "instructions": "# Scan · App screen from Construct Design\n\nA receipt scanner's camera: an outline hunts across the photo and snaps onto the paper's corners, the shutter ring fills, then a flash, a shutter click, and the page flattens and flies into the stack while what it read appears.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=scan\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=scan&part=code&key=[REDACTED]\" -o components/design/Scan.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/scan/receipt.webp\" -o public/design/apps/scan/receipt.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"scan\" and what \"code\". The file comes inline in 2 parts.\n\n## Use it\nIt is one 393×852 iPhone screen. In a React or web project, render `<Scan />`. For a native app it is the specification: get the rebuild prompt (get_design with what \"prompt\") and build from that, SwiftUI first.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** Martian Mono (mono, figures and labels).\n- **Colour:** dark near-black ground #000000, ink #ffffff, one accent: saffron #ffd60a; neutrals #d9d4cb, #bfb9ae.\n- **Tuned to take** (its `tone` prop): #ffd60a, #3dffa8, #ffffff. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 14px, 16px, 17px, 20px, pills.\n- **Curves:** `cubic-bezier(.3,1.35,.5,1)`, `cubic-bezier(.55,0,.25,1)`.\n- **Made of:** glass, blend, grain, clip, sound.\nFiled under **The screen is the thing** (`screen-is-the-thing`), **Dark, with one source of light** (`dark-one-light`), **Light built like a lens sees it** (`layered-light`). Those rules are what to keep when you make it theirs: design_taste with taste \"screen-is-the-thing\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (30,648 characters of code follow it in the file; read the file after the command has written it):\n\nSCAN · iPhone app screen (Productivity)\n\nThe camera of a receipt and document scanner. The viewfinder is a photo of\na receipt on a café table; over it the app hunts for the paper: a loose\noutline drifts and shrinks onto the receipt's four corners, a scan line\nsweeps inside it, and when it locks the corners snap to brackets and the\nring around the shutter fills (auto capture). Then the flash, a shutter\nsound, and the page lifts off the table, flattens and flies into the stack\nat the bottom left while the numbers it read appear above the shutter.\n\nIt loops on its own as a demo; tap the shutter once it's locked to take it\nyourself, switch Auto/Manual, or slide the mode row (ID card, Document,\nReceipt, Whiteboard, Book).\n\nOne file, React only. Martian Mono (for what the scanner reads) from Google Fonts.\n\n  <Scan />\n  <Scan tone=\"#3dffa8\" photo=\"/my/desk.webp\" />\n\nProps\n  tone     the detection colour (outline, ring, selected mode)         \"#ffd60a\"\n  photo    the viewfinder picture                                     \"/design/apps/scan/receipt.webp\"\n  corners  the paper's corners in screen points (TL, TR, BR, BL)       the receipt in the default photo\n  sound    shutter, lock tick, mode ticks                             true\n\nRoot is the 393×852 screen. Keyboard: Tab to the controls; Space/Enter\non the shutter; ←/→ on the mode row. Reduced motion: no sweep or flight,\nthe outline jumps straight to the corners.\n\n## Another stack\nFor SwiftUI, React Native or a different web framework, the full rebuild prompt: get_design with slug \"scan\" and what \"prompt\", or `curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=scan&part=prompt&key=[REDACTED]\" -o Scan.prompt.md`.\n\n## Make it theirs\n\nThis is one 393x852 iPhone screen written in React. In a React or web project it runs as it is. **In a native app it is the specification:** call get_design again with what \"prompt\" and build from that, SwiftUI first (design_guide kind \"app\", topic \"swiftui\").\n\n**Change:**\n- **The content** becomes their real data in a mid-use state: some done, one overdue, one new. Uneven, believable numbers. Names from their world.\n- **The one colour.** Give the tone or accent prop their colour and one role (the action, or \"today\", or \"done\").\n- **Currency, units, language** through the props.\n- **The demo, off.** Some screens show themselves when left alone. In a product that stops: pass autoplay={false} where the file has it, or remove the idle demo.\n- **The words** in their voice. Labels say what the thing is. No greeting header, no cheering.\n\n**Never change:** the interaction the screen is built around (its trigger, its physics, its timing), the one-hero hierarchy, the 44pt targets. Do not add a tab bar with a \"+\" in the middle, a stack of cards, emoji icons or a gradient background.\n\n**In a native build:** delete the drawn status bar and home indicator (the system draws them) and respect the safe areas. Every synthesized tick or click becomes a haptic. Liquid Glass only on the navigation layer.\n\n**Before you say done:**\n1. The smallest phone (375x667): the core object and the primary action are still there.\n2. The largest Dynamic Type size: nothing truncates into nonsense.\n3. Dark mode designed, not inverted. VoiceOver labels on icon-only controls. Reduce Motion: cross-fades, no information lost.\n4. design_guide kind \"app\", topic \"review\": run the scan and score it."
+}

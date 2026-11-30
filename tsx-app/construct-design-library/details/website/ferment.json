@@ -1,0 +1,55 @@
+{
+  "catalog": {
+    "slug": "ferment",
+    "kind": "website",
+    "category": "Commerce"
+  },
+  "design": {
+    "slug": "ferment",
+    "title": "Ferment",
+    "kind": "website",
+    "what": "design",
+    "component": "Ferment",
+    "file": "components/design/Ferment.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=ferment&part=code&key=[REDACTED]",
+    "promptUrl": "https://www.tobiadonadon.com/api/mcp?file=ferment&part=prompt&key=[REDACTED]",
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/ferment/bottle.webp",
+        "saveTo": "public/design/websites/ferment/bottle.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/ferment/petnat.webp",
+        "saveTo": "public/design/websites/ferment/petnat.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/ferment/red.webp",
+        "saveTo": "public/design/websites/ferment/red.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/ferment/vine.webp",
+        "saveTo": "public/design/websites/ferment/vine.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=ferment&part=code&key=[REDACTED]\" -o components/design/Ferment.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/ferment/bottle.webp\" -o public/design/websites/ferment/bottle.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/ferment/petnat.webp\" -o public/design/websites/ferment/petnat.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/ferment/red.webp\" -o public/design/websites/ferment/red.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/ferment/vine.webp\" -o public/design/websites/ferment/vine.webp"
+    ],
+    "inline": false,
+    "characters": 34739,
+    "parts": 2,
+    "prompt": true,
+    "lessons": [],
+    "tastes": [
+      "type-is-the-picture",
+      "object-in-light",
+      "colour-field",
+      "directed-photographs"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=ferment"
+  },
+  "instructions": "# Ferment · Website from Construct Design\n\nA natural-wine shop: a giant \"nothing added.\" on a sunlit wall, a real bottle on the table in front, and the bottle is a lens that bends the letters. Vine shadows sway, the wine glows inside the bottle's shadow. Pick a wine: bottle, wall and light change.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=ferment\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=ferment&part=code&key=[REDACTED]\" -o components/design/Ferment.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/ferment/bottle.webp\" -o public/design/websites/ferment/bottle.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/ferment/petnat.webp\" -o public/design/websites/ferment/petnat.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/ferment/red.webp\" -o public/design/websites/ferment/red.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/ferment/vine.webp\" -o public/design/websites/ferment/vine.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"ferment\" and what \"code\". The file comes inline in 2 parts.\n\n## Use it\nRender `<Ferment />` as the first thing on the page. It fills its container's width and is as tall as the screen (set `--design-h` on a parent to change that).\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** Syne (wide grotesk, display).\n- **Colour:** light coral ground #f19e9a (the ground is the colour), ink #000000, one accent: red #b24a58; neutrals #2b3a06, #9fd0e6, #2a070d.\n- **Shape:** radii 2px, 4px, pills.\n- **Curves:** `cubic-bezier(.3,.7,.2,1)`, `cubic-bezier(.2,.8,.2,1)`.\n- **Made of:** blend, grain, clip, sound, pointer.\nFiled under **The type is the picture** (`type-is-the-picture`), **One object in the light** (`object-in-light`), **The ground is the colour** (`colour-field`). Those rules are what to keep when you make it theirs: design_taste with taste \"type-is-the-picture\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (34,739 characters of code follow it in the file; read the file after the command has written it):\n\nFERMENT · website hero\n\nThe first screen of a natural-wine shop that drops three bottles every\nFriday. A giant \"nothing added.\" is painted on a sunlit wall in the wine's\nown colour, and a real bottle stands on the table in front of it. The bottle\nis a lens: the letters behind it show through the wine, magnified and\ntinted, and they bend as the bottle leans toward your pointer.\n\nThe ground has depth, in three planes that slide apart under the pointer:\nfar, the wall (lit from the upper right, with the shadows of a vine moving\nslowly across the letters); in the middle, the table and the bottle, which\nthrows a long shadow across the table with the wine's own colour glowing\ninside it (the light that went through the glass) and a faint reflection;\nnear the lens, the vine itself, soft and out of focus.\n\nPick another wine from this week's list and the bottle is swapped (the old\none sinks, the new one springs up), the wall, the table, the shadows and the\nglow change to that wine's colours and the glass gives a small clink.\n\nOne file, React only. The typeface comes from Google Fonts (loaded in the CSS).\n\n  <Ferment />\n  <Ferment start={1} cta=\"Get Friday's box\" />\n\nProps\n  bottles    the three cut-out bottles (transparent), in list order\n             [\"/design/websites/ferment/bottle.webp\", \".../petnat.webp\", \".../red.webp\"]\n  vine       the vine shoot (transparent cut-out): it hangs soft near the\n             lens and its outline is the shadow on the wall\n             \"/design/websites/ferment/vine.webp\"\n  start      which wine is shown first (0, 1 or 2)       0\n  brand      the wordmark                                 \"ferment\"\n  cta        the main button                              \"Shop this week's drop\"\n  onCta      called when the button is pressed\n  onPick     called with the wine's index when one is picked\n  sound      a tiny synthesized clink when a wine is picked   true\n\nFills its container's width; height is var(--design-h, 100svh), never under\n640px. Responsive by container query (recomposed for a 390px column).\nKeyboard: the wines are tabs (arrows move between them).\nPaused off screen. Reduced motion: the bottle stands upright, swaps without\nmoving, the vine and its shadows hold still, the stock does not tick.\n\n## Another stack\nFor SwiftUI, React Native or a different web framework, the full rebuild prompt: get_design with slug \"ferment\" and what \"prompt\", or `curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=ferment&part=prompt&key=[REDACTED]\" -o Ferment.prompt.md`.\n\n## Make it theirs\n\nRender it untouched once. Then change only what makes it the user's.\n\n**Change, through the props first (they are listed at the top of the file):**\n- **The words.** The headline says what their product is, in under 10 words a customer would say. The sub-line adds one fact. The button says what happens (\"Book a table\", not \"Get started\"). Names, prices and numbers shown in the scene become their real ones: uneven and believable. Never invent logos, testimonials, ratings or statistics.\n- **The one colour.** Give the accent prop their colour. Keep it to one. Check text on it still reaches 4.5:1.\n- **Sound.** Pass sound={false} unless the product wants it. It stays silent until the first gesture either way.\n- **The pictures.** Their own photographs through the picture props, at the same crop and aspect, graded like the originals. No stock, no placeholder, no drawing standing in for a photo.\n- **The brand face,** only if they have one: swap the display face, keep the text face, retune the tracking.\n\n- **A site that scrolls** (its file takes a flow prop): on a real page pass flow, so it is a normal document that the browser scrolls, and its tour is off. Without flow it scrolls inside its own box, which is right for a preview, a card or a frame. Its sections are theirs to rewrite, reorder or cut; keep at least the hero, two sections and the closing scene.\n\n**Never change:** the composition (what sits behind what, what crosses what), the spring and timing constants, the reduced-motion branch, the pause when it is off screen, the keyboard handling. Do not wrap it in a card, add a pill badge over the headline, a second headline under it, gradient text or a glow. Do not put a second showpiece beside it.\n\n**Then the rest of the page must hold its level:** four to six sections, each with its own move or image, never three feature cards by habit. design_guide kind \"website\", topic \"layout\".\n\n**Before you say done:**\n1. Look at it at 390, 768, 1280 and 1440 wide, then 320 (nothing scrolls sideways) and 1536x864.\n2. Keyboard only: every control reachable, focus visible.\n3. Reduced motion on: complete and calm.\n4. design_guide kind \"website\", topic \"review\": run the scan and score it."
+}

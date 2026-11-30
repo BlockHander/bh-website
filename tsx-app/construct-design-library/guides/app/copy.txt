@@ -1,0 +1,53 @@
+# iPhone app: the words
+
+## Voice
+
+Find it, do not invent it: who would talk to these users if the app were a person. Write three rules you can check ("never more than seven words on a button row", "says the state, never cheers"). Every string passes through them.
+
+## Word budgets, by the screen's job
+
+| Screen | Holds | Budget |
+|---|---|---|
+| Core, detail, list | Labels and content. No explaining sentence: if the screen needs one, the screen is unclear | no paragraph over 5 lines |
+| Onboarding step | Headline of 3 to 7 words, one support line up to 15, a button of 2 to 4 | about 30 words |
+| Paywall | Headline up to 8 words, up to 3 benefit lines of up to 6 words, the plans, the button, the price line | 60 to 90 |
+| Empty state | One sentence and one action | 15 |
+| Store caption | 5 to 8 words on two balanced lines | 9 |
+
+## Size follows importance
+
+- The headline is the hero: at least twice the body size, 28 to 40pt on onboarding or a paywall, three lines at most. Too long: cut words. Never shrink the type to fit.
+- One support line at 15 to 17pt. Not a paragraph.
+- The button label at body size, semibold, in a 50 to 56pt button in the bottom third.
+- Small print at 11 to 13pt and still 4.5:1. Terms in pale grey are a dark pattern.
+- A headline breaks where a person would pause. Never one word alone on its last line.
+
+## How generated copy sounds, and the fix
+
+| It says | A person writes |
+|---|---|
+| "Unlock your potential", "Seamless", "Effortless" | The concrete result: "Your Tuesday, planned by 8am" |
+| "Plan. Track. Grow." | One claim with its proof |
+| "Not just a budget app. It's a money coach." | What it is |
+| "Ready to take control?" | The answer: "See where Tuesday went" |
+| "You've got this!", "Great job!", "Oops!" | The state: "5 of 7 this week" |
+| "Welcome to Ledger", "Let's get started" | The first action: "Add the first account" |
+| "Insights", "wellness", "experience" | The thing: "You spend most on Fridays" |
+| "Transform your sleep" | A promise you can keep: "A 6-minute wind-down, every night at 22:30" |
+
+Sentence case. Full stops. No em dashes, no exclamation marks, no emoji in the interface.
+
+## Three tests for every sentence
+
+- **Friend:** would you say it to a friend, out loud?
+- **Swap:** could a competitor paste it into their app? Then it says nothing.
+- **Proof:** can the app keep this promise, and can the person check it?
+
+## Data
+
+Specific, uneven, believable, in a realistic state. Cents raised and smaller. Units small and light beside the big number. Empty state: what will be here and the action that fills it. Error: what happened and what to do, no blame. Confirmation: the object's name ("Delete 'Tuesday run'?").
+
+Then read every string on every screen aloud, in order.
+
+---
+More for a iPhone app: design_guide with kind "app" and topic "process", "reference", "slop", "type", "color", "imagery", "layout", "motion", "swiftui", "android", "paywall", "library", "review".

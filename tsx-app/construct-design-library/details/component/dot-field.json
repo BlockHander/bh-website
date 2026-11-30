@@ -1,0 +1,34 @@
+{
+  "catalog": {
+    "slug": "dot-field",
+    "kind": "component",
+    "category": "Hover"
+  },
+  "design": {
+    "slug": "dot-field",
+    "title": "Dot field",
+    "kind": "component",
+    "what": "design",
+    "component": "DotField",
+    "file": "components/design/DotField.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=dot-field&part=code&key=[REDACTED]",
+    "promptUrl": null,
+    "assets": [],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=dot-field&part=code&key=[REDACTED]\" -o components/design/DotField.tsx"
+    ],
+    "inline": false,
+    "characters": 18945,
+    "parts": 1,
+    "prompt": false,
+    "lessons": [],
+    "tastes": [
+      "poster-wall",
+      "dark-one-light",
+      "print-and-dots",
+      "hover"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=dot-field"
+  },
+  "instructions": "# Dot field · Component from Construct Design\n\nA sunset printed in dots: a halftone sun cut by two lines on the horizon, its reflection streaking across moving water, stars twinkling. Under the pointer the dots swell like a lens; click and a ring ripples out with a soft drop.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=dot-field\n\n## Install\nRun this from the project's root. It writes the exact file. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=dot-field&part=code&key=[REDACTED]\" -o components/design/DotField.tsx\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"dot-field\" and what \"code\". The file comes inline.\n\n## Use it\nRender `<DotField />` where it belongs, in a container with a deliberate width.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** the page's own type.\n- **Colour:** dark near-black ground #141414, ink #f2f1ee.\n- **Tuned to take** (its `tone` prop): #f2f1ee, #ffb224, #ff5b3a, #c6f135. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 16px.\n- **Made of:** canvas, grain, print, color-mix, sound, pointer.\nFiled under **The poster wall** (`poster-wall`), **Dark, with one source of light** (`dark-one-light`), **Print, dots and grain** (`print-and-dots`). Those rules are what to keep when you make it theirs: design_taste with taste \"poster-wall\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (18,945 characters of code follow it in the file; read the file after the command has written it):\n\nDOT FIELD\n\nA night sunset, printed in dots: a big halftone sun with travel-poster\ncuts sits on the horizon, its reflection streaks across the water below\nand a few stars twinkle above. Bring the pointer in and the dots under it\nswell and bulge outward, as if seen through a magnifying lens that follows\nyou; click (or tap) and a ring ripples out from that spot. When nothing\ntouches it, the water keeps moving and a lens of its own drifts across\nthe picture, dropping a ripple now and then; it gives way the moment you\narrive and comes back a couple of seconds after you leave.\n\nThe picture is one function, scene(x, y, column, row) → 0…1 (how much of\nthe image that dot carries), read once per dot per frame: swap it for your\nown (a logo, a word, a map) and the lens, ripples and sizing still work.\n\nOne file, React only. Paste it anywhere in a React 18+ project.\n\n  <DotField tone=\"#f2f1ee\" radius={96} />\n\nProps\n  tone      the dot colour                             \"#f2f1ee\"\n  radius    the lens radius, in px                      96\n  ground    the panel colour behind the dots            \"#0c0c0d\"\n  gap       the distance between dots, in px            12\n  label     what a screen reader hears                  \"A sunset over water, printed in dots…\"\n  sound     a soft water drop when a ripple is sent      true\n  autoplay  the lens wanders on its own while idle       true\n\nDrawn on a canvas at the screen's pixel density. The animation runs only\nwhile the panel is on screen and the tab is visible; a ResizeObserver keeps\nit sharp at any size, and everything is cleaned up on unmount.\n\nKeyboard: Tab to it, move the lens with the arrow keys, Enter or Space\nsends a ripple. Touch: drag sideways to move the lens, tap for a ripple.\nReduced motion: the water holds still and there are no ripples; the lens\nstill follows the pointer, without easing.\n\n## Make it theirs\n\nRender it untouched once and use it. Then fit it.\n\n**Change, through the props (listed at the top of the file):**\n- **The labels and values** become real. The label says what happens (\"Pay 49 euros\", not \"Submit\").\n- **The handlers** do the real thing. Loading, success and error come from the real request, never from a timer.\n- **The demo, off.** Left alone, most components play by themselves: that is for the library. In a product pass autoplay={false} (a few files call it idle). A control that presses itself is a bug.\n- **The one colour.** Give the colour prop (accent, tone or ink) the page's colour. One, not a gradient.\n- **Sound.** Pass sound={false} where the product is silent.\n\n**Never change:** the spring and timing constants, the reduced-motion branch, the keyboard handling, the focus ring. Do not wrap it in a card with a shadow, and do not put two showpiece components in one view.\n\n**Before you say done:**\n1. Mouse, then keyboard only, then touch. Interrupt it halfway: it answers from where it is.\n2. Reduced motion on: values still change, the travel does not play.\n3. A 320px container, their dark mode, contrast on their ground.\n4. design_guide kind \"component\", topic \"review\"."
+}

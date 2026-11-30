@@ -1,0 +1,54 @@
+# Nightshift: AI teammates for founders, shown as the company at night
+
+Build the first screen of a product that gives a small company four AI teammates (inbox, books, outreach, support) who work while the founder sleeps. Do not draw a chat window, a grid of agent cards or a node graph. **The company is a real building across a wet forecourt at night, one floor per teammate. A floor is lit while its teammate is on a task, the task types itself beside the floor, and a clock runs from 23:00 to dawn.** The visitor can hand a teammate a task, click a floor, or drag the night back and forth.
+
+## The pictures (generated, three layers so they can move apart)
+
+`plate.webp` (1536×1024, the far plane). Prompt: "Cinematic night photograph used as an empty background plate. An empty, wet, dark asphalt city forecourt at 3 a.m., seen straight-on at eye level with a perfectly level horizon at 70% of the image height. The lower 30% of the frame is dark wet asphalt with a few thin puddles faintly reflecting distant lights. Beyond the forecourt, far away and small: a low hazy city skyline, soft and out of focus, with tiny scattered warm and cool window lights and light mist at its feet. Above it a huge, clean, deep blue-black night sky with a subtle deep-teal glow just above the horizon, a few faint stars, one thin veil of high cloud. The whole middle of the frame is EMPTY: no building, no object, no people, no cars, no street lamps, no trees, no poles. Palette: deep teal-blue and black, quiet, moody. Very fine film grain, 35mm lens, long exposure. No text, no signs, no logos."
+
+`building.webp` (transparent cut-out, cropped to the building: 957×1478). Prompt: "Architectural photograph cut-out of ONE narrow four-storey modern office building at night, isolated on a fully transparent background. Perfectly straight-on front elevation, orthographic, shot with a shift lens: no perspective convergence, all verticals exactly vertical, all floors exactly horizontal, perfectly symmetrical. Dark charcoal brick with a black steel frame. Each of the four floors is one full-width band of floor-to-ceiling glass, all four bands the same height, stacked evenly, each divided by thin black mullions into three equal panes, with a band of dark brick between floors. Every floor is brightly lit from inside with warm tungsten light: empty desks, desk lamps left on, glowing computer monitors, shelves and a few plants; absolutely no people anywhere. The ground floor has a glass door in the centre pane. Flat roof with a thin dark parapet. The building fills the frame from top to bottom; its base is a clean straight horizontal line. No street, no pavement, no sky, no trees, no neighbouring buildings, no signage, no text, no letters, no numbers, no logos. Crisp clean edges, photoreal, fine grain." Generate it with every floor LIT: the code turns floors down, never up. Measure where the glass sits; in ours the four bands are 7.0–25.2%, 30.8–49.0%, 54.6–72.7% and 78.4–98.9% of the height, from 5.6% to 94.2% of the width.
+
+`leaves.webp` (transparent, the near plane). Prompt: "Foreground element for compositing over a night scene, isolated on a fully transparent background: the wet leaves and thin twigs of a city plane tree at night, photographed very close to the lens and strongly out of focus. The branch enters from the top-right corner and hangs diagonally down toward the centre, filling only the top-right third of the frame. The leaves are near-black silhouettes with a few soft warm tungsten-yellow rim highlights and tiny round out-of-focus water droplets catching light on the leaf edges. No sky, no background, no text."
+
+## Layers (back to front)
+1. **Plate.** Its horizon (72.5% down the photo) sits 23.5% up from the bottom of the hero; height `max(72cqi, 120%)`, centred. Moves −9px × pointer.
+2. **Mist** near the horizon (two soft teal radial gradients, blurred 6px, drifting ±5% over 46 s) and **dawn**: a screen-blended gradient (peach `rgba(255,176,122,.92)` at the horizon, rose 13% above it, steel blue higher) whose opacity follows the clock: 0 until 05:12, 1 at 07:00 (smoothstep).
+3. **The building**, centred at 58% of the width, standing 14% up from the bottom, 67% of the hero tall. Over each floor's glass: a shade (`#07131f`, `mix-blend-mode: multiply`, opacity `(1 − level) × .94`) and a warm bloom (screen-blended radial `rgba(255,206,130,.34)` with an outer glow, opacity `level²`). `level` per floor eases toward .92 while a job is in hand (1 for a task the visitor handed over; rise .09/frame) and toward .13 between jobs (fall .05/frame), with a ±3.5% flicker while working.
+4. **Its reflection**: the same building and shades, flipped under the base, opacity .8, blur 3px, masked to fade out within 36% of its height. A warm screen-blended pool on the ground whose opacity follows the average level.
+5. **Shade** for the type: darker at the left, the right, the top and the bottom.
+6. **Near plane**: rain on a canvas (110 thin slanted streaks, 620–1140 px/s, alpha .05–.16, a tenth of them thick and fast), the leaves in the top-right corner (36cqi wide, blur 1.4px, brightness .5, swaying ±0.8° over 9 s, moving +34px × pointer), two out-of-focus street lights in the bottom corners, film grain (feTurbulence, overlay, 32%).
+7. Nav, copy, the floor annotations, the night score.
+
+## Copy
+- Nav: a small building mark (lamp yellow) + "Nightshift" · The team · What they can touch · Pricing · Founders · Sign in.
+- H1, two lines: "Wake up to work" / "that’s already done." (second line in lamp yellow).
+- Sub: "Four AI teammates for your inbox, your books, your outreach and your support. They work while you’re away and leave anything risky for your yes in the morning."
+- Button: "Hire your night shift →" (lamp-yellow pill, ink text). Beside it: "First week free, then €89 a month per teammate".
+- "OR HAND THEM SOMETHING NOW" and four outline chips, each with the teammate's name in mono yellow: Mira "Clear tonight's inbox" · Otto "Chase the Northwind invoice" · Juno "Follow up with Friday's leads" · Sam "Answer Lena's refund request".
+- Annotations right of the building, one per floor, joined to it by a 30px hairline with a dot (the dot glows yellow while working): "MIRA INBOX … 6 DONE" (mono 11px caps) and under it the live line at 15px: while working, the task typed out over the first third of the job ("Chasing invoice 2032, 14 days late") with a block caret, then a small pulsing dash; between jobs the last result with a tick and its time ("✓ Replied to Dana at Northwind about invoice 2041  03:03"), or a "needs your yes" pill for the few jobs left for the founder.
+- Teammates and their work (about a dozen believable jobs each, e.g. Otto: "Matched 38 Stripe payouts to invoices", "Reconciled the Wise account to the cent", "Prepared the VAT return for October" (needs your yes); Juno: "Booked a demo with Ferro Labs, Tue 10:00"; Sam: "Answered ticket 8820, in Portuguese", "Prepared a €240 refund for Lena K." (needs your yes)). Each job is written as doing / did / the rest so one line serves both states.
+- Bottom: the clock ("03:12", mono light 34px) with "You’ve logged off" / "You’re asleep" / "Good morning"; the night score; "26 done · 1 waiting for your yes".
+
+## The night (the data)
+A fixed plan made once by a seeded generator (no Math.random in render): per teammate, jobs of 15–35 minutes with 5–20 minute gaps from 23:00 to 07:00, about 13 each, 54 in all, 5 flagged for the founder. Everything on screen is a function of the minute `t` (0–480): which job is in hand, how far along it is, what was last finished, the counts. That is why it can be scrubbed.
+
+## The night score
+One 3px lane per teammate, one bar per job at its real start and length: faint when still to come, lamp yellow when done, white and glowing while in hand. Hour labels 23 … 07 below, a white 1px playhead with a 9px knob. It is a `role="slider"`.
+
+## Type and colour
+Instrument Sans (variable width; headline 500 at width 92%, `clamp(38px, 4.7cqi, 72px)`, line-height .98, tracking −.042em) and JetBrains Mono (clock, labels, counts). Ink `#04090d`, text `#edf3f5`, secondary `rgba(208,224,232,.64)`, one accent: lamp yellow `#ffd88a`. No purple, no gradient text.
+
+## Motion and interaction
+- The clock: 23:00 → 07:00 in 64 s (`nightSeconds`), opening at 02:48 (`startAt`). At 07:00 it holds 5.2 s on the morning, rewinds in 1.5 s and starts again.
+- Hand a task (a chip, or click a floor: floors are buttons with a hover outline): the job starts now and runs 24 minutes of night (about 3 s). The floor comes up to full, the line types, the count pops (scale 1.45 → 1, 0.7 s spring).
+- Drag the score (or arrow keys: 10 minutes; Page Up/Down an hour; Home/End) to scrub: sky, floors, lines and counts all follow. The clock resumes 1.4 s after you let go.
+- Pointer parallax, eased .06: plate −9px, building +7px, leaves +34px, street lights +30px.
+- Paused off screen (IntersectionObserver) and when the tab is hidden. Reduced motion: the clock stands at the start hour, no rain or sway; a handed task is shown done at once; keys still scrub.
+
+## Sound (WebAudio, only after a gesture, silent when `<html data-cd-mute="1">`)
+A teammate finishes: sine 1680→1480 Hz, 40 ms, peak .014. You hand a task: triangle 392→587 Hz, 60 ms, .05. Your task is done: 880 Hz then 1318 Hz, 60 ms each, .04. An hour crossed while scrubbing: 2100 Hz, 30 ms, .022.
+
+## Responsive (container queries; the layout numbers are custom properties on an inner stage)
+- ≤1240px: building at 56%, 62% tall; annotations 23cqi wide.
+- ≤1020px: building at 73%; the annotations move to its left and keep only the name and count; nav links hide.
+- ≤640px (phone, recomposed): headline 9.7cqi and the sub at the top; the building centred, 41% of the height, standing 25.5% up; names and roles on the left of their floors, counts on the right; one live line under the building (the teammate with the newest job); then the clock and the score; the button full-width at the bottom. The chips are hidden: tap a floor instead.

@@ -1,0 +1,61 @@
+{
+  "catalog": {
+    "slug": "petal",
+    "kind": "website",
+    "category": "Commerce"
+  },
+  "design": {
+    "slug": "petal",
+    "title": "Petal",
+    "kind": "website",
+    "what": "design",
+    "component": "Petal",
+    "file": "components/design/Petal.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=petal&part=code&key=[REDACTED]",
+    "promptUrl": "https://www.tobiadonadon.com/api/mcp?file=petal&part=prompt&key=[REDACTED]",
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/petal/plate.webp",
+        "saveTo": "public/design/websites/petal/plate.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/petal/under.webp",
+        "saveTo": "public/design/websites/petal/under.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/petal/mask.webp",
+        "saveTo": "public/design/websites/petal/mask.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/petal/petals.webp",
+        "saveTo": "public/design/websites/petal/petals.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/petal/serum.webp",
+        "saveTo": "public/design/websites/petal/serum.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=petal&part=code&key=[REDACTED]\" -o components/design/Petal.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/petal/plate.webp\" -o public/design/websites/petal/plate.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/petal/under.webp\" -o public/design/websites/petal/under.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/petal/mask.webp\" -o public/design/websites/petal/mask.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/petal/petals.webp\" -o public/design/websites/petal/petals.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/petal/serum.webp\" -o public/design/websites/petal/serum.webp"
+    ],
+    "inline": false,
+    "characters": 36376,
+    "parts": 2,
+    "prompt": true,
+    "lessons": [],
+    "tastes": [
+      "directed-photographs",
+      "person-in-light",
+      "layered-light",
+      "one-hot",
+      "real-3d"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=petal"
+  },
+  "instructions": "# Petal · Website from Construct Design\n\nA skincare brand's first screen: a freckled face half hidden behind peonies in low sun. The peonies are their own plane and sway in a slow breeze, warm light sweeps across, petals drift past the lens and \"spring.\" writes itself on. Add to bag works.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=petal\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=petal&part=code&key=[REDACTED]\" -o components/design/Petal.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/petal/plate.webp\" -o public/design/websites/petal/plate.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/petal/under.webp\" -o public/design/websites/petal/under.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/petal/mask.webp\" -o public/design/websites/petal/mask.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/petal/petals.webp\" -o public/design/websites/petal/petals.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/petal/serum.webp\" -o public/design/websites/petal/serum.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"petal\" and what \"code\". The file comes inline in 2 parts.\n\n## Use it\nRender `<Petal />` as the first thing on the page. It fills its container's width and is as tall as the screen (set `--design-h` on a parent to change that).\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** Inter Tight (neo-grotesk, display) + Instrument Serif (serif, text).\n- **Colour:** light coral ground #e7b7a8, ink #3a1515, one accent: red #c2185b; neutrals #ffffff, #000000, #ffd6dc.\n- **Tuned to take** (its `accent` prop): #ffd6dc, #ffd2b8, #fff6ef. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 12px, 18px, pills.\n- **Curves:** `cubic-bezier(.45,.05,.3,1)`, `cubic-bezier(.3,1.4,.5,1)`.\n- **Made of:** webgl, canvas, grain, sound, pointer.\nFiled under **Directed photographs, one light** (`directed-photographs`), **One person, one action, one light** (`person-in-light`), **Light built like a lens sees it** (`layered-light`). Those rules are what to keep when you make it theirs: design_taste with taste \"directed-photographs\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (36,376 characters of code follow it in the file; read the file after the command has written it):\n\nPETAL · website hero\n\nThe first screen of a skincare brand, petal & co. The picture is a summer\nportrait: a freckled face half hidden behind blush peonies, low sun behind\nher. It is built in depth and drawn live in WebGL: her face is the far\nplane, the peonies are a separate cut-out plane in front of her that sways\nin a slow breeze (the whole bunch leans from its stems, each bloom drifts a\nlittle on its own), and warm light passes over the frame like a light leak\nwhile the sun flickers through leaves. Loose petals drift across the lens,\nsome behind the headline and some in front of it, out of focus. The word\n\"spring.\" writes itself on in an italic serif and then breathes, catching\nthe light each time it passes.\n\nThe pointer moves the planes apart (face, peonies, type, near petals), its\nmovement pushes the peonies like a breath of air, and the warm light leans\ntoward it. The one piece of product UI is the serum card: Add to bag works\n(a soft pop, the bag counts up).\n\nOne file, React only. The typefaces come from Google Fonts (in the CSS).\n\n  <Petal />\n  <Petal word=\"summer.\" price={48} cta=\"Add to bag\" />\n\nProps\n  brand    the wordmark                                  \"petal & co\"\n  line     the headline before the italic word            \"Skin that feels like\"\n  word     the italic word that writes itself on          \"spring.\"\n  product  the product name                              \"Peony Barrier Serum\"\n  detail   the product's line                            \"30 ml · ceramides + peony\"\n  price    the price in euro                             42\n  cta      the button                                    \"Add to bag\"\n  accent   the italic word's colour                      \"#ffd6dc\"\n  breeze   how hard the breeze blows (1 = as shown)       1\n  plate    the portrait                                  \"/design/websites/petal/plate.webp\"\n  under    the portrait with the peonies painted out     \"/design/websites/petal/under.webp\"\n  mask     the peonies' mask (red channel)               \"/design/websites/petal/mask.webp\"\n  petals   four loose petals, a 2×2 sheet with alpha     \"/design/websites/petal/petals.webp\"\n  bottle   the product shot                              \"/design/websites/petal/serum.webp\"\n  sound    tiny synthesized sounds on interaction        true\n  onAdd    called when the product is added\n\nFills its container's width; height is var(--design-h, 100svh), never under\n640px. Responsive by container query: on a phone the portrait is re-framed\non her eye and the peonies' edge, the copy is stacked, the card is full width.\nThe scene pauses off screen and in a hidden tab. Without WebGL the portrait\nis shown still. Reduced motion: no entrance, one still frame, no petals.\nKeyboard: the bag and Add to bag are buttons (Enter/Space).\n\"Added\" resets itself after about 1.8 s so the next visitor can try again\n(remove the timeout in `add` to keep it).\nSound: silent until the visitor interacts, when `sound` is false, and when\n<html data-cd-mute=\"1\">. The AudioContext is created on the first sound.\n\n## Another stack\nFor SwiftUI, React Native or a different web framework, the full rebuild prompt: get_design with slug \"petal\" and what \"prompt\", or `curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=petal&part=prompt&key=[REDACTED]\" -o Petal.prompt.md`.\n\n## Make it theirs\n\nRender it untouched once. Then change only what makes it the user's.\n\n**Change, through the props first (they are listed at the top of the file):**\n- **The words.** The headline says what their product is, in under 10 words a customer would say. The sub-line adds one fact. The button says what happens (\"Book a table\", not \"Get started\"). Names, prices and numbers shown in the scene become their real ones: uneven and believable. Never invent logos, testimonials, ratings or statistics.\n- **The one colour.** Give the accent prop their colour. Keep it to one. Check text on it still reaches 4.5:1.\n- **Sound.** Pass sound={false} unless the product wants it. It stays silent until the first gesture either way.\n- **The pictures.** Their own photographs through the picture props, at the same crop and aspect, graded like the originals. No stock, no placeholder, no drawing standing in for a photo.\n- **The brand face,** only if they have one: swap the display face, keep the text face, retune the tracking.\n\n- **A site that scrolls** (its file takes a flow prop): on a real page pass flow, so it is a normal document that the browser scrolls, and its tour is off. Without flow it scrolls inside its own box, which is right for a preview, a card or a frame. Its sections are theirs to rewrite, reorder or cut; keep at least the hero, two sections and the closing scene.\n\n**Never change:** the composition (what sits behind what, what crosses what), the spring and timing constants, the reduced-motion branch, the pause when it is off screen, the keyboard handling. Do not wrap it in a card, add a pill badge over the headline, a second headline under it, gradient text or a glow. Do not put a second showpiece beside it.\n\n**Then the rest of the page must hold its level:** four to six sections, each with its own move or image, never three feature cards by habit. design_guide kind \"website\", topic \"layout\".\n\n**Before you say done:**\n1. Look at it at 390, 768, 1280 and 1440 wide, then 320 (nothing scrolls sideways) and 1536x864.\n2. Keyboard only: every control reachable, focus visible.\n3. Reduced motion on: complete and calm.\n4. design_guide kind \"website\", topic \"review\": run the scan and score it."
+}

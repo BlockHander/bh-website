@@ -1,0 +1,47 @@
+# iPhone app: type
+
+On a phone, type is the design. There is no room for decoration.
+
+## The face
+
+- **Apple's family, used with intent,** is the strongest move almost nobody makes: SF Pro Expanded (.fontWidth(.expanded)) for wide and confident, Compressed for sporty and dense numerals, SF Rounded for soft, New York for editorial, SF Mono for instruments. Free, perfect rendering, Dynamic Type for nothing.
+- **A custom face** when the idea has a voice the system cannot make (a bakery, a toy, a magazine). Bundle it, check the licence allows embedding in an app, map it with Font.custom(_:size:relativeTo:) so it scales. Display only. SF for controls.
+- With character and licensed for apps (recheck): Newsreader, Gloock, Young Serif, Bodoni Moda, Bricolage Grotesque, Familjen Grotesk, Schibsted Grotesk, Archivo, Big Shoulders Display, Martian Mono.
+- "Nobody chose" faces: Inter, Poppins, Montserrat, Roboto, Plus Jakarta Sans, Manrope, DM Sans, Nunito, Space Grotesk, Playfair Display. Use one only if you can say why it beats SF Pro here.
+- Two families at most. Mono is a seasoning: right for codes, times and figures, a costume for a whole app.
+
+## The scale (points)
+
+| Role | Size | Note |
+|---|---|---|
+| Hero numeral or display | 48 to 96 | one per screen. Tracking -2 to -4% |
+| Screen title | 28 to 40 | large title is 34 |
+| Section heading | 20 to 22 | often space alone is enough |
+| Body, row title | 17 | never under 15 for primary text |
+| Secondary | 15 | |
+| Metadata | 13 | |
+| Captions, tab labels | 11 to 12 | 11 is the floor |
+
+Five to seven sizes for the whole app. A 64pt number with 13pt labels looks designed. 20, 17, 16, 15, 14 looks like a form. Skip steps.
+
+## Setting
+
+- Weight contrast of two steps: Regular beside Bold. Medium beside Semibold looks like a mistake.
+- Heavy weights from 28pt up. Light and Thin from 34pt up, on solid grounds only.
+- Display tracking: -1.5 to -3% at 48pt and up. Heavier is tighter, Expanded less tight. Small caps labels: +4 to +8%.
+- Leading: display 1.0 to 1.1, titles 1.15 to 1.25, body 22/17, long prose 1.4 to 1.5.
+- Light on dark reads thinner: one weight step up.
+- Left-aligned by default. Centre only a short isolated display moment.
+
+## Numbers
+
+- .monospacedDigit() for anything that counts, changes or sits in a column. Check the display face has tabular figures. If not, live figures go in SF.
+- Currency: the cents smaller and raised. Units small and light beside the number: 23 big, days small.
+- Numbers that change roll: .contentTransition(.numericText()).
+
+## Dynamic Type
+
+Design at the default size, then check the largest accessibility size. Rows that sit side by side go vertical there (ViewThatFits). Never fix a size to protect a layout.
+
+---
+More for a iPhone app: design_guide with kind "app" and topic "process", "reference", "slop", "copy", "color", "imagery", "layout", "motion", "swiftui", "android", "paywall", "library", "review".

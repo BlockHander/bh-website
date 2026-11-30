@@ -1,0 +1,31 @@
+{
+  "catalog": {
+    "slug": "pile-up",
+    "kind": "component",
+    "category": "Scroll"
+  },
+  "design": {
+    "slug": "pile-up",
+    "title": "Pile up",
+    "kind": "component",
+    "what": "design",
+    "component": "PileUp",
+    "file": "components/design/PileUp.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=pile-up&part=code&key=[REDACTED]",
+    "promptUrl": null,
+    "assets": [],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=pile-up&part=code&key=[REDACTED]\" -o components/design/PileUp.tsx"
+    ],
+    "inline": false,
+    "characters": 22481,
+    "parts": 2,
+    "prompt": false,
+    "lessons": [],
+    "tastes": [
+      "scroll"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=pile-up"
+  },
+  "instructions": "# Pile up · Component from Construct Design\n\nThe four steps of a courier, as slabs. Scroll and each one comes up, lands on the last and pins; the ones beneath sink back, shrink and fade, so the pile has depth. The landing is a spring: the pile gives when a slab hits. Scroll back to peel them off.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=pile-up\n\n## Install\nRun this from the project's root. It writes the exact file. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=pile-up&part=code&key=[REDACTED]\" -o components/design/PileUp.tsx\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"pile-up\" and what \"code\". The file comes inline in 2 parts.\n\n## Use it\nRender `<PileUp />` where it belongs, in a container with a deliberate width.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** the page's own type.\n- **Colour:** dark charcoal ground #17181a, ink #ffffff, one accent: lime #d6fb41; neutrals #000000, #737270, #9a9996.\n- **Shape:** radii 14px, 99px.\n- **Curves:** `cubic-bezier(.3,1.5,.5,1)`.\n- **Made of:** grain, color-mix, sound.\nFiled under **Scroll: the page is the timeline** (`scroll`). Those rules are what to keep when you make it theirs: design_taste with taste \"scroll\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (22,481 characters of code follow it in the file; read the file after the command has written it):\n\nPILE UP\n\nThe steps of a product, as slabs that pile up while you scroll. Each one\ncomes up from below, lands on the one before and pins there; the ones\nunderneath sink back a step, shrink and fade toward the ground, so the pile\nhas depth and you can still read how many are under it. The landing is a\nspring: the whole pile gives a little when a new slab hits it. Scroll back\nand they peel off again.\n\nIt owns its scroll: the block is a small scroll area (wheel, touch and keys\nall work) and nothing listens to the page. A scroll that ends between two\nslabs settles on the nearer one. Left alone it deals itself, back and\nforth, and stops the moment a pointer, a finger or a key arrives.\n\nOne file, React only. It fills its parent: give the parent a size.\n\n  <div style={{ height: 420 }}>\n    <PileUp steps={[{ title: \"Book a pickup\", line: \"A rider in 14 minutes.\", tag: \"14 min\", tone: \"#17181a\", ink: \"#fff\" }]} />\n  </div>\n\nProps\n  steps     the slabs: { title, line, tag, tone, ink }[]      four steps of a courier\n  label     the small name above the pile                     \"Hopp\"\n  note      the grey words beside it                          \"How it works\"\n  depth     how much a buried slab shrinks, per step, in %    6\n  bounce    how the pile takes a landing: \"off\" | \"soft\" | \"springy\"   \"soft\"\n  autoplay  deal itself while nobody is there                 true\n  onStep    called with the index of the slab on top\n  sound     a soft tick when a slab pins (silent under <html data-cd-mute=\"1\">)  true\n\nKeyboard: focus it, then ↑/↓ or Space walk slab by slab, Home/End the ends.\nReduced motion: no autoplay, no spring; the slabs still follow your scroll.\n\n## Make it theirs\n\nRender it untouched once and use it. Then fit it.\n\n**Change, through the props (listed at the top of the file):**\n- **The labels and values** become real. The label says what happens (\"Pay 49 euros\", not \"Submit\").\n- **The handlers** do the real thing. Loading, success and error come from the real request, never from a timer.\n- **The demo, off.** Left alone, most components play by themselves: that is for the library. In a product pass autoplay={false} (a few files call it idle). A control that presses itself is a bug.\n- **The one colour.** Give the colour prop (accent, tone or ink) the page's colour. One, not a gradient.\n- **Sound.** Pass sound={false} where the product is silent.\n\n**Never change:** the spring and timing constants, the reduced-motion branch, the keyboard handling, the focus ring. Do not wrap it in a card with a shadow, and do not put two showpiece components in one view.\n\n**Before you say done:**\n1. Mouse, then keyboard only, then touch. Interrupt it halfway: it answers from where it is.\n2. Reduced motion on: values still change, the travel does not play.\n3. A 320px container, their dark mode, contrast on their ground.\n4. design_guide kind \"component\", topic \"review\"."
+}

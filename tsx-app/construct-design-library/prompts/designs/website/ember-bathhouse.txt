@@ -1,0 +1,53 @@
+# Ember Bathhouse: rebuild brief
+
+## What it is, for whom
+
+A one-page site for **Ember**, a wood-fired sauna, hammam and massage house in Vesterbro, Copenhagen. The visitor wants an evening off and a slot, or a gift. The page sells a feeling (heat, water, stillness) but its job is the booking: the widget sits on the first scroll and shows every price before a tap. Tone: quiet, sensory, exact, with real numbers, no wellness clichés.
+
+## Layout at 1440 x 900
+
+Full-bleed sections, 64 px gutters (4.4 cqi), grounds alternating dark and light. The nav (72 px, 60 px and smoke glass once scrolled) floats above.
+
+## Type
+
+- **Italiana** 400: the wordmark and big caps. Hero EMBER at 19 cqi (about 274 px), tracked +0.16em; "WHAT'S INCLUDED" at 5.4 cqi uppercase +0.04em; footer EMBER at 23.4 cqi +0.17em.
+- **Cormorant Garamond** 300 to 500, with italics: headlines at 4.6 to 6.4 cqi, line height 0.95 to 1, the last word in italic amber; ritual names 24 px; the 92% stat at 11 cqi weight 300.
+- **Jost** 400/500: body 17 px, line height 1.55; labels 13 px uppercase tracked +0.22em; buttons 13 px uppercase +0.16em.
+
+## Colour tokens
+
+smoke `#15110f`, oxblood `#2a0f0c`, ember `#3b1a12`, cream `#efe5d6`, sand `#dccab0`, tan `#b89272` (nav and pill buttons), ink `#2a1610`, muted on light `#5d4436`, muted on dark cream at 72%. **Accent amber `#c98b52`**: italic headline words on dark, labels, the Reserve button, the chosen day, the journey line, the few-left dot, the map route. Swaps: rose clay `#c2786a`, brass `#b59a5a`. On cream, italic words use a fixed darker `#8a4b26`.
+
+## Sections in order
+
+1. **Hero** (100% height): the sauna photo full-bleed under a radial shade, four blurred steam blobs drifting (screen blend, 11 to 23 s alternate). Centred: kicker "SAUNA · HAMMAM · COLD PLUNGE · MASSAGE", EMBER, "A wood-fired bathhouse in *Vesterbro*". Bottom row: "Open every day 07 – 22" left, a glass pill bar (Book a session filled cream, La carte, WhatsApp, Location) centre, the address right.
+2. **Intro**, two columns 0.9 : 1.5. Left: "Heat, water, *stillness.*", a paragraph, the EMBER mark. Right: three tall photo panels, each with a big serif number and a caption.
+3. **Booking**, cream, 0.72 : 1.6. Left: "Build your *ritual.*", the terms, three ruled facts (Max 4 guests, 40 in the house, Free cancellation to 24 h). Right: the widget.
+4. **Guest journey**, 190% tall with a sticky 100% stage, three columns: heading and the counted 92% stat; a photo that crossfades with "01 / 05"; five steps on a vertical line.
+5. **La carte**: "Seven ways to find your *balance.*", seven circular photos in a row (centre 27 cqi, neighbours scaled 0.56 and 0.44, dimmed), the treatment's meta and description under it, previous and next buttons around "Book this ritual".
+6. **Included**: four photo cards (3 : 3.9, radius 18) with a title, an italic line and "Book a session", which chooses that ritual in the widget and scrolls to it.
+7. **Gift**: a cream card in 3D (tilting 9 s alternate, a 6 s sheen) beside "Give someone an evening *off.*", four amount chips and "Send a gift card".
+8. **Visit**, sand: "Find us in *Vesterbro.*", hours (women-only Tuesday mornings, silent Sunday evenings), address and links, a drawn SVG map with an amber route and a pulsing pin.
+9. **Footer**: a serif line, links, a full-width EMBER, legal line.
+
+## The widget and its demo
+
+An oxblood card, radius 28, two columns. 01 Ritual: four rows (name, length, price) that fill cream when chosen. 02 Guests: a minus and plus stepper, 1 to 4. 03 Day: seven tiles Thu 3 to Wed 9 December. 04 Time: eight slots with a dot, green open, amber few left, faded and struck through when full; the slots repaint for each day. 05 Add-ons: three toggles priced per guest. A bar under a rule: the live summary in serif, the total that tweens to its new value in 700 ms (expo out), and Reserve. Reserve opens a panel with a circular clip-path wipe centred on the button (1 s), its lines rising one after another: "Your ritual is *held.*", the booking code (EMB-SC05-1830), a ruled list, "Make another booking".
+
+Demo, once, when the card is between 30% and 72% of the screen: a 34 px cream-ringed amber cursor appears, eases (cubic in-out, 380 ms) to each target, squashes to 0.7 for 100 ms, clicks, springs back in 150 ms, rests 130 ms: Sauna circuit, +1 guest, Saturday 5, 18:30, Tea ceremony, Reserve (880 kr). The first real touch ends it; autoplay off disables it.
+
+## Imagery
+
+Seven warm, low-key photographs, one warm source each, deep shadows, no blue: a steaming wooden sauna with lit benches and a stone heater; a therapist in silhouette against bright window slats; incense smoke beside charred palo santo on a red-black ground; a sandstone plunge pool under a warm line light with a folded towel; a guest's wet shoulder under fine rain; a limewashed treatment room; a guest with towel-wrapped head and hands at her temples.
+
+## Motion
+
+Hero: the photo settles from scale 1.22, brightness 0.25 and 6 px blur over 2.4 s (quint out), then breathes 1 to 1.07 over 14 s; EMBER rises letter by letter from masks (70 ms stagger); the nav and the bottom row rise from 0.7 to 1.5 s. Reveals: words rise from masks, panels unclip upward over 1.3 s, blocks rise 42 px. Journey: the line fills with scroll and each fifth of the pin lights a step. Carousel: 1 s transform transitions, every 2.6 s on screen, paused 9 s after a click. Animate transform, opacity and clip-path only.
+
+## Phone (390 x 844)
+
+One column. The hero kicker drops the cold plunge and the pill bar wraps to two rows. Panels stack. The widget goes full width, the seven day tiles tighten to 4 px gaps. The journey sets the stat beside the heading, a short photo, then the steps. One carousel circle with peeks at the sides.
+
+## Access
+
+One h1. Radios for ritual, day, time and gift amount, aria-pressed toggles for add-ons, a polite live summary and status hint. Reduced motion: everything finished and still, no demo, no carousel turning.

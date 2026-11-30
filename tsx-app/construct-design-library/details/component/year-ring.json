@@ -1,0 +1,31 @@
+{
+  "catalog": {
+    "slug": "year-ring",
+    "kind": "component",
+    "category": "Scroll"
+  },
+  "design": {
+    "slug": "year-ring",
+    "title": "Year ring",
+    "kind": "component",
+    "what": "design",
+    "component": "YearRing",
+    "file": "components/design/YearRing.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=year-ring&part=code&key=[REDACTED]",
+    "promptUrl": null,
+    "assets": [],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=year-ring&part=code&key=[REDACTED]\" -o components/design/YearRing.tsx"
+    ],
+    "inline": false,
+    "characters": 23351,
+    "parts": 2,
+    "prompt": false,
+    "lessons": [],
+    "tastes": [
+      "scroll"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=year-ring"
+  },
+  "instructions": "# Year ring · Component from Construct Design\n\nA year on the bike, scrubbed by the scroll. Twelve arcs, each as thick as that month's distance, fill clockwise while the total counts up in the middle. A month that closes kicks outward and the line below says what it added. Scroll back to rewind.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=year-ring\n\n## Install\nRun this from the project's root. It writes the exact file. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=year-ring&part=code&key=[REDACTED]\" -o components/design/YearRing.tsx\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"year-ring\" and what \"code\". The file comes inline in 2 parts.\n\n## Use it\nRender `<YearRing />` where it belongs, in a container with a deliberate width.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** the page's own type.\n- **Colour:** dark charcoal ground #17181a, ink #737270; neutrals #e2e2e0, #b4b3b0, #ffffff.\n- **Tuned to take** (its `accent` prop): #17181a, #0fa968, #1f6bff. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 14px.\n- **Curves:** `cubic-bezier(.5,0,.3,1)`.\n- **Made of:** grain, sound.\nFiled under **Scroll: the page is the timeline** (`scroll`). Those rules are what to keep when you make it theirs: design_taste with taste \"scroll\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (23,351 characters of code follow it in the file; read the file after the command has written it):\n\nYEAR RING\n\nA year of riding, scrubbed by the scroll. The ring is twelve arcs, one a\nmonth, each as thick as the distance ridden in it, so the ring is the\nchart. Scroll and the months fill in clockwise while the number in the\nmiddle counts the distance up to that day; each month that closes gives a\nsmall kick outward and the line under the number says what it added.\nScroll back and the year runs backwards.\n\nIt owns its scroll: the block is a small scroll area (wheel, touch and keys\nall work) and nothing listens to the page. Left alone it plays the year,\nback and forth, and stops the moment a pointer, a finger or a key arrives.\n\nOne file, React only. It fills its parent: give the parent a size.\n\n  <div style={{ height: 420 }}>\n    <YearRing months={[212, 180, 264, 318, 402, 455, 498, 430, 366, 290, 204, 151]} unit=\"km\" />\n  </div>\n\nProps\n  months    twelve numbers, January first (kilometres)        a rider's 2026\n  year      the year in the corner                            2026\n  label     the small name, top left                          \"Tempo\"\n  accent    the filled arcs                                    \"#17181a\"\n  unit      \"km\" | \"mi\" (the numbers are converted)           \"km\"\n  autoplay  play the year while nobody is there               true\n  onMonth   called with the month (0–11) the scroll is in\n  sound     a soft tick as each month closes, rising through the year (silent under <html data-cd-mute=\"1\">)  true\n\nKeyboard: focus it, then ↑/↓ (a tenth), Space/PageDown (half), Home/End.\nReduced motion: no autoplay, no lag, no kick; the ring still follows your scroll.\n\n## Make it theirs\n\nRender it untouched once and use it. Then fit it.\n\n**Change, through the props (listed at the top of the file):**\n- **The labels and values** become real. The label says what happens (\"Pay 49 euros\", not \"Submit\").\n- **The handlers** do the real thing. Loading, success and error come from the real request, never from a timer.\n- **The demo, off.** Left alone, most components play by themselves: that is for the library. In a product pass autoplay={false} (a few files call it idle). A control that presses itself is a bug.\n- **The one colour.** Give the colour prop (accent, tone or ink) the page's colour. One, not a gradient.\n- **Sound.** Pass sound={false} where the product is silent.\n\n**Never change:** the spring and timing constants, the reduced-motion branch, the keyboard handling, the focus ring. Do not wrap it in a card with a shadow, and do not put two showpiece components in one view.\n\n**Before you say done:**\n1. Mouse, then keyboard only, then touch. Interrupt it halfway: it answers from where it is.\n2. Reduced motion on: values still change, the travel does not play.\n3. A 320px container, their dark mode, contrast on their ground.\n4. design_guide kind \"component\", topic \"review\"."
+}

@@ -1,0 +1,55 @@
+{
+  "catalog": {
+    "slug": "bloom",
+    "kind": "website",
+    "category": "Health"
+  },
+  "design": {
+    "slug": "bloom",
+    "title": "Bloom",
+    "kind": "website",
+    "what": "design",
+    "component": "Bloom",
+    "file": "components/design/Bloom.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=bloom&part=code&key=[REDACTED]",
+    "promptUrl": "https://www.tobiadonadon.com/api/mcp?file=bloom&part=prompt&key=[REDACTED]",
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/bloom/water.webp",
+        "saveTo": "public/design/websites/bloom/water.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/bloom/form.webp",
+        "saveTo": "public/design/websites/bloom/form.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/bloom/petals.webp",
+        "saveTo": "public/design/websites/bloom/petals.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/bloom/therapist.webp",
+        "saveTo": "public/design/websites/bloom/therapist.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=bloom&part=code&key=[REDACTED]\" -o components/design/Bloom.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/bloom/water.webp\" -o public/design/websites/bloom/water.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/bloom/form.webp\" -o public/design/websites/bloom/form.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/bloom/petals.webp\" -o public/design/websites/bloom/petals.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/bloom/therapist.webp\" -o public/design/websites/bloom/therapist.webp"
+    ],
+    "inline": false,
+    "characters": 32492,
+    "parts": 2,
+    "prompt": true,
+    "lessons": [],
+    "tastes": [
+      "object-in-light",
+      "world-as-metaphor",
+      "glass",
+      "layered-light"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=bloom"
+  },
+  "instructions": "# Bloom · Website from Construct Design\n\nAn online-therapy hero over still water in morning mist: a glass flower opens and closes on a slow 4-2-6 breath and lights the water under it; each breath out sends a ring across the surface (so does your pointer). Breathe with us counts you through.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=bloom\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=bloom&part=code&key=[REDACTED]\" -o components/design/Bloom.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/bloom/water.webp\" -o public/design/websites/bloom/water.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/bloom/form.webp\" -o public/design/websites/bloom/form.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/bloom/petals.webp\" -o public/design/websites/bloom/petals.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/bloom/therapist.webp\" -o public/design/websites/bloom/therapist.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"bloom\" and what \"code\". The file comes inline in 2 parts.\n\n## Use it\nRender `<Bloom />` as the first thing on the page. It fills its container's width and is as tall as the screen (set `--design-h` on a parent to change that).\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** Instrument Sans (neo-grotesk, display).\n- **Colour:** dark near-black ground #000000, ink #f2fbf9, one accent: coral #ff8a7a; neutrals #ffc2ad, #0c3736, #2f5957.\n- **Shape:** radii 13px, 16px, 22px, pills.\n- **Curves:** `cubic-bezier(.2,.8,.2,1)`, `cubic-bezier(.3,1.4,.5,1)`.\n- **Made of:** canvas, glass, blend, grain, sound, pointer.\nFiled under **One object in the light** (`object-in-light`), **The idea becomes a place** (`world-as-metaphor`), **Glass with something behind it** (`glass`). Those rules are what to keep when you make it theirs: design_taste with taste \"object-in-light\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (32,492 characters of code follow it in the file; read the file after the command has written it):\n\nBLOOM · website hero\n\nThe first screen of an online therapy service, and it breathes. A soft\nglass flower floats over still water in morning mist and opens and closes\non a slow 4 · 2 · 6 breath (in, hold, out), its inner light rising as it\nfills. The scene has depth: mist and a low sun far off, the water with its\nglints, the flower with its shadow, its reflection and the warm light it\nthrows on the water as it opens, and loose petals out of focus near the\nlens. Every breath out sends a ring across the water; so does your pointer.\nPress \"Breathe with us\" and the guide counts you through it, with a soft\nchime on each change. The headline wraps around the flower; a real\ntherapist's next opening sits in the corner.\n\nOne file, React only. The typeface comes from Google Fonts (Instrument Sans).\n\n  <Bloom />\n  <Bloom therapist=\"Dr. Leila Haddad\" opening=\"Thu 18:30\" />\n\nProps\n  form       the glass flower, a cut-out                \"/design/websites/bloom/form.webp\"\n  water      the far plate: mist over still water       \"/design/websites/bloom/water.webp\"\n  petals     three loose petals, a cut-out              \"/design/websites/bloom/petals.webp\"\n  photo      the therapist's portrait                   \"/design/websites/bloom/therapist.webp\"\n  therapist  name on the card                           \"Dr. Leila Haddad\"\n  focus      what they help with                        \"Anxiety, burnout · CBT\"\n  opening    their next free slot                       \"Thu 18:30\"\n  pace       seconds for in / hold / out                [4, 2, 6]\n  sound      a soft chime on each breath change (only after you press the guide)   true\n  onCta      called when \"Get matched\" is pressed\n\nFills its container's width; height is var(--design-h, 100svh), never under\n640px. Container queries recompose it for phones. The breath and the water\npause off screen. Reduced motion: the flower rests open over still water,\nthe guide still counts in words without scaling anything. Sound stays silent before any gesture and\nwhen document.documentElement.dataset.cdMute === \"1\".\n\n## Another stack\nFor SwiftUI, React Native or a different web framework, the full rebuild prompt: get_design with slug \"bloom\" and what \"prompt\", or `curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=bloom&part=prompt&key=[REDACTED]\" -o Bloom.prompt.md`.\n\n## Make it theirs\n\nRender it untouched once. Then change only what makes it the user's.\n\n**Change, through the props first (they are listed at the top of the file):**\n- **The words.** The headline says what their product is, in under 10 words a customer would say. The sub-line adds one fact. The button says what happens (\"Book a table\", not \"Get started\"). Names, prices and numbers shown in the scene become their real ones: uneven and believable. Never invent logos, testimonials, ratings or statistics.\n- **The one colour.** Give the accent prop their colour. Keep it to one. Check text on it still reaches 4.5:1.\n- **Sound.** Pass sound={false} unless the product wants it. It stays silent until the first gesture either way.\n- **The pictures.** Their own photographs through the picture props, at the same crop and aspect, graded like the originals. No stock, no placeholder, no drawing standing in for a photo.\n- **The brand face,** only if they have one: swap the display face, keep the text face, retune the tracking.\n\n- **A site that scrolls** (its file takes a flow prop): on a real page pass flow, so it is a normal document that the browser scrolls, and its tour is off. Without flow it scrolls inside its own box, which is right for a preview, a card or a frame. Its sections are theirs to rewrite, reorder or cut; keep at least the hero, two sections and the closing scene.\n\n**Never change:** the composition (what sits behind what, what crosses what), the spring and timing constants, the reduced-motion branch, the pause when it is off screen, the keyboard handling. Do not wrap it in a card, add a pill badge over the headline, a second headline under it, gradient text or a glow. Do not put a second showpiece beside it.\n\n**Then the rest of the page must hold its level:** four to six sections, each with its own move or image, never three feature cards by habit. design_guide kind \"website\", topic \"layout\".\n\n**Before you say done:**\n1. Look at it at 390, 768, 1280 and 1440 wide, then 320 (nothing scrolls sideways) and 1536x864.\n2. Keyboard only: every control reachable, focus visible.\n3. Reduced motion on: complete and calm.\n4. design_guide kind \"website\", topic \"review\": run the scan and score it."
+}

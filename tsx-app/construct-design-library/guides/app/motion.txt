@@ -1,0 +1,51 @@
+# iPhone app: motion and haptics
+
+Motion explains a change of state. Nothing moves on a screen that did not change.
+
+## Springs, not curves
+
+| Use | SwiftUI |
+|---|---|
+| Most changes | .smooth, or .spring(duration: 0.35, bounce: 0) |
+| Toggles, selection | .snappy, or .spring(duration: 0.25, bounce: 0.1) |
+| Tossed or celebrated objects | .bouncy, or .spring(duration: 0.5, bounce: 0.3) |
+| Sheets, big transitions | .spring(duration: 0.5, bounce: 0.05) |
+
+Feedback takes 100 to 200ms, small changes 250 to 350ms, navigation 400 to 500ms. Past 600ms feels slow unless it is a moment. Interruptible, and it keeps the finger's velocity. Never linear, never 300ms ease-in-out by habit. Bounce only for things that are thrown or celebrated.
+
+## Use the native vocabulary before inventing
+
+- A card grows into its detail: .navigationTransition(.zoom(sourceID:in:)) with .matchedTransitionSource. This alone makes an app feel expensive.
+- matchedGeometryEffect to move one element between two layouts.
+- Digits roll: .contentTransition(.numericText()).
+- Symbols: .symbolEffect(.bounce), and .contentTransition(.symbolEffect(.replace)) when an icon swaps.
+- Glass that merges and splits: GlassEffectContainer with .glassEffectID.
+- The one choreographed moment: PhaseAnimator or KeyframeAnimator.
+
+## Haptics
+
+Half of feel, and usually forgotten.
+
+- .sensoryFeedback(.selection, trigger:) on pickers, segments and snaps.
+- .impact(weight: .light) when something lands or docks.
+- .success on completion, .warning and .error on failure.
+- Never on every tap.
+
+Write the haptic beside every interaction you specify. The library's screens tick and click with sound in the browser: each of those sounds is where a haptic goes in the native app.
+
+## The signature
+
+One interaction people describe to a friend. It lives on the core action, comes from the idea (a budget you pour, a boarding sign that flaps), takes under a second, can be interrupted, has a haptic, and is still good the hundredth time. The screen you took is built around one. Keep its trigger, its physics and its timing when you port it. If it gets in the way by day three, it was a gimmick.
+
+Everything around it (press, sheets, toasts, screen changes, drag) is FEEL's job: run /feel if it is installed. It knows the library's files by their first comment and does not touch their motion. In a native port, start the view's file with the same comment the React file has (// Construct Design · <slug>) so it knows that one too.
+
+## Direct manipulation
+
+What the finger drags follows the finger exactly, with no lag and no easing. On release it keeps the velocity and settles with a spring. Rubber-band past the ends. Snap points tick.
+
+## Reduce Motion
+
+@Environment(\.accessibilityReduceMotion): replace movement with cross-fades, keep the feedback, lose no information. Ambient motion runs only while it means something (a live timer, a departure) and stops under Reduce Motion.
+
+---
+More for a iPhone app: design_guide with kind "app" and topic "process", "reference", "slop", "copy", "type", "color", "imagery", "layout", "swiftui", "android", "paywall", "library", "review".

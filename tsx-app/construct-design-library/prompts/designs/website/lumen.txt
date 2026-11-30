@@ -1,0 +1,58 @@
+# Lumen: business account for founders
+
+Build the first screen of a business account for startups and one-person companies: a card for every teammate and tool, each with its own limit, receipts that match themselves, and a runway number that moves with every payment. Bright, cool, photographic. The idea you feel in the hand: **a card of real glass floating over a sunlit desk; tap it and a payment ripples through, and you watch what it does to your runway.**
+
+## The pictures (generated)
+Three, shot as layers.
+
+`scene.webp` (1536×1024, the far plane). Prompt: "Bright editorial still-life photograph: the empty set of a product shoot for a modern business bank. A smooth, matte, pale cool-grey limestone desk surface fills the bottom 36% of the frame; its far edge is one straight horizontal line. Behind it, a smooth matte pale grey plaster wall with very fine texture. Hard, crisp mid-morning sunlight enters through a tall window out of frame on the upper left and falls diagonally across the wall and the desk as four broad bars of clean white light, separated by soft blue-grey shadow bars cast by the window mullions; near the top right corner, the soft blurred shadow of a few leaves. In the far background on the desk, clearly out of focus: at the far left edge a closed brushed-aluminium laptop seen edge-on, at the far right edge a clear glass of water catching the sun with a small bright caustic on the stone. The whole centre of the frame, from 22% to 78% of the width, is empty: only lit wall and bare stone. Cool neutral white balance around 6500K, pale greys with a faint blue cast in the shadows; absolutely no warm tones, no beige, no cream, no wood, no yellow. No people, no hands, no text, no logos, no card. Camera at eye level slightly above the desk, 50mm lens, f/2.8, shallow depth of field, very fine film grain, high-end fintech campaign photography."
+
+`scene-tall.webp` (1024×1536, phones): the same set in vertical format, three bars of light, only the glass of water at the right edge, the desk in the bottom 34%.
+
+`leaf.webp` (transparent cut-out, the near plane). Prompt: "Photorealistic botanical studio photograph against a perfectly flat, uniform, pure saturated blue chroma-key backdrop (RGB 0,0,255): one slender branch of a ficus tree with nine or ten glossy deep-green leaves, entering from the top right corner and reaching diagonally down toward the lower left, ending around the centre. Hard sunlight from the upper left, two or three leaves backlit and translucent. Crisp hard edges, no glow, no halo, no blue reflections. Nothing else." Key out the blue (alpha from `blue − max(red, green)`), despill, crop to the leaves, 760 px wide.
+
+The card is not a picture. It is drawn, so the scene really shows through it.
+
+## Layers (back to front)
+1. **The desk**: `scene.webp`, `cover`, positioned 50% 62%, 2.5% larger than the hero so it can slide.
+2. A wash: `rgba(236,241,245,.62)` at the top fading out by 48% (so the copy reads), and a soft blue-grey vignette.
+3. **The card's shadow on the stone**: a blurred, skewed (−28°) dark ellipse below and to the right of the card, `rgba(20,32,46,.62)`, and inside it a patch of the glass's light edge colour in `soft-light`: the green light that came through the glass.
+4. **The card** (39cqi wide, 1.586:1, centred, top at 41.5%), in `perspective: 1500px`, resting at `rotateX(10deg) rotateY(-15deg) rotateZ(-4deg)`, floating ±0.5cqi over 7 s:
+   - thickness: three copies of the shape at `translateZ(-2/-4/-6px)` in the bright edge colour (white → light green → mid green), so the rim glows when it tilts, as real glass does;
+   - the face: a tint gradient at 140° (the glass colour at 58% → 80% → 88% with black), `backdrop-filter: blur(7px) saturate(1.6) brightness(1.06)`, so the wall's bars of light show through, soft; a 1.5 px white highlight on the top and left inner edges, the edge colour on the bottom and right, a faint inner glow;
+   - printed on it in `rgba(240,255,249,.92)`: the mark and "lumen" top left (6.2% of the card's width, 600), "BUSINESS" top right (3%, tracking .16em), a brushed-silver chip (SVG, 13.4% wide) with a contactless mark beside it, the name and company bottom left (3.4%, uppercase, tracking .12em), "•••• 4417" bottom right;
+   - light, `screen`: two bars at 124° that slide 16% across with the pointer, and a soft radial highlight that moves 34% with it.
+5. **The payment** under the card: a dark glass pill (the glass colour mixed with near-black, blur 16 px): a light-green initial tile, merchant, "what · who", the amount, and the receipt line.
+6. **The branch**, top right, in front of everything in the scene: `blur(9px) brightness(.78) saturate(.7)`, 33cqi wide, swaying ±1.7° over 9 s.
+7. Grain (SVG noise, multiply, 16%). Then the interface.
+
+**Depth under the pointer** (eased 7% per frame): the desk −12/−7 px, the branch +30/+16 px, the card tilts ±16° on y and ±10° on x, its shadow slides the other way.
+
+## Copy
+- Nav: mark (a circle, right half filled) + "Lumen" · Cards · Limits · Receipts · Runway · Pricing · Log in · [Open an account] (clear glass pill).
+- Announcement pill: [New] "Cards for your AI agents, with a hard cap".
+- H1, one line, centred: "The company card that **knows your runway.**" (second half at 50% ink).
+- Sub: "A business account with a card for every teammate and tool. Each gets its own limit, receipts match themselves, and every payment shows what it did to your runway."
+- Button: "Open an account →" (ink pill). Note: "Free until you raise · IBAN in 10 minutes".
+- Left panel (clear glass): "Burn in November" · €18,412.60 (rolling) · "€1,023 a day · 12 days left" · a switch [By tool | By teammate] · four limits with hairline meters: OpenAI 1,528 / 2,500 · AWS 2,310 / 4,000 · Vercel 160 / 400 · Figma 45 / 180; or Maya Okafor 1,840 / 3,000 · Jonas Weber 913 / 2,500 · Ines Duarte 388 / 800 · Ops agent 61 / 200.
+- Right panel: "Runway" · 14.2 months (rolling) · "Cash out Jan 2028 · €264,180 left" · a strip of 18 months, filled to the runway · "212 of 212 receipts matched" · "Next bill AWS · €2,400 · 1 Dec".
+- Payments, in order: OpenAI, API usage, €212.40 (Maya) · Vercel, Pro plan 4 seats, €80.00 (Jonas) · AWS, eu-central-1, €684.72 (Jonas) · Figma, 3 editor seats, €45.00 (Ines) · OpenAI, Batch run, €38.60 (Ops agent) · Vercel, Bandwidth, €64.00 (Maya) · AWS, S3 storage, €121.30 (Jonas) · Figma, Dev Mode seat, €25.00 (Ines). Then the month starts over.
+- The numbers are one model: burn = 18,412.60 + what landed; runway = (264,180 − landed) ÷ (18,604 + landed × 0.5) months; cash-out month counted from November 2026.
+
+## Type
+Inter Tight (400/500/600/700). H1 600, `clamp(34px, 4.05cqi, 62px)`, line-height 1.02, tracking −.042em. Sub 16.5 px. Panel numbers 42 px, 600, tracking −.045em, tabular. Labels 13–13.5 px, 500/600.
+
+## Colour
+Ink `#0b1115`, secondary `rgba(11,17,21,.64)`. The scene is pale cool grey (`#cfd6dd` behind the photo). Glass tint, a prop: bottle `#0b3b2e` (also smoke `#1b2229`, ink blue `#0f2a52`). Two colours are derived from it: the lit edge `oklch(from tint .88 .13 h)` and the "done" green `oklch(from tint .5 .13 h)`. Clear glass panels: white 56% → 20%, blur 18 px, a white top edge, radius 24.
+
+## Motion
+- A payment every 4.8 s (first at 1.2 s), or when the card is tapped. Two rings spread through the glass from the contactless mark (scale .3 → 19 over 1.5 s, the second 0.22 s later) and a band of light crosses it (1.2 s). The payment slides out from under the card on a spring. For 0.95 s its line says "Finding receipt" with a turning arc, then "Receipt matched" with a tick that pops (spring, scale 1.15). Burn rolls up digit by digit (0.9 s), the limit that paid turns green and its meter grows, the runway rolls down and the strip shortens, the receipt count goes up by one.
+- The switch slides on a spring (0.4 s, `cubic-bezier(.3,1.35,.5,1)`) and the four rows swap.
+- Paused off screen. Reduced motion: no float, no sway, no rings; payments still land.
+
+## Sound
+A two-note glass chime (sine, 1568 then 2093 Hz, 55 ms each, gain .04) when you pay by tapping the card, a higher single note (2637 Hz) when its receipt matches, one note on the switch. Never for the payments that land on their own, never before a gesture, never while `<html data-cd-mute="1">`.
+
+## Smaller screens (container queries)
+- ≤1180 px: nav links go; the card grows to 46cqi; the two panels lose their glass and lists and sit in the bottom corners as label, number and one line (the runway right-aligned).
+- ≤640 px: the tall photo; headline 9.4cqi on two lines; the card 76cqi wide at 49.5%, the payment under it; burn bottom left and runway bottom right at 30 px, each with a short line ("€1,035 a day", "Cash out Jan 2028"); the branch larger in the top right corner.

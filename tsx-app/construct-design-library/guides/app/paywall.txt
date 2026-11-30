@@ -1,0 +1,46 @@
+# iPhone app: onboarding and the paywall
+
+## Onboarding: get them to the first result
+
+- Into the product on the first screen. Teach in context.
+- Two to four steps at most, each doing one thing: a choice that shapes the app, a permission asked with its reason at the moment it is needed, a first entry.
+- No three-slide feature carousel with dots and Skip.
+- Per step: a headline of 3 to 7 words, one line up to 15, one button of 2 to 4 words. About 30 words.
+- The paywall never comes before the person has seen something the app does.
+
+## The paywall, top to bottom
+
+1. **A way out:** a close button with a 44pt target, visible from the first frame, or "Not now" under the button. A hard paywall is a business decision the owner makes knowingly, and App Review looks hard at them.
+2. **The hero is what they get,** shown, not listed: their plan built from onboarding, the library they are about to open. The app's own richness, in the app's own style.
+3. **A headline of up to 8 words:** the outcome, not "Go Premium".
+4. **Up to three benefit lines,** each a short concrete outcome ("Every route in the guidebook, offline"). Not a ten-row checklist.
+5. **The plans:** two is the norm, three at most. The selected one obvious at a glance.
+   - **The billed amount is the clearest price on the screen.** App Review rejects paywalls where a per-month equivalent or "Free" is bigger or bolder than what is actually charged. Billed amount at body size or larger, the equivalent smaller.
+   - The saving is computed and true: 4.99 a month is 59.88 a year, so 39.99 a year saves 33%.
+6. **The trial in one sentence with what happens after:** "Free for 7 days, then 39.99 a year." A timeline (today, day 5 reminder, day 7 charge) only if the app really sends the reminder.
+7. **One button:** filled, full width inside the margins, 50 to 56pt tall, in the bottom third. It says what happens: "Start my 7 free days", "Subscribe for 39.99 a year". Never "Continue".
+8. **The small print:** "Cancel anytime in Settings", Restore Purchases (required on iOS), Terms, Privacy. 11 to 13pt at 4.5:1. Never hidden.
+9. **Proof only if real:** an actual rating with its count, a quote with a real name. An unlaunched app shows none.
+
+60 to 90 words in total.
+
+## A one-time unlock
+
+The price once, with what makes it different: "4.99 once", "No subscription". What the free app keeps, in one line, so the unlock is not a threat. One price, one button, a way out, Restore Purchases.
+
+## Paywall slop, by name
+
+- **Unlock Premium:** a crown or diamond, a gold or purple gradient, the word Premium three times.
+- **The tick wall:** eight to twelve green checkmarks, half of them things the free app already does.
+- **The ambush:** "70% off, today only", a countdown, "Only 12 spots left".
+- **The tiny exit:** a 14pt grey X that fades in late.
+- **The giant FREE:** "Free" at 48pt and the yearly price at 11pt.
+- **Confirmshaming:** "No thanks, I don't care about my health."
+- **The brand break:** a paywall in a brighter, different style from the app.
+
+## Build
+
+Prices from StoreKit (Product.displayPrice), never typed in. Every promise the paywall makes ("we remind you the day before") is a feature the app must ship. Store rules change: read the current App Review guideline on subscriptions before submitting.
+
+---
+More for a iPhone app: design_guide with kind "app" and topic "process", "reference", "slop", "copy", "type", "color", "imagery", "layout", "motion", "swiftui", "android", "library", "review".

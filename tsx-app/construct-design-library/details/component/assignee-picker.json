@@ -1,0 +1,32 @@
+{
+  "catalog": {
+    "slug": "assignee-picker",
+    "kind": "component",
+    "category": "Drag"
+  },
+  "design": {
+    "slug": "assignee-picker",
+    "title": "Assignees",
+    "kind": "component",
+    "what": "design",
+    "component": "AssigneePicker",
+    "file": "components/design/AssigneePicker.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=assignee-picker&part=code&key=[REDACTED]",
+    "promptUrl": null,
+    "assets": [],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=assignee-picker&part=code&key=[REDACTED]\" -o components/design/AssigneePicker.tsx"
+    ],
+    "inline": false,
+    "characters": 20877,
+    "parts": 2,
+    "prompt": false,
+    "lessons": [],
+    "tastes": [
+      "drag",
+      "one-hot"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=assignee-picker"
+  },
+  "instructions": "# Assignees · Component from Construct Design\n\nAssigning with no list. The team waits in a row; grab a face and flick it up at the task. It leaves with your speed, overshoots and settles into the stack, which shuffles over and takes the knock. Flick it back down, or click it, and it goes home.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=assignee-picker\n\n## Install\nRun this from the project's root. It writes the exact file. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=assignee-picker&part=code&key=[REDACTED]\" -o components/design/AssigneePicker.tsx\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"assignee-picker\" and what \"code\". The file comes inline in 2 parts.\n\n## Use it\nRender `<AssigneePicker />` where it belongs, in a container with a deliberate width.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** the page's own type.\n- **Colour:** light white ground #f1f1f1, ink #17181a, one accent: cobalt #2f6bff; neutrals #737270.\n- **Shape:** radii none fixed, pills.\n- **Curves:** `cubic-bezier(.3,1.4,.5,1)`, `cubic-bezier(.3,1.2,.5,1)`.\n- **Made of:** sound, pointer.\nFiled under **Drag: the finger is the physics** (`drag`), **One hot colour on a calm ground** (`one-hot`). Those rules are what to keep when you make it theirs: design_taste with taste \"drag\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (20,877 characters of code follow it in the file; read the file after the command has written it):\n\nASSIGNEES\n\nAssigning without a list. The team waits in a row at the bottom; the task\nis the line of type at the top. Grab a face and flick it up: it leaves\nwith the speed you gave it, overshoots, and settles into the stack under\nthe task, which shuffles over to make room and takes a small knock.\nFlick a face back down (or click it) and it goes home to its place in the\nrow. Nothing opens, nothing closes: the faces are the control.\n\nLeft alone it assigns and unassigns by itself, silently; it stops the\nmoment you point at it or focus it.\n\nOne file, React only. Paste it anywhere in a React 18+ project.\n\n  <AssigneePicker task=\"Rewrite the pricing page\" people={[{ name: \"Mara Lind\", color: \"#2f6bff\" }, …]} onChange={(names) => save(names)} />\n\nProps\n  task             the thing being assigned                      \"Rewrite the pricing page\"\n  people           { name, color, ink? }[] (ink is the colour\n                   of the initials, white by default)             five people\n  defaultAssigned  indexes assigned at first, in stack order      [0, 2]\n  shape            \"circle\" | \"squircle\"                          \"circle\"\n  autoplay         play by itself while nobody is using it        true\n  sound            a pop when a face lands in the stack           true\n  onChange         called with the assigned names, in order\n\nKeyboard: Tab to a face; Enter or Space assigns or unassigns it, ↑ assigns,\n↓ unassigns. Each face is a toggle button and says whether it is assigned.\nReduced motion: faces change place at once, nothing flies or plays alone.\n\n## Make it theirs\n\nRender it untouched once and use it. Then fit it.\n\n**Change, through the props (listed at the top of the file):**\n- **The labels and values** become real. The label says what happens (\"Pay 49 euros\", not \"Submit\").\n- **The handlers** do the real thing. Loading, success and error come from the real request, never from a timer.\n- **The demo, off.** Left alone, most components play by themselves: that is for the library. In a product pass autoplay={false} (a few files call it idle). A control that presses itself is a bug.\n- **The one colour.** Give the colour prop (accent, tone or ink) the page's colour. One, not a gradient.\n- **Sound.** Pass sound={false} where the product is silent.\n\n**Never change:** the spring and timing constants, the reduced-motion branch, the keyboard handling, the focus ring. Do not wrap it in a card with a shadow, and do not put two showpiece components in one view.\n\n**Before you say done:**\n1. Mouse, then keyboard only, then touch. Interrupt it halfway: it answers from where it is.\n2. Reduced motion on: values still change, the travel does not play.\n3. A 320px container, their dark mode, contrast on their ground.\n4. design_guide kind \"component\", topic \"review\"."
+}

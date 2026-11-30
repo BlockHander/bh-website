@@ -1,0 +1,31 @@
+{
+  "catalog": {
+    "slug": "date-range",
+    "kind": "component",
+    "category": "Drag"
+  },
+  "design": {
+    "slug": "date-range",
+    "title": "Date range",
+    "kind": "component",
+    "what": "design",
+    "component": "DateRange",
+    "file": "components/design/DateRange.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=date-range&part=code&key=[REDACTED]",
+    "promptUrl": null,
+    "assets": [],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=date-range&part=code&key=[REDACTED]\" -o components/design/DateRange.tsx"
+    ],
+    "inline": false,
+    "characters": 21394,
+    "parts": 2,
+    "prompt": false,
+    "lessons": [],
+    "tastes": [
+      "drag"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=date-range"
+  },
+  "instructions": "# Date range · Component from Construct Design\n\nA range you stretch like a rubber band. Press a day and drag: one solid band follows across the month, wrapping week to week, each end springing a little past the day before it settles. The dates and the day count roll as it grows.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=date-range\n\n## Install\nRun this from the project's root. It writes the exact file. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=date-range&part=code&key=[REDACTED]\" -o components/design/DateRange.tsx\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"date-range\" and what \"code\". The file comes inline in 2 parts.\n\n## Use it\nRender `<DateRange />` where it belongs, in a container with a deliberate width.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** the page's own type.\n- **Colour:** light white ground #f1f1f1, ink #17181a; neutrals #8a8a88, #5d5d5b, #a4a4a2.\n- **Tuned to take** (its `tone` prop): #17181a, #2f6bff, #12a150. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 2px, 9px, pills.\n- **Curves:** `cubic-bezier(0.3,1.6,0.5,1)`, `cubic-bezier(0.3,1.75,0.45,1)`.\n- **Made of:** sound, pointer.\nFiled under **Drag: the finger is the physics** (`drag`). Those rules are what to keep when you make it theirs: design_taste with taste \"drag\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (21,394 characters of code follow it in the file; read the file after the command has written it):\n\nDATE RANGE\n\nA range you stretch like a rubber band. Press a day and drag: one solid\nband follows your finger across the month, wrapping from week to week,\nand each end springs a little past the day before it settles. The dates\nand the count above roll as it grows. Or click a day, then another: the\nband follows the pointer in between. No card, no presets, just the month.\n\nOne file, React only. Paste it anywhere in a React 18+ project.\n\n  <DateRange start=\"2026-11-11\" end=\"2026-11-17\" onChange={(from, to) => …} />\n\nProps\n  month      the month shown first, \"YYYY-MM\"                 \"2026-11\"\n  start      first day of the range, \"YYYY-MM-DD\"             \"2026-11-11\"\n  end        last day of the range                            \"2026-11-17\"\n  weekStart  1 = Monday, 0 = Sunday                           1\n  tone       the band                                         \"#17181a\"\n  autoplay   stretches itself while idle                      true\n  sound      a tick per day the band crosses, rising          true\n  onChange   called with (\"YYYY-MM-DD\", \"YYYY-MM-DD\") when a range is set\n\nIdle: while nobody is touching it (and it is on screen) the band stretches\nand shrinks by itself, silently, and stops the moment the pointer arrives.\n`autoplay={false}` turns that off.\n\nKeyboard: every day is a real button. Arrows move by a day or a week,\nEnter or Space sets the first day, then the last; Escape gives up.\nReduced motion: the band jumps, nothing rolls or plays by itself.\n\n## Make it theirs\n\nRender it untouched once and use it. Then fit it.\n\n**Change, through the props (listed at the top of the file):**\n- **The labels and values** become real. The label says what happens (\"Pay 49 euros\", not \"Submit\").\n- **The handlers** do the real thing. Loading, success and error come from the real request, never from a timer.\n- **The demo, off.** Left alone, most components play by themselves: that is for the library. In a product pass autoplay={false} (a few files call it idle). A control that presses itself is a bug.\n- **The one colour.** Give the colour prop (accent, tone or ink) the page's colour. One, not a gradient.\n- **Sound.** Pass sound={false} where the product is silent.\n\n**Never change:** the spring and timing constants, the reduced-motion branch, the keyboard handling, the focus ring. Do not wrap it in a card with a shadow, and do not put two showpiece components in one view.\n\n**Before you say done:**\n1. Mouse, then keyboard only, then touch. Interrupt it halfway: it answers from where it is.\n2. Reduced motion on: values still change, the travel does not play.\n3. A 320px container, their dark mode, contrast on their ground.\n4. design_guide kind \"component\", topic \"review\"."
+}

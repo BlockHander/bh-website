@@ -1,0 +1,31 @@
+{
+  "catalog": {
+    "slug": "split-panes",
+    "kind": "component",
+    "category": "Drag"
+  },
+  "design": {
+    "slug": "split-panes",
+    "title": "Split view",
+    "kind": "component",
+    "what": "design",
+    "component": "SplitPanes",
+    "file": "components/design/SplitPanes.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=split-panes&part=code&key=[REDACTED]",
+    "promptUrl": null,
+    "assets": [],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=split-panes&part=code&key=[REDACTED]\" -o components/design/SplitPanes.tsx"
+    ],
+    "inline": false,
+    "characters": 25351,
+    "parts": 2,
+    "prompt": false,
+    "lessons": [],
+    "tastes": [
+      "drag"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=split-panes"
+  },
+  "instructions": "# Split view · Component from Construct Design\n\nAn editor with three panes. Drag the dividers; pull the sidebar small and it snaps shut.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=split-panes\n\n## Install\nRun this from the project's root. It writes the exact file. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=split-panes&part=code&key=[REDACTED]\" -o components/design/SplitPanes.tsx\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"split-panes\" and what \"code\". The file comes inline in 2 parts.\n\n## Use it\nRender `<SplitPanes />` where it belongs, in a container with a deliberate width.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** the page's own type.\n- **Colour:** dark charcoal ground #16171a, ink #ffffff, accents: saffron #ffb224, lime #28c840; neutrals #9ba1aa, #7b7f88, #d6d8dd.\n- **Tuned to take** (its `accent` prop): #ffb224, #3ddc97, #4cc2ff. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 5px, 6px, 7px, 12px, pills.\n- **Curves:** `cubic-bezier(.3,1.4,.5,1)`, `cubic-bezier(.3,1.15,.5,1)`.\n- **Made of:** grain, sound, pointer.\nFiled under **Drag: the finger is the physics** (`drag`). Those rules are what to keep when you make it theirs: design_taste with taste \"drag\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (25,351 characters of code follow it in the file; read the file after the command has written it):\n\nSPLIT PANES\n\nAn editor window you can rearrange. Drag either divider to trade space\nbetween the files, the code and the preview; each pane stops at its\nminimum, and a small readout shows the width while you drag. Pull the\nsidebar narrow enough and it snaps shut; pull it back out and it snaps\nopen. Double-click a divider to put it back where it was.\n\nOne file, React only. Paste it anywhere in a React 18+ project.\n\n  <SplitPanes accent=\"#ffb224\" onResize={(s) => save(s)} />\n\nProps\n  accent      the colour of a divider in use           \"#ffb224\"\n  sidebar     starting sidebar width, px               112\n  preview     starting preview width, px               128\n  onResize    called with { sidebar, preview } after each change\n              (sidebar is 0 while it is collapsed)\n  sound       a click when you grab a divider, a soft knock when the sidebar\n              snaps shut or open (silent under <html data-cd-mute=\"1\">)  true\n\nKeyboard: the dividers are focusable separators. ← → resize by 8px\n(Shift: 32px), Home and End go to the limits, Enter folds the sidebar,\nand the title bar's sidebar button does the same. Reduced motion: the\nsnaps happen without the slide.\n\n## Make it theirs\n\nRender it untouched once and use it. Then fit it.\n\n**Change, through the props (listed at the top of the file):**\n- **The labels and values** become real. The label says what happens (\"Pay 49 euros\", not \"Submit\").\n- **The handlers** do the real thing. Loading, success and error come from the real request, never from a timer.\n- **The demo, off.** Left alone, most components play by themselves: that is for the library. In a product pass autoplay={false} (a few files call it idle). A control that presses itself is a bug.\n- **The one colour.** Give the colour prop (accent, tone or ink) the page's colour. One, not a gradient.\n- **Sound.** Pass sound={false} where the product is silent.\n\n**Never change:** the spring and timing constants, the reduced-motion branch, the keyboard handling, the focus ring. Do not wrap it in a card with a shadow, and do not put two showpiece components in one view.\n\n**Before you say done:**\n1. Mouse, then keyboard only, then touch. Interrupt it halfway: it answers from where it is.\n2. Reduced motion on: values still change, the travel does not play.\n3. A 320px container, their dark mode, contrast on their ground.\n4. design_guide kind \"component\", topic \"review\"."
+}

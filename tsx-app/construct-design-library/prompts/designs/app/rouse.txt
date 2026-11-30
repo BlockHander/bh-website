@@ -1,0 +1,81 @@
+# Rouse: an alarm clock made of glass (iPhone)
+
+Build the main screen of Rouse, an alarm app. A portrait photograph lit in two colours fills the whole screen. A thick slab of frosted glass lies over the face and holds everything: the title, a row of alarm cards, a black time ruler and a glass ball. Above the slab, two rows of rings tell the time under the ruler's needle. Below it, on the black jacket, seven round keys set the days the chosen alarm repeats. No tab bar, no list, no second screen.
+
+Build it in **SwiftUI first** (iOS 26), then notes for React Native and the web.
+
+## The picture
+One photograph, generated, used twice: sharp behind everything, and blurred inside every piece of glass.
+
+Prompt: "Editorial fashion portrait photograph of a woman in her late twenties with short cropped dark hair, clear three-quarter view: her head and shoulders turned about 35 degrees toward camera left, eyes looking calmly back toward the lens, chin level, wearing a plain black high-collar jacket. Hard two-colour gel lighting: the side of her face nearer the camera lit saturated vermilion red-orange, the far side and the edge of her cheek, jaw and neck lit deep cobalt-teal, a narrow dark band where the two lights meet. Plain pale mint-grey seamless studio backdrop, evenly lit and bright. Vertical frame, generous empty backdrop above the hair, the black jacket fills the bottom quarter. 85mm lens at f/4, sharp eyes, real skin texture with pores, fine film grain, no retouching, no jewellery, no text."
+
+Crop it so that on the 393×852 screen the top of the hair sits near y 150, the eyes near y 400, the chin near y 610 and the black collar starts near y 590: the slab then covers the face from the brow to the chin, hair shows above it and the jacket below. Keep 26 pt of spare picture on each side and 12 pt under the bottom edge, because the picture moves.
+
+The blurred copy: the same crop at a quarter of the size, Gaussian blur equal to 28 pt on screen (repeat the edge pixels outward before blurring so the borders do not darken), saved as its own small file. Nothing is blurred live.
+
+## Tokens
+- Backdrop behind the picture `#A9C4BA`. Ink for the status bar and the header (they sit on the pale backdrop) `#0C1613`. Everything on the glass and below it is white.
+- Accent (the needle, the lit card) **`#FF3D24`**; also sold as Cobalt `#2F6BFF`, Lime `#B4E61D`, White.
+- Type: **Inter Tight**, weights 300 / 500 / 600 / 700. Status bar in SF. All digits tabular.
+- Radii: slab 46, cards 36, ruler and round keys fully round.
+- Curves: spring `cubic-bezier(.3, 1.4, .5, 1)` for things that land (SwiftUI `.spring(response: 0.5, dampingFraction: 0.62)`), ease-out `cubic-bezier(.2, .8, .2, 1)` for things that follow.
+
+## Layout (393×852 pt)
+1. **Status bar** 0 to 54, ink: 9:41, signal, Wi-Fi, battery.
+2. **Header** y 64, 24 pt side margins: "Rouse" (19/700, tracking -2%, ink) left, "Thu 20 Nov" (14/500, ink at 55%) right.
+3. **The quiet clock** x 22, y 108: two rows of twelve rings, each 23 pt, 6.6 pt apart, rows 7 pt apart. A ring is a 1.5 pt white outline at 62%; filled, it is solid white. Row one fills one ring per hour on a twelve-hour dial (12 filled at noon). Row two fills one ring per five minutes past the hour. They read the time under the needle, not the time of day.
+4. **The slab** x 12, y 244, 369×388, radius 46. See The glass.
+   - "Alarms" at (26, 20): 40/700, tracking -2.8%. Right, at (26 from the right, 40): "3 of 4 on" (14/500, white 66%), live.
+   - **Cards** from y 82, 220 tall, starting 14 from the left edge, 8 apart, each 150×220, radius 36. Two show whole and the third is cut by the slab's right edge. On each: a round key 52 pt at (12, 12) reading "ON" or "OFF" (13/700); the label (15.5/500, white 56%) 60 pt above the bottom; the time (45/300, tracking -3.5%) 12 pt from the bottom and the left.
+     - Stand-up 10:15, on, weekdays
+     - Lunch run 12:30, on, Mon Wed Fri
+     - School pickup 15:45, off, weekdays
+     - Wind down 22:30, on, every day
+   - **Bar** y 316, 58 tall, 14 pt margins, 10 pt gaps: a round glass key 58 pt with a calendar glyph (white veil 26%, white hairline, a brighter top edge); the ruler filling the middle (205 pt); the glass ball, 58 pt.
+5. **The week** x 22, y 664: the chosen alarm's name (19/700) left and one line right (14, white 60%): "Weekdays · rings in 34 min", or "… · off". 16 pt under it, seven round keys 43 pt spread across the width: M T W T F S S (15/600). On: solid white, near-black letter. Off: a 1.5 pt white outline at 50%, white letter.
+6. A scrim under everything below y 562: black-green `#050C0A` from 0% to 50% at 38% of its height to 84% at the bottom, so the week reads over the pale backdrop too. Home indicator, white, 134×5, 8 pt from the bottom.
+
+## The glass
+No live blur. Every piece of glass is a clipped window onto the **blurred copy** of the picture, laid out from the screen's top left corner exactly like the sharp one, so the two always agree.
+- **Slab**: the blurred copy at 103% scale, saturation 1.25, brightness 1.04. Over it a white veil (`veil`, 14% by default: 22% at the top left corner fading to 8% at the bottom right), a faint grain (overlay, 20%), an inner glow (white 10%, 22 pt) and a soft dark band inside the bottom edge.
+- **Its edge bends the picture more**: under the first copy lies a second one at 120% scale and 1.22 brightness. The first copy is masked by a rounded rectangle inset 7 pt with a 2.6 pt feathered edge, so the stronger one shows only in a narrow band along the rim. This band is what makes the slab look thick.
+- **Rim**: a 1.2 pt hairline, white 85% at the top left, falling to 6% past the middle and back to 45% at the bottom right. Shadow under the slab: 34 pt down, 60 blur, `#040E0B` at 60%, pulled in by 30.
+- **Cards**: their own window onto the blurred copy at 108% scale. Three settings of the same glass:
+  - on: brightness 0.9, saturation 1.25, white veil 20% → 7%, key white 20%
+  - off: brightness 0.46, saturation 0.7, veil at a third, time white 40%, label white 34%, key black 34% with "OFF" at 50%
+  - lit (the nearest alarm to the needle that is on): brightness 1.12, saturation 1.5, plus a wash of the accent at 60% (solid at the top left corner, thinning to 28% at the bottom right); its key is the accent mixed 18% with white, with a small accent glow under it
+  All three cross-fade in 520 ms ease-out.
+
+## The ruler
+A black pill, 58 tall. 3 pt per minute. Ticks hang from the top edge and stand on the bottom edge: every 2 minutes 6 pt tall at 50% white, every 10 minutes 11 pt at 85%, every hour 15 pt solid; all 1 pt wide, fading out toward both ends of the pill. The needle is a 2 pt accent line at the centre, broken in the middle: 17 pt at the top, 17 pt at the bottom. Between the two pieces, the time under the needle (14.5/700, white, "9:41"). Half-hour times ("10:00") ride with the ticks at 13.5/600, white 42%; each one fades in once it is 38 to 52 pt from the needle and out again between 70 and 94 pt.
+- **Drag**: the day follows the finger 1:1. On release it keeps its speed and loses it exponentially (multiply by e^(-3.4·dt)); under 14 minutes per second it is pulled to the nearest five minutes (close 1 - e^(-13·dt) of the gap each frame). SwiftUI: a `DragGesture` writing an offset, then `withAnimation(.interpolatingSpring(stiffness: 170, damping: 26))` to the snapped value using the predicted end translation.
+- **A tap on a card** carries the ruler to that alarm by the short way round the day: ease in-out cubic, 4.2 ms per minute travelled, never under 520 ms or over 1500 ms.
+- **The calendar key** carries it back to now (9:41).
+- Each five-minute mark passing the needle while the user moves it: a 12 ms triangle click, 2300 → 1700 Hz, very quiet. `UIImpactFeedbackGenerator(style: .light)` on iOS.
+- The row of cards slides (620 ms spring) so the alarm nearest the needle is the first whole card; the rings and the week follow the needle too.
+
+## The ball
+The 58 pt "new alarm" key is a ball of glass drawn with gradients, no picture:
+- Inside: a pale mint ground, darker at the top (`#9FBDB2` → `#CFE3DA` → `#EEF7F2`), with a teal pool `#0F8F9C` on the left and a vermilion pool `#FF3D24` on the right: the picture's two lights, swapped, because a ball of glass turns the room over. A small warm white spot low in the middle.
+- Body: a soft white light at the top left (42%), a dark band just inside the rim (`#041A14` at 20% → 40%), the rim itself catching light (white 50%, the last 2% of the radius), and a bright crescent at the bottom where light leaves the far side (white 82%).
+- A crisp oval window of light at the top left (36% × 19% of the diameter, turned -30°) and a pin of light at the top right.
+- White plus, two bars 34% of the diameter long and 3.6% thick.
+- Press: the ball squashes from its base (109% × 86%, then 95.5% × 105%, then rest, 620 ms) and the plus folds into a tick: one bar moves left and down, turns 45° and halves; the other moves right and turns to 130° (520 ms spring). After 1.7 s it is a plus again.
+
+## Motion
+- The picture drifts all the time: 16 s back and forth, 11 pt sideways, scale 1.012 → 1.05 from its bottom edge. The sharp picture and every blurred copy run the same animation. With a pointer (iPad, web) it also leans up to 7 pt against the pointer; the slab's copy leans 11 pt and the cards' 15 pt, so the layers part slightly.
+- A switch: the key shrinks to 78% and springs back (520 ms), the glass changes setting, the count in the header updates. Sound: a short note up for on (620 → 930 Hz), down for off.
+- A ring fills with a 420 ms spring from 94% size.
+- Left alone the screen plays itself, silently, one step every 1.3 to 2.2 s: the ruler runs to 12:30, School pickup switches on, Lunch run switches off and on, the ruler runs to 22:30, School pickup switches off, the ruler runs home to 9:41, the ball takes a press. It stops for six seconds after any touch and while off screen.
+- Reduced motion: the picture holds still, the ruler jumps, glass settings change at once, nothing plays by itself.
+
+## SwiftUI notes
+- `ZStack`: the picture (`Image.resizable().scaledToFill()`, offset animated with a repeating `.easeInOut(duration: 16)`), the scrim, then the content. Each piece of glass is the blurred `Image` with the same frame and offset as the sharp one, clipped by `.clipShape(RoundedRectangle(cornerRadius: …, style: .continuous))` after being moved to the screen's origin with `.offset` (or draw all of it in one `Canvas`). Do not reach for `.glassEffect()` or `.ultraThinMaterial` here: the look depends on the fixed, pre-blurred copy and on the three brightness settings.
+- Ruler: a `Canvas` drawing ticks from `offset`, inside a `Capsule().fill(.black)`; `TimelineView(.animation)` only while it moves.
+- Accessibility: the ruler is an adjustable element (`.accessibilityAdjustableAction`, five minutes a step) whose value is the time; each card is a button ("Stand-up, 10:15") with its switch a `Toggle`; the rings are one image labelled with the time.
+
+## React Native
+`react-native-reanimated` for the ruler (`useSharedValue` + `withDecay` then `withSpring` to the snapped value) and `react-native-gesture-handler` for the pan; `expo-image` for the two pictures; `@shopify/react-native-skia` for the ticks and the ball. The glass is the same trick: an absolutely placed blurred image inside an `overflow: hidden` rounded view, offset by minus the view's position on screen.
+
+## Web
+One React file. The glass is a `<span>` with `overflow: hidden` holding the blurred `<img>` positioned at minus its own offset; the row of cards moves with a CSS variable and each card's copy is translated back by the same variable. The ticks are three repeating `linear-gradient` backgrounds whose `background-position` is one variable. No `backdrop-filter`, no canvas, no library.

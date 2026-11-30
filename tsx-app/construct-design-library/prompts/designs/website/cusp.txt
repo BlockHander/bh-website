@@ -1,0 +1,92 @@
+# Cusp: a studio site in red light, with two hands that touch
+
+Build the home page of **Cusp**, a brand and product studio ("a cusp is the point where two things meet"). A hero and five short sections, about five screens in all. Near-black page (#070505), one red (#d81e16 at its purest), warm off-white ink (#f6e9e4). Set font-size, line-height (1.21), box-sizing and your own button and image resets on the root, so the page looks the same with or without a CSS reset around it. Two typefaces: **Newsreader** weight 300 (optical size 72, tracking -0.036em, line height about 1.0) for every display line, with single words in its italic; **Inter** 400/500/600 for everything small. No other colour anywhere: the service pictures are in the same red light.
+
+## Pictures (generate them; they must look like photographs)
+
+1. `hand-a` (3:2, transparent background): "Editorial studio photograph of a man's bare forearm and hand entering from the upper left corner and reaching diagonally down toward the lower right, the index finger extended and relaxed in the manner of a Renaissance fresco, the other fingers softly curled. Lit by one deep red light from the upper right: glowing red highlights along the knuckles and the fingertip, the underside falling into dark crimson shadow. Real skin texture, exactly five fingers. Isolated on a fully transparent background. 85mm, fine grain."
+2. `hand-b` (3:2, transparent): "A woman's bare forearm and hand entering from the lower right corner and reaching diagonally up toward the upper left, palm half open and turned slightly upward, fingers long and gently spread, the index finger leading. One deep red light from the upper left, the rest in dark crimson shadow. Real skin, exactly five fingers, no polish. Fully transparent background."
+   For both: darken the arm toward its cropped end (to about 42%) and fade its alpha to zero over the last quarter, so the arm falls into shadow instead of ending at an edge.
+3. A **depth map** for each hand (Depth Anything V2 small is enough; white is near): carry the values outwards past the outline, subtract the hand's median so mid grey (0.5) is the axis, multiply the relief by 1.35, fade it to zero toward the cropped end of the arm, blur it broadly (about 1% of the width). A sharp map tears.
+4. `dune` (3:2): "Wide photograph of a single sharp desert dune ridge at dusk, monochrome in saturated red and deep crimson as if shot through a red filter: the lit face glowing vermilion, the shadow side nearly black red, red haze in the sky, wind ripples, a thin plume of sand blowing off the crest. The ridge runs from the lower left to a peak right of centre. Medium format, fine grain. No people, no text."
+5. `statue` (3:2): "A classical white marble statue, the head and shoulder of a young woman in three quarter profile looking left, her hand near her collarbone, in a dark studio lit entirely by saturated red light from the upper left, thin red haze. The statue sits in the right third of a wide frame; the left two thirds are empty deep red haze. 85mm, fine grain."
+
+6. Four small **service photographs** (3:2, cropped to 2.1 : 1), each one object "in a dark studio lit by one saturated red light from the upper left with thin red haze, glowing vermilion on its lit edges, deep crimson shadow, the object centred, 85mm, fine grain, no text": a heavy brass hand embossing seal press with a round blank die and a wooden handle on dark stone, a sheet of blank paper under it; an open laptop from a low three quarter angle from behind, its screen spilling light on the keyboard; a smartphone standing upright, its dark glass catching one streak of light; a 16mm metal film reel standing upright with a loose strip of film curling out.
+
+## 1 · Hero (one screen; 1440 × 900 is the design size, every size below is a percentage of the page WIDTH)
+
+A rounded panel (radius 1.15%) inset 1.1% in the black page. Layers, back to front:
+
+- **Field**: radial glow high in the middle (#ff6a2c → #f2331c → #e21e16, 58% × 62% at 50% 4%) over a red that falls to #2a0303 at the edges; all four corners darkened, the bottom two most; film grain at 20% in overlay.
+- **Lift**: a large soft radial of warm light centred on the contact point, blended with screen; its opacity is the flare value.
+- **Wide bloom** (74% × 58%), behind the hands.
+- **Hand A** (45% wide, rotated 14° clockwise) and **hand B** (52% wide, rotated 2°). Each is anchored at its leading fingertip: A at 87.8% / 66.8% of its picture, B at 9.8% / 5.6%. The **contact point** is at 51.5% across, 30.5% down the hero (high, so the hand from below stays clear of the headline); when touching, both anchors sit exactly there.
+- **Glare**, added with plus-lighter: a bloom (20%), a hairline streak (64% × 0.3%), a short soft streak (26% × 1.5%), a faint ghost ring (5%, offset 13% right and 7.5% down), a white core (2.4%).
+- **Nav**: a translucent dark-red glass strip (3.2% tall, radius 0.62%, 1.7% from the panel's sides): "Cusp." in italic Newsreader 1.42% left; "Practice", "Work", "Notes" in Inter 0.82% centred; a small warm-white button "Start a project" right (dark red text, radius 0.42%).
+- **Copy**, centred at 77% down: h1 "Every good idea is / one touch from real" in Newsreader 300 at 4.3% (each line never wraps), colour #ffe6dc with a soft red glow (text-shadow 0 0 1.1% rgba(255,128,96,.6)); under it, Inter 1.12%: "That last inch is our work." A second, white, strongly glowing copy of the h1 sits exactly on top; its opacity is the flare value.
+- **Foot**: "Since 2017" bottom left, "Keep scrolling" with a 1px line that drops, centre, "Lisbon, PT" bottom right. Inter 0.74%, 62% opacity.
+
+### The motion (one loop of 8 s; the page opens at 36% of it, so the first touch comes after 1.5 s)
+
+Closeness p, 0 apart to 1 touching:
+- 0 → 46% of the loop: p rises to 0.9 (ease in-out cubic). Each hand is pulled back along its own arm by (1 − p) × 7% (A) or 8.5% (B) of the width, turned up to 3.4° at the wrist, and sways a little (±0.35%, ±0.9°); the sway fades to nothing as they close.
+- 46 → 52%: they hold a finger's width apart (p 0.9 → 0.925). A faint glow already burns between the tips (the "pre" value: (p − 0.72) / 0.28).
+- 52 → 54.5%: the last gap closes in 0.2 s (ease out). **Touch.**
+- 54.5 → 72%: they stay touching while the light settles. 72 → 100%: they part (ease in-out cubic).
+- p follows this curve through a 70 ms smoothing, so a jump in the clock never jumps the hands.
+
+Flare, from the touch (s seconds ago): rises in 0.09 s, then 0.58·e^(−s/0.36) + 0.42·e^(−s/1.7), multiplied by a smoothstep of (p − 0.62) / 0.3 so the light leaves with the hands and never hangs in empty air. It drives everything: the core, bloom and streaks scale and brighten with it (the streak's width goes from 10% to full), the field lifts, the white copy of the headline appears, and the hands are lit.
+
+The hands are drawn in a small WebGL shader each (1024 × 683 buffer): sample the depth, pull the pixel by (depth − 0.5) × lean × (5.5% horizontally, 8.2% vertically), twice, so the pull uses the depth of where it lands; light the slopes with the lean; then add the spark's light: for each pixel, how much the slope of the depth map faces the spark (clamp(0.5 − gradient·direction × 11)), times a near falloff e^(−d²/0.035) (weight 0.8) and a far one e^(−d²/0.34) (weight 0.36), times the skin's own red, times the flare; the colour is the spark colour (#fff1dc) right at the tip and falls to orange (1, 0.4, 0.2) away from it. The spark's position is given to each hand in its own picture coordinates (the fingertip plus how far the hand is pulled back, rotated into its frame). Without WebGL, show the two photographs with the same transforms.
+
+Pointer: the hands lean toward it by depth (lean = −pointer × 1.1), the whole hand plane moves 0.7% with it, the field 0.35% against it, the copy 0.22% against it; smoothed over 260 ms. A press on the fingertips (a real, invisible button over the contact point; Enter and Space work) jumps the clock to just before the touch, with a tiny 60 ms sine tick (1320 → 880 Hz, peak gain 0.05). As the page scrolls, the hands sink 9% and fade to half, the copy rises and fades.
+
+Reduced motion: the hands touching, flare at 0.5, nothing moves.
+
+## 2 · Statement (near black, a faint dot grid: 1px dots every 2.1%, masked to the middle)
+
+Padding 11.5% above. Four centred lines in Newsreader 300 at 3.95%: "We name it, draw it and build it, / until the thing in your head / and the thing in people's hands / are the same thing." The last line is pure white with a red glow. They come in one after another (95 ms apart): up 1.5%, from a 0.3% blur, 0.9 s.
+8.5% below: a row. Left, a plain count: "40+" in italic Newsreader 300 at 2.9%, then two small lines "founding teams / started with us" (Inter 0.8%, 72% white). Right, a slow marquee (38 s a lap, faded at both ends) of six invented names set as wordmarks in type: **Halvar** (600, tight), **okto** (600, with a small ring before it), *Maison Perle* (italic Newsreader), FJELD (500, tracked 0.42em), brightwater (400), **Sundial** (600, a dot after it). 74% white.
+
+## 3 · The dune, then three cards
+
+- The dune photograph in a rounded frame (radius 0.95%, 2.16 : 1, page margins 14%), a red shadow under it. The picture is 12% larger than its frame and pans slowly (16 s, there and back). The frame opens from an inset of 7% as it comes into view.
+- Title, Newsreader 3.05%, centred: "Which one is *you*?"
+- Three cards, 18.6% × 24.4%, radius 0.62%, side by side in a row 62% wide with 2.5% between them: warm white (#fff6ea → #e6bda8, dark red text #3a0a08) tilted −9°, red (#e0261b → #6e0908) upright in the middle, oxblood (#3d0a0d → #1c0406 with a red glow in its top right corner) tilted 7°. A card may lean over a neighbour's empty margin, never over its words. Each: a small line icon top left, a two-line title in Inter 1.62% two thirds down, a short line in Inter 0.78% at the bottom.
+  - "Just an idea, / not yet a thing": "A hunch, a deck, maybe a name. We give it a face and a first version people can touch."
+  - "It works, / now it grows": "People are buying. Now it has to look like the company you are becoming."
+  - "One sharp / problem": "You know exactly what is broken. You need a team that can step in on Monday."
+- They arrive from below, doubled in tilt, 80 ms apart. The chosen card (pointer, focus, tap; or by itself, each in turn every 1.15 s) straightens to 0°, lifts 2.2%, grows 4.5% and shows "Start here →"; the others dim to 62%.
+
+## 4 · Services
+
+Title "*What* we do", line "Four crafts at one table, so nothing is lost between them." Four rows separated by hairlines (10% white), each a grid of 23.5% / flexible / 18.6%: "No. 01" and the name (Inter 1.72%, 82% white), a short list (Inter 0.82%, 66% white), a photograph (8.8% tall, radius 0.42%, cover):
+1. Identity: Naming, Marks and logos, Guidelines, Packaging. The embossing press.
+2. Websites: Design and build, Web apps, Conversion work, Care plans. The laptop.
+3. Product: Research, Interface design, Prototypes, Design systems. The phone.
+4. Motion: Launch films, Explainers, Interface motion. The film reel.
+The lit row (pointer, focus; or by itself, the next one every 1.1 s): the name turns white with a glow and moves 0.5% right, the list brightens to 96%, the photograph goes from 66% brightness and 75% saturation to full and settles from 110% to 100% scale, a line of light draws across the hairline above it.
+
+## 5 · Figures
+
+Three rows with hairlines between, grid 27% / rest: the number right-aligned in Newsreader 300 at 5.3% (the second one in italic, the "+" in red), then a label (Inter 500, 1.02%) and a line (Inter 0.84%, 60% white, max 25% wide).
+"09+" Years at the table: "Long enough to have made every mistake once, and to know which shortcuts are real." · "140+" Things shipped: "Brands, sites, apps and films, from a first version to the platform a company runs on." · "23" Different trades: "Finance, food, health, music, freight. What we learn in one we carry into the next."
+They count up from zero in 1.5 s (ease out cubic) each time the section comes into view.
+
+## 6 · Closing
+
+A rounded red panel like the hero (37% tall): the statue photograph in the right three quarters, a red veil from the left (solid to 26%, gone by 66%), grain, a slow breathing light in the upper left. Centred in the left 64%: "Enough about us." (Inter 1.5%), "What are you *making?*" (Newsreader 4.2%, glowing), the button "Start a project". A footer line inside the panel: "© 2026 Cusp Studio", "hello@cusp.studio", the three links. The photograph settles from 114% to 104% as it comes into view.
+
+## It scrolls inside its own box, and shows itself
+
+The page is a box (the viewport, or a card) that scrolls inside itself. When nobody touches it, it tours: after the hands have touched and the light has settled (about 2 s after the touch), it glides to the statement, rests 2.6 s, to the dune 2.2 s, the cards 5.2 s, the services 4.6 s, the figures 2.8 s, the closing 3.4 s, then returns to the top in one 1.7 s move and starts again. Each glide is 1.3 s, ease in-out quint, set on scrollTop frame by frame (never native smooth scrolling). Any wheel, touch, press or key stops it for 8 s; then it goes on from the nearest section. No tour under reduced motion or off screen. Reveals watch the scrolling box, not the window, and replay each time a section returns.
+
+## Phone (under 640px; sizes are now % of the phone's width)
+
+The hands come from the top and the bottom: A 104% wide rotated 40°, B 112% wide rotated 26°, contact point 30% down, pulled back 15% and 17%. The nav loses its links. Headline 10.3%, centred at 71.5% down. Statement 9.3% as one flowing paragraph. The dune frame is nearly square. The three cards (62% × 66%) cascade down the page, tilted −5°, 4°, −3°, stepping left and right, none covering another. Service rows: name and list side by side, the thumbnail full width under them (44% tall). Figures 16.5%. The closing panel is 150% tall: copy on top, the statue in the lower two thirds.
+
+## As a real page
+
+The component takes a `flow` prop: the root grows to its content, the hero is 100svh, the document scrolls, there is no tour and the reveals watch the viewport. In another stack, build it that way from the start: a normal page whose first section is 100svh.
+
+The whole page is about 5.2 screens at 1440 × 900 (4,670 px) and 6.3 on a phone.

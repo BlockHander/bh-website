@@ -1,0 +1,64 @@
+# Kino: a chat app for films and photographs (iPhone)
+
+Build Kino, a dark social chat app where people talk about film stills and photographs. One screen, three states that open out of each other: **Chats** (home) → tap a People card and the card itself grows into **the thread** over its photograph → tap any face and **the profile** opens as a circle from that face → back, back. Near-black UI, tight heavy grotesk titles, real cinematic photographs, one signal red. Presented on deep red `#5E0D10`.
+
+Build it in **SwiftUI first** (iOS 26), then notes for React Native and the web.
+
+## Tokens
+- Ground `#121212`. Surface (pills, tiles, tags) `#1D1D1E`, icon well `#262628`, hairline white 10%. Text `#FFFFFF`, dim `#7A7A7D`, tab off `#5F5F62`, bio `#C9C9CC`.
+- Accent `#FF3B2F` (badges, the active pill ring, start of the follow gradient). Also sold as Amber `#FFB21E`, Ice `#56C8FF`, Lime `#C4F23A`.
+- Follow gradient, left to right: accent → accent 45% + `#FF8A1E` → `#FFC046`. Never purple.
+- Online `#34D058` with a soft glow.
+- Type: **Inter Tight** (Google Fonts) 400–800. Titles 800 with tracking −0.045 to −0.055 em and line height ≈ 1. UI 500–600, 13–16 pt, tracking −0.01 em. Status bar in SF.
+- Radii: pills fully round, People cards 26, community tiles 28, bubbles 20 with a 7 pt tail corner, field 20, follow button fully round.
+- Curves: spring `cubic-bezier(.3,1.35,.5,1)` (SwiftUI `.spring(response: 0.42, dampingFraction: 0.62)`), ease-out `cubic-bezier(.2,.8,.2,1)`, in-out `cubic-bezier(.65,0,.25,1)` for the big opens.
+
+## Pictures (gpt-image, 2:3 portrait unless noted; all directed like a film shoot, natural grain, no text)
+- `eye`: extreme close-up of a woman's eye and brow lit only by a deep red darkroom safelight, lashes and skin texture sharp, one white catchlight, the rest crimson shadow; "a frame from a short film shot on a phone in one night".
+- `dancer`: a male contemporary dancer mid-turn in an empty hall at night, one arm thrown out with motion blur, a single cold electric-blue light from the side, haze.
+- `street`: a narrow city street after rain at night, wet asphalt reflecting red tail lights and one sodium lamp, a woman in a long coat walking away, steam from a grate.
+- `portrait`: black-and-white studio portrait of a woman, short cropped dark hair, a band of window-blind shadow across her eyes, black turtleneck, deep blacks.
+- `hands`: two hands holding an old film camera in a dim projection room, amber light, film cans behind.
+- `sea`: an empty beach at low tide at blue hour, a tiny figure at the water's edge, deep teal sky with a thin red band at the horizon.
+- Six square headshots (`max`, `juno`, `aurel`, `mika`, `ines`, `teo`): adults in practical light (desk lamp, red neon, overcast window, monitor blue, golden rim light, orange streetlamp), dark backgrounds.
+
+## 1 · Chats (home)
+393×852, 16 pt margins.
+1. Status bar 0–54.
+2. "Chats" 36/800, tracking −0.045 em, at y 62; a 23 pt search glyph at the right.
+3. Tabs at y 114: **All** · Personal · Groups · Unread (16.5/600; active white, others `#5F5F62`), 20 pt apart, and a 40 pt **white** circle with a black plus at the right. Tabs really filter the pills (Unread shows only pills with a badge).
+4. **Story pills** at y 180: capsules on `#1D1D1E` with a 1 pt hairline, 5 pt padding, holding two 54 pt round faces overlapping by 12 pt (the second one ringed in the pill colour). A red badge (24 pt, 12/700 white, 3 pt ground-coloured ring) sits on the top-right corner. The first pill ("Low Tide crew") has a 2 pt accent ring. They scroll sideways. Tap: the badge springs away (scale to 0, 260 ms). A new message: the badge pops to 1.45× and back (520 ms spring) as the count goes up.
+5. **People** (29/800) at y 262, "Threads your friends started" (14, dim). A sideways rail of cards 200×248, radius 26, 10 pt apart, the second one cut by the edge. Each card: the photograph (cover), a shade (black 42% at the top, clear in the middle, black 72% at the bottom); top left a 30 pt round face with a white 50% ring, name 12.5/600 and role 9/600 uppercase +0.07 em at 66%; top right a FOLLOW pill (26 high, black 62% glass, 9.5/600 uppercase, +0.08 em; pressed it turns white with "Following"); bottom: the caption 22/800, tracking −0.045, two lines; under it two small stats each with a 24 pt dark round icon (people, frame) and 11.5 pt text.
+   - Noa Lind · Director · "Low Tide, one phone, one night" · 8.6K · 32 stills (eye)
+   - Teo Marsh · Dancer · "Floor Work under one blue lamp" · 4.1K · 58 stills (dancer)
+   - Ines Vale · Photographer · "After the last tram" · 12K · 140 stills (street)
+6. **Communities** (29/800) at y 588, "Rooms that never sleep". Tiles 90×90, radius 28, `#1D1D1E`, holding a 2×2 grid of 37 pt rounds: one icon well (moon, clapper, aperture, note) and three photographs. Labels 13/500 `#D8D8DA`: Night shoots, Short film, Grain, Scores.
+7. **Floating bar** at the bottom over a fade to the ground: a 52 pt white round Home at the left, in the middle a white "Chats" capsule (chat glyph + 15/600) next to a 52 pt white plus, a white round person at the right. Icons black, 1.6 pt strokes.
+
+## 2 · The thread (the signature move)
+Tap a People card: the card **becomes** the thread. The thread layer's clip starts as the card's rectangle (radius 26) and opens to the full screen while the photograph inside it starts at exactly the size and place the card showed it and grows to full-screen cover. Same curve and time for both (620 ms, in-out), so nothing jumps. Chats behind shrinks to 94% and darkens to 45%. Back reverses it into the same card (440 ms).
+In SwiftUI: `matchedGeometryEffect` on the photo + a `RoundedRectangle` mask whose frame animates from the card to the screen; or `.navigationTransition(.zoom(sourceID:in:))` (iOS 18+).
+- The photograph full-bleed, a light top shade, and a dark band from 40% down.
+- Back arrow at (8, 56), 44 pt.
+- Meta row at y 108: the tag pill "#lowtide" (34 high, `#0D0D0D`, 13/600), a chat glyph + 517 (goes up with every message), a person glyph + 78, and at the right the host pill: 26 pt face + "Noa Lind" on white 18% glass with a 1 pt rim.
+- Title at y 160, 35/800, tracking −0.05 em, line height .98, balanced, white: "A still from the short film Low Tide, shot on a phone in one night". (Teo: "Frame 212 of Floor Work, lit by one blue lamp in an empty hall". Ines: "Walking home after the last tram, from the series Wet Ground".)
+- A 40×4 white grabber at y 390; the sheet from y 404: radius 30 at the top, blur 22 + saturate 1.25 of the photo, darkening from 12% to 80% black, a 1 pt light top edge.
+- Messages, bottom-aligned, fading out at the top: others in white 14% glass bubbles (14.5/450, radius 20/20/20/7), with a 20 pt face (tap it to open that profile), the name and the time under; yours white with black text (radius 20/20/7/20), the time under on the right.
+- The field at the bottom (30 pt up): 52 high, radius 20, white 12% glass, paperclip, "Send a message", a 40 pt round send button that turns white when there's text. Sending really appends your white bubble; the host's typing dots show 0.9 s later and their answer lands at 2.6 s ("Thank you. The full cut goes up on Friday.").
+- Arrival: each new row grows its height from 0 (460 ms ease-out) so the older ones slide up, then the bubble pops from its tail corner (scale .6 → 1, spring). Typing: three 7 pt dots bouncing 4 pt, 1.1 s, staggered 150 ms.
+Copy (Low Tide): Max Ortega "That red is unreal. Is it really just a safelight?" 9:02 pm · you "Rewatched the freeze frame three times. Those lashes." 9:10 · Juno Park "How is this a phone? It reads like 16mm to me." 9:11 · you "She pushed the grain in the edit, I think" 9:11. Then by itself: Noa "One safelight, one phone, a borrowed bathroom. That was the whole crew." and Max "Okay. I'm shooting something this weekend."
+
+## 3 · The profile
+Tap a face: the profile opens as a **circle from that face** (`clip circle 0 → 880 pt`, 720 ms, `cubic-bezier(.6,0,.25,1)`); back closes it into the same face (420 ms).
+- Portrait 393×420 at the top (Noa's is a real black-and-white photograph; for others the face is shown grey: grayscale, contrast 1.15), easing from 1.12× to 1× as it opens, fading into the ground at the bottom.
+- Back arrow top left; "online" + green dot top right.
+- Name 43/800, tracking −0.055 em, over the fade; a 50 pt glass round link button at the right. Handle 15 `#A5A5A8`.
+- Stats row: Followers 3,218 · Following 287 · Stills 46 · Threads 12, numbers 22/700, labels 12.5 dim, 1×26 pt hairlines (white 22%) between. Every digit is a 0–9 strip: they roll up from zero when the profile opens (900 ms, 55 ms apart).
+- Quote 24/700 "“Shoot tonight. Fix it never.”", three bio lines 14.5 (Director → Editor / Short films on whatever is in my pocket / Lisbon → Rotterdam), tag pills (#shortfilm #nightshoots #grain), "Threads" 27/800 and a two-column list of thread tiles (70 pt photo radius 16, members, name 16/600, message count). Body items rise in 40 ms apart.
+- **FOLLOW**: a wide button 58 high, 16 pt from the sides and 30 from the bottom, over a fade; the gradient fill with "FOLLOW" 15/600 +0.1 em in `#1B0A05`. Press: the gradient drains out to the right (clip inset 0 → 100% from the left, 380 ms), "FOLLOW" leaves upward as "✓ Following" (white, 16/600) springs up from below, and Followers rolls 3,218 → 3,219. Press again to undo.
+
+## Alive
+Left alone, Kino walks the loop every ~1.5 s per step, silently: a pill's badge pops +1 → the first card opens → typing dots, a message, dots, a message → the host's face opens the profile (counts roll) → Follow → back to the thread → back to Chats (follows reset, badges refill). Any touch pauses it for 6 s; nothing runs off screen. Sounds (≤ 60 ms, quiet): open (300 → 560 Hz), back (560 → 300), send (880 → 1320), follow (660 then 990), badge clear (1240 → 900). Escape goes back one step; focus moves to the new layer's back button. Reduce Motion: layers cross-fade in place, counts appear without rolling, nothing plays by itself.
+
+## React Native / web
+RN: Reanimated shared values drive the card rect → screen (clip with a `MaskedView` rounded rect) and the circle radius; `expo-image` for photos; `BlurView` for the sheet and glass. Web: `clip-path: inset(t r b l round 26px)` → `inset(0 round 0)` with the photo transformed from the card's scale and centre to none; `clip-path: circle(r at x y)` for the profile; `backdrop-filter` for the sheet.

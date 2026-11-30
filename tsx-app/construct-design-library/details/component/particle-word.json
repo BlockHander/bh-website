@@ -1,0 +1,31 @@
+{
+  "catalog": {
+    "slug": "particle-word",
+    "kind": "component",
+    "category": "Hover"
+  },
+  "design": {
+    "slug": "particle-word",
+    "title": "Particles",
+    "kind": "component",
+    "what": "design",
+    "component": "ParticleWord",
+    "file": "components/design/ParticleWord.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=particle-word&part=code&key=[REDACTED]",
+    "promptUrl": null,
+    "assets": [],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=particle-word&part=code&key=[REDACTED]\" -o components/design/ParticleWord.tsx"
+    ],
+    "inline": false,
+    "characters": 19627,
+    "parts": 1,
+    "prompt": false,
+    "lessons": [],
+    "tastes": [
+      "hover"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=particle-word"
+  },
+  "instructions": "# Particles · Component from Construct Design\n\nA word made of particles. Run through it and they part; click and it explodes and rebuilds. Left alone, it bursts and its particles pull back together as the next word.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=particle-word\n\n## Install\nRun this from the project's root. It writes the exact file. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=particle-word&part=code&key=[REDACTED]\" -o components/design/ParticleWord.tsx\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"particle-word\" and what \"code\". The file comes inline.\n\n## Use it\nRender `<ParticleWord />` where it belongs, in a container with a deliberate width.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** the page's own type.\n- **Colour:** dark near-black ground #141414, ink #ffffff, one accent: lime #d4ff3a; neutrals #000000.\n- **Tuned to take** (its `tone` prop): #d4ff3a, #ff6a4d, #3ee6d2, #f2f2ee. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 20px.\n- **Made of:** canvas, grain, sound, pointer.\nFiled under **Hover: light and material, never a lift** (`hover`). Those rules are what to keep when you make it theirs: design_taste with taste \"hover\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (19,627 characters of code follow it in the file; read the file after the command has written it):\n\nPARTICLE WORD\n\nA word built from a few hundred particles. Run the pointer through it and\nthe particles part around it, then spring back home with a little\novershoot; click (or tap) and the whole word blows apart from that spot,\nhangs for a beat and pulls itself back together. Particles glow hotter\nthe faster they move. Change the word and the particles you have fly over\nto spell the new one.\n\nThe word is drawn once into an offscreen canvas in your own font, and the\nfilled pixels become the particles' homes, so any word, number or short\nname works.\n\nOne file, React only. Paste it anywhere in a React 18+ project.\n\n  <ParticleWord word=\"Hello\" tone=\"#d4ff3a\" />\n\nProps\n  word    what the particles spell (keep it short)     \"Hello\"\n  tone    the particle colour                          \"#d4ff3a\"\n  label   what a screen reader hears                   \"Hello, made of particles.\"\n  sound   a soft low poof when it blows apart, a faint rise\n          as it pulls back together                    true\n  words   what else it spells while nobody's there     [\"Hola\", \"Ciao\", \"Salut\"]\n  autoplay  blows itself apart and re-forms as the\n          next word, on a loop, while idle             true\n\nAutoplay: only while it's on screen, the pointer is away and it has no\nfocus. Every few seconds the word bursts (silently) and its particles\npull together as the next one of [word, ...words]. It stops the moment you\narrive and the word that is up stays. Pass autoplay={false} (or words={[]})\nfor a word that waits for you.\n\nDrawn on a canvas at the screen's pixel density (up to 2x). The loop runs\nonly while the word is on screen, the tab is visible and something is\nstill moving; it sleeps once every particle is home.\n\nKeyboard: Tab to it, Enter or Space blows the word apart from its centre.\nReduced motion: the word stands still, made of particles, and nothing\nflies; a new word appears in place.\n\n## Make it theirs\n\nRender it untouched once and use it. Then fit it.\n\n**Change, through the props (listed at the top of the file):**\n- **The labels and values** become real. The label says what happens (\"Pay 49 euros\", not \"Submit\").\n- **The handlers** do the real thing. Loading, success and error come from the real request, never from a timer.\n- **The demo, off.** Left alone, most components play by themselves: that is for the library. In a product pass autoplay={false} (a few files call it idle). A control that presses itself is a bug.\n- **The one colour.** Give the colour prop (accent, tone or ink) the page's colour. One, not a gradient.\n- **Sound.** Pass sound={false} where the product is silent.\n\n**Never change:** the spring and timing constants, the reduced-motion branch, the keyboard handling, the focus ring. Do not wrap it in a card with a shadow, and do not put two showpiece components in one view.\n\n**Before you say done:**\n1. Mouse, then keyboard only, then touch. Interrupt it halfway: it answers from where it is.\n2. Reduced motion on: values still change, the travel does not play.\n3. A 320px container, their dark mode, contrast on their ground.\n4. design_guide kind \"component\", topic \"review\"."
+}

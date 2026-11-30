@@ -1,0 +1,50 @@
+# iPhone app: layout
+
+## The canvas
+
+| Device | Points | Safe top | Safe bottom |
+|---|---|---|---|
+| iPhone 17 and 17 Pro (design here) | 402 x 874 | 62 | 34 |
+| iPhone 17 Pro Max | 440 x 956 | 62 | 34 |
+| Small phone (check it fits) | 375 x 667 | 20 | 0 |
+
+The library's screens are 393 x 852 with the status bar and home indicator drawn in. In a real app the system draws those: remove them and respect the safe areas.
+
+## One hero per screen
+
+Exactly one element owns the screen (a number, a photo, a title, an action) and it is at least twice the size of anything else. Run the squint test. If two things compete, shrink one.
+
+## Margins and rhythm
+
+- One side margin for the whole app: 16 is native, 20 airier, 24 editorial. Break it only for deliberate full-bleed. Text never goes edge to edge.
+- At most three distinct left edges on a screen.
+- Spacing scale: 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80.
+- 4 to 12 inside a group. 24 to 40 between groups. One rest of 48 to 80 per screen, usually around the hero. A comparison screen (a schedule, a ledger) may skip the rest: density is its point.
+- More space above a heading than below it.
+
+## iOS 26 structure
+
+Two layers: content that fills the screen edge to edge and scrolls under everything, and a Liquid Glass navigation layer floating above it.
+
+- **Top:** toolbar buttons are 44pt glass circles, 16 from the edges. Large title 34pt bold at the margin, collapsing to a 17pt inline title on scroll. Content fades under the toolbar. No solid bar.
+- **Tab bar:** a floating glass capsule about 62pt tall, about 20 from the sides and 21 above the bottom. Two to five tabs, 10pt labels. Search as its own glass circle to its right when search is a destination.
+- **Primary action:** a capsule 50 to 56pt tall in the thumb zone, or a toolbar button. Never a floating "+" in the tab bar.
+- About 100pt of bottom padding so the last row clears the tab bar.
+- Keep the behaviour native and let the look follow the idea: the bar may be restyled or left out, but it stays reachable, 44pt, with content scrolling beneath.
+- **Lists:** inset grouped for settings and forms (rows 44pt at least, 52 to 60 with a subtitle, corner about 26, separators inset to the text). Plain for content. If every screen is a list, the app is a settings panel.
+- **Sheets** are for a task (detents and a grabber). A push goes deeper. A full-screen cover is a mode.
+
+## Touch
+
+44x44pt hit areas at least. Primary actions in the bottom half. A destructive action never next to the primary one. Secondary actions hide in swipes, long-press menus and pulls, not in a row of buttons.
+
+## Small phones
+
+Lay out with flexible stacks, never fixed coordinates: the hero absorbs the difference. On 375x667 drop the least important block. Never shrink type, never lose the core object or the primary action. Everything that scrolls in the real app scrolls here too.
+
+## Corners
+
+Continuous corners. One radius family: 6 to 10 for chips and fields, 16 to 26 for containers, a capsule for buttons. Concentric: inner = outer minus padding. Near the display's 55pt corner, be concentric with it.
+
+---
+More for a iPhone app: design_guide with kind "app" and topic "process", "reference", "slop", "copy", "type", "color", "imagery", "motion", "swiftui", "android", "paywall", "library", "review".

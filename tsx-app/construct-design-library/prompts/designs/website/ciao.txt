@@ -1,0 +1,66 @@
+# Ciao: a designer-founder's personal site as a surreal photo collage
+
+Build the first screen of a personal website for Elia Marangon, a designer and founder (born in Venice, works in Milan, runs a six-person studio called Moka). Do not build a portfolio grid, a portrait with a bio, or a dark "developer" page. **Make a surreal photo collage in two saturated colours: a tomato-red sky over a hill of hot pink grass, and standing on it the things that add up to the person.** A moon that is a lemon rises behind the hill, a gondola rows across the sky in front of it, a moka pot the size of a tower steams on the crest, a 1984 computer smiles in the grass, and a small man in blue overalls walks off with a ladder and his dog. Over it: a huge condensed white headline in three stacked lines, top left, and very small, dry type everywhere else.
+
+Everything drifts by itself at a different speed and parts in depth under the pointer. **The objects are the about page:** click one, it does a trick, and the three lines of the headline roll over to that part of him.
+
+## The pictures (six generated cut-outs, all on a transparent background, all lit by hard sun from the upper right)
+
+`ground.webp` (1536×644 after cropping to the hill). "Photographic cut-out for compositing, isolated on a fully transparent background: one wide, smooth, gently rounded hill crest completely covered in dense, lush, knee-high grass that is a vivid saturated magenta-pink (hot fuchsia-pink grass, as if a meadow were dyed pink): every blade is pink, no green at all. The hill spans the full width of the frame; its silhouette is one single gentle convex curve like the top of a huge dome, highest slightly right of centre, falling smoothly toward the left and right edges. Everything above the silhouette is fully transparent: no sky. Below the crest the grass fills the frame to the bottom edge, in perspective: fine and distant near the crest, large sharp individual blades in the nearest foreground. Bright hard midday sun from the upper right, crisp, saturated, deep crimson-magenta shadows between the blades, like a surreal fashion photograph. No flowers, trees, objects, people, paths or text." Measure where the top of the crest is (ours: 57.5% across) and how it falls away (ours: about 0.36 × distance², in widths), so things can stand on it.
+
+`lemon.webp` (square). "A surreal 'lemon moon', isolated on a transparent background: one perfectly round sphere that is half Moon, half lemon. The full Moon, but its surface is lemon peel: bright saturated lemon yellow, glossy, covered in the fine dimpled pores of citrus zest, with a few real shallow lunar craters and two or three darker ochre 'maria' patches like the real Moon. A perfect circle filling 92% of the frame. Hard sun from the upper right, a soft amber shadow toward the lower-left limb, a small specular sheen at upper right. No stem, leaf, pointed tip, face, text or glow."
+
+`moka.webp` (portrait). "Product photograph cut-out, transparent background: one classic Italian stovetop moka pot, the octagonal faceted aluminium espresso maker, black bakelite handle on the right, small black knob on the lid, short spout on the left. No logo, no mascot, no text, no engraving. Polished aluminium whose flat facets softly reflect a vermilion-red sky above and hot pink below. Straight-on at eye level, very slightly from below, monumental like a tower; perfectly upright; the base a clean flat horizontal line. Hard sun from the upper right. No steam, cup, table, floor or cast shadow."
+
+`gondola.webp` (landscape). "Photographic cut-out, transparent background: a traditional black Venetian gondola exactly side-on, complete from the curled stern on the left to the toothed metal ferro on the right, glossy black hull, small brass ornaments, red velvet cushions. One gondolier stands at the stern rowing with a single long oar: navy-and-white striped shirt, black trousers, straw boater with a red ribbon. The boat floats in mid-air: no water, no waves, no reflection; the whole underside of the hull and the whole oar are visible."
+
+`computer.webp` (square). "Product photograph cut-out, transparent background: one vintage 1984-style all-in-one compact desktop computer, a small upright beige-grey plastic box with a built-in 9-inch CRT in the upper half and one floppy slot below it on the right. No logo, badge or text; no keyboard, mouse or cables. Exactly straight-on from the front. The CRT is on and shows only a plain, empty, evenly glowing pale lemon-white rectangle. The base is a clean flat horizontal line." Measure the lit screen (ours: 15.8–83.2% across, 15–55.8% down): the face is drawn on it in code.
+
+`walker.webp` (portrait). "Photographic cut-out, transparent background: a man seen from directly behind, walking away in mid-stride, carrying a tall wooden ladder upright against his right shoulder; the ladder rises about twice his height. Cobalt-blue workman's overalls, white sneakers, short dark hair. Close beside him on his left trots a small white-and-tan Jack Russell terrier, also from behind, tail up. Full bodies, correct hands. No ground, no cast shadow."
+
+Open each at full size; regenerate anything warped. Clean the alpha (drop anything under 3%), crop to the subject.
+
+## Layers (back to front)
+1. **Sky**: flat `#f2311d`, 20% darker toward the top, a soft warm glow (`rgba(255,196,110,.3)`) over the hill where the lemon is. Over it, for the night chapter: a gradient `#100208 → #2a0514 → #5c0a26` and 16 small stars (fade in over 1.5 s; the stars twinkle).
+2. **The lemon moon**, 40 units wide (1 unit = 1% of the width, or 1.6% of the height if that is smaller), centred at 71% across and 9 units above the hill top, so its lower quarter is hidden behind the hill. A soft lemon halo around it (half strength by day, full at night). It slides ±1.6% sideways and turns −3° to 4° over 46 s.
+3. **The gondola**, 20 units wide, centred 54% across and 16 units above the hill top, so its prow crosses the lemon. It sails from −3% to +7% of the width over 38 s and back, bobs and rocks (±0.5%, −2.2° to 1.8°, 5.4 s).
+4. **The hill**: the photo 116% of the width, its highest point at 60% across and at 55% of the height. Where a tall box runs past the photo, it melts into a plain floor `#a50d58`.
+5. **Cast shadows** (multiplied into the grass so the blades stay visible): a long soft ellipse to the left of each thing on the hill, tilted −5°, plus a darker one under its feet.
+6. **On the hill, far to near**: the moka pot (87.5% across, 26 units tall, feet 4.7 units below the hill top; four white steam puffs rise from under its lid, 4.8 s each), the walker (51%, 12.5 units; bobs every 0.62 s and wanders ±1.4% over 31 s; his ladder leans on the lemon), the computer (68%, 15 units, 16.5 units down the slope; two square eyes and a smile drawn on its screen in `#23261a`, blinking every 4.8 s). The bottom 2.6% of each cut-out fades out so it sinks into the grass.
+7. **Near**: the same grass photo enlarged to 250% of the width, blurred and darkened, along the bottom edge; a canvas of 58 pollen specks drifting right and up (the nearest are soft discs; at night they pulse like fireflies); a dark magenta shade rising from the bottom for the small type; film grain (feTurbulence, overlay, 30%).
+8. Nav, the eyebrow and headline, the text and button, the chapter index.
+
+## Copy
+- Nav: a small lemon dot + "Elia Marangon" · Work · Studio · Journal · About · a pulsing lemon dot + "2 slots, March 2027" · white pill "Write to me ↗".
+- Six chapters. Each: eyebrow (mono caps) + "/ 00N", three headline lines, one paragraph.
+  1. Designer & founder / 001 — **CIAO, / I’M / ELIA.** — "I design brands and apps for companies that don’t exist yet, then stay until they do. Born in Venice, working in Milan. 41 launches since 2015."
+  2. The work / 002 (the computer) — **DESIGN / THAT / SHIPS.** — "Identity, product and the first hundred screens for early teams. Nine apps featured by the App Store, one bank, and a ferry timetable people actually like."
+  3. The studio / 003 (the moka pot) — **I RUN / A TINY / STUDIO.** — "Moka is six people above a bakery in Isola. We take four clients a year and say no, nicely, to the rest. Coffee is on at nine."
+  4. Where I’m from / 004 (the gondola) — **BORN / IN A / LAGOON.** — "I grew up where everything arrives by boat and no wall is straight. It is why my grids are a little off, on purpose."
+  5. Office hours / 005 (the lemon moon) — **BEST / AFTER / DARK.** — "Most of it gets made between ten and two: one lamp, a lemon soda, no meetings. Write to me then. I answer."
+  6. Availability / 006 (the man with the ladder) — **NOW / BOOKING / SPRING.** — "Two project slots open from March 2027. Bring a company, a deadline and a reason. I’ll bring the ladder."
+- Button: "See the work" (lemon pill, ink text, an ink disc with a white ↗ that turns 45° on hover). Beside it in mono: ciao@eliamarangon.it.
+- Bottom right, mono caps: "Click the objects, or" then the chapters as buttons: Ciao / Work / Studio / Venice / Hours / Booking (the current one white with a 2px lemon underline).
+
+## Type and colour
+- Headline: **Anton** (Google Fonts), uppercase, white, `min(13.2% of the width, 20% of the height)` (about 180px at 1440×900), each line a window 0.9em tall, tracking −0.012em. Three lines, set tight, top left, starting about 108px from the top.
+- Everything else: **Geist** 400/500 (nav 14–15px, paragraph 16px/1.46, max 430px wide) and **Geist Mono** 11.5px, tracking .17em, caps (eyebrow, index, e-mail).
+- Sky `#f2311d`, grass pink (the photo, about `#f0288c`; deep floor `#a50d58`), lemon `#ffe23d`, ink `#1c070f`, white. No other colours in the interface.
+
+## Motion and the one interaction
+- **Pick an object** (each is a real button; hover lifts it 2.5%): it does its trick, a short note plays, the eyebrow, headline and paragraph change. Picking the lit object again returns to "Ciao". The index buttons do the same without the trick toggle.
+  - Tricks (transform keyframes, spring curve `cubic-bezier(.3,1.3,.5,1)`): the computer hops and tilts (0.76 s) and its smile opens into a grin while lit; the moka squashes, jumps and lets off four big puffs (0.82 s); the gondola flies a full loop, gondolier and all (1.25 s); the lemon squeezes and wobbles (0.9 s); the walker jumps twice (0.72 s).
+  - Headline roll: in each of the three line windows the old line slides up and out while the new one slides in from below, both `0.74s cubic-bezier(.62,.02,.18,1.07)`, lines staggered 75 ms.
+  - The lemon's chapter turns day into night over 1.5 s: the dusk gradient and stars fade in, hill and cut-outs dim (brightness .4–.5), shadows fade to 35%, the lemon's halo and the computer's screen glow, pollen becomes fireflies. Leaving the chapter brings the day back.
+- **Tour**: untouched, the next chapter comes up every 7 s (with its object's trick, no sound). After a click it waits 14 s. A prop turns it off.
+- **Depth**: the pointer (eased 0.06) plus a slow camera sway by itself (±0.55 over about 16 s) moves the layers by different amounts: stars −0.12%, lemon 0.3%, gondola 0.75%, hill 0.8%, moka 0.84%, walker 1.05%, computer 1.96%, near grass 3.4% of the width; the headline goes the other way, −0.28%.
+- Arrival: the lemon rises 12% in 1.5 s, the gondola slides in, things on the hill pop up one after another (0.9 s, 0.15 s apart), the headline lines roll in.
+- Paused off screen and when the tab is hidden. Reduced motion: nothing drifts, no tour, lines and sky change at once.
+
+## Sound (WebAudio, only after a gesture, silent when `<html data-cd-mute="1">`)
+One plucked triangle note per chapter, sliding up a fifth over 55 ms, peak .05: Ciao 523 Hz, Work 659, Studio 784 (+ a 2.5→3.1 kHz whistle, 60 ms, .016), Venice 587, Booking 880. Hours: two notes stepping down (495 then 330 Hz, 60 ms each).
+
+## Responsive (container queries; layout numbers are custom properties on an inner stage)
+- ≤1100px: nav links and the "Click the objects, or" hint hide.
+- ≤860px: the availability note hides; the index moves to the left, under the cast.
+- ≤640px (phone, recomposed): headline `min(22.5% of the width, 11.4% of the height)` at the top; the hill photo 250% wide with its top at 56% of the height; the lemon 64 units, 69% across, half sunk behind the hill; the gondola 40 units at 24% across, crossing the lemon's left edge; moka 37 units at 85%; walker 23 units at 46%; computer 26 units at 20%, lower on the slope. Then the six chapter names in one row, the paragraph (15px) and a full-width lemon button at the bottom. Nav: name and "Write to me" only.

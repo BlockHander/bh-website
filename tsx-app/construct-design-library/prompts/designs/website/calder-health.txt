@@ -1,0 +1,46 @@
+# Calder Health: rebuild brief
+
+## What it is, for whom
+
+A one-page site for **Calder Health**, a multi-specialty clinic in Seattle: 40+ physicians, an on-site lab and imaging, three neighbourhood clinics. The visitor is a patient (or a parent) on a phone or laptop who wants to know one thing: can I see the right doctor soon, without paperwork? Every section answers with availability, not adjectives. Tone: warm, plain, specific ("Today 2:40 PM", "results by evening").
+
+## Layout at 1440
+
+Near-white page, 56 px gutters (3.9 cqi), content max 1328 px. Sections run 80 px top and bottom. The pinned first visit is 1.65 screens tall; the mental health band 650 px. A floating glass pill nav (62 px, white at 42%, 18 px blur) sits 14 px from the top and turns solid white after 40 px of scroll.
+
+## Type
+
+- **Figtree** 300 to 800. Hero title 7.7 cqi (about 111 px), weight 500, uppercase, line height 0.86, tracking -0.05em. Section heads 4.1 cqi (59 px), 500, -0.035em, balanced. Body 17 px / 1.5, slate.
+- **Geist Mono** 400 to 600 for eyebrows (13 px, +0.08em, uppercase), slot pills, the phone's labels, the carousel index "01 / 05".
+
+## Colour tokens
+
+white `#ffffff`, mist `#f4f5f7`, ink `#0e1116`, slate `#5b6472`, line `#e4e7ec`. Pastel tints, one per specialty and avatar: lilac `#ddd3ea`, sage `#d3e4dd`, peach `#f5dfcf`. **Accent teal `#0f5f5c`** with teal-soft (teal at 11% on white): it only means "selected, done or yours". Amber `#c8743a` and cream `#fff4e8` belong to the mental health band. Buttons are ink pills. Alternate accents: ink blue `#1e4a7a`, plum `#5b3566`.
+
+## Sections
+
+1. **Hero.** The photograph fills the frame (object-position 62% 30%) under a left-to-right pale wash. Top left: a glass pill "Open today until 8 PM" with a pulsing green dot and a mono eyebrow. Then HEALTHCARE / [pill portrait] CENTERED / ON YOU: the pill is 1.62em by 0.74em, a zoomed crop of a doctor's face. Ink and white button pills. Right column: four counted stats (62K+, 40+, 8, 4.9/5). Three callouts are pinned to points of the photo (sample tube, coat, glove): a white dot with a ring, a leader line that draws itself, a glass label with a teal mono key ("LAB ON SITE / Same-day lab results"). Map each point through object-fit: cover so it stays on the subject at any size.
+2. **Carousel.** "Everything you need for better health, in one place." Five 4:5 photo cards with a teal-to-clear gradient and white captions, sliding one step every 3.2 s (1.1 s, quint ease), looping via cloned cards; prev/next buttons, a 01 / 05 index, a hairline filling toward the next slide.
+3. **Specialties.** "Expert care across every major specialty." A 4 by 2 grid of mist tiles: a tinted icon square, the name, one line, and a teal mono pill with the next open time. Clicking a tile filters the widget to that specialty and glides there.
+4. **Find a doctor and book** (the widget, on mist). Head "Pick a doctor. Pick a time. Done." A white 28 px card in two columns. Left: specialty chips (All, Primary care, Cardiology...), a search field with a live count ("8 doctors"), and eight doctor cards: pastel initials avatar, name, next slot pill, specialty, rating, languages. Right: a mist panel. Empty, it says "Choose a doctor". Chosen: the doctor, a Video visit / In person segment, Today / Tomorrow tabs, six slot buttons (taken ones struck through and disabled), the address or the video note, and an ink Book button. Booked: a teal tick, a reference, the time in large type, Add to calendar (.ics) and Change, plus a dark toast.
+   **The demo**, once, when the widget scrolls in: a cursor appears under the search field, glides (0.3 s ease-in-out moves, a 120 ms press shrink) to Cardiology, types "Dr. N" at 15 characters a second, picks Dr. Nadia Okafor, In person, 2:40 PM, then Book. Every step calls the real handler; any real press stops it.
+5. **Your first visit** (pinned). Left: head and four numbered steps on a rail that fills with scroll; the current step is full opacity, done steps 60%. Right: a phone (310 px, 50 px radius, tilting from -4 to +2 degrees) over blurred lilac and sage blobs, cross-fading four screens: a week picker, "You're checked in, Room 4" with a QR grid, vitals with an ECG trace, "All clear, Jordan" lab results.
+6. **Mental health.** The amber portrait fills the band under a dark-to-clear gradient. Cream copy "Your mind deserves an appointment too." and two buttons. A dark glass card asks "How are you feeling today?" with six chips; each answers in an italic line.
+7. **About arc.** Five rounded photo cards fan out over a 96-tick half dial as the section scrolls in; ticks turn teal in order. A centred head and four stats split by hairlines.
+8. **Insurance marquee**, then **quotes** in lilac, sage and peach cards, then **locations**: hours, a map with three pins, clinic rows with "Open now". **Footer** on ink: "Same-day care starts at 7 AM." and the two actions.
+
+## Imagery
+
+Daylight editorial, soft, slightly pastel. Hero: a young female doctor in a white coat and lilac nitrile gloves lifting a sample tube, pale lilac-grey background, 16:9. Doctor: an older male physician smiling, cropped tight for the pill. Team: two clinicians at a bright window. Lab: a gloved hand raising a green flask. Consult: doctor and patient at a light desk. Calm: a young man in headphones, eyes closed, warm amber side light.
+
+## Motion
+
+Ease cubic-bezier(.16,1,.3,1). The hero photo settles from scale 1.16 and 10 px blur over 2 s; the nav drops in at 0.5 s; headline words rise from masks (150 to 420 ms); callout dots pop at 1.1 to 1.5 s and their lines draw in 0.9 s. Animate transform and opacity only. Reduced motion: finished and still.
+
+## Phone (390)
+
+The nav keeps logo and Book. The hero stacks: copy, a 28 px rounded photo card with two callouts, stats in a 2 by 2 grid. Specialties go one column, chips scroll sideways, quotes stack.
+
+## Access
+
+Real buttons with aria-pressed, a labelled search, a status toast, alt text, teal focus rings.

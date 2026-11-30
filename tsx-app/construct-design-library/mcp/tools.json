@@ -1,0 +1,162 @@
+{
+  "tools": [
+    {
+      "name": "search_designs",
+      "title": "Search Construct Design",
+      "description": "Search the Construct Design library: hand-made interactive React components (buttons, pickers, charts, loaders, live shader backgrounds), full website heroes with their pictures, and iPhone app screens. Call this FIRST whenever the user wants a UI element, a landing page or hero, or an app screen that should look designed rather than generic. Pass what the user said in their own words (any language). Returns matches with a slug for get_design. Call it with no query to see the whole library by kind and category.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "What the user wants, in plain words: 'pay button', 'hero for an AI startup', 'sleep tracker screen', 'something for a checkout'."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "component",
+              "website",
+              "app"
+            ],
+            "description": "Only components, only website heroes, or only iPhone app screens."
+          },
+          "limit": {
+            "type": "number",
+            "description": "How many results (default 8, max 30)."
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_design",
+      "title": "Get a design",
+      "description": "Get one design from Construct Design by slug (from search_designs). Returns the exact shell commands that write its file and pictures into the project (run them: never retype the code when you have a shell), how to render it, its props, the code inline when it is small, and a 'Make it theirs' section you must follow before saying done. No shell? Call again with what: \"code\" for the file inline (large files come in parts: pass part). For another stack (SwiftUI, native), call with what: \"prompt\" for the full rebuild prompt of a website or app screen.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "description": "The design's slug, from search_designs."
+          },
+          "what": {
+            "type": "string",
+            "enum": [
+              "design",
+              "code",
+              "prompt"
+            ],
+            "description": "\"design\" (default): install commands, props, how to adapt it. \"code\": the file itself, inline. \"prompt\": the rebuild prompt (websites and app screens)."
+          },
+          "part": {
+            "type": "number",
+            "description": "With what: \"code\", which part of a large file (1 is the first). The answer says how many there are."
+          }
+        },
+        "required": [
+          "slug"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "design_taste",
+      "title": "Construct Design's taste, filed",
+      "description": "The taste of the whole library, filed in four shelves so you design like it instead of like the average: headers (the first-screen archetypes its heroes and app screens are built on: one person in coloured light, the type as the picture, one lit object, the product running by itself, the idea as a place, the poster wall, the screen as the thing), components (by how they are driven: press, hover, drag, type, select, loading, scroll, shader, and the manners every one keeps), styles (faces and pairings the library really sets, colour structures, glass, light, print, 3D, motion cadence, the long page, photographs) and industries (what a local business's visitors need, by trade: counsel, trades, beauty and wellness, clinics, restaurants, with the template to start from). Every rule sits beside the designs that carry it, with their faces, hexes, radii and curves read from the designs. Call it with query and the user's brief BEFORE choosing a design or writing any layout: it returns the tastes that fit and the nearest designs. Call it with no arguments for the whole atlas, with taste for one entry in full, with shelf for one shelf, or with slug for one design's taste.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "The brief in the user's words: 'a calm invoicing tool for freelancers', 'perfume shop hero', 'dark music app', 'a pricing toggle'."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "component",
+              "website",
+              "app"
+            ],
+            "description": "With query: only tastes for this kind."
+          },
+          "taste": {
+            "type": "string",
+            "description": "One entry's id from the atlas (for example \"person-in-light\", \"product-is-hero\", \"glass\", \"press\", \"trades\", \"local-site\"): its rules, the generated twin to avoid, and every design filed under it."
+          },
+          "shelf": {
+            "type": "string",
+            "enum": [
+              "headers",
+              "components",
+              "styles",
+              "industries"
+            ],
+            "description": "One shelf: headers, components, styles or industries."
+          },
+          "slug": {
+            "type": "string",
+            "description": "One design's slug: its faces, colours, radii, curves, materials, the tastes it is filed under and what it taught."
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "design_guide",
+      "title": "Construct Design's method",
+      "description": "The design method behind the library, for the thing you are building. Call it BEFORE writing copy or layout around a design (topic \"process\" gives the order of work), and call topic \"review\" BEFORE telling the user the work is done: it returns the slop scan and the scored rubric with its pass bar. Topics: process, reference (the user showed a picture or a site to look like), slop (what generated design looks like and what to do instead), copy, type, color, imagery (directing, generating and placing photographs), layout, motion, phone (a website on phones, half the visitors), platforms (every screen and computer), swiftui (porting an app screen to iPhone), android (porting it to Jetpack Compose), paywall (onboarding and pricing screens), library (the newest rules the library's own designs taught, each tied to its design; it grows with every design added), review.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "website",
+              "app",
+              "component"
+            ],
+            "description": "What you are building: a website or landing page, an iPhone app screen, or a single component."
+          },
+          "topic": {
+            "type": "string",
+            "enum": [
+              "process",
+              "reference",
+              "slop",
+              "copy",
+              "type",
+              "color",
+              "imagery",
+              "layout",
+              "motion",
+              "phone",
+              "platforms",
+              "swiftui",
+              "android",
+              "paywall",
+              "library",
+              "review"
+            ],
+            "description": "Which guide (default \"process\")."
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    }
+  ]
+}

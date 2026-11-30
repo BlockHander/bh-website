@@ -1,0 +1,54 @@
+# Vault: trading platform hero
+
+Build the first screen of a trading platform for stocks and crypto. Not a dark dashboard with a thin line: **the market is a landscape at blue hour.** The live price is the crest of a dark ridge standing over still water, and the present is a low sun that sits exactly on the last price. The light follows the market. The order ticket is a slab of smoked glass that rides the live price. Everything works: crosshair, markets, timeframes, an order that fills.
+
+No pictures. The whole scene is canvas and CSS, so it reacts to data and to the pointer.
+
+## Layers (back to front)
+1. **Sky** (CSS): `#03070c` at the top → `#06141e` 34% → `#0b2631` → `#153842` at the waterline, then near-black water below it. A wide teal glow `rgba(40,84,98,.5)` sits on the waterline at 62% of the width.
+2. **Far range** (its own canvas, `filter: blur(1.6px)`, 80 px wider than the screen): three ridges made from the same market on the three longer timeframes, smoothed (moving average 1, 3, 5 points), 96 points each, alternate ones mirrored. Nearest first: fill `rgb(10,27,36)` at 96%, `rgb(22,54,68)` at 70%, `rgb(44,88,106)` at 42%, each fading to 38% of its own alpha at its foot (haze), with a 1 px crest in the light colour at 7–15%. They stand 0.5–1.12, 0.78–1.34 and 1.02–1.56 chart-heights above the waterline, 26% lower on the left so they clear the copy. Each is mirrored under the waterline at 26% height and 34% alpha. Redrawn only when the market changes.
+3. **Sun** (CSS, `mix-blend-mode: screen`, moved every frame to the last price with `translate3d`): a halo 170cqi wide (`closest-side` radial: light colour 62% → 30% at 7% → 13% at 20% → 5% at 42% → 0 at 72%) and rays (a `repeating-conic-gradient` of three faint streaks at 7/4/6%, blurred 5 px, masked to fade by 68% of the radius, one turn every 240 s).
+4. **Fog** (CSS): one SVG `feTurbulence` tile (fractalNoise, baseFrequency `.0032 .011`, 4 octaves, stitched, coloured `rgb(143,189,204)` with alpha from the noise), 1400 px wide, repeating, drifting left over 110 s, screen-blended at 34%, masked to a band above the waterline. A second, thinner band (26%, 70 s, other direction) lies over the water in front of the ridge.
+5. **The ridge** (main canvas, sharp, device-pixel-ratio aware):
+   - water: a darkening gradient below the waterline; a flattened pool of light under the sun (radial, scaled 0.22 in y); a glitter path of 44 short strokes that widen toward the lens and shimmer on sine waves; the ridge mirrored at 30% height in near-black; volume as short bars hanging under the waterline (max 24 px), lit near the sun.
+   - face: the area under the price, opaque `rgb(4,10,14)` → `rgb(6,14,19)` so it hides the sun behind it. Past the last price the land falls away to the water on a smoothstep slope (no crest line) and dissolves to 20% alpha. On the face: a radial wash of the light colour from the sun (30% → 0 over 0.36 of the width), and six strata, the crest repeated at `(k/7)^1.35` of the way down to the water, 1 px, 4% cool grey on the left rising to 36% light colour at the sun.
+   - crest: drawn segment by segment as rim light. Intensity `0.16 + 0.84·e^(−3.1·d)` where `d` is the distance back from now (0–1), times `0.74 + 0.26·slope` so flanks facing the sun catch more. Colour runs from cool grey `rgb(168,196,210)` to the light colour to white-hot in the last stretch; width 1.15–2.4 px. Two wide additive passes (18 px at 7%, 7 px at 16%) over the last 60 and 44 points make it bloom.
+   - the sun's bloom over the edge of the ridge: white core, light colour to 0 at ~100 px, breathing ±7 px, with a 380 px anamorphic streak 1.5 px tall.
+   - price scale: ticks and labels on the right edge only (left on phones), no grid lines. Live price: a dashed line from the sun to a tag in the light colour with dark text. A ring breathes out from the last price every 2.2 s.
+6. **Dust** (a half-resolution canvas, `blur(3px)`, screen): 34 motes drifting up and right, brightest where they cross the light.
+7. **Near the lens** (SVG path, `#010304`, `blur(13px)`): a dark bank along the bottom edge.
+8. Grain (SVG noise, overlay, 11%) and a vignette. Then the interface.
+
+**Depth under the pointer** (eased at 5% per frame): far range −12 px, fog −6 px, mist +10 px, dust +22 px, the near bank +34 px. The ridge itself never moves, so the crosshair stays exact.
+
+## Copy
+- Nav: mark (a ridge line with a sun in the light colour) + "Vault" · Markets · Pro · Earn · API · Pricing · Log in · [Open an account] (glass pill).
+- Eyebrow (mono, 12 px, a glowing dot): "Markets open · 2,400 instruments".
+- H1: "Stocks and crypto, / traded from one balance."
+- Sub: "One flat 0.08% fee and orders filled in a median 4 ms. Your cash sits in segregated accounts at tier-one banks."
+- Button: "Open an account →" (white pill, a glow in the light colour under it). Link: "See every fee".
+- Bottom left, a glass pill of four markets: BTC 97,412.38 +2.41% · ETH 3,412.56 +1.12% · NVDA 182.44 −0.62% · AAPL 228.17 +0.38%. Bottom right: 1H · 1D · 1W · 1M · 1Y.
+
+## The ticket (322 px, glass hardware)
+Smoked glass: `linear-gradient(180deg, rgba(20,31,37,.5), rgba(6,11,14,.68))`, `backdrop-filter: blur(26px) saturate(1.5) brightness(1.08)`, radius 22, a 1 px lit top edge (white 20%), a hairline all round, deep shadow. Its **left edge catches the sun**: a 2 px line and a soft radial of the light colour at the height where the price meets the glass, with a 24 px lead and a small ring joining price to ticket. It sits 68 px right of the last price and follows it up and down (lerp .12), never off screen.
+Inside: coin, pair and name, the live price in rolling digits with the day's change; a machined Buy/Sell switch (a recess with inner shadow; a lit key in the light colour that slides on a spring; white for Sell); a recessed well with "Amount", `$ 2,500` in mono 24 px, and **a rail**: 21 minor and 5 major ticks, lit up to the amount, a white needle you drag along your balance (a real `input type=range`), "20% of $12,480.00" and a Max chip; "You get ≈ 0.025673 BTC", "Fee 0.08% $2.00"; the button "Buy BTC" (lit gold glass). Pressed, the label slides up and "✓ Filled at 97,378.20 · 3.8 ms" slides in, **and a wave of light runs back down the ridge** (the sun, pool and face flash, 1.1 s). It resets after 2 s.
+
+## Type
+Red Hat Display (400/500/600/700) and Red Hat Mono (400/500/600) from Google Fonts. H1 500, `clamp(38px, 4.1cqi, 62px)`, line-height 1.03, tracking −.035em. Sub 16 px. Every number in the mono, tabular.
+
+## Colour
+Ground `#04070a`, text `#eef3f5`, secondary `rgba(238,243,245,.7)`. Haze teal `#153842`. One light, a prop: gold `#ffc56b` (also ice `#8fdcff`, mint `#8dffc0`). It colours the sun, the crest, gains, Buy. Losses `#ff8f80`. Text on the light colour `#0b0d0c`.
+
+## Motion
+- The price ticks every 0.55 s (a random step, eased 12% per frame); every 2.4 s a point is committed and the ridge slides one step left, continuously.
+- New market or timeframe: the ridge morphs point by point in screen space over 0.85 s (ease-out cubic), each line on its own scale, and the far range morphs with it.
+- Crosshair: a hairline, a white dot with a cool glow on the crest, and a glass label with price and time.
+- Paused off screen (IntersectionObserver). Reduced motion: drawn once and still; switching jumps without the morph.
+
+## Sound
+Triangle-wave ticks, 35 ms, gain ≤ .05: 880 Hz market, 660 Hz timeframe, 1100/820 Hz buy/sell, 1900 Hz per 5% on the rail (1500 Hz on each quarter), and two rising notes when an order fills. Silent before a gesture and while `<html data-cd-mute="1">`.
+
+## Smaller screens (container queries)
+- ≤1240 px: the last price sits at 60% of the width. ≤1100 px: at 52%, and the nav links and the prices in the market pill go.
+- ≤900 px: the last price at 84%; the ticket docks along the bottom as a two-row panel (pair and price; switch and amount; the button), the rail and rows hidden; the waterline rises above it; timeframes sit just above the ticket.
+- ≤560 px: headline 33 px; the waterline 268 px from the bottom so a strip of water with the glitter path shows between the ridge and the timeframes; the last price at 72% so its tag is clear of the sun; scale labels on the left.

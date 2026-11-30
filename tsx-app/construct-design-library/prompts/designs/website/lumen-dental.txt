@@ -1,0 +1,51 @@
+# Lumen Dental Studio: rebuild brief
+
+## What it is, for whom
+
+A one-page site for **Lumen Dental Studio**, the practice of Dr. Adrian Kovač, an oral surgeon and implantologist in River North, Chicago. The visitor needs an implant, veneers or a new arch and fears two things: the chair and the bill. The page answers both with the surgeon's face, plain prices and a planner that turns "how much will my mouth cost" into a number and a monthly payment. Tone: calm, exact, warm, in the doctor's first person.
+
+## Layout at 1440
+
+Everything sits in rounded panels (radius 2.6 cqi, max 36 px) with a 16 px gutter on white. Content margin 4.4 cqi (64 px). A dark pill bar with a lime "Get a consultation" rises at the bottom once the hero is past.
+
+## Type
+
+**Onest** (Google Fonts, 300 to 800), one family for everything. Headlines 600, tracking -0.04em to -0.06em, line height 0.9 to 1.02; the second half of most headlines turns grey (`#84898f`). Hero name 8.6 cqi (124 px), section heads about 4.6 cqi, card titles 19 px 600, body 17 px 400 at 1.5, chips 13 px 500. Tabular figures. Onest lacks "č": draw the caron.
+
+## Colour tokens
+
+white `#ffffff`, panel `#ececee`, panel-2 `#dcdee1`, hero gradient `#d4d4d2` to `#cbcbc9`, ink `#15171a`, mid `#6c7178`, light `#a7abb1`. **Accent lime `#c6f24a`** with a darker edge mixed from it (about `#9fd11b`). Lime means one thing: what you can press or chose. Alternates: aqua `#7fe3d6`, coral `#ff9e85`; every tint is mixed from the accent.
+
+## Sections
+
+1. **Hero** (one grey panel, 868 px tall): the nav inside it (lime tooth logo, five links, a phone pill, a lime "+"). Left column from 21% of the height: chip "Oral surgeon & implantologist", "Adrian" in grey and "Kovač" in ink, a paragraph, a lime "Book a consultation" pill and a grey "See treatments", then two counters (20+ years, 600+ implants a year). Right 78%: the portrait, masked in from the left. Three glass badges (white 42%, 16 px blur) float 9 px up and down with credentials.
+2. **Fan** (the section is 145% of the viewport tall and pins): chip, "What brings patients / to me", two lime arrow buttons. Five cards (340 px wide, 1.2 tall, a white label strip): Fear of the chair, A smile you hide, A missing tooth (centre), Extractions, Failing teeth or dentures (solid lime with a hand-drawn "All-on-4"). As it pins, the pile spreads into an arc (0.76 card widths apart, 3 to 9 degrees a step, lift by distance squared). Arrows shift it a card.
+3. **Technology**: "Implants for every clinical case". A glass jaw render in the centre on a pulsing lime glow, inside four concentric grey rings and lime ripples (5 s), small satellites orbiting (60 s a turn). Four notes appear 420 ms apart; "Learn more" preselects that treatment and glides to the planner.
+4. **Planner**: see below.
+5. **All-on-4**: "When full-arch restoration / is the right answer"; six white cards slide left with the scroll over a giant white ghost "All-on-4".
+6. **Calm**: "Nervous? Good. / We planned for that." Three tiles: lime "IV" sedation, grey "10yr" warranty, black "0%" financing, each with a Before quote and an After answer in small ink tags.
+7. **Reviews**: five lime stars, "4.9 from 612 patient reviews", a marquee of six grey quote cards (38 px a second), faded at both edges.
+8. **Clinic**: the room photo (settles from a 1.15 zoom as it enters); a grey card with address, hours and two buttons.
+9. **Footer** (near black panel): "One CT scan. / Every answer." very large, a lime button, four columns, fine print.
+
+## The planner (the widget)
+
+Three columns. Treatments: five radio rows with their price per tooth or per arch, a sedation switch (oral +$250 or IV +$650), and a 12 / 24 / 36 month segmented control. The arch: an SVG upper arch of 14 teeth numbered 2 to 15, laid along an ellipse by arc length so molars get more room; tap to toggle; a big count in the middle with the last tooth's name; a tip line under it. The estimate: a black card with the treatment name, price range, visits, time to final smile, the monthly payment in lime at 72 px, the terms with APR, a phone field and a lime "Reserve a free CT scan consult". Numbers tween over 700 ms (expo out). Full-arch treatments lock the arch and fill it pale lime. Submit checks for a tooth and a 10-digit number, then shows "CT consult reserved".
+
+**Self-demo**, when the planner is 78% into view: a 28 px lime cursor with an ink ring glides (520 ms in-out) to Veneers, taps the six front teeth 300 ms apart, picks 24 months, types a number at 26 characters a second and presses reserve. Any real press stops it. It does not run with autoplay off or reduced motion.
+
+## Imagery
+
+Clean, bright clinical studio photography, cool white light, soft grey shadows, a lime object in most frames. **dentist**: the surgeon, about forty, shaved head, thin metal glasses, white coat over navy scrubs, hands clasped, on a light grey wall, eye level, waist up. **implant**: a 3D render of a translucent glass lower jaw with one titanium implant and crown, lit lime from below, on white. **smile**: a tight crop of a natural smile in soft daylight. **surgery**: surgeon and assistant in lime-green gowns and caps under a surgical lamp. **room**: a white curved treatment room, grey chair, a lime stool, daylight window.
+
+## Motion
+
+Ease `cubic-bezier(.16,1,.3,1)`. Hero: panel scales from 0.955 (1.2 s), portrait settles from 1.16 (1.8 s), name lines rise, nav drops in at 0.45 s. Headline words rise from masks; counters count up. Scroll moves only transform and opacity.
+
+## Phone (390)
+
+The hero becomes a column: copy first, then the portrait 400 px tall, faded in from the top; a burger opens the links. The fan spreads to 0.56 card widths. Tech notes go two by two, the planner and tiles stack, the sticky bar keeps only its button.
+
+## Access
+
+One h1. Treatments and terms are radio groups (arrow keys); each tooth is a focusable checkbox (Enter or Space). Errors use role="alert". Reduced motion shows everything finished and still.

@@ -1,0 +1,37 @@
+{
+  "catalog": {
+    "slug": "pod",
+    "kind": "app",
+    "category": "Music"
+  },
+  "design": {
+    "slug": "pod",
+    "title": "Pod",
+    "kind": "app",
+    "what": "design",
+    "component": "Pod",
+    "file": "components/design/Pod.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=pod&part=code&key=[REDACTED]",
+    "promptUrl": "https://www.tobiadonadon.com/api/mcp?file=pod&part=prompt&key=[REDACTED]",
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/apps/pod/cover.webp",
+        "saveTo": "public/design/apps/pod/cover.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=pod&part=code&key=[REDACTED]\" -o components/design/Pod.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/pod/cover.webp\" -o public/design/apps/pod/cover.webp"
+    ],
+    "inline": false,
+    "characters": 26504,
+    "parts": 2,
+    "prompt": true,
+    "lessons": [],
+    "tastes": [
+      "screen-is-the-thing"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=pod"
+  },
+  "instructions": "# Pod · App screen from Construct Design\n\nA podcast's Now Playing over full-bleed cover art. The scrubber is cut into the episode's chapters: drag it and the chapter name changes with a tick at each border. The transcript lights up word by word; the speed pill speeds it all up.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=pod\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=pod&part=code&key=[REDACTED]\" -o components/design/Pod.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/apps/pod/cover.webp\" -o public/design/apps/pod/cover.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"pod\" and what \"code\". The file comes inline in 2 parts.\n\n## Use it\nIt is one 393×852 iPhone screen. In a React or web project, render `<Pod />`. For a native app it is the specification: get the rebuild prompt (get_design with what \"prompt\") and build from that, SwiftUI first.\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** Schibsted Grotesk (neo-grotesk, display).\n- **Colour:** dark blue-black ground #03171c, ink #ffffff, one accent: mint #8ff5e4; neutrals #000000.\n- **Tuned to take** (its `accent` prop): #8ff5e4, #ffd36b, #ffffff. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 2px, 3px, 14px, 18px, pills.\n- **Curves:** `cubic-bezier(.3,1.35,.5,1)`.\n- **Made of:** glass, grain, color-mix, sound, pointer.\nFiled under **The screen is the thing** (`screen-is-the-thing`). Those rules are what to keep when you make it theirs: design_taste with taste \"screen-is-the-thing\" has them in full, beside its sibling designs.\n\n## What is in the file\nFrom the comment at its top (26,504 characters of code follow it in the file; read the file after the command has written it):\n\nPOD · iPhone app screen (Music)\n\nA podcast's Now Playing. The cover photograph fills the screen and sinks\ninto the deep colour of its own water; the episode sits on top of it. The\nscrubber is cut into the episode's chapters, so you can see its shape: drag\nit and the chapter name above changes, with a tick each time you cross into\na new one. Under it, the transcript follows the voice word by word.\n\nIt plays on its own: the clock runs and the words light up. Tap the speed\npill to cycle 1× → 1.2× → 1.5× → 2× → 0.8× (everything speeds up with it),\nskip back 15 or forward 30, pause.\n\nOne file, React only. Schibsted Grotesk from Google Fonts.\n\n  <Pod />\n  <Pod accent=\"#ffd36b\" cover=\"/my/cover.webp\" />\n\nProps\n  cover    the episode art                                          \"/design/apps/pod/cover.webp\"\n  accent   the spoken word and the active chapter                    \"#8ff5e4\"\n  ground   the colour the art sinks into                             \"#03171c\"\n  sound    chapter ticks, speed and play clicks                      true\n\nRoot is the 393×852 screen. Keyboard: the scrubber is a slider (←/→ 15 s,\nPageUp/PageDown by chapter); every control is a button. Reduced motion: the\nwords still advance, nothing slides.\n\n## Another stack\nFor SwiftUI, React Native or a different web framework, the full rebuild prompt: get_design with slug \"pod\" and what \"prompt\", or `curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=pod&part=prompt&key=[REDACTED]\" -o Pod.prompt.md`.\n\n## Make it theirs\n\nThis is one 393x852 iPhone screen written in React. In a React or web project it runs as it is. **In a native app it is the specification:** call get_design again with what \"prompt\" and build from that, SwiftUI first (design_guide kind \"app\", topic \"swiftui\").\n\n**Change:**\n- **The content** becomes their real data in a mid-use state: some done, one overdue, one new. Uneven, believable numbers. Names from their world.\n- **The one colour.** Give the tone or accent prop their colour and one role (the action, or \"today\", or \"done\").\n- **Currency, units, language** through the props.\n- **The demo, off.** Some screens show themselves when left alone. In a product that stops: pass autoplay={false} where the file has it, or remove the idle demo.\n- **The words** in their voice. Labels say what the thing is. No greeting header, no cheering.\n\n**Never change:** the interaction the screen is built around (its trigger, its physics, its timing), the one-hero hierarchy, the 44pt targets. Do not add a tab bar with a \"+\" in the middle, a stack of cards, emoji icons or a gradient background.\n\n**In a native build:** delete the drawn status bar and home indicator (the system draws them) and respect the safe areas. Every synthesized tick or click becomes a haptic. Liquid Glass only on the navigation layer.\n\n**Before you say done:**\n1. The smallest phone (375x667): the core object and the primary action are still there.\n2. The largest Dynamic Type size: nothing truncates into nonsense.\n3. Dark mode designed, not inverted. VoiceOver labels on icon-only controls. Reduce Motion: cross-fades, no information lost.\n4. design_guide kind \"app\", topic \"review\": run the scan and score it."
+}

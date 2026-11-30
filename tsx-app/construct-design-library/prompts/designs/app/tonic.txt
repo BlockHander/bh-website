@@ -1,0 +1,78 @@
+# Tonic: six readings on tiles of living colour (iPhone)
+
+Build the board of Tonic, an app fed by a wrist band. Black ground with a fine dot grid, a bold one-word title, and a two-column grid of six rounded tiles. Each tile is one reading on its own saturated, slowly drifting gradient, with one drawing that moves: a travelling wave, a ring, a waveform, a scatter of bubbles, a slider, a row of dots. Under the grid: two page dots and a bar of three controls (a glass cross, a small Edit chip, a white tick). No tab bar, no cards with shadows, no charts with axes and numbers. Readings are plain; nothing gives advice.
+
+Build it in **SwiftUI first** (iOS 26), then notes for React Native and the web.
+
+## Tokens
+- Ground `#000000` with a dot grid: white 17% dots, 0.7 pt radius, every 8 pt.
+- Type: **Inter Tight** (Google Fonts), 300 for the big numbers, 500/600 for labels, 700 for the title. Status bar in SF. Numbers tabular.
+- Text on tiles: white; second lines white 56%; bottom words white 60%.
+- Tile radius 22 (continuous), inner hairline white 10% plus a top edge white 16%. Film grain over every tile (fractal noise, frequency .85, two octaves, grey, overlay at 34%).
+- Curves: spring `cubic-bezier(.3, 1.4, .5, 1)` (SwiftUI `.spring(response: 0.45, dampingFraction: 0.62)`) for things that land; ease-out `cubic-bezier(.2, .8, .2, 1)` for things that follow the finger.
+
+## Layout (393×852 pt)
+1. **Status bar** 0–54: 9:41, signal, Wi-Fi, battery, white.
+2. **Header** y 58, 44 high, x 20 to 375: the title "Now" (34/700, tracking −2.8%) on the left; on the right "Band synced 9:38" (13/500, white 52%) after a 6 pt lime dot `#B6F24A` whose halo breathes every 2.6 s.
+3. **Grid**: side margins 10, gap 9, so tiles are 182 wide. Four tall tiles 182×218 at (10, 112), (201, 112), (10, 339), (201, 339); two short tiles 182×104 at (10, 566) and (201, 566).
+4. **Page dots** y 728, centred: a 14×5 white pill and a 5 pt dot at white 34%, 5 pt apart.
+5. **Bar** y 756, 56 high, x 22 to 371: left a 56 pt glass circle (white 7%, hairline white 20%) with a cross (2 pt stroke); centre a chip 32 high, radius 16, `#1B1B1D`, "Edit" 12.5/600; right a 56 pt white circle with a near-black tick (2.2 pt).
+6. Home indicator, white, 134×5, 8 pt from the bottom.
+
+Every tile: label at (13, 12), two lines of 13.5 with line height 1.16: the name in 600, the second line in 500 at 56%. Tall tiles carry a big number centred at y 62 (46/300, tracking −3%) and a small word at the bottom left (13 from the left, 12 from the bottom, 12.5/500). Short tiles carry their value top right (26/300, 13 from the right, 9 from the top).
+
+## The six tiles
+Each ground is a flat gradient plus two or three soft lobes: radial gradients from a solid core to transparent at the edge (no blur filter). Positions are the lobe's box inside the tile.
+
+| tile | flat ground | lobes (colour, box x, y, w×h) |
+|---|---|---|
+| Rhythm | top to bottom `#7A3A12` → `#C8541A` 46% → `#E98A1C` | lime `#B7F03A` core to 22%, (10, −30, 170×300) · pale `#E6F76A`, (30, 96, 150×190) · dark olive `rgba(52,36,6,.82)` core to 40%, (−70, −110, 320×200) |
+| Water | 200° `#18A7A0` → `#0C6F78` | `#7DF3E6`, (40, −70, 230×230) · `#06454F`, (−90, 90, 240×240) · `rgba(40,190,230,.7)`, (60, 110, 190×170) |
+| Noise | top to bottom `#E0186C` → `#F02A82` 55% → `#C81466` | plum `#2A0620` core to 34%, (−9, 24, 200×210), swelling .9 → 1.14 over 4.6 s · `rgba(255,92,150,.8)`, (−60, −120, 300×200) |
+| Movement | top to bottom `#071226` → `#030812` | `rgba(28,96,214,.62)`, (−4, 20, 200×200), swelling over 6 s · `rgba(20,150,170,.3)`, (70, 120, 170×150) |
+| Move goal | cool `#5D5674` mixed toward hot `#C2452A` by the value (0 at 20 min, 1 at 90) | a light (hot 45% + `#FFA25E`, or `#C9799A` when cool), (−80, −20, 220×170), which slides right by value × 150 pt · `rgba(70,62,96,.9)`, (80, −60, 190×170) · a pale band (−40, 44, 260×130) at 55% |
+| Streak | left to right `#D8431A` → `#A33A3C` 46% → `#2B2F8C` | `#FF6A1F`, (−70, −50, 200×200) · `#2F3FD6`, (76, −34, 150×150) · `rgba(24,14,40,.6)`, (30, 40, 150×110) |
+
+Lobes drift between two positions, easing in and out, back and forth forever, on clocks of 9, 11 and 13 s: (−10, 6) → (14, −10) scale 1 → 1.12; (8, −8) scale 1.08 → (−12, 12) scale .94; (0, 10) scale .96 → (6, −14) scale 1.1.
+
+**Rhythm** · "Rhythm" / "Breath and pulse". A wave area 158×56 at (12, 118): a hairline through the middle (white 70%), a main wave (`#FBFFD6`, 1.4 pt) and a second, fainter one (60%, 1 pt) almost opposite it, so together they draw lenses. Main: `sin(x/158 · 2.7π − phase) · 12 · env(x)`, second: the same with phase + 0.84π and amplitude 9, where `env(x) = min(1, 0.22 + x/158 · 1.25)`. The left 22% fades to nothing. The phase moves 1.05 rad a second. A white triangle (9 wide, 7.5 high, pointing down) rides the main wave at 72% of the width, its tip 3 pt above the line. The number is `71 − wave height` under the marker, so it swings between 59 and 83. Bottom word: "In step" at 74 or more, "Drifting" at 68 or less, unchanged in between.
+
+**Water** · "Water" / "Of 2.4 litres". A ring of radius 44 centred at (91, 116): a 1 pt track (white 30%) and a 2.25 pt white arc with round caps starting at twelve o'clock. The percentage in the middle (38/300) with a small "%" raised to its right (13/500, white 70%). A bead of light, `#E9F78A`, sits on the end of the arc and travels with it: a 3 pt dot, a 5.5 pt disc at 30% behind it, and a 9 pt halo that breathes between 72% and 118% of its size (20% to 8% opacity) over 2.4 s. Bottom: "1.5 L in" (the percentage of 2.4 L, one decimal).
+
+**Noise** · "Noise" / "Around you". "42" with a small "dB" at its baseline. A waveform of 25 bars centred at y 150: 1.5 pt wide, 3.5 pt apart, heights `5 + 34·e^(−(i−12)²/26)`, white 50%, the five in the middle `#FFC46B`. Each bar flickers between 38% and 100% of its height on its own clock (0.5 to 1.1 s, alternating). Bottom: "Quiet" (or "Lively" above 50).
+
+**Movement** · "Movement" / "By the hour". A crosshair of two hairlines (white 20%) inside the box x 16–166, y 62–174, over a faint 15 pt dot grid that fades out from the middle. Thirteen bubbles lit from the top left (pale blue core, `#3FA8FF`, darker rim, a soft 10 pt glow), radii 2.5 to 9, clustered around (96, 122); the smallest at 55%. Each one sits on a spring (stiffness 30, damping 4.6) to its home, which wanders ±4.5 pt on its own slow sine, and breathes ±14% in size. Bottom corners: "Early" and "Late".
+
+**Move goal** · "Move goal" / "Minutes a day", value "45" top right. A 3 pt track (white 22%) from x 12 to 170 at y 70; a fill from the left edge to the value that fades in from transparent to warm white; a white triangle (12×9, pointing up) under the track at the value.
+
+**Streak** · "Streak" / "Days on goal", value "5" top right. Seven dots spread from x 14 to 168 at y 72: the first five 8 pt and white, the rest 4 pt at white 50%.
+
+## Behaviour
+- **Press a tile**: it dips to 95.5% (100 ms) and springs back, and its drawing answers.
+  - Rhythm: the waves run about eight times faster, decaying over a second. With a pointer, the marker goes where the pointer is and the number reads the wave there.
+  - Water: the ring empties in 380 ms, then fills to the next reading (64 → 71 → 58 → 80 → …) in 950 ms, easing out; the number is drawn from the same tween, so it counts with the arc.
+  - Noise: the bars stretch to 175% for half a second and spring back; the reading jumps to 61, then counts back down to 42.
+  - Movement: every bubble gets a kick away from the middle (150–260 pt/s) and swims home.
+  - Streak: a hop runs along the dots, 70 ms apart, and a sixth day lights for two seconds.
+- **Move goal** is a slider: drag anywhere on the tile, steps of 5 from 20 to 90. The marker and fill follow the finger; released, they glide (600 ms). The tile heats with the value.
+- **Edit**: the chip grows to read "Tap two to swap" and every tile wiggles (−0.85° to +0.95°, 0.26 s, alternating, neighbours out of step); the tick pulses. Tap a tile: it lifts (103.5%, a 2 pt white ring). Tap another of the same size: they slide to each other's places (560 ms spring). The tick keeps the order; the cross puts back the order from before Edit.
+- **Outside Edit**: the tick refreshes all six tiles in a wave, 120 ms apart; the cross closes the board (it shrinks to 90% and fades) and, in the demo, brings it back after 0.9 s.
+- **Left alone**, every 2.6 s the screen does one thing by itself, silently: Rhythm, Water, Noise, Movement, the goal glides (45 → 75 → 30), Streak, then Edit turns on and two tall tiles swap, then Edit turns off. Any touch stops that for 6 s. Nothing runs while the screen is off screen.
+- **Sounds** (tiny, synthesized, ≤ 60 ms, peak gain ≤ 0.06): every tile a low triangle tap (190 → 130 Hz); Rhythm a rising sine (520 → 980); Water four rising ticks from 700 Hz as it fills; Movement a falling sine (880 → 440); the slider one tick per step, 900 to 1800 Hz with the value; Edit two rising notes; the tick 660 then 990 Hz; the cross a falling note.
+- **Reduce Motion:** colours, waves, bars and bubbles hold still; numbers change without counting; tiles change places without sliding; nothing plays by itself.
+
+## SwiftUI notes
+- The grid: six views in a `ZStack(alignment: .topLeading)`, each `.offset` to its slot from an `order` array, so a swap is `withAnimation(.spring(response: 0.5, dampingFraction: 0.62)) { order.swapAt(a, b) }`. Or `LazyVGrid` with `.matchedGeometryEffect`.
+- Tile grounds: `MeshGradient` (iOS 18+) with animated control points gets very close; or a `Canvas` in `TimelineView(.animation)` filling three `RadialGradient` ellipses, clipped by `RoundedRectangle(cornerRadius: 22, style: .continuous)`.
+- The wave: `TimelineView(.animation)` + `Canvas`, two `Path`s sampled every 3 pt; the marker and the number come from the same function.
+- The ring: `Circle().trim(from: 0, to: shown / 100).stroke(style: StrokeStyle(lineWidth: 2.25, lineCap: .round)).rotationEffect(.degrees(-90))` with `shown` animated; the number as `Text` with `.contentTransition(.numericText(value:))`.
+- Bubbles: a small particle model stepped in `TimelineView`, drawn in `Canvas`.
+- The slider: `DragGesture(minimumDistance: 0)` on the whole tile, `.accessibilityAdjustableAction` for VoiceOver; `.sensoryFeedback(.selection, trigger: goal)`.
+- Wiggle: `.rotationEffect` driven by a repeating `.easeInOut(duration: 0.26)` animation with alternating delays.
+- Haptics: `.impact(weight: .light)` on tiles, `.success` on the tick.
+
+## React Native notes
+`react-native-skia` for the tile grounds (radial gradients in a clipped `Group`), the wave (`Path` rebuilt in a `useFrameCallback`) and the bubbles; `react-native-reanimated` for the dips, the swap (`withSpring` on shared x/y per tile), the wiggle (`withRepeat(withTiming(...), -1, true)`) and the ring (`useDerivedValue` feeding both the path's `end` and the text); `react-native-gesture-handler` `Pan` for the slider; `expo-haptics` in place of the sounds.
+
+## Web
+One React file, no libraries. Lobes are absolutely placed elements with `radial-gradient(closest-side, …)` animated with `transform` only; the wave and bubbles are written straight to the DOM in one `requestAnimationFrame` loop that stops when the screen is off screen (IntersectionObserver); the goal tile's colour is `color-mix(in srgb, hot calc(var(--v) * 100%), cool)`.

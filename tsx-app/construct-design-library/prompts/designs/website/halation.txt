@@ -1,0 +1,39 @@
+# Halation · studio hero
+
+The first screen of a studio that designs calm interfaces for AI products. A dark rounded stage sits on a pale grey page. Through the stage runs a river of light that is drawn in code, not a picture: hundreds of small rectangular shards flowing toward the viewer along a curved course, white-hot and dense down the middle, thinning and breaking into the spectrum at the banks. It begins as a point of light far away at the top right (half hidden behind the glass nav), swings left, and widens as it comes down past a standing figure and under a giant word. The river never rests, and every three seconds a pulse of brighter light travels down it.
+
+## Image (one)
+
+`figure.webp` (341×780, RGBA, about 40 KB). Prompt (portrait, transparent background):
+"Full-body studio photograph of one person standing upright, seen from directly behind (back of the head and the back of a long coat, no face). A tall slim adult with short dark hair, long dark wool overcoat below the knee, dark trousers and boots, the coat hem lifting slightly to one side as if in a light wind, arms relaxed, the left hand holding a long thin straight wooden staff that stands vertically beside the body and rises a little above the head. Almost a black silhouette. A very bright white-warm light comes from the ground below and beyond the person: a thin glowing rim along the legs, the coat hem, the sides of the coat, the shoulders, the hair and the staff, strongest at the boots. Real photograph, 85mm, fine film grain. Whole figure in frame, centred. Fully transparent background: no ground, no shadow, no haze, no text."
+Then pull the colour halfway to neutral and deepen the shadows (gamma 1.28) so only the rim carries light.
+
+## Layers (back to front, inside the stage)
+
+1. Stage: inset 26px from the page (page #d9dad5), radius 28px, colour deep ink green #0c1715 with a radial lift toward the top right (mix 22% of #3d5f55) and a darker far corner.
+2. Back canvas: the river behind the figure (see Motion). Buffer about 1040px wide, stretched to the stage.
+3. Figure: 33.5% of the stage height, boots on the river's centre line at 61% of the height (about 39% across). The lowest 4.5% fades a little, so the light blooms over the soles. A soft dark pool under the boots is drawn on the back canvas.
+4. Front canvas: the shards that are nearer than the figure, and the bursts.
+5. Shade: the stage colour rising from the bottom (86% → 52% at one fifth → clear at 44%) and in from the right (70% → clear at 36%), so the word and the copy keep their contrast.
+6. Grain: fractal noise, 13%, overlay.
+7. Nav: a glass bar 14px inside the stage, 68px high, full radius, white at 10% with a 1px white 14% rim and backdrop blur 22px. Left: Work · Method · Notes · Contact (16px, 500). Centre: "Halation" (21px, 500). Right: a white pill "Start a project" with a round black arrow dot.
+8. Copy: h1 "Software that waits for you." (27px, 400, -0.018em) at 70% across, 44% down. Bottom right, same left edge: a small line with an amber pulsing dot "Booking spring 2027 · 3 of 5 places left" (12px, 70%), the paragraph "Halation designs the quiet layer between people and their models: interfaces that listen first and speak when it matters." (16.5px, line 1.38), then the white pill again.
+9. Giant word, bottom left: "Afterglow", Inter Tight 400, 14.3% of the page width (about 206px), tracking -0.045em, colour #f7f6f1. Its fill is a background clipped to the text: the solid colour, and over it a radial gradient that sits below the baseline where the river passes behind the word.
+
+Type: Inter Tight 400 and 500 only. Ink on the stage #f6f5f0; pills #f7f6f1 with #101312.
+
+## Motion
+
+- The course: depth z runs 0 (far) to 1.1. y = H·(0.085 + 1.06·z^1.45); x = W·(0.86 − 0.5·sin(2.25·z)); half width = W·(0.008 + 0.25·z^1.6). On top of x: a slow sway (W·0.04·sin(0.23t + 2.4z) + W·0.012·sin(0.41t + 5.1z)) and a bend, both fixed to zero at the far end and held to 12% around the figure, so the river always passes under the boots.
+- Shards: 1,700. Each has a lane (roughly normal across the width, a few beyond the banks), moves at dz/dt = 0.12 + 0.44·z^1.4 a second and is born again at the far end when it leaves. Size 1.7 + 17·z^1.55 px; near-square tiles in the middle, narrower at the banks; each is a rectangle turned along its own direction of travel (±0.15 rad of its own), stretched by its screen speed × (0.012 + 0.085·lane² + 0.05 near the bottom) seconds of blur. Colour: warm white in the middle, mixed toward orange, amber, red, green, teal, blue, violet, pink from 20% to 80% of the half width (warm bank, cool bank, mixed). Additive blending; a slow twinkle; 70% dimmer from z 0.68 on.
+- River bed: soft white stamps along the course (wide at 8.5%, half-width at 20%), an orange one on one bank and a blue one on the other at 5%, and a larger white and blue bloom at the far end.
+- Bloom: each canvas is shrunk to one sixth and drawn back over itself at 60% (50% in front).
+- Pulses: one every 3.1 s from the far end, moving at 0.16 + 0.62·z^1.3; within ±0.075 of it shards are 2.5× brighter and a third larger and the bed brightens. As it passes the figure the image's brightness rises to 2.1×. As it passes the word (±0.16) the word's gradient goes from 12% to full, in pairs of hues that change each pulse: orange/teal, blue/pink, amber/green-teal, red/blue, violet/orange.
+- Left alone, a slow hand of its own also bends the river (up to 6% of the width, moving up and down the course). It stops for 6 s after a touch.
+- Pointer: the river bends toward the pointer (half the distance, at most 8.5% of the width, eased at 2.6/s) around the pointer's depth. Press: 54 shards fly out from that point and slow (0.5–1.2 s), a pulse starts from there, and a 60 ms shimmer plays (band-passed noise 4.2→8.2 kHz with a short sine 990→1480 Hz, very quiet).
+- Before the script runs a few CSS radial gradients stand where the river will be, then fade out in 0.5 s.
+- Pauses off screen and in a hidden tab. Reduced motion: one finished frame with a pulse resting at the figure; a press redraws it with the pulse where you pressed.
+
+## Phone (390×844)
+
+The stage fills the screen (8px inset, radius 26px). The river starts top right and runs down the middle: x = W·(0.9 − 0.4·sin(1.9·z)), half width W·(0.018 + 0.5·z^1.6), 950 shards. The figure is 27% of the height with its boots at 54.5%. The nav keeps the name and the pill; the links go. The h1 (25px) and then the paragraph, the pill and "Booking spring 2027" sit top left on the dark, at most 54% wide. The word sits at the bottom at 21.6% of the width.

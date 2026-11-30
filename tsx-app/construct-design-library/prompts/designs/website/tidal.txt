@@ -1,0 +1,31 @@
+# Tidal: ocean-data platform hero
+
+Build the first screen of an ocean-data API (sea temperature, currents, salinity) for insurers, fisheries and climate teams. One full-viewport hero, dark, and the picture IS the data: a live map of sea-surface temperature drawn in canvas. No photo.
+
+## The map (the signature)
+A full-bleed `<canvas>` (DPR capped at 2) over a near-black sea ground `#030f15`.
+1. **The field.** A function T(u, v, t) in °C over the screen (u, v = 0..1): a meandering front between cold water (top left, the Labrador side) and warm water (bottom right, the Gulf Stream side): `16.4 + 8.6·tanh((v − front(u,t))·7.5) + (v − 0.5)·3.2`, where `front(u,t) = 0.7 − 0.42u + 0.075·sin(6.4u + 0.11t) + 0.032·sin(14.5u − 0.17t)`. Add four drifting rings (warm +3.4 °C north of the front, cold −3.1 °C south of it, Gaussian, radius ≈ 0.08) and a fine ±0.4 °C ripple. For a southern-hemisphere current (Agulhas) flip the sign so warm water is at the top.
+2. **Heat underneath.** Sample T on a 10 px grid (8 px on phones), colour each node with the ramp and darken it to ~25%, put it in a tiny canvas and stretch it over the screen with smoothing: a faint glow of warm and cold water.
+3. **Isotherms.** Marching squares on the same grid, one Path2D per level, every 0.5 °C (a prop: 0.25 / 0.5 / 1). Minor lines 0.7 px at 42% alpha, every 2 °C a major line 1.25 px at 92%. Colour each level from the ramp: 4 °C `#2054a0` → 10 °C `#2996c4` → 16 °C `#60d6d0` → 21 °C `#ece2aa` → 25 °C `#ffa06e` → 29 °C `#ff6654`.
+4. **Water around a stone.** The pointer bends the lines like a current around a rock: sample each node at `m + d·(1 − Rs²/r²)` (potential flow past a disc of radius Rs = 44 px, 34 on phones), plus a gentle swirl of 0.7·e^(−r²/L²) radians. Inside the disc there are no lines. The lens is half on at rest (around the buoy), fully on under the pointer; position eased with lerp 0.09, strength with 0.06.
+5. **Torch.** Redraw the same paths brighter and thicker in a small offscreen canvas around the probe and mask it with a radial gradient (destination-in), so the lines near the probe glow.
+6. A dashed leader (2/4, white 38%) from the probe to the card's corner.
+Pause when off screen (IntersectionObserver). Reduced motion: one still frame.
+
+## The probe and the card
+A 30 px white ring with an 8 px dot coloured by the temperature under it and a slow pinging ring (2.6 s). The card (right, 304 px, radius 10, `rgba(3,16,22,.78)` with a 12 px blur and a 1 px aqua hairline) reads the probe from the same field 2× a second: "Sea surface · Gulf Stream", coordinates in mono ("38.48°N 56.16°W", from the map's lat/lon box), a 54 px light temperature "19.2 °C", the anomaly against a smooth normal ("+1.3° vs 1991–2020", coral if warm, ice blue if cold), a 48-reading sparkline in the dot's colour ("48 h ago … now"), and "Buoy 41048 · fused 6 min ago · ±0.08 °C".
+
+## Copy and type
+Geologica (300/400/500) for everything; Martian Mono 12 px only for coordinates and the legend.
+- Nav: wave-mark + "Tidal", Datasets · Forecasts · Pricing · Docs, "Sign in" at the right.
+- Headline, two lines, Geologica 300, clamp(44px, 5.5cqi, 88px), line-height .98, tracking −0.045em: "The ocean, measured" / "to a tenth of a degree." (second line sand `#f2e4b0`).
+- Line: "One API for sea temperature, currents and salinity, fused hourly from 4,100 Argo floats, 1,300 moored buoys and three satellites. Built for insurers, fisheries and climate teams."
+- Button: pale `#e9f7f3` on ink `#04161b`, radius 6, "Request API access →"; link "Read the methods" with a 1 px underline.
+- Legend bottom left: "4° [ramp bar] 29°C   Isotherms every 0.5°".
+A left-to-right shade (82% → 0 by 56%) keeps the headline readable while the lines still pass behind it.
+
+## Responsive (container queries)
+Under 980 px: links hide, the copy moves to the top. Under 560 px: the shade runs top to bottom, the headline flows inline at 39 px, the card is full width at the bottom (52 px up), the source line and legend caption hide. The map, the probe and the lens work the same.
+
+## Sound
+A sonar tick each time the probe, under the visitor's hand, crosses into a new isotherm band: a sine at 520 + 34 × the temperature in Hz (so warm water pings higher), 40 ms, peak 0.03, at most four a second (it rides the card's 4 Hz sampling). A triangle click (640 Hz, 50 ms) on the main button. Synthesized in WebAudio, no files: one oscillator through a gain envelope (0.0001 → peak in 4 ms, exponential tail), quiet (peak gain ≤ 0.06), ≤ 60 ms. A `sound` prop (default true). The AudioContext is created lazily on the first sound; silent before the visitor's first click or key (`navigator.userActivation.hasBeenActive`) and while `<html data-cd-mute="1">` is set.

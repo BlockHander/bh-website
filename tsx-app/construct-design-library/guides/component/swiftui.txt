@@ -1,0 +1,76 @@
+> For a component, "swiftui" is covered by the iPhone app guide "swiftui". Here it is.
+
+# iPhone app: from the library's screen to SwiftUI
+
+The library's screen is React at 393 x 852. For a native app, get its rebuild prompt (get_design with what "prompt"): it lists tokens, layout in points, states and timings, SwiftUI first. Then build like this. Target iOS 26. Check the current SDK's documentation for any API you are not sure of.
+
+## 1. Tokens first
+
+Colours in the asset catalogue with Any and Dark appearances, named by role: Ground, Raised, Ink, Ink2, Ink3, Rule, Accent, OnAccent. Then:
+
+```swift
+extension ShapeStyle where Self == Color {
+    static var ground: Color { Color("Ground") }
+    static var ink: Color { Color("Ink") }
+    static var accentInk: Color { Color("Accent") }
+}
+enum Space { static let xs = 4.0, s = 8.0, m = 16.0, l = 24.0, xl = 40.0, xxl = 64.0 }
+```
+
+Set the accent once at the root with .tint(.accentInk).
+
+## 2. Type that scales
+
+```swift
+extension Font {
+    static let display = Font.system(size: 56, weight: .heavy).width(.expanded)
+    static let metric = Font.system(.title, weight: .bold).width(.compressed).monospacedDigit()
+    static let headline = Font.custom("Newsreader-SemiBold", size: 28, relativeTo: .title)
+}
+```
+
+A fixed display numeral that should still scale: @ScaledMetric(relativeTo: .largeTitle) var size = 56. Tracking with .tracking(-1.2) on display.
+
+## 3. Liquid Glass, only on the navigation layer
+
+- System TabView, NavigationStack toolbars and sheets adopt it by themselves. Remove custom backgrounds behind bars and let content scroll under, with .scrollEdgeEffectStyle(.soft, for: .top).
+- Custom floating controls: .glassEffect(), or .glassEffect(.regular.tint(.accentInk).interactive()). Buttons: .buttonStyle(.glass), .glassProminent.
+- Tab bar: TabView { Tab(...) ... Tab(role: .search) { ... } }, .tabBarMinimizeBehavior(.onScrollDown), .tabViewBottomAccessory { }.
+- Concentric shapes: ConcentricRectangle(), .containerShape(...).
+- Never glass on content cards. Never glass on glass.
+
+## 4. What maps to what
+
+| In the React file | In SwiftUI |
+|---|---|
+| The drawn status bar and home indicator | Delete. The system draws them. Respect safe areas |
+| A requestAnimationFrame loop with spring constants | .animation(.spring(response:dampingFraction:), value:), or a TimelineView with Canvas for a drawn scene |
+| A pointer drag | DragGesture, with its velocity fed to the release spring |
+| A synthesized tick or click | .sensoryFeedback(.selection / .impact / .success, trigger:) |
+| A number that rolls | .contentTransition(.numericText()) and .monospacedDigit() |
+| An SVG or canvas drawing | Canvas, Path or Shape. A photograph stays a photograph |
+| The reduced-motion branch | @Environment(\.accessibilityReduceMotion) |
+| Keyboard handling | accessibility actions and adjustable traits (.accessibilityAdjustableAction) |
+| A custom press state | A ButtonStyle that scales to 0.97 with .snappy(duration: 0.18) |
+
+Restyle system components with the tokens. Do not rebuild them to look custom.
+
+## 5. Paywalls
+
+SubscriptionStoreView(groupID:) is compliant out of the box (price, period, trial terms, Restore). Dress it with its marketing content, .subscriptionStoreControlStyle and .storeButton(.visible, for: .restorePurchases). A custom paywall reads Product.displayPrice (never a hard-coded price) and calls AppStore.sync() for Restore. Topic "paywall".
+
+## 6. Expo, React Native, Flutter
+
+The same tokens by role. Springs from the platform's own (Reanimated withSpring, Flutter SpringSimulation), not timed curves. Haptics through the platform module. Native navigation containers, so the glass tab bar and the back swipe are the real ones.
+
+## 7. Before you call it done
+
+- Largest Dynamic Type size: nothing truncates into nonsense, layouts reflow.
+- Dark mode designed, not inverted.
+- VoiceOver: a label on every icon-only control, composite rows grouped.
+- Reduce Motion and Reduce Transparency respected.
+- 44pt hit targets.
+- Run it in the simulator, screenshot every key screen in both appearances, and set them beside the library's preview. The build is judged against the design, not against "it compiles".
+
+---
+More for a component: design_guide with kind "component" and topic "process", "platforms", "library", "review".

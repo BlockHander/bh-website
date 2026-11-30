@@ -1,0 +1,66 @@
+{
+  "catalog": {
+    "slug": "runa",
+    "kind": "website",
+    "category": "Health"
+  },
+  "design": {
+    "slug": "runa",
+    "title": "Rūna",
+    "kind": "website",
+    "what": "design",
+    "component": "Runa",
+    "file": "components/design/Runa.tsx",
+    "codeUrl": "https://www.tobiadonadon.com/api/mcp?file=runa&part=code&key=[REDACTED]",
+    "promptUrl": "https://www.tobiadonadon.com/api/mcp?file=runa&part=prompt&key=[REDACTED]",
+    "assets": [
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/runa/haze-orange.webp",
+        "saveTo": "public/design/websites/runa/haze-orange.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/runa/haze-sage.webp",
+        "saveTo": "public/design/websites/runa/haze-sage.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/runa/haze-dusk.webp",
+        "saveTo": "public/design/websites/runa/haze-dusk.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/runa/haze-rose.webp",
+        "saveTo": "public/design/websites/runa/haze-rose.webp"
+      },
+      {
+        "url": "https://www.tobiadonadon.com/design/websites/runa/vial.webp",
+        "saveTo": "public/design/websites/runa/vial.webp"
+      }
+    ],
+    "commands": [
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=runa&part=code&key=[REDACTED]\" -o components/design/Runa.tsx",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/runa/haze-orange.webp\" -o public/design/websites/runa/haze-orange.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/runa/haze-sage.webp\" -o public/design/websites/runa/haze-sage.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/runa/haze-dusk.webp\" -o public/design/websites/runa/haze-dusk.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/runa/haze-rose.webp\" -o public/design/websites/runa/haze-rose.webp",
+      "curl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/runa/vial.webp\" -o public/design/websites/runa/vial.webp"
+    ],
+    "inline": false,
+    "characters": 35481,
+    "parts": 2,
+    "prompt": true,
+    "lessons": [
+      "A product with pillars can change the whole atmosphere per pillar: one fog photograph per colour from the same shoot (person out of focus, backlit, no features), crossfaded every 4 s while the object in front stays sharp.",
+      "Deliberately blurred people are safer and more premium than sharp generated faces: ask for a soft dark silhouette dissolving in coloured haze, no facial features, one light behind.",
+      "Small mono notes, a thin tick barcode along the top edge and 01/04 counters give a clinical, product-label voice without a single card or icon."
+    ],
+    "tastes": [
+      "object-in-light",
+      "colour-field",
+      "person-in-light",
+      "world-as-metaphor",
+      "dark-one-light",
+      "directed-photographs"
+    ],
+    "preview": "https://www.tobiadonadon.com/projects/construct/design?block=runa"
+  },
+  "instructions": "# Rūna · Website from Construct Design\n\nA daily functional shot: a white vial floats in front of a person lost in thick coloured fog. Every four seconds the pillar changes, the whole fog turns from orange to sage, dusk blue and rose, the title scrambles and the vial turns once. Pointer moves it all.\n\nPreview: https://www.tobiadonadon.com/projects/construct/design?block=runa\n\n## Install\nRun these from the project's root. They write the exact file and its pictures. Do not retype the code.\n```bash\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=runa&part=code&key=[REDACTED]\" -o components/design/Runa.tsx\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/runa/haze-orange.webp\" -o public/design/websites/runa/haze-orange.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/runa/haze-sage.webp\" -o public/design/websites/runa/haze-sage.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/runa/haze-dusk.webp\" -o public/design/websites/runa/haze-dusk.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/runa/haze-rose.webp\" -o public/design/websites/runa/haze-rose.webp\ncurl -fsSL --create-dirs \"https://www.tobiadonadon.com/design/websites/runa/vial.webp\" -o public/design/websites/runa/vial.webp\n```\n- Windows PowerShell: write `curl.exe` instead of `curl`.\n- Keep components somewhere else? Change the path after `-o`. The pictures' default paths are under `public/`: keep them, or pass your own pictures through the props.\n- Next.js: the file starts with \"use client\". Keep that line. Other React setups: delete it.\n- React is its only import. Nothing to install.\n- No shell: call get_design with slug \"runa\" and what \"code\". The file comes inline in 2 parts.\n\n## Use it\nRender `<Runa />` as the first thing on the page. It fills its container's width and is as tall as the screen (set `--design-h` on a parent to change that).\n\n## Its taste\nRead from the design itself. Keep the relationships when you change the values: the same number of accents, the same kind of face, a new colour near the tuned ones in lightness.\n- **Type:** Archivo (wide grotesk, display) + Space Mono (mono, figures and labels).\n- **Colour:** dark vermilion ground #b8270c (the ground is the colour), ink #ffffff, accents: orange #ff8a3d, vermilion #e1251b; neutrals #000000, #111111, #a9c3a2.\n- **Tuned to take** (its `ink` prop): #e1251b, #141414, #1d4ed8. Colours its composition was checked with; a colour of your own should sit near one of them in lightness.\n- **Shape:** radii 2px, pills.\n- **Curves:** `cubic-bezier(.2,.7,.2,1)`, `cubic-bezier(.4,0,.2,1)`.\n- **Made of:** glass, blend, grain, clip, color-mix, sound, pointer.\nFiled under **One object in the light** (`object-in-light`), **The ground is the colour** (`colour-field`), **One person, one action, one light** (`person-in-light`). Those rules are what to keep when you make it theirs: design_taste with taste \"object-in-light\" has them in full, beside its sibling designs.\n\n## Why it works\nWhat this design taught, the things to keep when you make it theirs:\n- A product with pillars can change the whole atmosphere per pillar: one fog photograph per colour from the same shoot (person out of focus, backlit, no features), crossfaded every 4 s while the object in front stays sharp.\n- Deliberately blurred people are safer and more premium than sharp generated faces: ask for a soft dark silhouette dissolving in coloured haze, no facial features, one light behind.\n- Small mono notes, a thin tick barcode along the top edge and 01/04 counters give a clinical, product-label voice without a single card or icon.\n\n## What is in the file\nFrom the comment at its top (35,481 characters of code follow it in the file; read the file after the command has written it):\n\nRŪNA · website hero\n\nThe first screen of a daily functional shot: one white vial a day for a\nclear head. A full-bleed photograph of a person seen through thick coloured\nfog fills the screen, soft and out of focus, and the white vial floats in\nfront of them, tilted, with RŪNA printed in red down its side. Along the\nvery top runs a thin barcode of ticks; the nav sits under it (a globe and the\nsmall brand left, the heavy wide wordmark centred with a mono caption, a\nsquare white JOIN WAITLIST box right). Small mono notes float left and right,\nthe four pillars sit in glass pills, and a heavy two-line title with 01/04\nand one sentence names the pillar you are on.\n\nSignature motion: the four pillars cycle by themselves every 4 s and the\nwhole atmosphere changes colour with them (orange, sage, dusk blue, rose:\nfour photographs crossfading), the title swaps with a quick letter scramble,\nthe tick barcode fills as the clock for the next change, and the vial bobs,\nleans and turns about its own axis (the print slides round the cylinder; on\nevery change it makes one full turn). The pointer moves the vial and the\nfog in parallax. Click a pill to jump to it (with a glass tick); the cycle\nwaits 6 s after any touch. The JOIN WAITLIST box opens into an email field\nin place, checks the address and confirms with your place in the queue.\n\nOne file, React only. The typefaces come from Google Fonts (loaded in the CSS).\n\n  <Runa />\n  <Runa every={6} start={2} onJoin={(email) => save(email)} />\n\nProps\n  brand     the wordmark                                    \"RŪNA\"\n  caption   the mono line under the wordmark               \"The daily shot\"\n  start     the pillar shown first (0–3)                    0\n  every     seconds between automatic changes               4\n  autoplay  cycles the pillars on its own                   true\n  ink       the colour of the print on the vial             \"#e1251b\"\n  vial      the vial, a transparent cut-out                 \"/design/websites/runa/vial.webp\"\n  hazes     four fog photographs, one per pillar            [\"/design/websites/runa/haze-orange.webp\", …]\n  place     the queue number a new sign-up gets             2418\n  sound     tiny synthesized ticks on interaction            true\n  onJoin    called with the email when the waitlist form is sent\n\nFills its container's width; height is var(--design-h, 100svh), never under\n640px. Responsive by container query: on a phone the pills shorten to one\nword, the vial stands smaller under them and the title, number and sentence\nstack at the foot.\nThe loop pauses off screen and in a hidden tab.\nReduced motion: no cycling, no scramble, no bob or turn; the colours change\nat once when a pill is chosen.\nKeyboard: the pills are a tablist (← → Home End); the waitlist box opens\nwith Enter, Escape closes it.\nSound: silent until the visitor interacts, when `sound` is false, and when\n<html data-cd-mute=\"1\">. The AudioContext is created on the first sound.\nThe confirmation resets itself after 2 s so the next visitor can try it\n(remove the timeout in `join` to keep it).\n\n## Another stack\nFor SwiftUI, React Native or a different web framework, the full rebuild prompt: get_design with slug \"runa\" and what \"prompt\", or `curl -fsSL --create-dirs \"https://www.tobiadonadon.com/api/mcp?file=runa&part=prompt&key=[REDACTED]\" -o Runa.prompt.md`.\n\n## Make it theirs\n\nRender it untouched once. Then change only what makes it the user's.\n\n**Change, through the props first (they are listed at the top of the file):**\n- **The words.** The headline says what their product is, in under 10 words a customer would say. The sub-line adds one fact. The button says what happens (\"Book a table\", not \"Get started\"). Names, prices and numbers shown in the scene become their real ones: uneven and believable. Never invent logos, testimonials, ratings or statistics.\n- **The one colour.** Give the accent prop their colour. Keep it to one. Check text on it still reaches 4.5:1.\n- **Sound.** Pass sound={false} unless the product wants it. It stays silent until the first gesture either way.\n- **The pictures.** Their own photographs through the picture props, at the same crop and aspect, graded like the originals. No stock, no placeholder, no drawing standing in for a photo.\n- **The brand face,** only if they have one: swap the display face, keep the text face, retune the tracking.\n\n- **A site that scrolls** (its file takes a flow prop): on a real page pass flow, so it is a normal document that the browser scrolls, and its tour is off. Without flow it scrolls inside its own box, which is right for a preview, a card or a frame. Its sections are theirs to rewrite, reorder or cut; keep at least the hero, two sections and the closing scene.\n\n**Never change:** the composition (what sits behind what, what crosses what), the spring and timing constants, the reduced-motion branch, the pause when it is off screen, the keyboard handling. Do not wrap it in a card, add a pill badge over the headline, a second headline under it, gradient text or a glow. Do not put a second showpiece beside it.\n\n**Then the rest of the page must hold its level:** four to six sections, each with its own move or image, never three feature cards by habit. design_guide kind \"website\", topic \"layout\".\n\n**Before you say done:**\n1. Look at it at 390, 768, 1280 and 1440 wide, then 320 (nothing scrolls sideways) and 1536x864.\n2. Keyboard only: every control reachable, focus visible.\n3. Reduced motion on: complete and calm.\n4. design_guide kind \"website\", topic \"review\": run the scan and score it."
+}

@@ -1,0 +1,41 @@
+# Ondo · live-music social club hero
+
+The first screen of a members' social club for live music (live sets, lessons, local gigs), presented like a design board: a near-black app window with faint grid lines, framed on a cool grey ground, with tiny caps labels above it, thin corner ticks around it and three short paragraphs under it. Inside the window: a quiet nav, "● Live Channels (5)" with the date, and a horizontal rail of tall rounded cards that runs off both edges. The card in the centre is the live one: it rises, grows, its LIVE dot pulses, its follower count ticks up and its caption sits under the photo in white and grey. Every few seconds the next card slides to the centre and goes live.
+
+## Images (three portraits, 880×1320 webp, each on one saturated paper colour)
+
+1. `orange.webp`: "Editorial studio portrait photograph for a music magazine. A Black man in his late twenties, a club DJ, wearing a fluffy oversized bucket hat in a bold black and cream wavy zebra-stripe faux fur, and a cream ribbed knit polo shirt with the top open. Head tilted slightly down, eyes looking up straight into the lens, calm serious expression. Seamless saturated tangerine orange paper backdrop. One hard key light from upper left with a crisp shadow under the hat brim. Real skin texture, medium format, 80mm, f/5.6. Vertical framing, head and shoulders. No text, no logo." Crop `object-position: 50% 62%`.
+2. `blue.webp`: a woman in her early thirties, bleached platinum buzz cut, black over-ear headphones around her neck, black leather jacket, three-quarter view with a faint half smile, on saturated cobalt blue paper, hard key from the right with a crisp shadow on the backdrop. Crop `50% 24%`.
+3. `green.webp`: a South Asian woman in her mid twenties, her face covered in small glossy vinyl stickers and painted dots (stars, circles, hearts, lightning bolts in yellow, hot pink, white, cobalt; no letters, no logos), white and yellow paint on the eyelids, on saturated acid green paper. Crop `50% 36%`.
+The same three files give the nav avatar, the "Live channels" thumbnail and the discussion cards' avatar stacks (circle crops by object-position).
+
+## Layers (back to front)
+
+1. **Board** `#787a87` (a prop: Steel `#5d6470`, Sage `#7b8579`). Three faint 1 px arcs in `rgba(255,255,255,.12–.16)`. Labels at 9.4% from the top, Inter Tight 10.5/500, caps, `rgba(246,246,250,.86)`: left (6%) "| A SOCIAL CLUB FOR LIVE MUSIC", at 31.2% "SETS, LESSONS, LOCAL GIGS |", right "SEASON 03". Four 11 px L-shaped corner ticks (1 px, 70% white) 7 px outside the window's corners. Three paragraphs at 89.6% from the top, 10.5/1.28: left 250 px wide, a 92 px centred one ("filmed the way it sounds in the room"), and one at 69.6%.
+2. **Window**: inset 6.8cqi left/right, 17.5% top/bottom, `#111113`, radius 2, a long soft shadow. Grid: vertical 1 px lines `rgba(255,255,255,.034)` every 1/8 of the width and one horizontal line `rgba(255,255,255,.05)` at 12.6% (under the nav). The one point of light: a blurred ellipse (46% × 86% of the window, blur 40 px, opacity .42) above the top edge right of centre, coloured by the live card's paper (orange `#ff5a0a`, cobalt `#2147e8`, acid `#8fe01c`, dusty rose `#a97d79` or grey-lilac `#8d8aa0` for forums), crossfading over 1.4 s.
+3. **Nav** (12.6% tall): a broadcast mark (a dot between two pairs of arcs); centred links 12.5 px: "Social Club", the active pill "Live now ⌄" (`rgba(255,255,255,.12)`), "Lessons", "Pricing ⌄"; right: a white pill "Open App" 12.5/500 (8/15 padding), a camera icon, a kebab, a 26 px avatar.
+4. **Head**: "● Live Channels (5)" Inter Tight 400 at 1.3cqi (19 px at 1440), a 9 px `#ff3d2e` dot with a 3 px halo; "Saturday, 14 June" 11.5 px at 50% white. Right: a hairline pill with a 20 px thumbnail "Live channels ⌄" and a 30 px round search button.
+5. **Rail** (from 14% of the window to its bottom): cards 24.4cqi wide (352 px at 1440), gap 1.1cqi, the centre card centred in the window. Bottoms aligned 8% above the window's bottom. Resting card: 62% of the window tall. Live card: 76% tall, of which the bottom 12% is its caption, so the photo rises and grows a little. Radius 16.
+   - **Photo card at rest**: the portrait (scale 1.04), a top/bottom shade; top-left a 30 px glass tile with a camera icon; top-right a glass pill "1.6m Followers"; bottom: a 9.5 px caps tag ("CONCERT TICKETS"), a two-line title 1.86cqi/400/−.03em/1.04 ("14 June / Rooftop Session"), a letterspaced (.26em) place line with a ring icon ("◯ CANAL WORKS") and an outlined "Join ›" pill; a 7.5 px vertical "ONDO PASS · NO. 1474" on the right edge.
+   - **Photo card live**: the tile becomes "◉ LIVE" (a white ring with a `#ff3d2e` dot whose halo pulses 0→9 px over 1.6 s), the pill shows the full count "2,904,118 Followers" (tabular) and ticks up by 1–9 every 0.82 s; the overlay drops away and a "Join live ›" pill appears bottom right. Under the photo the caption, 1.88cqi/400/−.03em: "Kofi Adu, lessons" white, "for first-time DJs" `rgba(255,255,255,.42)` weight 300.
+   - **Discussion card**: `#19191b`, 1 px inner line `rgba(255,255,255,.08)`; a half-filled circle icon and an outlined "GROUPS AND FORUMS" pill on top; at the bottom a stack of three 30 px avatars (−9 px overlap, 2 px ring), "◯ DISCUSSION" (letterspaced), the title in two lines ("How Sampling / Built House"), a "3.9m Followers" pill and "Join ›", which turns into a white "Joined ✓" with the count one higher. Live: it grows to the full live height and a soft blur of its tone lights its corner.
+   Copy of the five channels: Ines Barra, vinyl / until the sun is up (Saturday Sunrise Session, Pier 9); How Sampling Built House (forum); Kofi Adu, lessons / for first-time DJs (Every Tuesday Beatmatching 101, Studio 4); Noor Sethi, live / from the rooftop (14 June Rooftop Session, Canal Works); Vinyl or USB: the Long Debate (forum).
+
+Type: Inter Tight (300, 400, 500, 600) for everything. Light and big for captions, tiny caps for labels.
+
+## Motion
+
+- The rail position is a spring in card units (k 74, damping 13.5: lands with a small overshoot), written to one CSS variable that moves the track; only the 7 cards around the centre exist (an endless loop of five channels). The live card switches at the half-way point, and its height, its photo frame and its caption move with `cubic-bezier(.3,1.32,.5,1)` over 0.8 s; the caption fades in after 0.2 s.
+- Self-play: every 4.5 s (a prop, 3–8 s) the next card slides in. Any pointer, touch or key pauses it for 6 s. Paused off screen (IntersectionObserver) and in a hidden tab.
+- Drag (`touch-action: pan-y`): the rail follows the hand 1:1, then snaps to the nearest card, carrying the throw (projected 0.2 s ahead, at most 2 cards). Click a side card to bring it in. Hover lifts a card 10 px (6 px for the live one) with a deeper shadow.
+- Join live: "Joining…" with a spinner for 0.78 s, then a white "You're in ✓" (resets after 3 s).
+- Sound: a 28 ms triangle tick 1500→980 Hz as a card lands under your hand; a rising two-note pop on Join; silent before a gesture and under `html[data-cd-mute="1"]`.
+
+## Responsive
+
+- ≤ 1100 px: only the active nav pill stays; the second label hides. ≤ 900 px: cards 30cqi, paragraphs hidden.
+- ≤ 640 px (phone, 390×844): the labels, ticks and paragraphs drop away; the window fills the screen with a 10 px grey edge and 24 px corners. Header at 11% ("Live Channels (5)" 6.2cqi). The rail becomes a snap carousel: cards 64cqi wide with 3cqi gaps so both neighbours peek in; resting cards 55% of the window height, the live card 65% (caption 9.5%), bottoms 12% above the edge; titles and captions 6.4–6.6cqi. Five dots under the rail, the live one stretched to 22 px.
+
+## Keyboard and reduced motion
+
+The rail is one Tab stop (a labelled carousel region): ← / → change channel, Home / End jump, Enter or Space joins the live channel; the new live channel is announced politely. Reduced motion: no self-play, no ticking, no pulse, no springs: cards jump into place.

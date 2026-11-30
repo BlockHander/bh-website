@@ -1,0 +1,11 @@
+# Haze: a rain-shell hero with an unmask trail
+
+Build a one-screen product hero for a fictional techwear brand, HAZE (a rain shell system), as a single React component with WebGL and no library.
+
+A hooded model in a smoked visor and a face mask stands in front of a giant black wordmark on a fog-grey page (#E7E6EC). Two cut-out photographs with alpha are used, the same frame to the pixel: one masked, one bare. Moving the pointer over the model stamps soft blobs into a small trail buffer; a fragment shader mixes the bare picture in where the trail is strong, wobbles the edge with animated noise, and draws a thin pink-white line and a violet glow (#7C3AED) only where the trail changes in space. The trail decays in about 0.8 s. When nobody points, a slow hand (two sines) draws the trail across the face by itself.
+
+Everything except the model drifts away from the pointer by its own depth: violet bands 24 px, tags 20, hairlines 18, wordmark 14, frosted glass on the wordmark 9 more, contour texture, copy card and hint panel 7–8. Kit pieces (visor, mask, hood, sling, shell) show a violet tag on hover and open a dark spec card on click.
+
+All scene content lives in a 1440×900 frame scaled to the container, with three tiers: wide (anchored to the bottom), short landscape (model right, copy in a left column) and portrait (copy stacked at the top over a close crop of the head). The wordmark is Archivo at 125% width, weight 900, fitted so its letters span 1280 frame px; labels are JetBrains Mono; the headline is Sora 600. Corners of panels are cut diagonally. The wordmark enters as six horizontal slices that snap into place.
+
+Reduced motion: the masked picture, no trail, no drift; the specs still open. Without WebGL the masked picture stays and everything else works.
