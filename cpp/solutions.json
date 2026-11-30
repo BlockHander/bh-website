@@ -1,309 +1,118 @@
 {
   "1.14": {
-    "code": "#include <iostream>\n#include <string>\n\nusing namespace std;\n\nint main() {\n    string s;\n    getline(cin, s);\n\n    if (s.length() > 0 && s[0] == ' ') {\n        cout << \"igaz\\n\";\n    } else {\n        cout << \"hamis\\n\";\n    }\n    return 0;\n}\n",
     "week": 6,
-    "lesson": "Simple types, if statements, loops, characters, and strings.",
-    "reference": null
+    "code": "#include <iostream>\n#include <string>\n\nusing namespace std;\n\nint main() {\n    string s;\n    getline(cin, s);\n\n    if (s.length() > 0 && s[0] == ' ') {\n        cout << \"igaz\\n\";\n    } else {\n        cout << \"hamis\\n\";\n    }\n    return 0;\n}\n"
   },
   "1.15": {
-    "code": "#include <iostream>\n#include <string>\n\nusing namespace std;\n\nint main() {\n    string s;\n    getline(cin, s);\n\n    if (s.length() > 0 && s[0] >= 'A' && s[0] <= 'Z') {\n        cout << \"igaz\\n\";\n    } else {\n        cout << \"hamis\\n\";\n    }\n    return 0;\n}\n",
     "week": 6,
-    "lesson": "Simple types, if statements, loops, characters, and strings.",
-    "reference": {
-      "label": "Your PLanG solution",
-      "path": "bevprog_HF/01/1.15.plang",
-      "language": "PLanG",
-      "kind": "direct",
-      "code": "PROGRAM feladat\n  VÁLTOZÓK:\n    sor: SZÖVEG\n \n  BE: sor\n\n  KI: sor[0] < 'a' ÉS '@'< sor[0]\n\nPROGRAM_VÉGE\n",
-      "why": [
-        "Both test whether the first character is uppercase.",
-        "PLanG expresses the character range as a condition; C++ checks A through Z directly.",
-        "C++ checks for an empty string before reading character 0."
-      ]
-    }
+    "code": "#include <iostream>\n#include <string>\n\nusing namespace std;\n\nint main() {\n    string s;\n    getline(cin, s);\n\n    if (s.length() > 0 && s[0] >= 'A' && s[0] <= 'Z') {\n        cout << \"igaz\\n\";\n    } else {\n        cout << \"hamis\\n\";\n    }\n    return 0;\n}\n"
   },
   "1.16": {
-    "code": "#include <iostream>\n#include <string>\n\nusing namespace std;\n\nint main() {\n    string s;\n    getline(cin, s);\n\n    if (s.length() > 0 && s[s.length() - 1] >= '0' &&\n        s[s.length() - 1] <= '9') {\n        cout << \"igaz\\n\";\n    } else {\n        cout << \"hamis\\n\";\n    }\n    return 0;\n}\n",
     "week": 6,
-    "lesson": "Simple types, if statements, loops, characters, and strings.",
-    "reference": {
-      "label": "Your PLanG solution",
-      "path": "bevprog_HF/01/1.16.plang",
-      "language": "PLanG",
-      "kind": "direct",
-      "code": "PROGRAM feladat\n  VÁLTOZÓK:\n    sor: SZÖVEG\n \n  BE: sor\n  KI: SZÁM sor[|sor| - 1]\nPROGRAM_VÉGE\n",
-      "why": [
-        "Both inspect the final character.",
-        "PLanG writes the final index as |text| - 1; C++ uses length() - 1 and checks for empty text.",
-        "C++ compares the character with the digit range 0 through 9."
-      ]
-    }
+    "code": "#include <iostream>\n#include <string>\n\nusing namespace std;\n\nint main() {\n    string s;\n    getline(cin, s);\n\n    if (s.length() > 0 && s[s.length() - 1] >= '0' &&\n        s[s.length() - 1] <= '9') {\n        cout << \"igaz\\n\";\n    } else {\n        cout << \"hamis\\n\";\n    }\n    return 0;\n}\n"
   },
   "2.10": {
-    "code": "#include <iostream>\n#include <vector>\n\nusing namespace std;\n\nvoid printTriangle(int n) {\n    vector<int> r;\n    r.push_back(1);\n    for (int i = 0; i < n; i++) {\n        for (int j = 0; j < r.size(); j++) {\n            if (j > 0) {\n                cout << ' ';\n            }\n            cout << r[j];\n        }\n        cout << '\\n';\n\n        vector<int> next;\n        next.push_back(1);\n        for (int j = 1; j < r.size(); j++) {\n            next.push_back(r[j - 1] + r[j]);\n        }\n        next.push_back(1);\n        r = next;\n    }\n}\n\nint main() {\n    int n;\n    cin >> n;\n    printTriangle(n);\n    return 0;\n}\n",
     "week": 8,
-    "lesson": "Functions and vector for dynamic lists.",
-    "reference": {
-      "label": "Your PLanG solution",
-      "path": "bevprog_HF/03/2.10.plang",
-      "language": "PLanG",
-      "kind": "direct",
-      "code": "PROGRAM feladat\n  VÁLTOZÓK:\n    n,i,j: EGÉSZ,\n    temp: VALÓS\n \n  j:=1\n  i:=1\n  BE: n\n \n  CIKLUS AMÍG i<=n\n\ttemp:=1\n\tCIKLUS AMÍG j<=i\n\t  KI: EGÉSZ(temp), \" \" \n\t  temp:= temp*VALÓS((i-j))/j\n\t  j:=j+1\n\tCIKLUS_VÉGE\n\tj:=1\n\tKI:SV\n\ti:=i+1\n  CIKLUS_VÉGE\n\nPROGRAM_VÉGE\n",
-      "why": [
-        "PLanG calculates each binomial coefficient from the previous one.",
-        "C++ stores each row in a vector and adds neighboring values to build the next row.",
-        "The vector method follows the Pascal triangle exercise and keeps the calculation in integers."
-      ]
-    }
+    "code": "#include <iostream>\n#include <vector>\n\nusing namespace std;\n\nvoid printTriangle(int n) {\n    vector<int> r;\n    r.push_back(1);\n    for (int i = 0; i < n; i++) {\n        for (int j = 0; j < r.size(); j++) {\n            if (j > 0) {\n                cout << ' ';\n            }\n            cout << r[j];\n        }\n        cout << '\\n';\n\n        vector<int> next;\n        next.push_back(1);\n        for (int j = 1; j < r.size(); j++) {\n            next.push_back(r[j - 1] + r[j]);\n        }\n        next.push_back(1);\n        r = next;\n    }\n}\n\nint main() {\n    int n;\n    cin >> n;\n    printTriangle(n);\n    return 0;\n}\n"
   },
   "2.12a": {
-    "code": "#include <iostream>\n#include <string>\n\nusing namespace std;\n\nint main() {\n    for (int i = 0; i < 5; i++) {\n        string s;\n        cin >> s;\n\n        int n = 0;\n        bool ok = s.length() > 0;\n        for (int j = 0; j < s.length(); j++) {\n            if (s[j] < '0' || s[j] > '9') {\n                ok = false;\n            } else {\n                n = n * 10 + (s[j] - '0');\n            }\n        }\n\n        if (ok && n > 0) {\n            cout << n * 3 << '\\n';\n            return 0;\n        }\n        cerr << \"Hiba: pozitív egész számot adj meg.\\n\";\n    }\n\n    cerr << \"Hiba: öt próbálkozás után sem érkezett érvényes szám.\\n\";\n    return 1;\n}\n",
     "week": 7,
-    "lesson": "Whole-line input with getline and file streams.",
-    "reference": null
+    "code": "#include <iostream>\n#include <string>\n\nusing namespace std;\n\nint main() {\n    for (int i = 0; i < 5; i++) {\n        string s;\n        cin >> s;\n\n        int n = 0;\n        bool ok = s.length() > 0;\n        for (int j = 0; j < s.length(); j++) {\n            if (s[j] < '0' || s[j] > '9') {\n                ok = false;\n            } else {\n                n = n * 10 + (s[j] - '0');\n            }\n        }\n\n        if (ok && n > 0) {\n            cout << n * 3 << '\\n';\n            return 0;\n        }\n        cerr << \"Hiba: pozitív egész számot adj meg.\\n\";\n    }\n\n    cerr << \"Hiba: öt próbálkozás után sem érkezett érvényes szám.\\n\";\n    return 1;\n}\n"
   },
   "2.19a": {
-    "code": "#include <iostream>\n\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n\n    for (int i = 0; i < n; i++) {\n        int x;\n        cin >> x;\n        if (i > 0) {\n            cout << ' ';\n        }\n        cout << x / 2;\n    }\n    cout << '\\n';\n    return 0;\n}\n",
     "week": 7,
-    "lesson": "Whole-line input with getline and file streams.",
-    "reference": {
-      "label": "Your PLanG solution",
-      "path": "bevprog_HF/02/2.19a.plang",
-      "language": "PLanG",
-      "kind": "direct",
-      "code": "PROGRAM dogoljmegtebudoprogram\nVÁLTOZÓK: \n    i,a : EGÉSZ \nBE : i\n\nCIKLUS AMÍG i/=0\n\tBE: a\n\tKI: a DIV 2\n\ti:=i-1\nCIKLUS_VÉGE\n\nPROGRAM_VÉGE\n\n",
-      "why": [
-        "Both read a fixed number of values and use integer division by two.",
-        "PLanG uses a while loop; C++ uses a counted for loop.",
-        "C++ adds spaces only between answers, with no trailing space."
-      ]
-    }
+    "code": "#include <iostream>\n\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n\n    for (int i = 0; i < n; i++) {\n        int x;\n        cin >> x;\n        if (i > 0) {\n            cout << ' ';\n        }\n        cout << x / 2;\n    }\n    cout << '\\n';\n    return 0;\n}\n"
   },
   "2.19b": {
-    "code": "#include <iostream>\n\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n\n    bool first = true;\n    for (int i = 0; i < n; i++) {\n        int x;\n        cin >> x;\n        if (x % 2 == 0) {\n            if (!first) {\n                cout << ' ';\n            }\n            cout << x / 2;\n            first = false;\n        }\n    }\n    cout << '\\n';\n    return 0;\n}\n",
     "week": 7,
-    "lesson": "Whole-line input with getline and file streams.",
-    "reference": {
-      "label": "Your PLanG solution",
-      "path": "bevprog_HF/02/2.19b.plang",
-      "language": "PLanG",
-      "kind": "direct",
-      "code": "PROGRAM dogoljmegtebudoprogram\nVÁLTOZÓK: \n    i,a : EGÉSZ \nBE : i\n\nCIKLUS AMÍG i/=0\n\tBE: a\n\tHA (a MOD 2=0) AKKOR \n\t  KI: a DIV 2\n\tHA_VÉGE\n\ti:=i-1\nCIKLUS_VÉGE\n\nPROGRAM_VÉGE\n\n",
-      "why": [
-        "Both skip odd values and halve even ones.",
-        "PLanG uses a while loop; C++ uses a for loop over the input count.",
-        "C++ tracks printed answers to place spaces cleanly."
-      ]
-    }
+    "code": "#include <iostream>\n\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n\n    bool first = true;\n    for (int i = 0; i < n; i++) {\n        int x;\n        cin >> x;\n        if (x % 2 == 0) {\n            if (!first) {\n                cout << ' ';\n            }\n            cout << x / 2;\n            first = false;\n        }\n    }\n    cout << '\\n';\n    return 0;\n}\n"
   },
   "2.19c": {
-    "code": "#include <iostream>\n\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n\n    for (int i = 0; i < n; i++) {\n        int x;\n        cin >> x;\n        if (i > 0) {\n            cout << ' ';\n        }\n        if (x % 2 == 0) {\n            cout << x / 2 << \".0\";\n        } else if (x < 0) {\n            cout << \"-\" << (-x) / 2 << \".5\";\n        } else {\n            cout << x / 2 << \".5\";\n        }\n    }\n    cout << '\\n';\n    return 0;\n}\n",
     "week": 7,
-    "lesson": "Whole-line input with getline and file streams.",
-    "reference": {
-      "label": "Your PLanG solution",
-      "path": "bevprog_HF/02/2.19c.plang",
-      "language": "PLanG",
-      "kind": "direct",
-      "code": "PROGRAM dogoljmegtebudoprogram\nVÁLTOZÓK: \n    i,a : EGÉSZ \nBE : i\n\nCIKLUS AMÍG i/=0\n\tBE: a\n\t\n\tKI: VALÓS (a) / 2 ,\" \" \n\n\ti:=i-1\nCIKLUS_VÉGE\n\nPROGRAM_VÉGE\n\n",
-      "why": [
-        "Both print half of each value as a decimal.",
-        "PLanG converts to a real number. C++ prints .0 or .5 explicitly.",
-        "The C++ version avoids adding a formatting library to this introductory exercise."
-      ]
-    }
+    "code": "#include <iostream>\n\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n\n    for (int i = 0; i < n; i++) {\n        int x;\n        cin >> x;\n        if (i > 0) {\n            cout << ' ';\n        }\n        if (x % 2 == 0) {\n            cout << x / 2 << \".0\";\n        } else if (x < 0) {\n            cout << \"-\" << (-x) / 2 << \".5\";\n        } else {\n            cout << x / 2 << \".5\";\n        }\n    }\n    cout << '\\n';\n    return 0;\n}\n"
   },
   "2.26a": {
-    "code": "#include <iostream>\n\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n\n    int d = 2;\n    while (n > 1) {\n        if (n % d == 0) {\n            cout << d << '\\n';\n            n = n / d;\n        } else {\n            d++;\n        }\n    }\n    return 0;\n}\n",
     "week": 6,
-    "lesson": "Simple types, if statements, loops, characters, and strings.",
-    "reference": {
-      "label": "Your PLanG solution",
-      "path": "bevprog_HF/03/2.26a.plang",
-      "language": "PLanG",
-      "kind": "direct",
-      "code": "PROGRAM feladat\n  VÁLTOZÓK:\n    i: EGÉSZ,\n    a: VALÓS\nBE: a\ni:=2\n\nCIKLUS AMÍG i <= a\n  HA EGÉSZ(a) MOD i = 0 AKKOR \n\tKI: i, SV\n\ta:= a/i\n\ti:=1\n  HA_VÉGE\n  **HA a=1 AKKOR \n\t\n  **HA_VÉGE\n  \n  i:=i+1\nCIKLUS_VÉGE\n\n\nPROGRAM_VÉGE\n",
-      "why": [
-        "Both repeatedly divide by the smallest factor that divides the number.",
-        "C++ keeps the current number in n and advances d when it is not a factor.",
-        "It prints each factor as it is found, keeping the program small."
-      ]
-    }
+    "code": "#include <iostream>\n\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n\n    int d = 2;\n    while (n > 1) {\n        if (n % d == 0) {\n            cout << d << '\\n';\n            n = n / d;\n        } else {\n            d++;\n        }\n    }\n    return 0;\n}\n"
   },
   "3.10": {
-    "code": "#include <iostream>\n#include <vector>\n\nusing namespace std;\n\nint belowAverage(vector<int> v) {\n    int n = v.size();\n    int sum = 0;\n    for (int i = 0; i < n; i++) {\n        sum += v[i];\n    }\n\n    double avg = (double)sum / n;\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        if (v[i] < avg) {\n            count++;\n        }\n    }\n    return count;\n}\n\nint main() {\n    int n;\n    cin >> n;\n    if (n <= 0) {\n        return 0;\n    }\n\n    vector<int> v(n);\n    for (int i = 0; i < n; i++) {\n        cin >> v[i];\n    }\n    cout << belowAverage(v) << '\\n';\n    return 0;\n}\n",
     "week": 8,
-    "lesson": "Functions and vector for dynamic lists.",
-    "reference": {
-      "label": "Your earlier C++ solution",
-      "path": "bevprog_HF/05/3.10.cpp",
-      "language": "C++",
-      "kind": "direct",
-      "code": "#include <iostream>\r\n\r\nusing namespace std;\r\n\r\nint main()\r\n{\r\n    cout << \"Hany szamot szeretnel megadni ?? : \" << endl;\r\n    int db;\r\n    cin>> db;\r\n    cout << \"Kerlek adj meg N szamot (sz sz sz sz sz) : \" << endl;\r\n    int szamok[db];\r\n    double atlag=0;\r\n    int kisebb=0;\r\n    for(int i=0;i<db;i++)\r\n    {\r\n        cin>> szamok[i];\r\n        atlag += szamok[i];\r\n    }\r\n    atlag = atlag/db;\r\n    for(int i=0;i<db;i++)\r\n    {\r\n        if(szamok[i]<atlag)\r\n        {\r\n            kisebb++;\r\n        }\r\n    }\r\n cout << kisebb<<\" kisebb szam van az atlagnal\";\r\n\r\n\r\n\r\n    return 0;\r\n}\r\n",
-      "why": [
-        "Both add the values, calculate their average, and count values below it.",
-        "The earlier code uses a runtime-sized built-in array. The revised solution uses vector, introduced for dynamic lists in week 8.",
-        "The homework asks for functions, so the revised count is in belowAverage().",
-        "The earlier prompts and extra text are removed because the checker expects only the answer."
-      ]
-    }
+    "code": "#include <iostream>\n#include <vector>\n\nusing namespace std;\n\nint belowAverage(vector<int> v) {\n    int n = v.size();\n    int sum = 0;\n    for (int i = 0; i < n; i++) {\n        sum += v[i];\n    }\n\n    double avg = (double)sum / n;\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        if (v[i] < avg) {\n            count++;\n        }\n    }\n    return count;\n}\n\nint main() {\n    int n;\n    cin >> n;\n    if (n <= 0) {\n        return 0;\n    }\n\n    vector<int> v(n);\n    for (int i = 0; i < n; i++) {\n        cin >> v[i];\n    }\n    cout << belowAverage(v) << '\\n';\n    return 0;\n}\n"
   },
   "3.12": {
-    "code": "#include <iostream>\n#include <vector>\n\nusing namespace std;\n\nint max(vector<int> v) {\n    int biggest = v[0];\n    for (int i = 1; i < v.size(); i++) {\n        if (v[i] > biggest) {\n            biggest = v[i];\n        }\n    }\n    return biggest;\n}\n\nint main() {\n    int n;\n    cin >> n;\n\n    vector<int> v(n);\n    for (int i = 0; i < n; i++) {\n        cin >> v[i];\n    }\n\n    int smallest = v[0];\n    for (int i = 1; i < n; i++) {\n        if (v[i] < smallest) {\n            smallest = v[i];\n        }\n    }\n    cout << smallest << ' ' << max(v) << '\\n';\n    return 0;\n}\n",
     "week": 8,
-    "lesson": "Functions and vector for dynamic lists.",
-    "reference": null
+    "code": "#include <iostream>\n#include <vector>\n\nusing namespace std;\n\nint max(vector<int> v) {\n    int biggest = v[0];\n    for (int i = 1; i < v.size(); i++) {\n        if (v[i] > biggest) {\n            biggest = v[i];\n        }\n    }\n    return biggest;\n}\n\nint main() {\n    int n;\n    cin >> n;\n\n    vector<int> v(n);\n    for (int i = 0; i < n; i++) {\n        cin >> v[i];\n    }\n\n    int smallest = v[0];\n    for (int i = 1; i < n; i++) {\n        if (v[i] < smallest) {\n            smallest = v[i];\n        }\n    }\n    cout << smallest << ' ' << max(v) << '\\n';\n    return 0;\n}\n"
   },
   "3.18": {
-    "code": "#include <iostream>\n\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        int x;\n        cin >> x;\n        bool prime = true;\n        if (x < 2) {\n            prime = false;\n        }\n        for (int d = 2; d < x; d++) {\n            if (x % d == 0) {\n                prime = false;\n            }\n        }\n        if (prime) {\n            count++;\n        }\n    }\n    cout << count << '\\n';\n    return 0;\n}\n",
     "week": 6,
-    "lesson": "Simple types, if statements, loops, characters, and strings.",
-    "reference": null
+    "code": "#include <iostream>\n\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        int x;\n        cin >> x;\n        bool prime = true;\n        if (x < 2) {\n            prime = false;\n        }\n        for (int d = 2; d < x; d++) {\n            if (x % d == 0) {\n                prime = false;\n            }\n        }\n        if (prime) {\n            count++;\n        }\n    }\n    cout << count << '\\n';\n    return 0;\n}\n"
   },
   "3.28a": {
-    "code": "#include <iostream>\n#include <string>\n\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    cin.ignore();\n\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        string line;\n        getline(cin, line);\n        if (line.find(\"alma\") != string::npos) {\n            count++;\n        }\n    }\n    cout << count << '\\n';\n    return 0;\n}\n",
     "week": 7,
-    "lesson": "Whole-line input with getline and file streams.",
-    "reference": null
+    "code": "#include <iostream>\n#include <string>\n\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    cin.ignore();\n\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        string line;\n        getline(cin, line);\n        if (line.find(\"alma\") != string::npos) {\n            count++;\n        }\n    }\n    cout << count << '\\n';\n    return 0;\n}\n"
   },
   "3.28b": {
-    "code": "#include <iostream>\n#include <string>\n\nusing namespace std;\n\nint main() {\n    string word;\n    getline(cin, word);\n\n    int n;\n    cin >> n;\n    cin.ignore();\n\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        string line;\n        getline(cin, line);\n        if (line.find(word) != string::npos) {\n            count++;\n        }\n    }\n    cout << count << '\\n';\n    return 0;\n}\n",
     "week": 7,
-    "lesson": "Whole-line input with getline and file streams.",
-    "reference": null
+    "code": "#include <iostream>\n#include <string>\n\nusing namespace std;\n\nint main() {\n    string word;\n    getline(cin, word);\n\n    int n;\n    cin >> n;\n    cin.ignore();\n\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        string line;\n        getline(cin, line);\n        if (line.find(word) != string::npos) {\n            count++;\n        }\n    }\n    cout << count << '\\n';\n    return 0;\n}\n"
   },
   "3.28c": {
-    "code": "#include <iostream>\n#include <string>\n\nusing namespace std;\n\nint main() {\n    string word;\n    getline(cin, word);\n\n    int n;\n    cin >> n;\n    cin.ignore();\n\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        string line;\n        getline(cin, line);\n        if (!word.empty()) {\n            int pos = 0;\n            while ((pos = line.find(word, pos)) != string::npos) {\n                count++;\n                pos += word.length();\n            }\n        }\n    }\n    cout << count << '\\n';\n    return 0;\n}\n",
     "week": 7,
-    "lesson": "Whole-line input with getline and file streams.",
-    "reference": null
+    "code": "#include <iostream>\n#include <string>\n\nusing namespace std;\n\nint main() {\n    string word;\n    getline(cin, word);\n\n    int n;\n    cin >> n;\n    cin.ignore();\n\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        string line;\n        getline(cin, line);\n        if (!word.empty()) {\n            int pos = 0;\n            while ((pos = line.find(word, pos)) != string::npos) {\n                count++;\n                pos += word.length();\n            }\n        }\n    }\n    cout << count << '\\n';\n    return 0;\n}\n"
   },
   "3.29a": {
-    "code": "#include <iostream>\n#include <string>\n\nusing namespace std;\n\nint main() {\n    string prev;\n    string line;\n    int count = 0;\n    bool first = true;\n\n    while (getline(cin, line)) {\n        if (!first && prev.length() > 0 && line.length() > 0 &&\n            prev[prev.length() - 1] == line[0]) {\n            count++;\n        }\n        prev = line;\n        first = false;\n    }\n\n    cout << count << '\\n';\n    return 0;\n}\n",
     "week": 7,
-    "lesson": "Whole-line input with getline and file streams.",
-    "reference": null
+    "code": "#include <iostream>\n#include <string>\n\nusing namespace std;\n\nint main() {\n    string prev;\n    string line;\n    int count = 0;\n    bool first = true;\n\n    while (getline(cin, line)) {\n        if (!first && prev.length() > 0 && line.length() > 0 &&\n            prev[prev.length() - 1] == line[0]) {\n            count++;\n        }\n        prev = line;\n        first = false;\n    }\n\n    cout << count << '\\n';\n    return 0;\n}\n"
   },
   "3.29b": {
-    "code": "#include <iostream>\n#include <string>\n\nusing namespace std;\n\nint main() {\n    string line;\n    char last = ' ';\n    bool empty = true;\n    int count = 0;\n    bool first = true;\n\n    while (getline(cin, line)) {\n        int left = 0;\n        int right = line.length() - 1;\n        while (left < line.length() &&\n               (line[left] == ' ' || line[left] == '\\t' || line[left] == '\\r')) {\n            left++;\n        }\n        while (right >= left &&\n               (line[right] == ' ' || line[right] == '\\t' || line[right] == '\\r')) {\n            right--;\n        }\n\n        if (!first && !empty && right >= left && last == line[left]) {\n            count++;\n        }\n        empty = right < left;\n        if (!empty) {\n            last = line[right];\n        }\n        first = false;\n    }\n\n    cout << count << '\\n';\n    return 0;\n}\n",
     "week": 7,
-    "lesson": "Whole-line input with getline and file streams.",
-    "reference": null
+    "code": "#include <iostream>\n#include <string>\n\nusing namespace std;\n\nint main() {\n    string line;\n    char last = ' ';\n    bool empty = true;\n    int count = 0;\n    bool first = true;\n\n    while (getline(cin, line)) {\n        int left = 0;\n        int right = line.length() - 1;\n        while (left < line.length() &&\n               (line[left] == ' ' || line[left] == '\\t' || line[left] == '\\r')) {\n            left++;\n        }\n        while (right >= left &&\n               (line[right] == ' ' || line[right] == '\\t' || line[right] == '\\r')) {\n            right--;\n        }\n\n        if (!first && !empty && right >= left && last == line[left]) {\n            count++;\n        }\n        empty = right < left;\n        if (!empty) {\n            last = line[right];\n        }\n        first = false;\n    }\n\n    cout << count << '\\n';\n    return 0;\n}\n"
   },
   "3.6": {
-    "code": "#include <iostream>\n\nusing namespace std;\n\nbool tokeletes(int n) {\n    int sum = 0;\n    for (int d = 1; d < n; d++) {\n        if (n % d == 0) {\n            sum += d;\n        }\n    }\n    return sum == n;\n}\n\nint main() {\n    int n;\n    cin >> n;\n\n    bool first = true;\n    for (int x = 2; x < n; x++) {\n        if (tokeletes(x)) {\n            if (!first) {\n                cout << ' ';\n            }\n            cout << x;\n            first = false;\n        }\n    }\n    cout << '\\n';\n    return 0;\n}\n",
     "week": 8,
-    "lesson": "Functions and vector for dynamic lists.",
-    "reference": null
+    "code": "#include <iostream>\n\nusing namespace std;\n\nbool tokeletes(int n) {\n    int sum = 0;\n    for (int d = 1; d < n; d++) {\n        if (n % d == 0) {\n            sum += d;\n        }\n    }\n    return sum == n;\n}\n\nint main() {\n    int n;\n    cin >> n;\n\n    bool first = true;\n    for (int x = 2; x < n; x++) {\n        if (tokeletes(x)) {\n            if (!first) {\n                cout << ' ';\n            }\n            cout << x;\n            first = false;\n        }\n    }\n    cout << '\\n';\n    return 0;\n}\n"
   },
   "3.6a": {
-    "code": "#include <iostream>\n\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    if (n <= 0) {\n        return 0;\n    }\n\n    int found = 0;\n    int x = 2;\n    while (found < n) {\n        int sum = 0;\n        for (int d = 1; d < x; d++) {\n            if (x % d == 0) {\n                sum += d;\n            }\n        }\n        if (sum == x) {\n            if (found > 0) {\n                cout << ' ';\n            }\n            cout << x;\n            found++;\n        }\n        x++;\n    }\n    cout << '\\n';\n}\n",
     "week": 6,
-    "lesson": "Simple types, if statements, loops, characters, and strings.",
-    "reference": null
+    "code": "#include <iostream>\n\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    if (n <= 0) {\n        return 0;\n    }\n\n    int found = 0;\n    int x = 2;\n    while (found < n) {\n        int sum = 0;\n        for (int d = 1; d < x; d++) {\n            if (x % d == 0) {\n                sum += d;\n            }\n        }\n        if (sum == x) {\n            if (found > 0) {\n                cout << ' ';\n            }\n            cout << x;\n            found++;\n        }\n        x++;\n    }\n    cout << '\\n';\n}\n"
   },
   "3.8b": {
-    "code": "#include <iostream>\n\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n\n    int sum = 0;\n    for (int i = 0; i < n; i++) {\n        int x;\n        cin >> x;\n        sum += x;\n    }\n    cout << sum << '\\n';\n    return 0;\n}\n",
     "week": 6,
-    "lesson": "Simple types, if statements, loops, characters, and strings.",
-    "reference": null
+    "code": "#include <iostream>\n\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n\n    int sum = 0;\n    for (int i = 0; i < n; i++) {\n        int x;\n        cin >> x;\n        sum += x;\n    }\n    cout << sum << '\\n';\n    return 0;\n}\n"
   },
   "3.9b": {
-    "code": "#include <iostream>\n\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n\n    double sum = 0;\n    for (int i = 0; i < n; i++) {\n        double x;\n        cin >> x;\n        sum += x;\n    }\n    cout << sum / n << '\\n';\n    return 0;\n}\n",
     "week": 6,
-    "lesson": "Simple types, if statements, loops, characters, and strings.",
-    "reference": null
+    "code": "#include <iostream>\n\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n\n    double sum = 0;\n    for (int i = 0; i < n; i++) {\n        double x;\n        cin >> x;\n        sum += x;\n    }\n    cout << sum / n << '\\n';\n    return 0;\n}\n"
   },
   "4.7": {
-    "code": "#include <fstream>\n#include <iostream>\n#include <sstream>\n#include <string>\n#include <vector>\n\nusing namespace std;\n\nstruct Town {\n    string name;\n    string county;\n    string type;\n    double area;\n    int people;\n};\n\nvector<Town> readTowns(string fileName) {\n    vector<Town> towns;\n    ifstream file(fileName.c_str());\n    string line;\n\n    while (getline(file, line)) {\n        stringstream row(line);\n        Town town;\n        string areaText;\n        string peopleText;\n\n        getline(row, town.name, ',');\n        getline(row, town.county, ',');\n        getline(row, town.type, ',');\n        getline(row, areaText, ',');\n        getline(row, peopleText, ',');\n\n        stringstream areaInput(areaText);\n        stringstream peopleInput(peopleText);\n        if (areaInput >> town.area && peopleInput >> town.people) {\n            towns.push_back(town);\n        }\n    }\n    return towns;\n}\n\nbool isCity(string type) {\n    return type.find(\"város\") != string::npos ||\n           type.find(\"varos\") != string::npos ||\n           type.find(\"megyeszékhely\") != string::npos ||\n           type.find(\"megyeszekhely\") != string::npos;\n}\n\nbool isVillage(string type) {\n    return type.find(\"község\") != string::npos ||\n           type.find(\"kozseg\") != string::npos;\n}\n\nstring biggestTown(vector<Town> &towns) {\n    int biggest = 0;\n    for (int i = 0; i < towns.size(); i++) {\n        if (towns[i].people > towns[biggest].people) {\n            biggest = i;\n        }\n    }\n    return towns[biggest].name;\n}\n\nint countCities(vector<Town> &towns, string county) {\n    int count = 0;\n    for (int i = 0; i < towns.size(); i++) {\n        if (towns[i].county == county && isCity(towns[i].type)) {\n            count++;\n        }\n    }\n    return count;\n}\n\ndouble averageVillageArea(vector<Town> &towns) {\n    double sum = 0;\n    int count = 0;\n    for (int i = 0; i < towns.size(); i++) {\n        if (isVillage(towns[i].type)) {\n            sum += towns[i].area;\n            count++;\n        }\n    }\n    return sum / count;\n}\n\nstring lowestDensityTown(vector<Town> &towns) {\n    int lowest = 0;\n    for (int i = 1; i < towns.size(); i++) {\n        double density = towns[i].people / towns[i].area;\n        double lowestDensity = towns[lowest].people / towns[lowest].area;\n        if (density < lowestDensity) {\n            lowest = i;\n        }\n    }\n    return towns[lowest].name;\n}\n\nvoid printTownInfo(vector<Town> &towns, string name) {\n    for (int i = 0; i < towns.size(); i++) {\n        if (towns[i].name == name) {\n            cout << towns[i].name << \" - \" << towns[i].county << ' '\n                 << towns[i].type << ' '\n                 << towns[i].people / towns[i].area << '\\n';\n        }\n    }\n}\n\nint main() {\n    vector<Town> towns = readTowns(\"telep.txt\");\n    if (towns.size() == 0) {\n        cerr << \"Nem sikerült beolvasni a telep.txt fájlt.\\n\";\n        return 1;\n    }\n\n    string county = \"Pest\";\n    string name = \"Tata\";\n    cin >> county >> name;\n\n    cout << biggestTown(towns) << '\\n';\n    cout << county << \" - \" << countCities(towns, county) << '\\n';\n    cout << averageVillageArea(towns) << '\\n';\n    cout << lowestDensityTown(towns) << '\\n';\n    printTownInfo(towns, name);\n\n    return 0;\n}\n",
     "week": 10,
-    "lesson": "Structs, vectors, and separate functions over records.",
-    "reference": {
-      "label": "Related C++ example · struct and vector",
-      "path": "bevprog_HF/08/main.cpp · Tanulo and atlag()",
-      "language": "C++ excerpt",
-      "kind": "related",
-      "code": "struct Tanulo\n{\n    string nev;\n    vector<int> jegyek;\n};\n\nfloat atlag(const Tanulo& a)\n{\n    float sum = 0;\n    for (int i = 0; i < a.jegyek.size(); i++)\n    {\n        sum += a.jegyek[i];\n    }\n    return sum / a.jegyek.size();\n}",
-      "why": [
-        "Both represent records with a struct and keep records in a vector.",
-        "The class example puts calculations inside an Osztaly type. The revised 4.7 solution uses separate functions that receive the Town vector, as the struct slides recommend.",
-        "The settlement reader uses stringstream and comma-separated fields because of telep.txt."
-      ]
-    }
+    "code": "#include <fstream>\n#include <iostream>\n#include <sstream>\n#include <string>\n#include <vector>\n\nusing namespace std;\n\nstruct Town {\n    string name;\n    string county;\n    string type;\n    double area;\n    int people;\n};\n\nvector<Town> readTowns(string fileName) {\n    vector<Town> towns;\n    ifstream file(fileName.c_str());\n    string line;\n\n    while (getline(file, line)) {\n        stringstream row(line);\n        Town town;\n        string areaText;\n        string peopleText;\n\n        getline(row, town.name, ',');\n        getline(row, town.county, ',');\n        getline(row, town.type, ',');\n        getline(row, areaText, ',');\n        getline(row, peopleText, ',');\n\n        stringstream areaInput(areaText);\n        stringstream peopleInput(peopleText);\n        if (areaInput >> town.area && peopleInput >> town.people) {\n            towns.push_back(town);\n        }\n    }\n    return towns;\n}\n\nbool isCity(string type) {\n    return type.find(\"város\") != string::npos ||\n           type.find(\"varos\") != string::npos ||\n           type.find(\"megyeszékhely\") != string::npos ||\n           type.find(\"megyeszekhely\") != string::npos;\n}\n\nbool isVillage(string type) {\n    return type.find(\"község\") != string::npos ||\n           type.find(\"kozseg\") != string::npos;\n}\n\nstring biggestTown(vector<Town> &towns) {\n    int biggest = 0;\n    for (int i = 0; i < towns.size(); i++) {\n        if (towns[i].people > towns[biggest].people) {\n            biggest = i;\n        }\n    }\n    return towns[biggest].name;\n}\n\nint countCities(vector<Town> &towns, string county) {\n    int count = 0;\n    for (int i = 0; i < towns.size(); i++) {\n        if (towns[i].county == county && isCity(towns[i].type)) {\n            count++;\n        }\n    }\n    return count;\n}\n\ndouble averageVillageArea(vector<Town> &towns) {\n    double sum = 0;\n    int count = 0;\n    for (int i = 0; i < towns.size(); i++) {\n        if (isVillage(towns[i].type)) {\n            sum += towns[i].area;\n            count++;\n        }\n    }\n    return sum / count;\n}\n\nstring lowestDensityTown(vector<Town> &towns) {\n    int lowest = 0;\n    for (int i = 1; i < towns.size(); i++) {\n        double density = towns[i].people / towns[i].area;\n        double lowestDensity = towns[lowest].people / towns[lowest].area;\n        if (density < lowestDensity) {\n            lowest = i;\n        }\n    }\n    return towns[lowest].name;\n}\n\nvoid printTownInfo(vector<Town> &towns, string name) {\n    for (int i = 0; i < towns.size(); i++) {\n        if (towns[i].name == name) {\n            cout << towns[i].name << \" - \" << towns[i].county << ' '\n                 << towns[i].type << ' '\n                 << towns[i].people / towns[i].area << '\\n';\n        }\n    }\n}\n\nint main() {\n    vector<Town> towns = readTowns(\"telep.txt\");\n    if (towns.size() == 0) {\n        cerr << \"Nem sikerült beolvasni a telep.txt fájlt.\\n\";\n        return 1;\n    }\n\n    string county = \"Pest\";\n    string name = \"Tata\";\n    cin >> county >> name;\n\n    cout << biggestTown(towns) << '\\n';\n    cout << county << \" - \" << countCities(towns, county) << '\\n';\n    cout << averageVillageArea(towns) << '\\n';\n    cout << lowestDensityTown(towns) << '\\n';\n    printTownInfo(towns, name);\n\n    return 0;\n}\n"
   },
   "6.10": {
-    "code": "#include <fstream>\n#include <iostream>\n#include <string>\n\nusing namespace std;\n\nint hanysor(string name) {\n    ifstream file(name.c_str());\n    if (!file) {\n        return -1;\n    }\n\n    int count = 0;\n    string line;\n    while (getline(file, line)) {\n        count++;\n    }\n    return count;\n}\n\nint main() {\n    string name;\n    cin >> name;\n    cout << hanysor(name) << '\\n';\n    return 0;\n}\n",
     "week": 8,
-    "lesson": "Functions and vector for dynamic lists.",
-    "reference": {
-      "label": "Related C++ example · file check",
-      "path": "bevprog_HF/07/7_het_bakan7.cpp · teszt()",
-      "language": "C++ excerpt",
-      "kind": "related",
-      "code": "int teszt(string fileName)\n{\n    ifstream file;\n    file.open(fileName);\n    int exists = file.good();\n    file.close();\n    return exists;\n}",
-      "why": [
-        "Both functions receive a file name and open an ifstream.",
-        "The class example checks whether a file opened; exercise 6.10 counts its lines.",
-        "The revised function uses getline in a loop, matching the file-reading pattern from the slides."
-      ]
-    }
+    "code": "#include <fstream>\n#include <iostream>\n#include <string>\n\nusing namespace std;\n\nint hanysor(string name) {\n    ifstream file(name.c_str());\n    if (!file) {\n        return -1;\n    }\n\n    int count = 0;\n    string line;\n    while (getline(file, line)) {\n        count++;\n    }\n    return count;\n}\n\nint main() {\n    string name;\n    cin >> name;\n    cout << hanysor(name) << '\\n';\n    return 0;\n}\n"
   },
   "6.11": {
-    "code": "#include <iostream>\n#include <string>\n\nusing namespace std;\n\nvoid alahuzvakiir(string text) {\n    cout << text << '\\n';\n    for (int i = 0; i < text.length(); i++) {\n        cout << '=';\n    }\n    cout << '\\n';\n}\n\nint main() {\n    string text;\n    getline(cin, text);\n    alahuzvakiir(text);\n    return 0;\n}\n",
     "week": 8,
-    "lesson": "Functions and vector for dynamic lists.",
-    "reference": null
+    "code": "#include <iostream>\n#include <string>\n\nusing namespace std;\n\nvoid alahuzvakiir(string text) {\n    cout << text << '\\n';\n    for (int i = 0; i < text.length(); i++) {\n        cout << '=';\n    }\n    cout << '\\n';\n}\n\nint main() {\n    string text;\n    getline(cin, text);\n    alahuzvakiir(text);\n    return 0;\n}\n"
   },
   "6.14": {
-    "code": "#include <iostream>\n#include <string>\n\nusing namespace std;\n\nstring oneSpace(string text) {\n    string result;\n    bool space = false;\n\n    for (int i = 0; i < text.length(); i++) {\n        if (text[i] == ' ' || text[i] == '\\t') {\n            if (!space) {\n                result += ' ';\n            }\n            space = true;\n        } else {\n            result += text[i];\n            space = false;\n        }\n    }\n    return result;\n}\n\nint main() {\n    string text;\n    getline(cin, text);\n    cout << oneSpace(text) << '\\n';\n    return 0;\n}\n",
     "week": 8,
-    "lesson": "Functions and vector for dynamic lists.",
-    "reference": null
+    "code": "#include <iostream>\n#include <string>\n\nusing namespace std;\n\nstring oneSpace(string text) {\n    string result;\n    bool space = false;\n\n    for (int i = 0; i < text.length(); i++) {\n        if (text[i] == ' ' || text[i] == '\\t') {\n            if (!space) {\n                result += ' ';\n            }\n            space = true;\n        } else {\n            result += text[i];\n            space = false;\n        }\n    }\n    return result;\n}\n\nint main() {\n    string text;\n    getline(cin, text);\n    cout << oneSpace(text) << '\\n';\n    return 0;\n}\n"
   },
   "6.4": {
-    "code": "#include <iostream>\n\nusing namespace std;\n\nint divSum(int n) {\n    int sum = 0;\n    for (int d = 1; d < n; d++) {\n        if (n % d == 0) {\n            sum += d;\n        }\n    }\n    return sum;\n}\n\nbool baratsagos(int x, int y) {\n    return x != y && divSum(x) == y && divSum(y) == x;\n}\n\nint main() {\n    int x, y;\n    cin >> x >> y;\n    cout << baratsagos(x, y) << '\\n';\n    return 0;\n}\n",
     "week": 8,
-    "lesson": "Functions and vector for dynamic lists.",
-    "reference": null
+    "code": "#include <iostream>\n\nusing namespace std;\n\nint divSum(int n) {\n    int sum = 0;\n    for (int d = 1; d < n; d++) {\n        if (n % d == 0) {\n            sum += d;\n        }\n    }\n    return sum;\n}\n\nbool baratsagos(int x, int y) {\n    return x != y && divSum(x) == y && divSum(y) == x;\n}\n\nint main() {\n    int x, y;\n    cin >> x >> y;\n    cout << baratsagos(x, y) << '\\n';\n    return 0;\n}\n"
   },
   "6.6": {
-    "code": "#include <iostream>\n#include <vector>\n\nusing namespace std;\n\nbool vane(vector<int> v, int x) {\n    for (int i = 0; i < v.size(); i++) {\n        if (v[i] == x) {\n            return true;\n        }\n    }\n    return false;\n}\n\nint main() {\n    int n;\n    cin >> n;\n\n    vector<int> v(n);\n    for (int i = 0; i < n; i++) {\n        cin >> v[i];\n    }\n    int x;\n    cin >> x;\n    cout << vane(v, x) << '\\n';\n    return 0;\n}\n",
     "week": 8,
-    "lesson": "Functions and vector for dynamic lists.",
-    "reference": {
-      "label": "Related C++ example · vector search",
-      "path": "bevprog_HF/06/main.cpp · keres()",
-      "language": "C++ excerpt",
-      "kind": "related",
-      "code": "int keres(string word, vector<string> words)\n{\n    for (int i = 0; i < words.size(); i++)\n    {\n        if (word == words[i])\n        {\n            return i;\n        }\n    }\n    return -1;\n}",
-      "why": [
-        "Both scan a vector and compare each item with a target.",
-        "The class example searches strings and returns an index, or -1 when absent.",
-        "Exercise 6.6 searches integers and only asks whether a value exists, so the function returns true or false."
-      ]
-    }
+    "code": "#include <iostream>\n#include <vector>\n\nusing namespace std;\n\nbool vane(vector<int> v, int x) {\n    for (int i = 0; i < v.size(); i++) {\n        if (v[i] == x) {\n            return true;\n        }\n    }\n    return false;\n}\n\nint main() {\n    int n;\n    cin >> n;\n\n    vector<int> v(n);\n    for (int i = 0; i < n; i++) {\n        cin >> v[i];\n    }\n    int x;\n    cin >> x;\n    cout << vane(v, x) << '\\n';\n    return 0;\n}\n"
   },
   "netlog": {
-    "code": "#include <fstream>\n#include <iostream>\n#include <sstream>\n#include <string>\n#include <vector>\n\nusing namespace std;\n\nstruct LogLine {\n    string date;\n    string time;\n    string url;\n};\n\nstruct Count {\n    string word;\n    int count;\n};\n\nvector<LogLine> readLog(string fileName) {\n    vector<LogLine> logs;\n    ifstream file(fileName.c_str());\n    string line;\n\n    while (getline(file, line)) {\n        stringstream row(line);\n        LogLine log;\n        string zone, ip;\n        row >> log.date >> log.time >> zone >> ip >> log.url;\n        if (log.date != \"\" && log.time.length() >= 2) {\n            logs.push_back(log);\n        }\n    }\n    return logs;\n}\n\nvoid addCount(vector<Count> &counts, string word) {\n    for (int i = 0; i < counts.size(); i++) {\n        if (counts[i].word == word) {\n            counts[i].count++;\n            return;\n        }\n    }\n    Count item;\n    item.word = word;\n    item.count = 1;\n    counts.push_back(item);\n}\n\ndouble daytimePercent(vector<LogLine> &logs) {\n    int daytime = 0;\n    for (int i = 0; i < logs.size(); i++) {\n        int hour = (logs[i].time[0] - '0') * 10 + logs[i].time[1] - '0';\n        if (hour >= 8 && hour <= 19) {\n            daytime++;\n        }\n    }\n    return 100.0 * daytime / logs.size();\n}\n\nstring getQuery(string url) {\n    for (int i = 0; i + 2 < url.length(); i++) {\n        if ((url[i] == '?' || url[i] == '&') &&\n            url[i + 1] == 'q' && url[i + 2] == '=') {\n            int start = i + 3;\n            int end = start;\n            while (end < url.length() && url[end] != '&') {\n                end++;\n            }\n            return url.substr(start, end - start);\n        }\n    }\n    return \"\";\n}\n\nvoid printBusiestDate(vector<LogLine> &logs) {\n    vector<Count> dates;\n    for (int i = 0; i < logs.size(); i++) {\n        if (logs[i].date.substr(0, 4) == \"2011\") {\n            addCount(dates, logs[i].date);\n        }\n    }\n\n    if (dates.size() == 0) {\n        cout << \"Nincs 2011-es adat\\n\";\n        return;\n    }\n\n    int best = 0;\n    for (int i = 1; i < dates.size(); i++) {\n        if (dates[i].count > dates[best].count) {\n            best = i;\n        }\n    }\n    cout << dates[best].word << ' ' << dates[best].count << '\\n';\n}\n\nvoid printCommonQuery(vector<LogLine> &logs) {\n    vector<Count> queries;\n    for (int i = 0; i < logs.size(); i++) {\n        string query = getQuery(logs[i].url);\n        if (query != \"\") {\n            addCount(queries, query);\n        }\n    }\n\n    if (queries.size() == 0) {\n        cout << \"Nincs keresőkifejezés\\n\";\n        return;\n    }\n\n    int best = 0;\n    for (int i = 1; i < queries.size(); i++) {\n        if (queries[i].count > queries[best].count) {\n            best = i;\n        }\n    }\n    cout << queries[best].word << ' ' << queries[best].count << '\\n';\n}\n\nint main() {\n    vector<LogLine> logs = readLog(\"netlog.txt\");\n    if (logs.size() == 0) {\n        cerr << \"Nem sikerült beolvasni a netlog.txt fájlt.\\n\";\n        return 1;\n    }\n\n    cout << daytimePercent(logs) << '\\n';\n    printBusiestDate(logs);\n    printCommonQuery(logs);\n    return 0;\n}\n",
     "week": 9,
-    "lesson": "stringstream for splitting a line into fields.",
-    "reference": {
-      "label": "Related C++ example · file parsing",
-      "path": "bevprog_HF/09/main.cpp · beolvasas()",
-      "language": "C++ excerpt",
-      "kind": "related",
-      "code": "while (getline(file, line))\n{\n    Tanulo t;\n    stringstream row;\n    row << line;\n    getline(row, t.nev, '\\t');\n    row >> t.csoport;\n    row >> t.plusz_minusz;\n    row >> t.extra;\n    row >> t.zh;\n    osztaly.push_back(t);\n}",
-      "why": [
-        "Both read one line at a time, split it with stringstream, and store records in a vector.",
-        "The class example stores all student fields. The log solution stores only date, time, and URL, which the three questions need.",
-        "The log solution adds small functions for counting dates and search terms."
-      ]
-    }
+    "code": "#include <fstream>\n#include <iostream>\n#include <sstream>\n#include <string>\n#include <vector>\n\nusing namespace std;\n\nstruct LogLine {\n    string date;\n    string time;\n    string url;\n};\n\nstruct Count {\n    string word;\n    int count;\n};\n\nvector<LogLine> readLog(string fileName) {\n    vector<LogLine> logs;\n    ifstream file(fileName.c_str());\n    string line;\n\n    while (getline(file, line)) {\n        stringstream row(line);\n        LogLine log;\n        string zone, ip;\n        row >> log.date >> log.time >> zone >> ip >> log.url;\n        if (log.date != \"\" && log.time.length() >= 2) {\n            logs.push_back(log);\n        }\n    }\n    return logs;\n}\n\nvoid addCount(vector<Count> &counts, string word) {\n    for (int i = 0; i < counts.size(); i++) {\n        if (counts[i].word == word) {\n            counts[i].count++;\n            return;\n        }\n    }\n    Count item;\n    item.word = word;\n    item.count = 1;\n    counts.push_back(item);\n}\n\ndouble daytimePercent(vector<LogLine> &logs) {\n    int daytime = 0;\n    for (int i = 0; i < logs.size(); i++) {\n        int hour = (logs[i].time[0] - '0') * 10 + logs[i].time[1] - '0';\n        if (hour >= 8 && hour <= 19) {\n            daytime++;\n        }\n    }\n    return 100.0 * daytime / logs.size();\n}\n\nstring getQuery(string url) {\n    for (int i = 0; i + 2 < url.length(); i++) {\n        if ((url[i] == '?' || url[i] == '&') &&\n            url[i + 1] == 'q' && url[i + 2] == '=') {\n            int start = i + 3;\n            int end = start;\n            while (end < url.length() && url[end] != '&') {\n                end++;\n            }\n            return url.substr(start, end - start);\n        }\n    }\n    return \"\";\n}\n\nvoid printBusiestDate(vector<LogLine> &logs) {\n    vector<Count> dates;\n    for (int i = 0; i < logs.size(); i++) {\n        if (logs[i].date.substr(0, 4) == \"2011\") {\n            addCount(dates, logs[i].date);\n        }\n    }\n\n    if (dates.size() == 0) {\n        cout << \"Nincs 2011-es adat\\n\";\n        return;\n    }\n\n    int best = 0;\n    for (int i = 1; i < dates.size(); i++) {\n        if (dates[i].count > dates[best].count) {\n            best = i;\n        }\n    }\n    cout << dates[best].word << ' ' << dates[best].count << '\\n';\n}\n\nvoid printCommonQuery(vector<LogLine> &logs) {\n    vector<Count> queries;\n    for (int i = 0; i < logs.size(); i++) {\n        string query = getQuery(logs[i].url);\n        if (query != \"\") {\n            addCount(queries, query);\n        }\n    }\n\n    if (queries.size() == 0) {\n        cout << \"Nincs keresőkifejezés\\n\";\n        return;\n    }\n\n    int best = 0;\n    for (int i = 1; i < queries.size(); i++) {\n        if (queries[i].count > queries[best].count) {\n            best = i;\n        }\n    }\n    cout << queries[best].word << ' ' << queries[best].count << '\\n';\n}\n\nint main() {\n    vector<LogLine> logs = readLog(\"netlog.txt\");\n    if (logs.size() == 0) {\n        cerr << \"Nem sikerült beolvasni a netlog.txt fájlt.\\n\";\n        return 1;\n    }\n\n    cout << daytimePercent(logs) << '\\n';\n    printBusiestDate(logs);\n    printCommonQuery(logs);\n    return 0;\n}\n"
   },
   "stops": {
-    "code": "#include <cmath>\n#include <fstream>\n#include <iostream>\n#include <sstream>\n#include <string>\n#include <vector>\n\nusing namespace std;\n\nstruct Stop {\n    string id;\n    string name;\n    double lat;\n    double lon;\n};\n\nvector<Stop> readStops(string fileName, string &header) {\n    vector<Stop> stops;\n    ifstream file(fileName.c_str());\n    getline(file, header);\n\n    string line;\n    while (getline(file, line)) {\n        stringstream row(line);\n        Stop stop;\n        string latText, lonText;\n        getline(row, stop.id, ';');\n        getline(row, stop.name, ';');\n        getline(row, latText, ';');\n        getline(row, lonText, ';');\n\n        stringstream latInput(latText);\n        stringstream lonInput(lonText);\n        if (latInput >> stop.lat && lonInput >> stop.lon) {\n            stops.push_back(stop);\n        }\n    }\n    return stops;\n}\n\ndouble distance(Stop a, Stop b) {\n    double x = a.lat - b.lat;\n    double y = a.lon - b.lon;\n    return sqrt(x * x + y * y);\n}\n\nint main() {\n    string header;\n    vector<Stop> stops = readStops(\"stops.txt\", header);\n    if (header == \"\" || stops.size() < 2) {\n        cerr << \"Nem sikerült beolvasni a megállókat.\\n\";\n        return 1;\n    }\n\n    int count = 0;\n    for (int i = 0; i < stops.size(); i++) {\n        if (stops[i].name.find(\"Deak Ferenc ter\") != string::npos) {\n            count++;\n        }\n    }\n    cout << \"Deak Ferenc ter megallok: \" << count << '\\n';\n    cout << \"Utolso megallo: \" << stops[stops.size() - 1].name << '\\n';\n\n    int first = 0;\n    int second = 1;\n    double minDistance = distance(stops[first], stops[second]);\n    for (int i = 0; i < stops.size(); i++) {\n        for (int j = i + 1; j < stops.size(); j++) {\n            double d = distance(stops[i], stops[j]);\n            if (d < minDistance) {\n                minDistance = d;\n                first = i;\n                second = j;\n            }\n        }\n    }\n\n    cout << \"Legkozelebbi megallok: \" << stops[first].name << \" / \"\n         << stops[second].name << '\\n';\n    return 0;\n}\n",
     "week": 11,
-    "lesson": "Structs and vectors for stop records; a map is not needed for these questions.",
-    "reference": null
+    "code": "#include <cmath>\n#include <fstream>\n#include <iostream>\n#include <sstream>\n#include <string>\n#include <vector>\n\nusing namespace std;\n\nstruct Stop {\n    string id;\n    string name;\n    double lat;\n    double lon;\n};\n\nvector<Stop> readStops(string fileName, string &header) {\n    vector<Stop> stops;\n    ifstream file(fileName.c_str());\n    getline(file, header);\n\n    string line;\n    while (getline(file, line)) {\n        stringstream row(line);\n        Stop stop;\n        string latText, lonText;\n        getline(row, stop.id, ';');\n        getline(row, stop.name, ';');\n        getline(row, latText, ';');\n        getline(row, lonText, ';');\n\n        stringstream latInput(latText);\n        stringstream lonInput(lonText);\n        if (latInput >> stop.lat && lonInput >> stop.lon) {\n            stops.push_back(stop);\n        }\n    }\n    return stops;\n}\n\ndouble distance(Stop a, Stop b) {\n    double x = a.lat - b.lat;\n    double y = a.lon - b.lon;\n    return sqrt(x * x + y * y);\n}\n\nint main() {\n    string header;\n    vector<Stop> stops = readStops(\"stops.txt\", header);\n    if (header == \"\" || stops.size() < 2) {\n        cerr << \"Nem sikerült beolvasni a megállókat.\\n\";\n        return 1;\n    }\n\n    int count = 0;\n    for (int i = 0; i < stops.size(); i++) {\n        if (stops[i].name.find(\"Deak Ferenc ter\") != string::npos) {\n            count++;\n        }\n    }\n    cout << \"Deak Ferenc ter megallok: \" << count << '\\n';\n    cout << \"Utolso megallo: \" << stops[stops.size() - 1].name << '\\n';\n\n    int first = 0;\n    int second = 1;\n    double minDistance = distance(stops[first], stops[second]);\n    for (int i = 0; i < stops.size(); i++) {\n        for (int j = i + 1; j < stops.size(); j++) {\n            double d = distance(stops[i], stops[j]);\n            if (d < minDistance) {\n                minDistance = d;\n                first = i;\n                second = j;\n            }\n        }\n    }\n\n    cout << \"Legkozelebbi megallok: \" << stops[first].name << \" / \"\n         << stops[second].name << '\\n';\n    return 0;\n}\n"
   }
 }
