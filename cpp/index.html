@@ -4,14 +4,24 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Bevezető C++ feladatok megoldásai.">
+    <meta name="theme-color" content="#334ed4">
+    <meta property="og:title" content="C++ megoldások">
+    <meta property="og:description" content="Bevezető C++ feladatok megoldásai, hetek szerint rendezve.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://blockhander.hu/cpp/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <title>C++ megoldások</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
     <link rel="stylesheet" href="styles.css">
     <script src="app.js" defer></script>
   </head>
   <body class="kit">
     <header class="topbar">
       <a class="brand" href="#">C++ <span>megoldások</span></a>
-      <p id="site-count" class="count">Megoldások betöltése…</p>
+      <p id="site-count" class="count">29 megoldás</p>
     </header>
 
     <div class="page-layout">
@@ -24,11 +34,26 @@
 
       <main class="main-content">
         <p class="main-kicker">A KIVÁLASZTOTT MEGOLDÁS</p>
-        <h1><span id="task-number"></span><small>.cpp</small></h1>
-        <p id="task-week" class="week-note"></p>
+        <h1><span id="task-number">1.14</span><small>.cpp</small></h1>
+        <p id="task-week" class="week-note">6. hét</p>
         <article class="code-card">
           <div class="code-title"><h2>C++ megoldás</h2><span class="language-tag">C++</span></div>
-          <pre id="solution-code" aria-label="A kiválasztott feladat C++ megoldása"></pre>
+          <pre id="solution-code" aria-label="A kiválasztott feladat C++ megoldása">#include &lt;iostream&gt;
+#include &lt;string&gt;
+
+using namespace std;
+
+int main() {
+    string s;
+    getline(cin, s);
+
+    if (s.length() &gt; 0 &amp;&amp; s[0] == ' ') {
+        cout &lt;&lt; "igaz\n";
+    } else {
+        cout &lt;&lt; "hamis\n";
+    }
+    return 0;
+}</pre>
         </article>
         <p id="load-error" class="notice" role="status" hidden></p>
       </main>

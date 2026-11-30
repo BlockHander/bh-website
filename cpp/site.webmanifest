@@ -1,0 +1,16 @@
+{
+  "name": "C++ megoldások",
+  "short_name": "C++ megoldások",
+  "lang": "hu",
+  "start_url": "/cpp/",
+  "display": "standalone",
+  "background_color": "#eceeff",
+  "theme_color": "#334ed4",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
