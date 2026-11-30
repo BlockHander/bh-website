@@ -8,32 +8,26 @@
     <link rel="stylesheet" href="styles.css">
     <script src="app.js" defer></script>
   </head>
-  <body>
-    <header class="site-header">
+  <body class="kit">
+    <header class="topbar">
       <a class="brand" href="#">C++ <span>megoldások</span></a>
-      <p id="site-count" class="site-count">Megoldások betöltése…</p>
+      <p id="site-count" class="count">Megoldások betöltése…</p>
     </header>
 
     <div class="page-layout">
       <aside class="sidebar">
-        <label class="search-label" for="task-search">Feladat keresése</label>
-        <input id="task-search" type="search" placeholder="Feladatszám, például 3.10" autocomplete="off">
+        <p class="side-kicker">FELADATOK</p>
+        <label for="task-search">Keresés sorszám alapján</label>
+        <input id="task-search" type="search" placeholder="Például 3.10" autocomplete="off">
         <nav id="task-list" aria-label="Feladatok"></nav>
       </aside>
 
       <main class="main-content">
-        <section class="task-heading" aria-live="polite">
-          <div>
-            <p id="task-week" class="eyebrow"></p>
-            <h1><span id="task-number"></span><span class="extension">.cpp</span></h1>
-          </div>
-        </section>
-
-        <article class="box code-box">
-          <div class="box-title">
-            <h2>C++ megoldás</h2>
-            <span>C++</span>
-          </div>
+        <p class="main-kicker">A KIVÁLASZTOTT MEGOLDÁS</p>
+        <h1><span id="task-number"></span><small>.cpp</small></h1>
+        <p id="task-week" class="week-note"></p>
+        <article class="code-card">
+          <div class="code-title"><h2>C++ megoldás</h2><span class="language-tag">C++</span></div>
           <pre id="solution-code" aria-label="A kiválasztott feladat C++ megoldása"></pre>
         </article>
         <p id="load-error" class="notice" role="status" hidden></p>
