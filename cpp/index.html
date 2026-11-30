@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>C++ Test & Compare</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#">C++ <span>Test & Compare</span></a>
+      <p id="site-count" class="site-count">Loading tests…</p>
+    </header>
+
+    <div class="page-layout">
+      <aside class="sidebar">
+        <label class="search-label" for="task-search">Find an exercise</label>
+        <input id="task-search" type="search" placeholder="Try 3.10 or average">
+        <nav id="task-list" aria-label="Exercises"></nav>
+      </aside>
+
+      <main class="main-content">
+        <section class="task-heading">
+          <div>
+            <p id="task-week" class="eyebrow"></p>
+            <h1><span id="task-number"></span> <span id="task-title"></span></h1>
+            <p id="task-description" class="description"></p>
+          </div>
+          <p id="task-sample-count" class="sample-count"></p>
+        </section>
+
+        <div class="tabs" role="tablist" aria-label="Task view">
+          <button class="tab active" type="button" role="tab" aria-selected="true" data-tab="tests">Test cases</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="compare">Solution comparison</button>
+        </div>
+
+        <section id="tests-panel" class="panel" role="tabpanel">
+          <div id="case-list" class="case-list" aria-label="Sample cases"></div>
+          <p id="case-note" class="case-note" hidden></p>
+          <div id="no-samples" class="notice" hidden>
+            No public sample cases were found for this exercise in the linked GitHub collection.
+          </div>
+          <div id="test-content">
+            <div class="code-columns">
+              <article class="box">
+                <h2>Input</h2>
+                <pre id="test-input"></pre>
+              </article>
+              <article class="box">
+                <h2>Expected output</h2>
+                <pre id="expected-output"></pre>
+              </article>
+            </div>
+            <article class="box answer-box">
+              <div class="answer-title">
+                <h2>Your output</h2>
+                <span>Spaces and line breaks are ignored</span>
+              </div>
+              <textarea id="your-output" placeholder="Paste your program’s output here"></textarea>
+              <div class="answer-actions">
+                <p id="check-result" aria-live="polite">Enter your output, then compare.</p>
+                <div>
+                  <button id="clear-output" class="secondary-button" type="button">Clear</button>
+                  <button id="check-output" class="primary-button" type="button">Compare output</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="compare-panel" class="panel" role="tabpanel" hidden>
+          <p id="comparison-summary" class="notice"></p>
+          <div class="code-columns">
+            <article class="box code-box">
+              <div class="box-title">
+                <h2>Our C++ solution</h2>
+                <span>.cpp</span>
+              </div>
+              <pre id="our-code"></pre>
+            </article>
+            <article class="box code-box">
+              <div class="box-title">
+                <h2 id="reference-title">Course reference</h2>
+                <span id="reference-language"></span>
+              </div>
+              <p id="reference-path" class="reference-path"></p>
+              <pre id="reference-code"></pre>
+            </article>
+          </div>
+          <article class="box why-box">
+            <h2>What differs, and why</h2>
+            <ul id="why-list"></ul>
+          </article>
+        </section>
+
+        <footer class="site-footer">
+          <span>GitHub samples: <strong>flugi/bp1_feladatok</strong></span>
+          <span>Output is checked locally and is not saved.</span>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>
