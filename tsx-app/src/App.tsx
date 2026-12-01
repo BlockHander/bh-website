@@ -252,6 +252,12 @@ function App() {
 
   useEffect(() => {
     const handleKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && kitOpen) {
+        event.preventDefault();
+        setKitOpen(false);
+        return;
+      }
+      if (kitOpen) return;
       const target = event.target as HTMLElement | null;
       const editing = target?.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target?.tagName ?? "");
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
@@ -260,13 +266,11 @@ function App() {
       } else if (event.key === "/" && !editing) {
         event.preventDefault();
         searchRef.current?.focus();
-      } else if (event.key === "Escape" && kitOpen) {
-        setKitOpen(false);
       }
     };
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);
-  }, [kitOpen, selected]);
+  }, [kitOpen]);
 
   useEffect(() => {
     const id = window.setTimeout(() => setNotice(null), 2600);
@@ -415,7 +419,7 @@ function App() {
           <div className="stat-item"><span className="stat-number">{kindCounts.component}</span><span className="stat-label">components</span></div>
           <div className="stat-item"><span className="stat-number">{kindCounts.website}</span><span className="stat-label">websites</span></div>
           <div className="stat-item"><span className="stat-number">{kindCounts.app}</span><span className="stat-label">app screens</span></div>
-          <button className={promptOnly ? "stat-prompt is-active" : "stat-prompt"} onClick={() => setPromptOnly(!promptOnly)}>
+          <button className={promptOnly ? "stat-prompt is-active" : "stat-prompt"} aria-pressed={promptOnly} onClick={() => setPromptOnly(!promptOnly)}>
             <span className="stat-number">{promptCount}</span><span className="stat-label">prompts <span className="stat-arrow">↗</span></span>
           </button>
         </section>
@@ -426,15 +430,14 @@ function App() {
               <div className="eyebrow muted"><Icon name="grid" size={14} /> SOURCE INDEX</div>
               <h2>Choose a starting point.</h2>
             </div>
-            <div className="library-status"><span className="status-live" /> {visibleDesigns.length} shown <span className="status-separator">·</span> all files local</div>
+            <div className="library-status" role="status" aria-live="polite"><span className="status-live" /> {visibleDesigns.length} shown <span className="status-separator">·</span> all files local</div>
           </div>
 
-          <div className="kind-tabs" role="tablist" aria-label="Design type">
+          <div className="kind-tabs" role="group" aria-label="Filter by design type">
             {(["all", "component", "website", "app"] as LibraryKind[]).map((kind) => (
               <button
                 key={kind}
-                role="tab"
-                aria-selected={activeKind === kind}
+                aria-pressed={activeKind === kind}
                 className={activeKind === kind ? "kind-tab is-active" : "kind-tab"}
                 onClick={() => changeKind(kind)}
               >
@@ -444,11 +447,11 @@ function App() {
           </div>
 
           <div className="filter-row">
-            <div className="category-scroll" aria-label="Filter by category">
-              <button className={activeCategory === "all" ? "category-chip is-active" : "category-chip"} onClick={() => setActiveCategory("all")}>All categories</button>
+            <div className="category-scroll" role="group" aria-label="Filter by category">
+              <button aria-pressed={activeCategory === "all"} className={activeCategory === "all" ? "category-chip is-active" : "category-chip"} onClick={() => setActiveCategory("all")}>All categories</button>
               {categories.map((category) => {
                 const count = designs.filter((design) => (activeKind === "all" || design.kind === activeKind) && design.category === category).length;
-                return <button key={category} className={activeCategory === category ? "category-chip is-active" : "category-chip"} onClick={() => setActiveCategory(category)}>{category}<span>{count}</span></button>;
+                return <button key={category} aria-pressed={activeCategory === category} className={activeCategory === category ? "category-chip is-active" : "category-chip"} onClick={() => setActiveCategory(category)}>{category}<span>{count}</span></button>;
               })}
             </div>
             <div className="search-wrap">
@@ -582,7 +585,7 @@ function GridCardPreview({ design }: { design: Design }) {
 
   return (
     <div ref={hostRef} className="grid-preview-watch" aria-hidden="true" inert>
-      {nearViewport && Preview && !failed && <div className="grid-preview-stage"><div className="grid-preview-live"><PreviewBoundary><Preview /></PreviewBoundary></div></div>}
+      {nearViewport && Preview && !failed && <div className="grid-preview-stage"><div className={"grid-preview-live grid-preview-live-" + design.kind}><PreviewBoundary><Preview /></PreviewBoundary></div></div>}
     </div>
   );
 }
@@ -714,10 +717,10 @@ function DetailPanel({
         {summary && <p>{summary}</p>}
       </div>
 
-      <div className="detail-tabs" role="tablist" aria-label="Design details">
-        <button role="tab" aria-selected={tab === "preview"} className={tab === "preview" ? "detail-tab is-active" : "detail-tab"} onClick={() => onTab("preview")}><Icon name="cube" size={15} /> Preview</button>
-        <button role="tab" aria-selected={tab === "code"} className={tab === "code" ? "detail-tab is-active" : "detail-tab"} onClick={() => onTab("code")}><Icon name="code" size={15} /> Code <span className="tab-format">TSX</span></button>
-        <button role="tab" aria-selected={tab === "prompt"} className={tab === "prompt" ? "detail-tab is-active" : "detail-tab"} onClick={() => onTab("prompt")}><Icon name="spark" size={15} /> Prompt</button>
+      <div className="detail-tabs" role="group" aria-label="Design details">
+        <button aria-pressed={tab === "preview"} className={tab === "preview" ? "detail-tab is-active" : "detail-tab"} onClick={() => onTab("preview")}><Icon name="cube" size={15} /> Preview</button>
+        <button aria-pressed={tab === "code"} className={tab === "code" ? "detail-tab is-active" : "detail-tab"} onClick={() => onTab("code")}><Icon name="code" size={15} /> Code <span className="tab-format">TSX</span></button>
+        <button aria-pressed={tab === "prompt"} className={tab === "prompt" ? "detail-tab is-active" : "detail-tab"} onClick={() => onTab("prompt")}><Icon name="spark" size={15} /> Prompt</button>
       </div>
 
       <div className="detail-content">
@@ -755,6 +758,7 @@ function DetailPanel({
 }
 
 function PromptKit({ onClose, onCopy }: { onClose: () => void; onCopy: (value: string, label: string) => Promise<void> }) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const [tab, setTab] = useState<KitTab>("prompts");
   const [selectedPrompt, setSelectedPrompt] = useState(workflowPrompts[0]?.name ?? "design_website");
   const [brief, setBrief] = useState("");
@@ -768,6 +772,16 @@ function PromptKit({ onClose, onCopy }: { onClose: () => void; onCopy: (value: s
 
   const currentPrompt = workflowPrompts.find((prompt) => prompt.name === selectedPrompt) ?? workflowPrompts[0];
   const topics = useMemo(() => includedGuideTopics(guideKind), [guideKind]);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (!dialog.open) dialog.showModal();
+    return () => {
+      if (dialog.open) dialog.close();
+      document.querySelector<HTMLButtonElement>(".prompt-kit-button")?.focus({ preventScroll: true });
+    };
+  }, []);
 
   useEffect(() => {
     if (tab !== "prompts" || !currentPrompt) return;
@@ -805,16 +819,22 @@ function PromptKit({ onClose, onCopy }: { onClose: () => void; onCopy: (value: s
   }, [promptText, brief]);
 
   return (
-    <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
-      <section className="kit-modal" role="dialog" aria-modal="true" aria-labelledby="kit-title">
+    <dialog
+      ref={dialogRef}
+      className="kit-dialog"
+      aria-labelledby="kit-title"
+      onCancel={(event) => { event.preventDefault(); onClose(); }}
+      onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}
+    >
+      <section className="kit-modal">
         <header className="kit-header">
           <div><div className="eyebrow muted"><Icon name="spark" size={14} /> YOUR LOCAL TOOLKIT</div><h2 id="kit-title">Prompts, guides & tools.</h2><p>Exact prompt and MCP metadata from the fetched snapshot.</p></div>
-          <button className="icon-button modal-close" aria-label="Close prompt kit" onClick={onClose}><Icon name="close" size={19} /></button>
+          <button className="icon-button modal-close" aria-label="Close prompt kit" autoFocus onClick={onClose}><Icon name="close" size={19} /></button>
         </header>
-        <div className="kit-tabs" role="tablist" aria-label="Toolkit sections">
-          <button role="tab" aria-selected={tab === "prompts"} className={tab === "prompts" ? "kit-tab is-active" : "kit-tab"} onClick={() => setTab("prompts")}>Workflow prompts <span>3</span></button>
-          <button role="tab" aria-selected={tab === "guides"} className={tab === "guides" ? "kit-tab is-active" : "kit-tab"} onClick={() => setTab("guides")}>Design guides <span>48</span></button>
-          <button role="tab" aria-selected={tab === "tools"} className={tab === "tools" ? "kit-tab is-active" : "kit-tab"} onClick={() => setTab("tools")}>MCP tools <span>{mcpTools.length}</span></button>
+        <div className="kit-tabs" role="group" aria-label="Toolkit sections">
+          <button aria-pressed={tab === "prompts"} className={tab === "prompts" ? "kit-tab is-active" : "kit-tab"} onClick={() => setTab("prompts")}>Workflow prompts <span>3</span></button>
+          <button aria-pressed={tab === "guides"} className={tab === "guides" ? "kit-tab is-active" : "kit-tab"} onClick={() => setTab("guides")}>Design guides <span>48</span></button>
+          <button aria-pressed={tab === "tools"} className={tab === "tools" ? "kit-tab is-active" : "kit-tab"} onClick={() => setTab("tools")}>MCP tools <span>{mcpTools.length}</span></button>
         </div>
 
         {tab === "prompts" && (
@@ -843,11 +863,11 @@ function PromptKit({ onClose, onCopy }: { onClose: () => void; onCopy: (value: s
         {tab === "guides" && (
           <div className="kit-body prompt-kit-body">
             <div className="kit-rail">
-              <div className="guide-kind-switch">
-                {(["website", "app", "component"] as DesignKind[]).map((kind) => <button key={kind} className={guideKind === kind ? "guide-kind is-active" : "guide-kind"} onClick={() => { setGuideKind(kind); setGuideTopic(includedGuideTopics(kind)[0] ?? "process"); }}>{kind === "app" ? "App" : kind}</button>)}
+              <div className="guide-kind-switch" role="group" aria-label="Guide type">
+                {(["website", "app", "component"] as DesignKind[]).map((kind) => <button key={kind} aria-pressed={guideKind === kind} className={guideKind === kind ? "guide-kind is-active" : "guide-kind"} onClick={() => { setGuideKind(kind); setGuideTopic(includedGuideTopics(kind)[0] ?? "process"); }}>{kind === "app" ? "App" : kind}</button>)}
               </div>
-              <div className="guide-list">
-                {topics.map((topic, index) => <button key={topic} className={guideTopic === topic ? "guide-list-item is-active" : "guide-list-item"} onClick={() => setGuideTopic(topic)}><span>{String(index + 1).padStart(2, "0")}</span>{topic.replaceAll("-", " ")}<Icon name="arrow-right" size={13} /></button>)}
+              <div className="guide-list" role="group" aria-label="Guide topic">
+                {topics.map((topic, index) => <button key={topic} aria-pressed={guideTopic === topic} className={guideTopic === topic ? "guide-list-item is-active" : "guide-list-item"} onClick={() => setGuideTopic(topic)}><span>{String(index + 1).padStart(2, "0")}</span>{topic.replaceAll("-", " ")}<Icon name="arrow-right" size={13} /></button>)}
               </div>
             </div>
             <div className="kit-content guide-content">
@@ -871,7 +891,7 @@ function PromptKit({ onClose, onCopy }: { onClose: () => void; onCopy: (value: s
           </div>
         )}
       </section>
-    </div>
+    </dialog>
   );
 }
 

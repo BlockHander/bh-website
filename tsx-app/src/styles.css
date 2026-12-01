@@ -132,7 +132,8 @@ main { width: min(calc(100% - 112px), 1440px); margin: 0 auto; }
 .grid-preview-watch { position: absolute; z-index: 2; inset: 0; overflow: hidden; pointer-events: none; }
 .grid-preview-stage { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; contain: paint; isolation: isolate; background: #202620; }
 .grid-preview-live { width: 128%; height: 128%; display: flex; align-items: center; justify-content: center; overflow: hidden; transform: scale(.78); transform-origin: center; color: #191919; font-family: "Avenir Next", "Helvetica Neue", sans-serif; }
-.grid-preview-live > * { max-width: 100%; max-height: 100%; }
+.grid-preview-live > * { max-width: 100%; }
+.grid-preview-live-app { width: 393px; height: 852px; transform: scale(.34); }
 .grid-preview-live :focus-visible { outline-color: rgba(49, 91, 255, .42); }
 .motif-art { position: relative; width: 100%; height: 100%; overflow: hidden; background: #c7fb57; color: #11170e; }
 .motif-art::before { position: absolute; inset: 0; background-image: radial-gradient(currentColor .65px, transparent .65px); background-size: 13px 13px; opacity: .12; content: ""; }
@@ -245,8 +246,9 @@ main { width: min(calc(100% - 112px), 1440px); margin: 0 auto; }
 .footer > button { display: inline-flex; align-items: center; gap: 7px; padding: 6px 0; border: 0; background: transparent; color: #c2cbbd; font-family: inherit; font-size: 9px; cursor: pointer; }
 .footer > button:hover { color: var(--accent); }
 
-.modal-backdrop { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 24px; background: rgba(4, 7, 5, .78); backdrop-filter: blur(8px); animation: fade-in .18s ease both; }
-.kit-modal { width: min(1100px, 100%); height: min(770px, calc(100vh - 48px)); display: flex; flex-direction: column; overflow: hidden; border: 1px solid #43503f; border-radius: 3px; background: #151b16; color: var(--ink); box-shadow: 0 35px 100px rgba(0, 0, 0, .5); animation: modal-in .22s cubic-bezier(.2, .8, .2, 1) both; }
+.kit-dialog { width: min(1100px, calc(100vw - 48px)); height: min(770px, calc(100vh - 48px)); max-width: none; margin: auto; padding: 0; overflow: visible; border: 0; border-radius: 3px; outline: 0; background: transparent; color: var(--ink); }
+.kit-dialog::backdrop { background: rgba(4, 7, 5, .78); backdrop-filter: blur(8px); }
+.kit-modal { width: 100%; height: 100%; display: flex; flex-direction: column; overflow: hidden; border: 1px solid #43503f; border-radius: 3px; background: #151b16; color: var(--ink); box-shadow: 0 35px 100px rgba(0, 0, 0, .5); animation: modal-in .22s cubic-bezier(.2, .8, .2, 1) both; }
 .kit-header { min-height: 126px; display: flex; align-items: center; justify-content: space-between; padding: 25px 30px; }
 .kit-header h2 { margin: 10px 0 4px; color: #f0f0e8; font-family: var(--serif); font-size: 36px; line-height: 1; font-weight: 500; letter-spacing: -.05em; }
 .kit-header p { margin: 0; color: #a2ad9f; font-size: 11px; }
@@ -329,6 +331,7 @@ main { width: min(calc(100% - 112px), 1440px); margin: 0 auto; }
   .filter-row { align-items: flex-start; flex-direction: column-reverse; gap: 10px; }
   .search-wrap { flex: initial; width: 100%; }
   .category-scroll { width: 100%; flex: initial; }
+  .grid-preview-live-app { transform: scale(.24); }
 }
 
 @media (max-width: 760px) {
@@ -349,6 +352,7 @@ main { width: min(calc(100% - 112px), 1440px); margin: 0 auto; }
   .filter-row { padding: 9px 0 14px; }
   .design-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 19px 11px; }
   .card-art { aspect-ratio: 1.24; }
+  .card-art-app { aspect-ratio: .9; }
   .card-meta { top: 8px; right: 8px; left: 8px; font-size: 8px; }
   .card-open { width: 27px; height: 27px; right: 7px; bottom: 7px; }
   .card-prompt { bottom: 7px; left: 7px; font-size: 7px; }
@@ -356,6 +360,7 @@ main { width: min(calc(100% - 112px), 1440px); margin: 0 auto; }
   .card-title { font-size: 11px; }
   .card-slug { font-size: 8px; }
   .grid-preview-live { width: 142%; height: 142%; transform: scale(.704); }
+  .grid-preview-live-app { width: 393px; height: 852px; transform: scale(.34); }
   .about-section { margin-top: 53px; padding: 49px 0; }
   .about-heading { align-items: flex-start; flex-direction: column; gap: 5px; margin-bottom: 23px; }
   .about-heading h2 { font-size: 36px; }
@@ -374,8 +379,8 @@ main { width: min(calc(100% - 112px), 1440px); margin: 0 auto; }
   .preview-canvas { min-height: 330px; padding: 13px; }
   .detail-actions { padding-inline: 15px; }
   .detail-prompt-link { width: calc(100% - 30px); margin-inline: 15px; }
-  .modal-backdrop { padding: 0; align-items: end; }
-  .kit-modal { width: 100%; height: min(92vh, 840px); border-radius: 4px 4px 0 0; }
+  .kit-dialog { width: 100vw; height: min(92vh, 840px); max-height: 94dvh; margin: 0; inset: auto 0 0; border-radius: 4px 4px 0 0; }
+  .kit-modal { border-radius: 4px 4px 0 0; }
   .kit-header { min-height: 98px; padding: 16px 18px; }
   .kit-header h2 { font-size: 28px; }
   .kit-header p { max-width: 250px; font-size: 9px; line-height: 1.5; }
@@ -438,7 +443,9 @@ main { width: min(calc(100% - 112px), 1440px); margin: 0 auto; }
   .card-slug { font-size: 7px; }
   .card-prompt { bottom: 5px; left: 5px; padding: 4px 5px; font-size: 6px; }
   .card-open { width: 22px; height: 22px; right: 5px; bottom: 5px; }
-  .grid-preview-live { width: 250%; height: 250%; transform: scale(.4); }
+  .card-art-app { aspect-ratio: .72; }
+  .grid-preview-live:not(.grid-preview-live-app) { width: 300%; height: 300%; transform: scale(.333); }
+  .grid-preview-live-app { transform: scale(.28); }
   .detail-dialog { width: 100vw; max-height: 92dvh; margin: 0; inset: auto 0 0; border-radius: 5px 5px 0 0; }
   .detail-dialog .detail-panel { max-height: 92dvh; border-right: 0; border-bottom: 0; border-left: 0; border-radius: 5px 5px 0 0; }
   .detail-topline { min-height: 43px; padding-inline: 11px; }
@@ -461,7 +468,7 @@ main { width: min(calc(100% - 112px), 1440px); margin: 0 auto; }
   .prompt-view pre { font-size: 8px; }
   .about-heading h2 { font-size: 31px; }
   .footer { padding-inline: 15px; }
-  .kit-modal { height: min(94vh, 860px); }
+  .kit-dialog { height: min(94vh, 860px); }
   .kit-header { min-height: 89px; padding: 12px 14px; }
   .kit-header h2 { font-size: 24px; }
   .kit-header p { max-width: 225px; font-size: 8px; }
