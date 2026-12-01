@@ -389,7 +389,6 @@ function App() {
             <span>Prompt kit</span>
             <span className="button-count">3</span>
           </button>
-          <button className="avatar-button" aria-label="Open prompt kit" onClick={() => setKitOpen(true)}>TD</button>
         </div>
       </header>
 
@@ -397,13 +396,17 @@ function App() {
         <section className="intro-section">
           <div className="intro-copy">
             <div className="eyebrow"><span className="eyebrow-dot" /> LOCAL SNAPSHOT <span className="eyebrow-divider">/</span> 01</div>
-            <h1>Browse the source.<br /><em>Build from there.</em></h1>
-            <p>344 hand-made React designs, loaded from local TSX and assets. Search a starting point, inspect the real component, then take its code and prompt.</p>
+            <h1>Real designs.<br /><em>Source in reach.</em></h1>
+            <p>344 components, website designs, and app screens from this local export. Preview the real TSX, inspect its source, and copy a prompt for your build.</p>
           </div>
           <div className="intro-note">
-            <div className="note-index"><span className="note-dot" /> SOURCE READY</div>
-            <p>Pick a design to preview its original TSX. Use the prompt kit for design briefs, workflow prompts, and guides.</p>
-            <button type="button" className="text-link" onClick={() => setKitOpen(true)}>Open prompts & guides <Icon name="arrow-right" size={15} /></button>
+            <div className="note-index">A SIMPLE WORKFLOW</div>
+            <ol className="workflow-list">
+              <li><span>01</span><span>Preview the running component</span></li>
+              <li><span>02</span><span>Inspect or copy its TSX</span></li>
+              <li><span>03</span><span>Take a prompt into your build</span></li>
+            </ol>
+            <button type="button" className="text-link" onClick={() => setKitOpen(true)}>Open prompt kit <Icon name="arrow-right" size={15} /></button>
           </div>
         </section>
 
