@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Mediterrâneo antigo · AP Art History</title>
+  <script>(() => { const d = document.documentElement, q = matchMedia('(prefers-color-scheme: dark)');
+  try { const t = localStorage.theme; if (t === 'light' || t === 'dark') d.dataset.theme = t; } catch {}
+  const dark = () => d.dataset.theme ? d.dataset.theme === 'dark' : q.matches;
+  const sync = () => document.querySelectorAll('.theme').forEach(b => { b.setAttribute('aria-pressed', String(dark())); b.setAttribute('aria-label', dark() ? 'Switch to light mode' : 'Switch to dark mode'); });
+  addEventListener('DOMContentLoaded', sync); addEventListener('load', sync);
+  q.addEventListener('change', () => { sync(); dispatchEvent(new Event('themechange')); });
+  const flip = () => { const t = dark() ? 'light' : 'dark';
+    if ((t === 'dark') === q.matches) { delete d.dataset.theme; try { localStorage.removeItem('theme'); } catch {} }
+    else { d.dataset.theme = t; try { localStorage.theme = t; } catch {} }
+    sync(); dispatchEvent(new Event('themechange')); };
+  // a cross-fade from the old colors to the new (site/theme.css times it), where the browser can; otherwise at once
+  addEventListener('click', e => { if (!e.target.closest('.theme')) return;
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return flip();
+    d.classList.add('theme-vt'); document.startViewTransition(flip).finished.finally(() => d.classList.remove('theme-vt')); }); })();</script>
+  <link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/fonts/fonts.46f78073.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/pt/art-history/atlas.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/pt/art-history/engine/book.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/pt/art-history/labels.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/pt/art-history/art.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/katex/katex.min.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/drawer.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/rewards.css">
+  <script type="importmap">{"imports":{"three":"/atlas/materials/runtime/vendor/three/build/three.module.js","three/addons/":"/atlas/materials/runtime/vendor/three/examples/jsm/","katex":"/atlas/materials/runtime/vendor/katex/dist/katex.mjs","https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.min.js":"/atlas/materials/runtime/vendor/three/build/three.module.js","https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.core.js":"/atlas/materials/runtime/vendor/three/build/three.core.js","https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.core.min.js":"/atlas/materials/runtime/vendor/three/build/three.core.js","https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/":"/atlas/materials/runtime/vendor/three/examples/jsm/","https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.mjs":"/atlas/materials/runtime/vendor/katex/dist/katex.mjs"}}</script>
+</head>
+<body class="book-body">
+
+  <header class="topbar">
+    <a href="/library/?lang=pt&page=%2Fart-history%2Fmediterranean%2F" class="brand">Atlas of Art History</a>
+    <span class="crumb">N.º 02 · Mediterrâneo antigo</span>
+    <nav class="dots" id="dots" aria-label="Páginas"></nav>
+  </header>
+
+  <div class="scroll-space" id="space"></div>
+
+  <main class="book" id="book">
+    <section class="page left" id="left" aria-live="polite">
+      <article class="sheet" id="sheet"><div class="kicker"><span class="sk" style="width:6em">&nbsp;</span></div><h1><span class="sk" style="width:7em">&nbsp;</span></h1><p><span class="sk block" style="width:100%;margin:4px 0">&nbsp;</span><span class="sk block" style="width:100%;margin:4px 0">&nbsp;</span><span class="sk block" style="width:92%;margin:4px 0">&nbsp;</span><span class="sk block" style="width:60%;margin:4px 0">&nbsp;</span></p></article>
+      <article class="plate" id="plate" hidden></article>
+      <footer class="folio"><span>Mediterrâneo antigo</span><span id="folio">1</span></footer>
+    </section>
+
+    <section class="page right" id="right">
+      <div class="figure">
+        <canvas id="gl" aria-label="Figura interativa: as trinta e seis obras do Mediterrâneo antigo surgindo em seus sítios num mapa enquanto o relógio corre de 3500 a.C. a 300 d.C.; o zigurate de Uruk erguido fiada por fiada, com o Templo Branco no topo e um sacerdote subindo por seu eixo quebrado; a Paleta de Narmer, com o rei, de maça erguida, sobre um inimigo ajoelhado em seus registros; as figuras votivas de Eshnunna com os olhos incrustados; o Escriba sentado; o Estandarte de Ur girando do lado da Guerra para o lado da Paz; as três pirâmides de Gizé erguendo-se em ordem ao lado da Esfinge; Miquerinos e sua rainha diante da placa dos fundos; a Sala Hipostila de Karnak com a luz caindo pelo clerestório; os raios de Aton alcançando a família de Akhenaton; a balança pesando o coração de Hunefer contra a pena de Maat; o lamassu girando de frente para o perfil para mostrar sua quinta pata; os edifícios da ágora ateniense surgindo período após período ao longo da Via Panatenaica; a Kore do Peplo com a tinta indo e voltando; o casal etrusco em seu leito de banquete; o Túmulo do Triclínio aberto em corte; a Cratera dos Niobidas girando com suas linhas de base; a estela de Hegeso; o Altar de Pérgamo com gigantes subindo por suas escadas; o Mosaico de Alexandre montado tessela por tessela; o Pugilista sentado virando a cabeça; o Panteão em corte, com a esfera que o preenche e o sol pelo óculo; o sarcófago Ludovisi se enchendo de figuras; o Kouros de Anavissos saindo do bloco; o Doríforo passando ao contrapposto; Augusto sobre a postura do Doríforo; o Coliseu erguendo-se andar por andar sobre suas abóbadas; os terraços e rampas de Hatshepsut contra o penhasco; os santuários e caixões de Tutancâmon abertos até o ouro; as colunas e as delegações em marcha da Apadana; a Acrópole com a procissão panatenaica; a Casa dos Vétios vista ao longo de seu eixo; uma cabeça romana verista ao lado de uma ideal; a Coluna de Trajano com seu friso subindo em espiral; o Código de Hamurabi se enchendo de leis; o templo etrusco de Veios com Apolo avançando na cumeeira; e a Vitória Alada pousando na proa ao vento. Passe o cursor sobre um elemento e clique para decompô-lo."></canvas>
+        <div id="labels" aria-hidden="true"></div>
+        <div class="corner tl" id="figno">Fig. 2</div>
+        <div class="corner tr" id="figtitle"></div>
+        <div class="corner bl" id="hint">Arraste para girar · Shift + arraste para mover · clique para desmontar</div>
+        <div class="corner br readout" id="readout"></div>
+      </div>
+    </section>
+
+    <div class="leaf" id="leaf" aria-hidden="true">
+      <div class="leaf-front"><span id="leafnext"></span></div>
+      <div class="leaf-back"><article class="sheet" id="leafsheet"></article></div>
+    </div>
+    <div class="spine" aria-hidden="true"></div>
+  </main>
+
+  <p class="scroll-cue" id="cue">Role para virar a página</p>
+  
+<script type="module" src="/atlas/materials/runtime/atlasclass.app/pt/art-history/mediterranean/main.js"></script>
+</body>
+</html>

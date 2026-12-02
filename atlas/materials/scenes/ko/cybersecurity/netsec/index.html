@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>네트워크 보안 · AP Cybersecurity</title>
+  <script>(() => { const d = document.documentElement, q = matchMedia('(prefers-color-scheme: dark)');
+  try { const t = localStorage.theme; if (t === 'light' || t === 'dark') d.dataset.theme = t; } catch {}
+  const dark = () => d.dataset.theme ? d.dataset.theme === 'dark' : q.matches;
+  const sync = () => document.querySelectorAll('.theme').forEach(b => { b.setAttribute('aria-pressed', String(dark())); b.setAttribute('aria-label', dark() ? 'Switch to light mode' : 'Switch to dark mode'); });
+  addEventListener('DOMContentLoaded', sync); addEventListener('load', sync);
+  q.addEventListener('change', () => { sync(); dispatchEvent(new Event('themechange')); });
+  const flip = () => { const t = dark() ? 'light' : 'dark';
+    if ((t === 'dark') === q.matches) { delete d.dataset.theme; try { localStorage.removeItem('theme'); } catch {} }
+    else { d.dataset.theme = t; try { localStorage.theme = t; } catch {} }
+    sync(); dispatchEvent(new Event('themechange')); };
+  // a cross-fade from the old colors to the new (site/theme.css times it), where the browser can; otherwise at once
+  addEventListener('click', e => { if (!e.target.closest('.theme')) return;
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return flip();
+    d.classList.add('theme-vt'); document.startViewTransition(flip).finished.finally(() => d.classList.remove('theme-vt')); }); })();</script>
+  <link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/fonts/fonts.46f78073.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/ko/cybersecurity/atlas.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/ko/cybersecurity/engine/book.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/ko/cybersecurity/code.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/katex/katex.min.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/drawer.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/rewards.css">
+  <script type="importmap">{"imports":{"three":"/atlas/materials/runtime/vendor/three/build/three.module.js","three/addons/":"/atlas/materials/runtime/vendor/three/examples/jsm/","katex":"/atlas/materials/runtime/vendor/katex/dist/katex.mjs","https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.min.js":"/atlas/materials/runtime/vendor/three/build/three.module.js","https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.core.js":"/atlas/materials/runtime/vendor/three/build/three.core.js","https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.core.min.js":"/atlas/materials/runtime/vendor/three/build/three.core.js","https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/":"/atlas/materials/runtime/vendor/three/examples/jsm/","https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.mjs":"/atlas/materials/runtime/vendor/katex/dist/katex.mjs"}}</script>
+</head>
+<body class="book-body">
+
+  <header class="topbar">
+    <a href="/library/?lang=ko&page=%2Fcybersecurity%2Fnetsec%2F" class="brand">Atlas of Cybersecurity</a>
+    <span class="crumb">No. 03 · 네트워크 보안</span>
+    <nav class="dots" id="dots" aria-label="페이지"></nav>
+  </header>
+
+  <div class="scroll-space" id="space"></div>
+
+  <main class="book" id="book">
+    <section class="page left" id="left" aria-live="polite">
+      <article class="sheet" id="sheet"><div class="kicker"><span class="sk" style="width:6em">&nbsp;</span></div><h1><span class="sk" style="width:7em">&nbsp;</span></h1><p><span class="sk block" style="width:100%;margin:4px 0">&nbsp;</span><span class="sk block" style="width:100%;margin:4px 0">&nbsp;</span><span class="sk block" style="width:92%;margin:4px 0">&nbsp;</span><span class="sk block" style="width:60%;margin:4px 0">&nbsp;</span></p></article>
+      <article class="plate" id="plate" hidden></article>
+      <footer class="folio"><span>네트워크 보안</span><span id="folio">1</span></footer>
+    </section>
+
+    <section class="page right" id="right">
+      <div class="figure">
+        <canvas id="gl" aria-label="인터랙티브 그림: 고객의 HTTPS 요청은 통과시키고 공격자의 탐색은 거부하는 두 방화벽 사이의 스크린드 서브넷에 놓인 웹 서버. 위조된 ARP 응답이 게이트웨이의 테이블을 바꿔 프레임이 공격자를 거쳐 우회하는 모습. 가짜 주소로 가득 찬 스위치의 MAC 테이블 때문에 프레임이 모든 포트로 퍼지고, 포트 보안이 그 포트를 차단하는 모습. 심어 둔 DNS 레코드가 브라우저를 비슷하게 꾸민 로그인 페이지로 보내는 모습. 스머프 공격의 브로드캐스트 요청에 모든 기기가 피해자에게 응답을 보내는 모습. 건물 밖으로 새는 액세스 포인트 신호와 불법 액세스 포인트, 그리고 신호를 낮춘 모습. 위험도 순으로 늘어놓은 네트워크 취약점 세 가지. VPN 터널과 스플릿 터널. 단일 구조 네트워크로 퍼지다가 서브넷의 방화벽에서 멈추는 악성코드. 같은 패킷을 만나는 상태 비저장, 상태 저장, 차세대 방화벽. 처음 일치하는 규칙까지 위에서부터 검사하는 ACL. 두 가지 순서로 놓인 규칙 두 개. 경보를 울리는 NIDS와 차단하는 NIPS가 SIEM에 전달하는 모습. 광범위한 경보 임계값에 대한 AI 점수. 기준선과 비교한 이상 징후 차트 옆에서 새로운 공격을 놓치는 시그니처 기반 탐지. 지표가 차례로 켜지는 네트워크 로그. 대상 위에 마우스를 올리고 클릭하면 분해됩니다."></canvas>
+        <div id="labels" aria-hidden="true"></div>
+        <div class="corner tl" id="figno">그림 1</div>
+        <div class="corner tr" id="figtitle"></div>
+        <div class="corner bl" id="hint">드래그하여 회전 · Shift+드래그로 이동 · 클릭하여 분해</div>
+        <div class="corner br readout" id="readout"></div>
+      </div>
+    </section>
+
+    <div class="leaf" id="leaf" aria-hidden="true">
+      <div class="leaf-front"><span id="leafnext"></span></div>
+      <div class="leaf-back"><article class="sheet" id="leafsheet"></article></div>
+    </div>
+    <div class="spine" aria-hidden="true"></div>
+  </main>
+
+  <p class="scroll-cue" id="cue">스크롤하여 페이지 넘기기</p>
+  
+<script type="module" src="/atlas/materials/runtime/atlasclass.app/ko/cybersecurity/netsec/main.js"></script>
+</body>
+</html>

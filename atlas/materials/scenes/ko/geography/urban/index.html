@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>도시와 도시 토지 이용 · AP Human Geography</title>
+  <script>(() => { const d = document.documentElement, q = matchMedia('(prefers-color-scheme: dark)');
+  try { const t = localStorage.theme; if (t === 'light' || t === 'dark') d.dataset.theme = t; } catch {}
+  const dark = () => d.dataset.theme ? d.dataset.theme === 'dark' : q.matches;
+  const sync = () => document.querySelectorAll('.theme').forEach(b => { b.setAttribute('aria-pressed', String(dark())); b.setAttribute('aria-label', dark() ? 'Switch to light mode' : 'Switch to dark mode'); });
+  addEventListener('DOMContentLoaded', sync); addEventListener('load', sync);
+  q.addEventListener('change', () => { sync(); dispatchEvent(new Event('themechange')); });
+  const flip = () => { const t = dark() ? 'light' : 'dark';
+    if ((t === 'dark') === q.matches) { delete d.dataset.theme; try { localStorage.removeItem('theme'); } catch {} }
+    else { d.dataset.theme = t; try { localStorage.theme = t; } catch {} }
+    sync(); dispatchEvent(new Event('themechange')); };
+  // a cross-fade from the old colors to the new (site/theme.css times it), where the browser can; otherwise at once
+  addEventListener('click', e => { if (!e.target.closest('.theme')) return;
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return flip();
+    d.classList.add('theme-vt'); document.startViewTransition(flip).finished.finally(() => d.classList.remove('theme-vt')); }); })();</script>
+  <link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/fonts/fonts.46f78073.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/ko/geography/atlas.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/ko/geography/engine/book.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/ko/geography/labels.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/katex/katex.min.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/drawer.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/rewards.css">
+  <script type="importmap">{"imports":{"three":"/atlas/materials/runtime/vendor/three/build/three.module.js","three/addons/":"/atlas/materials/runtime/vendor/three/examples/jsm/","katex":"/atlas/materials/runtime/vendor/katex/dist/katex.mjs","https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.min.js":"/atlas/materials/runtime/vendor/three/build/three.module.js","https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.core.js":"/atlas/materials/runtime/vendor/three/build/three.core.js","https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.core.min.js":"/atlas/materials/runtime/vendor/three/build/three.core.js","https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/":"/atlas/materials/runtime/vendor/three/examples/jsm/","https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.mjs":"/atlas/materials/runtime/vendor/katex/dist/katex.mjs"}}</script>
+</head>
+<body class="book-body">
+
+  <header class="topbar">
+    <a href="/library/?lang=ko&page=%2Fgeography%2Furban%2F" class="brand">인문지리 아틀라스</a>
+    <span class="crumb">No. 06 · 도시와 도시 토지 이용</span>
+    <nav class="dots" id="dots" aria-label="페이지"></nav>
+  </header>
+
+  <div class="scroll-space" id="space"></div>
+
+  <main class="book" id="book">
+    <section class="page left" id="left" aria-live="polite">
+      <article class="sheet" id="sheet"><div class="kicker"><span class="sk" style="width:6em">&nbsp;</span></div><h1><span class="sk" style="width:7em">&nbsp;</span></h1><p><span class="sk block" style="width:100%;margin:4px 0">&nbsp;</span><span class="sk block" style="width:100%;margin:4px 0">&nbsp;</span><span class="sk block" style="width:92%;margin:4px 0">&nbsp;</span><span class="sk block" style="width:60%;margin:4px 0">&nbsp;</span></p></article>
+      <article class="plate" id="plate" hidden></article>
+      <footer class="folio"><span>도시와 도시 토지 이용</span><span id="folio">1</span></footer>
+    </section>
+
+    <section class="page right" id="right">
+      <div class="figure">
+        <canvas id="gl" aria-label="도시의 대화형 그림: 가상의 도시에서 1950년부터 2050년까지 세계의 도시 인구 비율에 따라 구역이 개발되고 중심 업무 지구가 가장 높다. 강가에 자리 잡은 최초의 도시 발상지를 나타낸 세계 지도, 지역별 도시 인구 비율과 가장 큰 열 개 도시를 나타낸 지도, GaWC 순위와 도시 사이의 흐름으로 본 세계 도시 지도, 순위–규모 법칙과 나란히 놓은 미국의 가장 큰 열 개 대도시권, 도시·소도시·마을을 나타낸 크리스탈러의 육각형, 하나의 판 위에 차례로 놓은 일곱 가지 도시 모형(동심원 지대, 선형, 다핵심, 은하형, 라틴 아메리카, 아프리카, 동남아시아), 중심에서 농지까지 가로지르는 단면의 지대 지불 능력 곡선, 거리 아래의 철도와 상수도관, 같은 가구가 흩어진 경우와 그린벨트가 있는 밀집 복합 용도 구역에 모인 경우, 디트로이트와 휴스턴의 총조사 인구, 레드라이닝을 당한 뒤 쇠퇴했다가 고급화되는 동네, 정화되어 다시 지어지는 브라운필드. 대상에 마우스를 올리고 클릭하면 분해된다."></canvas>
+        <div id="labels" aria-hidden="true"></div>
+        <div class="corner tl" id="figno">그림 1</div>
+        <div class="corner tr" id="figtitle"></div>
+        <div class="corner bl" id="hint">드래그하여 회전 · Shift+드래그로 이동 · 클릭하여 분해</div>
+        <div class="corner br readout" id="readout"></div>
+      </div>
+    </section>
+
+    <div class="leaf" id="leaf" aria-hidden="true">
+      <div class="leaf-front"><span id="leafnext"></span></div>
+      <div class="leaf-back"><article class="sheet" id="leafsheet"></article></div>
+    </div>
+    <div class="spine" aria-hidden="true"></div>
+  </main>
+
+  <p class="scroll-cue" id="cue">스크롤하여 페이지 넘기기</p>
+  
+<script type="module" src="/atlas/materials/runtime/atlasclass.app/ko/geography/urban/main.js"></script>
+</body>
+</html>

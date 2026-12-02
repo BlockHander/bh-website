@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>아프리카 · AP Art History</title>
+  <script>(() => { const d = document.documentElement, q = matchMedia('(prefers-color-scheme: dark)');
+  try { const t = localStorage.theme; if (t === 'light' || t === 'dark') d.dataset.theme = t; } catch {}
+  const dark = () => d.dataset.theme ? d.dataset.theme === 'dark' : q.matches;
+  const sync = () => document.querySelectorAll('.theme').forEach(b => { b.setAttribute('aria-pressed', String(dark())); b.setAttribute('aria-label', dark() ? 'Switch to light mode' : 'Switch to dark mode'); });
+  addEventListener('DOMContentLoaded', sync); addEventListener('load', sync);
+  q.addEventListener('change', () => { sync(); dispatchEvent(new Event('themechange')); });
+  const flip = () => { const t = dark() ? 'light' : 'dark';
+    if ((t === 'dark') === q.matches) { delete d.dataset.theme; try { localStorage.removeItem('theme'); } catch {} }
+    else { d.dataset.theme = t; try { localStorage.theme = t; } catch {} }
+    sync(); dispatchEvent(new Event('themechange')); };
+  // a cross-fade from the old colors to the new (site/theme.css times it), where the browser can; otherwise at once
+  addEventListener('click', e => { if (!e.target.closest('.theme')) return;
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return flip();
+    d.classList.add('theme-vt'); document.startViewTransition(flip).finished.finally(() => d.classList.remove('theme-vt')); }); })();</script>
+  <link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/fonts/fonts.46f78073.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/ko/art-history/atlas.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/ko/art-history/engine/book.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/ko/art-history/labels.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/ko/art-history/art.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/katex/katex.min.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/drawer.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/rewards.css">
+  <script type="importmap">{"imports":{"three":"/atlas/materials/runtime/vendor/three/build/three.module.js","three/addons/":"/atlas/materials/runtime/vendor/three/examples/jsm/","katex":"/atlas/materials/runtime/vendor/katex/dist/katex.mjs","https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.min.js":"/atlas/materials/runtime/vendor/three/build/three.module.js","https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.core.js":"/atlas/materials/runtime/vendor/three/build/three.core.js","https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.core.min.js":"/atlas/materials/runtime/vendor/three/build/three.core.js","https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/":"/atlas/materials/runtime/vendor/three/examples/jsm/","https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.mjs":"/atlas/materials/runtime/vendor/katex/dist/katex.mjs"}}</script>
+</head>
+<body class="book-body">
+
+  <header class="topbar">
+    <a href="/library/?lang=ko&page=%2Fart-history%2Fafrica%2F" class="brand">Atlas of Art History</a>
+    <span class="crumb">No. 06 · 아프리카</span>
+    <nav class="dots" id="dots" aria-label="페이지"></nav>
+  </header>
+
+  <div class="scroll-space" id="space"></div>
+
+  <main class="book" id="book">
+    <section class="page left" id="left" aria-live="polite">
+      <article class="sheet" id="sheet"><div class="kicker"><span class="sk" style="width:6em">&nbsp;</span></div><h1><span class="sk" style="width:7em">&nbsp;</span></h1><p><span class="sk block" style="width:100%;margin:4px 0">&nbsp;</span><span class="sk block" style="width:100%;margin:4px 0">&nbsp;</span><span class="sk block" style="width:92%;margin:4px 0">&nbsp;</span><span class="sk block" style="width:60%;margin:4px 0">&nbsp;</span></p></article>
+      <article class="plate" id="plate" hidden></article>
+      <footer class="folio"><span>아프리카</span><span id="folio">1</span></footer>
+    </section>
+
+    <section class="page right" id="right">
+      <div class="figure">
+        <canvas id="gl" aria-label="대화형 그림: 시계가 1000년에서 1980년까지 흘러가는 동안 대륙 지도 위의 각자의 지역에서 솟아오르는 아프리카의 작품 열네 점. 한 해 동안 단 위에 선 젠네 대모스크: 봄에 키블라 벽을 타고 새 진흙이 번지고 바니강의 범람이 그 둘레로 차오른다. 신분에 따라 정해진 높이로 인물들이 솟은 베닌의 황동 장식판과, 장식판이 걸린 궁전 기둥. 위에서 내려와 옆으로 돌아서 자기 의자 위에 자리 잡는 황금 의자. 몸 높이의 삼분의 일에 이르는 머리를 하고 앞에 자신의 상징인 북을 둔 채 앉은 왕을 새긴 쿠바족의 은돕. 두 손을 허리에 얹고 못을 모으는 콩고족의 힘의 조각상. 가면을 쓰고 춤추는 남자 옆에서 돌아가는 초크웨족의 퓨워 가면. 숫양의 뿔과 오른손의 칼을 가진 이그보족의 이켄가. 원반 모양의 귀와 구슬 장식판이 있는 바밀레케족의 코끼리 가면. 이세의 올로웨가 만든 베란다 기둥: 주위의 나무토막이 깎여 나가면서 옥좌에 앉은 왕 뒤에서 첫째 부인이 지붕을 떠받친다. 그 모델이 된 여인 옆에서 춤추는 바울레족의 초상 가면. 물에서 솟아오르는 산데 가면과 물결처럼 겹친 목 주름. 구슬 하나하나로 읽는 루바족의 기억 판. 유물 상자에서 들어 올렸다가 다시 놓는 팡족의 수호 조각상. 그리고 누가 지었는지에 대한 해석이 바뀌는 동안 원뿔형 탑 둘레로 한 층 한 층 솟아오르는 그레이트 짐바브웨의 대(大)울타리. 대상에 마우스를 올리고 눌러 분해해 보세요."></canvas>
+        <div id="labels" aria-hidden="true"></div>
+        <div class="corner tl" id="figno">그림 1</div>
+        <div class="corner tr" id="figtitle"></div>
+        <div class="corner bl" id="hint">드래그하여 회전 · Shift+드래그로 이동 · 클릭하여 분해</div>
+        <div class="corner br readout" id="readout"></div>
+      </div>
+    </section>
+
+    <div class="leaf" id="leaf" aria-hidden="true">
+      <div class="leaf-front"><span id="leafnext"></span></div>
+      <div class="leaf-back"><article class="sheet" id="leafsheet"></article></div>
+    </div>
+    <div class="spine" aria-hidden="true"></div>
+  </main>
+
+  <p class="scroll-cue" id="cue">스크롤하여 페이지 넘기기</p>
+  
+<script type="module" src="/atlas/materials/runtime/atlasclass.app/ko/art-history/africa/main.js"></script>
+</body>
+</html>

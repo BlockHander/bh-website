@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>言語と文化 · AP Chinese Language and Culture</title>
+  <script>(() => { const d = document.documentElement, q = matchMedia('(prefers-color-scheme: dark)');
+  try { const t = localStorage.theme; if (t === 'light' || t === 'dark') d.dataset.theme = t; } catch {}
+  const dark = () => d.dataset.theme ? d.dataset.theme === 'dark' : q.matches;
+  const sync = () => document.querySelectorAll('.theme').forEach(b => { b.setAttribute('aria-pressed', String(dark())); b.setAttribute('aria-label', dark() ? 'Switch to light mode' : 'Switch to dark mode'); });
+  addEventListener('DOMContentLoaded', sync); addEventListener('load', sync);
+  q.addEventListener('change', () => { sync(); dispatchEvent(new Event('themechange')); });
+  const flip = () => { const t = dark() ? 'light' : 'dark';
+    if ((t === 'dark') === q.matches) { delete d.dataset.theme; try { localStorage.removeItem('theme'); } catch {} }
+    else { d.dataset.theme = t; try { localStorage.theme = t; } catch {} }
+    sync(); dispatchEvent(new Event('themechange')); };
+  // a cross-fade from the old colors to the new (site/theme.css times it), where the browser can; otherwise at once
+  addEventListener('click', e => { if (!e.target.closest('.theme')) return;
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return flip();
+    d.classList.add('theme-vt'); document.startViewTransition(flip).finished.finally(() => d.classList.remove('theme-vt')); }); })();</script>
+  <link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/fonts/fonts.46f78073.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/ja/chinese/atlas.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/ja/chinese/engine/book.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/ja/chinese/labels.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/katex/katex.min.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/drawer.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/rewards.css">
+  <script type="importmap">{"imports":{"three":"/atlas/materials/runtime/vendor/three/build/three.module.js","three/addons/":"/atlas/materials/runtime/vendor/three/examples/jsm/","katex":"/atlas/materials/runtime/vendor/katex/dist/katex.mjs","https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.min.js":"/atlas/materials/runtime/vendor/three/build/three.module.js","https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.core.js":"/atlas/materials/runtime/vendor/three/build/three.core.js","https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.core.min.js":"/atlas/materials/runtime/vendor/three/build/three.core.js","https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/":"/atlas/materials/runtime/vendor/three/examples/jsm/","https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.mjs":"/atlas/materials/runtime/vendor/katex/dist/katex.mjs"}}</script>
+</head>
+<body class="book-body">
+
+  <header class="topbar">
+    <a href="/library/?lang=ja&page=%2Fchinese%2Fculturezh%2F" class="brand">Atlas of Chinese</a>
+    <span class="crumb">No. 02 · 言語と文化</span>
+    <nav class="dots" id="dots" aria-label="ページ"></nav>
+  </header>
+
+  <div class="scroll-space" id="space"></div>
+
+  <main class="book" id="book">
+    <section class="page left" id="left" aria-live="polite">
+      <article class="sheet" id="sheet"><div class="kicker"><span class="sk" style="width:6em">&nbsp;</span></div><h1><span class="sk" style="width:7em">&nbsp;</span></h1><p><span class="sk block" style="width:100%;margin:4px 0">&nbsp;</span><span class="sk block" style="width:100%;margin:4px 0">&nbsp;</span><span class="sk block" style="width:92%;margin:4px 0">&nbsp;</span><span class="sk block" style="width:60%;margin:4px 0">&nbsp;</span></p></article>
+      <article class="plate" id="plate" hidden></article>
+      <footer class="folio"><span>言語と文化</span><span id="folio">1</span></footer>
+    </section>
+
+    <section class="page right" id="right">
+      <div class="figure">
+        <canvas id="gl" aria-label="インタラクティブな図：紙のレリーフで作った東アジアと東南アジア。中国本土とマレーシアは簡体字を書く地域として赤く、台湾と香港は繁体字を書く地域として青く光る。2枚の紙のタイルは、それぞれ漢字の部品で、すべり合って1つの漢字になる。音を表す部分「青」を共有する4つの漢字では、部首が順に光る。繁体字の部品が、それが変わった簡体字の形の隣に並ぶ。紙の葉のように広告とオピニオンコラムがあり、読み手を示す行と筆者の見方が赤く光る。戸口には赤い春節の対聯が掛けられ、福の字が逆さまになる。ピンインを入力し、候補から漢字を選ぶ。2人が、ふつうの「你」と敬意をこめた「您」のために近くや遠くに立つ。四字熟語が1字ずつ解説される。文の句読点のタイルが種類ごとに1つずつ立ち上がる。メールの各部分が順に並べられる。そして、答えるメールの隣に4枚の絵のシートがある。何かにカーソルを合わせてクリックすると、分解して見られる。"></canvas>
+        <div id="labels" aria-hidden="true"></div>
+        <div class="corner tl" id="figno">図1</div>
+        <div class="corner tr" id="figtitle"></div>
+        <div class="corner bl" id="hint">ドラッグで回転 · Shift+ドラッグで移動 · クリックで分解</div>
+        <div class="corner br readout" id="readout"></div>
+      </div>
+    </section>
+
+    <div class="leaf" id="leaf" aria-hidden="true">
+      <div class="leaf-front"><span id="leafnext"></span></div>
+      <div class="leaf-back"><article class="sheet" id="leafsheet"></article></div>
+    </div>
+    <div class="spine" aria-hidden="true"></div>
+  </main>
+
+  <p class="scroll-cue" id="cue">スクロールしてページをめくる</p>
+  
+<script type="module" src="/atlas/materials/runtime/atlasclass.app/ja/chinese/culturezh/main.js"></script>
+</body>
+</html>

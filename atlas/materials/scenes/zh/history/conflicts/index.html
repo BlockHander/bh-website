@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>20世纪的全球冲突 · AP European History</title>
+  <script>(() => { const d = document.documentElement, q = matchMedia('(prefers-color-scheme: dark)');
+  try { const t = localStorage.theme; if (t === 'light' || t === 'dark') d.dataset.theme = t; } catch {}
+  const dark = () => d.dataset.theme ? d.dataset.theme === 'dark' : q.matches;
+  const sync = () => document.querySelectorAll('.theme').forEach(b => { b.setAttribute('aria-pressed', String(dark())); b.setAttribute('aria-label', dark() ? 'Switch to light mode' : 'Switch to dark mode'); });
+  addEventListener('DOMContentLoaded', sync); addEventListener('load', sync);
+  q.addEventListener('change', () => { sync(); dispatchEvent(new Event('themechange')); });
+  const flip = () => { const t = dark() ? 'light' : 'dark';
+    if ((t === 'dark') === q.matches) { delete d.dataset.theme; try { localStorage.removeItem('theme'); } catch {} }
+    else { d.dataset.theme = t; try { localStorage.theme = t; } catch {} }
+    sync(); dispatchEvent(new Event('themechange')); };
+  // a cross-fade from the old colors to the new (site/theme.css times it), where the browser can; otherwise at once
+  addEventListener('click', e => { if (!e.target.closest('.theme')) return;
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return flip();
+    d.classList.add('theme-vt'); document.startViewTransition(flip).finished.finally(() => d.classList.remove('theme-vt')); }); })();</script>
+  <link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/fonts/fonts.46f78073.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/zh/history/atlas.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/zh/history/engine/book.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/zh/history/labels.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/katex/katex.min.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/drawer.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/rewards.css">
+  <script type="importmap">{"imports":{"three":"/atlas/materials/runtime/vendor/three/build/three.module.js","three/addons/":"/atlas/materials/runtime/vendor/three/examples/jsm/","katex":"/atlas/materials/runtime/vendor/katex/dist/katex.mjs","https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.min.js":"/atlas/materials/runtime/vendor/three/build/three.module.js","https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.core.js":"/atlas/materials/runtime/vendor/three/build/three.core.js","https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.core.min.js":"/atlas/materials/runtime/vendor/three/build/three.core.js","https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/":"/atlas/materials/runtime/vendor/three/examples/jsm/","https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.mjs":"/atlas/materials/runtime/vendor/katex/dist/katex.mjs"}}</script>
+</head>
+<body class="book-body">
+
+  <header class="topbar">
+    <a href="/library/?lang=zh&page=%2Fhistory%2Fconflicts%2F" class="brand">欧洲史图集</a>
+    <span class="crumb">No. 26 · 20世纪的全球冲突</span>
+    <nav class="dots" id="dots" aria-label="全球冲突时代的欧洲交互式图形，1914–1945年：轴心国的征服从1936年起遍及欧洲，在1942年达到顶峰，到1945年5月退却；1914年各结盟集团陷入战争，西线从英吉利海峡一直延伸到瑞士；一段带铁丝网、机枪、炮弹、毒气云、坦克和双翼机的战壕剖面；俄国革命与内战，1917–1921年；1919年和约带来的新国家和丧失的领土；1929–1933年德国、英国和美国的失业柱状图；欧洲民主国家转向独裁，1919–1939年；被占波兰境内的大屠杀隔都、屠杀地点和灭绝中心；新物理学、现代主义艺术和妇女选举权的时间线；以及从1914年到分裂的欧洲的因果链"></nav>
+  </header>
+
+  <div class="scroll-space" id="space"></div>
+
+  <main class="book" id="book">
+    <section class="page left" id="left" aria-live="polite">
+      <article class="sheet" id="sheet"><div class="kicker"><span class="sk" style="width:6em">&nbsp;</span></div><h1><span class="sk" style="width:7em">&nbsp;</span></h1><p><span class="sk block" style="width:100%;margin:4px 0">&nbsp;</span><span class="sk block" style="width:100%;margin:4px 0">&nbsp;</span><span class="sk block" style="width:92%;margin:4px 0">&nbsp;</span><span class="sk block" style="width:60%;margin:4px 0">&nbsp;</span></p></article>
+      <article class="plate" id="plate" hidden></article>
+      <footer class="folio"><span>20世纪的全球冲突</span><span id="folio">1</span></footer>
+    </section>
+
+    <section class="page right" id="right">
+      <div class="figure">
+        <canvas id="gl" aria-label="1900 年以来全球冲突的交互式图:轴心国的征服自 1931 年起扩展到欧洲、非洲和亚洲,并在 1945 年前退却;墨西哥、中国、俄国和奥斯曼的旧帝国倒在革命之下;欧洲在 1914 年七月危机中分裂为两大同盟;运兵船把殖民地的士兵送往第一次世界大战;大萧条中不断收缩的世界贸易螺旋;和平带来的新国家与委任统治地;二十世纪种族灭绝估计死亡人数的图表;以及从 1914 年到冷战的因果链。把鼠标悬停在某个部分上并点击,即可将其拆解。"></canvas>
+        <div id="labels" aria-hidden="true"></div>
+        <div class="corner tl" id="figno">图 1</div>
+        <div class="corner tr" id="figtitle"></div>
+        <div class="corner bl" id="hint">拖动旋转 · Shift 拖动平移 · 点击拆解</div>
+        <div class="corner br readout" id="readout"></div>
+      </div>
+    </section>
+
+    <div class="leaf" id="leaf" aria-hidden="true">
+      <div class="leaf-front"><span id="leafnext"></span></div>
+      <div class="leaf-back"><article class="sheet" id="leafsheet"></article></div>
+    </div>
+    <div class="spine" aria-hidden="true"></div>
+  </main>
+
+  <p class="scroll-cue" id="cue">滚动翻页</p>
+  
+<script type="module" src="/atlas/materials/runtime/atlasclass.app/zh/history/conflicts/main.js"></script>
+</body>
+</html>

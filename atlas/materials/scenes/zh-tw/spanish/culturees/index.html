@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-tw">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>語言與文化 · AP Spanish Language and Culture</title>
+  <script>(() => { const d = document.documentElement, q = matchMedia('(prefers-color-scheme: dark)');
+  try { const t = localStorage.theme; if (t === 'light' || t === 'dark') d.dataset.theme = t; } catch {}
+  const dark = () => d.dataset.theme ? d.dataset.theme === 'dark' : q.matches;
+  const sync = () => document.querySelectorAll('.theme').forEach(b => { b.setAttribute('aria-pressed', String(dark())); b.setAttribute('aria-label', dark() ? 'Switch to light mode' : 'Switch to dark mode'); });
+  addEventListener('DOMContentLoaded', sync); addEventListener('load', sync);
+  q.addEventListener('change', () => { sync(); dispatchEvent(new Event('themechange')); });
+  const flip = () => { const t = dark() ? 'light' : 'dark';
+    if ((t === 'dark') === q.matches) { delete d.dataset.theme; try { localStorage.removeItem('theme'); } catch {} }
+    else { d.dataset.theme = t; try { localStorage.theme = t; } catch {} }
+    sync(); dispatchEvent(new Event('themechange')); };
+  // a cross-fade from the old colors to the new (site/theme.css times it), where the browser can; otherwise at once
+  addEventListener('click', e => { if (!e.target.closest('.theme')) return;
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return flip();
+    d.classList.add('theme-vt'); document.startViewTransition(flip).finished.finally(() => d.classList.remove('theme-vt')); }); })();</script>
+  <link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/fonts/fonts.46f78073.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/zh-tw/spanish/atlas.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/zh-tw/spanish/engine/book.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/zh-tw/spanish/labels.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/katex/katex.min.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/drawer.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/rewards.css">
+  <script type="importmap">{"imports":{"three":"/atlas/materials/runtime/vendor/three/build/three.module.js","three/addons/":"/atlas/materials/runtime/vendor/three/examples/jsm/","katex":"/atlas/materials/runtime/vendor/katex/dist/katex.mjs","https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.min.js":"/atlas/materials/runtime/vendor/three/build/three.module.js","https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.core.js":"/atlas/materials/runtime/vendor/three/build/three.core.js","https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.core.min.js":"/atlas/materials/runtime/vendor/three/build/three.core.js","https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/":"/atlas/materials/runtime/vendor/three/examples/jsm/","https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.mjs":"/atlas/materials/runtime/vendor/katex/dist/katex.mjs"}}</script>
+</head>
+<body class="book-body">
+
+  <header class="topbar">
+    <a href="/library/?lang=zh-tw&page=%2Fspanish%2Fculturees%2F" class="brand">西班牙語圖鑑</a>
+    <span class="crumb">No. 02 · 語言與文化</span>
+    <nav class="dots" id="dots" aria-label="頁面"></nav>
+  </header>
+
+  <div class="scroll-space" id="space"></div>
+
+  <main class="book" id="book">
+    <section class="page left" id="left" aria-live="polite">
+      <article class="sheet" id="sheet"><div class="kicker"><span class="sk" style="width:6em">&nbsp;</span></div><h1><span class="sk" style="width:7em">&nbsp;</span></h1><p><span class="sk block" style="width:100%;margin:4px 0">&nbsp;</span><span class="sk block" style="width:100%;margin:4px 0">&nbsp;</span><span class="sk block" style="width:92%;margin:4px 0">&nbsp;</span><span class="sk block" style="width:60%;margin:4px 0">&nbsp;</span></p></article>
+      <article class="plate" id="plate" hidden></article>
+      <footer class="folio"><span>語言與文化</span><span id="folio">1</span></footer>
+    </section>
+
+    <section class="page right" id="right">
+      <div class="figure">
+        <canvas id="gl" aria-label="互動圖：以紙質浮雕呈現的大西洋世界，把 vos 是日常非正式「你」的國家亮成紅色，某些地區也聽得到它的國家以較小的紅色方塊表示，而說 vosotros 的西班牙則以藍色表示；一位說話者和一位聽者站在一條長條上，紅色的間隔從朋友、到年長的鄰居、再到校長逐漸變寬；一塊依序亮起每一列的「你」的五種形式的板子；一篇文章化為一片葉子，第一行以紅色亮起，旁邊是一項調查升高的長條；兩欄觀點由一條紅色的同意之線相連；一首貝克爾的詩化為一片葉子，會回來的以藍色亮起，不會回來的以紅色亮起；一則故事放在時間軸上，場景是藍色的跨度，事件是紅色的標竿；celebrar 的簡單過去式和未完成式排在一塊板子上；五個慣用語排成字詞方塊的行，一次抬起一個；一塊板子列出西班牙、墨西哥和阿根廷對同一事物的用詞；一個匆忙寫成的問句，一次修正一個書寫符號；一篇文章的五個段落從一疊中發出；三個資料來源與三個論點相連；以及兩個節慶逐列比較。把游標移到物件上並點擊，即可拆解。"></canvas>
+        <div id="labels" aria-hidden="true"></div>
+        <div class="corner tl" id="figno">圖 1</div>
+        <div class="corner tr" id="figtitle"></div>
+        <div class="corner bl" id="hint">拖曳以旋轉 · Shift 拖曳以平移 · 點擊以拆解</div>
+        <div class="corner br readout" id="readout"></div>
+      </div>
+    </section>
+
+    <div class="leaf" id="leaf" aria-hidden="true">
+      <div class="leaf-front"><span id="leafnext"></span></div>
+      <div class="leaf-back"><article class="sheet" id="leafsheet"></article></div>
+    </div>
+    <div class="spine" aria-hidden="true"></div>
+  </main>
+
+  <p class="scroll-cue" id="cue">捲動以翻頁</p>
+  
+<script type="module" src="/atlas/materials/runtime/atlasclass.app/zh-tw/spanish/culturees/main.js"></script>
+</body>
+</html>

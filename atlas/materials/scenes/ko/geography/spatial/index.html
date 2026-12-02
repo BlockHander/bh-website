@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>지리적으로 생각하기 · AP Human Geography</title>
+  <script>(() => { const d = document.documentElement, q = matchMedia('(prefers-color-scheme: dark)');
+  try { const t = localStorage.theme; if (t === 'light' || t === 'dark') d.dataset.theme = t; } catch {}
+  const dark = () => d.dataset.theme ? d.dataset.theme === 'dark' : q.matches;
+  const sync = () => document.querySelectorAll('.theme').forEach(b => { b.setAttribute('aria-pressed', String(dark())); b.setAttribute('aria-label', dark() ? 'Switch to light mode' : 'Switch to dark mode'); });
+  addEventListener('DOMContentLoaded', sync); addEventListener('load', sync);
+  q.addEventListener('change', () => { sync(); dispatchEvent(new Event('themechange')); });
+  const flip = () => { const t = dark() ? 'light' : 'dark';
+    if ((t === 'dark') === q.matches) { delete d.dataset.theme; try { localStorage.removeItem('theme'); } catch {} }
+    else { d.dataset.theme = t; try { localStorage.theme = t; } catch {} }
+    sync(); dispatchEvent(new Event('themechange')); };
+  // a cross-fade from the old colors to the new (site/theme.css times it), where the browser can; otherwise at once
+  addEventListener('click', e => { if (!e.target.closest('.theme')) return;
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return flip();
+    d.classList.add('theme-vt'); document.startViewTransition(flip).finished.finally(() => d.classList.remove('theme-vt')); }); })();</script>
+  <link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/fonts/fonts.46f78073.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/ko/geography/atlas.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/ko/geography/engine/book.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/ko/geography/labels.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/katex/katex.min.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/drawer.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/rewards.css">
+  <script type="importmap">{"imports":{"three":"/atlas/materials/runtime/vendor/three/build/three.module.js","three/addons/":"/atlas/materials/runtime/vendor/three/examples/jsm/","katex":"/atlas/materials/runtime/vendor/katex/dist/katex.mjs","https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.min.js":"/atlas/materials/runtime/vendor/three/build/three.module.js","https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.core.js":"/atlas/materials/runtime/vendor/three/build/three.core.js","https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.core.min.js":"/atlas/materials/runtime/vendor/three/build/three.core.js","https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/":"/atlas/materials/runtime/vendor/three/examples/jsm/","https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.mjs":"/atlas/materials/runtime/vendor/katex/dist/katex.mjs"}}</script>
+</head>
+<body class="book-body">
+
+  <header class="topbar">
+    <a href="/library/?lang=ko&page=%2Fgeography%2Fspatial%2F" class="brand">Atlas of Human Geography</a>
+    <span class="crumb">No. 01 · 지리적으로 생각하기</span>
+    <nav class="dots" id="dots" aria-label="페이지"></nav>
+  </header>
+
+  <div class="scroll-space" id="space"></div>
+
+  <main class="book" id="book">
+    <section class="page left" id="left" aria-live="polite">
+      <article class="sheet" id="sheet"><div class="kicker"><span class="sk" style="width:6em">&nbsp;</span></div><h1><span class="sk" style="width:7em">&nbsp;</span></h1><p><span class="sk block" style="width:100%;margin:4px 0">&nbsp;</span><span class="sk block" style="width:100%;margin:4px 0">&nbsp;</span><span class="sk block" style="width:92%;margin:4px 0">&nbsp;</span><span class="sk block" style="width:60%;margin:4px 0">&nbsp;</span></p></article>
+      <article class="plate" id="plate" hidden></article>
+      <footer class="folio"><span>지리적으로 생각하기</span><span id="folio">1</span></footer>
+    </section>
+
+    <section class="page right" id="right">
+      <div class="figure">
+        <canvas id="gl" aria-label="지리적으로 생각하기의 인터랙티브 그림: 각 나라를 인구 밀도의 계급별로 솟아오르게 한 세계, 같은 땅을 메르카토르, 로빈슨, 갈-피터스, 굿 호몰로사인 도법으로 그린 지도와 그린란드, 아프리카, 같은 크기의 원 하나가 북쪽으로 미끄러지며 각 도법이 면적을 어떻게 왜곡하는지 보여 주는 모습, 원격 탐사 위성과 GPS 위성 아래에서 층(땅, 나일강, 사람이 사는 곳, 도시)으로 나뉘었다 합쳐지는 이집트의 GIS, 2020년 인구 조사가 옮긴 하원 의석이 표시된 미국, 갈수록 줄어드는 고리에서 걸어 들어오는 쇼핑객이 있는 장터 마을과 거리 감쇠 그래프, 그리고 집중, 무작위, 분산 패턴, 제방 뒤 해수면보다 낮은 네덜란드의 폴더와 물을 바다로 퍼내는 풍차, 계단식 논, 축척 막대와 함께 전국 규모와 주 규모로 본 2020년 선거, 그리고 차례로 등질 지역, 기능 지역, 인지 지역으로 본 미국 남부. 대상 위에 마우스를 올리고 클릭하면 분해됩니다."></canvas>
+        <div id="labels" aria-hidden="true"></div>
+        <div class="corner tl" id="figno">그림 1</div>
+        <div class="corner tr" id="figtitle"></div>
+        <div class="corner bl" id="hint">드래그하여 회전 · Shift+드래그로 이동 · 클릭하여 분해</div>
+        <div class="corner br readout" id="readout"></div>
+      </div>
+    </section>
+
+    <div class="leaf" id="leaf" aria-hidden="true">
+      <div class="leaf-front"><span id="leafnext"></span></div>
+      <div class="leaf-back"><article class="sheet" id="leafsheet"></article></div>
+    </div>
+    <div class="spine" aria-hidden="true"></div>
+  </main>
+
+  <p class="scroll-cue" id="cue">스크롤하여 페이지 넘기기</p>
+  
+<script type="module" src="/atlas/materials/runtime/atlasclass.app/ko/geography/spatial/main.js"></script>
+</body>
+</html>

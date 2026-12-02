@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>वैश्विक समकालीन कला · AP Art History</title>
+  <script>(() => { const d = document.documentElement, q = matchMedia('(prefers-color-scheme: dark)');
+  try { const t = localStorage.theme; if (t === 'light' || t === 'dark') d.dataset.theme = t; } catch {}
+  const dark = () => d.dataset.theme ? d.dataset.theme === 'dark' : q.matches;
+  const sync = () => document.querySelectorAll('.theme').forEach(b => { b.setAttribute('aria-pressed', String(dark())); b.setAttribute('aria-label', dark() ? 'Switch to light mode' : 'Switch to dark mode'); });
+  addEventListener('DOMContentLoaded', sync); addEventListener('load', sync);
+  q.addEventListener('change', () => { sync(); dispatchEvent(new Event('themechange')); });
+  const flip = () => { const t = dark() ? 'light' : 'dark';
+    if ((t === 'dark') === q.matches) { delete d.dataset.theme; try { localStorage.removeItem('theme'); } catch {} }
+    else { d.dataset.theme = t; try { localStorage.theme = t; } catch {} }
+    sync(); dispatchEvent(new Event('themechange')); };
+  // a cross-fade from the old colors to the new (site/theme.css times it), where the browser can; otherwise at once
+  addEventListener('click', e => { if (!e.target.closest('.theme')) return;
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return flip();
+    d.classList.add('theme-vt'); document.startViewTransition(flip).finished.finally(() => d.classList.remove('theme-vt')); }); })();</script>
+  <link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/fonts/fonts.46f78073.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/hi/art-history/atlas.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/hi/art-history/engine/book.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/hi/art-history/labels.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/hi/art-history/art.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/katex/katex.min.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/drawer.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/rewards.css">
+  <script type="importmap">{"imports":{"three":"/atlas/materials/runtime/vendor/three/build/three.module.js","three/addons/":"/atlas/materials/runtime/vendor/three/examples/jsm/","katex":"/atlas/materials/runtime/vendor/katex/dist/katex.mjs","https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.min.js":"/atlas/materials/runtime/vendor/three/build/three.module.js","https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.core.js":"/atlas/materials/runtime/vendor/three/build/three.core.js","https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.core.min.js":"/atlas/materials/runtime/vendor/three/build/three.core.js","https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/":"/atlas/materials/runtime/vendor/three/examples/jsm/","https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.mjs":"/atlas/materials/runtime/vendor/katex/dist/katex.mjs"}}</script>
+</head>
+<body class="book-body">
+
+  <header class="topbar">
+    <a href="/library/?lang=hi&page=%2Fart-history%2Fglobalcontemporary%2F" class="brand">Atlas of Art History</a>
+    <span class="crumb">क्रमांक 10 · वैश्विक समकालीन कला</span>
+    <nav class="dots" id="dots" aria-label="पृष्ठ"></nav>
+  </header>
+
+  <div class="scroll-space" id="space"></div>
+
+  <main class="book" id="book">
+    <section class="page left" id="left" aria-live="polite">
+      <article class="sheet" id="sheet"><div class="kicker"><span class="sk" style="width:6em">&nbsp;</span></div><h1><span class="sk" style="width:7em">&nbsp;</span></h1><p><span class="sk block" style="width:100%;margin:4px 0">&nbsp;</span><span class="sk block" style="width:100%;margin:4px 0">&nbsp;</span><span class="sk block" style="width:92%;margin:4px 0">&nbsp;</span><span class="sk block" style="width:60%;margin:4px 0">&nbsp;</span></p></article>
+      <article class="plate" id="plate" hidden></article>
+      <footer class="folio"><span>वैश्विक समकालीन कला</span><span id="folio">1</span></footer>
+    </section>
+
+    <section class="page right" id="right">
+      <div class="figure">
+        <canvas id="gl" aria-label="इंटरैक्टिव आकृति: वैश्विक समकालीन कला की सत्ताईस कृतियाँ, जो घड़ी के हर वर्ष से गुज़रते ही विश्व मानचित्र पर अपने कलाकारों की जन्मभूमि पर उभरती हैं; बास्किया के तीन पटल, जिन पर दो जैज़ वादकों के ऊपर लिखे और काटे गए शब्द हैं; अबाकानोविच का खोखला बोरे के कपड़े का धड़, जो लकड़ी के लट्ठों वाले ढाँचे पर घूमता है; एक कथा-रज़ाई, जिसके जोड़ों वाले किनारे हैं और मोना लीसा के सामने नाचते लोग हैं; अमेरिका के आकार में ढेर लगे टेलीविज़न सेट, नियॉन से रेखांकित, जिनकी स्क्रीनें लहरों में बदलती हैं; रंगीन आकृतियाँ जो बनाए गए स्टेडियम में घूमती हुई समा जाती हैं; वियतनाम वेटरन्स मेमोरियल की दो काली दीवारें, जो हताहतों के क्रम में नामों से भरती हैं और वाशिंगटन स्मारक तथा लिंकन स्मारक की ओर इशारा करती हैं; स्याही की लकीरें जो कागज़ में फैलती हैं; लटके हुए स्क्रॉल और खुली किताबों वाला एक कमरा, जिसमें टाइप का एक खंड एक गढ़ा हुआ अक्षर छापता है; शेरमैन जूडिथ के रूप में, लाल चोगे में, परदे के सामने एक कटा सिर उठाए हुए; चार कैनवस जो बिंदुओं की परतों से भरते हैं; नदी किनारे उठते गुगेनहाइम बिलबाओ के टाइटेनियम रूप; कमल पर तैरती एक देवी, जिसके चारों ओर संगीतकार हैं; प्रक्षेपित प्रकाश में चलता एक दर्शक, जिसकी छाया कटे कागज़ की छायाकृतियों से जुड़ती है; टर्बाइन हॉल के फ़र्श पर खुलती और फिर भरी जाती एक दरार; पुरानी बैरक के पास एक-दूसरे पर बहती हदीद की दीर्घाएँ; फ़र्श पर उँडेले गए चीनी मिट्टी के बीज, जिनमें से एक बीज हाथ से रंगा गया है; कार्टून पैंथर को गले लगाती चीनी मिट्टी की पिन-अप; कैनवस पर एक खाली डोंगी, जिसके ऊपर व्यापार का सामान झूलता है; राइफ़ल से बँटे घूँघट वाले चेहरे पर लिखी फ़ारसी लिपि; वीडियो मॉनिटरों वाली सजी हुई नाई की कुर्सी, जिनके स्क्रीन एक-एक कर चालू होते हैं; डिब्बाबंद नमकीन गोश्त के ढेर से डिब्बा-दर-डिब्बा ढका हुआ एक बैल; साथ लेटी हुई एक स्त्री और एक भेड़िया; झूले पर वैक्स-प्रिंट कपड़े में बिना सिर की एक आकृति, जिसकी चप्पल हवा में है; बोतल के ढक्कनों का एक पर्दा जो अपनी सिलवटें बदलता है; धारीदार चादर पर जुड़ती एक कोलाज आकृति; घुमावदार उद्यान-पथ पर केसरिया द्वार, जिनके पास से एक राहगीर गुज़रता है; और एक स्क्रीन जो घूमकर एक ओर पानी में डूबा और दूसरी ओर आग में भस्म होता एक आदमी दिखाती है। किसी चीज़ पर माउस ले जाएँ और उसे खोलकर समझने के लिए क्लिक करें।"></canvas>
+        <div id="labels" aria-hidden="true"></div>
+        <div class="corner tl" id="figno">चित्र 10</div>
+        <div class="corner tr" id="figtitle"></div>
+        <div class="corner bl" id="hint">घुमाने के लिए खींचिए · खिसकाने के लिए shift के साथ खींचिए · खोलने के लिए क्लिक कीजिए</div>
+        <div class="corner br readout" id="readout"></div>
+      </div>
+    </section>
+
+    <div class="leaf" id="leaf" aria-hidden="true">
+      <div class="leaf-front"><span id="leafnext"></span></div>
+      <div class="leaf-back"><article class="sheet" id="leafsheet"></article></div>
+    </div>
+    <div class="spine" aria-hidden="true"></div>
+  </main>
+
+  <p class="scroll-cue" id="cue">पृष्ठ पलटने के लिए स्क्रॉल करें</p>
+  
+<script type="module" src="/atlas/materials/runtime/atlasclass.app/hi/art-history/globalcontemporary/main.js"></script>
+</body>
+</html>

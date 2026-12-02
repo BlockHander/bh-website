@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>古代地中海 · AP Art History</title>
+  <script>(() => { const d = document.documentElement, q = matchMedia('(prefers-color-scheme: dark)');
+  try { const t = localStorage.theme; if (t === 'light' || t === 'dark') d.dataset.theme = t; } catch {}
+  const dark = () => d.dataset.theme ? d.dataset.theme === 'dark' : q.matches;
+  const sync = () => document.querySelectorAll('.theme').forEach(b => { b.setAttribute('aria-pressed', String(dark())); b.setAttribute('aria-label', dark() ? 'Switch to light mode' : 'Switch to dark mode'); });
+  addEventListener('DOMContentLoaded', sync); addEventListener('load', sync);
+  q.addEventListener('change', () => { sync(); dispatchEvent(new Event('themechange')); });
+  const flip = () => { const t = dark() ? 'light' : 'dark';
+    if ((t === 'dark') === q.matches) { delete d.dataset.theme; try { localStorage.removeItem('theme'); } catch {} }
+    else { d.dataset.theme = t; try { localStorage.theme = t; } catch {} }
+    sync(); dispatchEvent(new Event('themechange')); };
+  // a cross-fade from the old colors to the new (site/theme.css times it), where the browser can; otherwise at once
+  addEventListener('click', e => { if (!e.target.closest('.theme')) return;
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return flip();
+    d.classList.add('theme-vt'); document.startViewTransition(flip).finished.finally(() => d.classList.remove('theme-vt')); }); })();</script>
+  <link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/fonts/fonts.46f78073.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/zh/art-history/atlas.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/zh/art-history/engine/book.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/zh/art-history/labels.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/zh/art-history/art.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/katex/katex.min.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/drawer.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/rewards.css">
+  <script type="importmap">{"imports":{"three":"/atlas/materials/runtime/vendor/three/build/three.module.js","three/addons/":"/atlas/materials/runtime/vendor/three/examples/jsm/","katex":"/atlas/materials/runtime/vendor/katex/dist/katex.mjs","https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.min.js":"/atlas/materials/runtime/vendor/three/build/three.module.js","https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.core.js":"/atlas/materials/runtime/vendor/three/build/three.core.js","https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.core.min.js":"/atlas/materials/runtime/vendor/three/build/three.core.js","https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/":"/atlas/materials/runtime/vendor/three/examples/jsm/","https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.mjs":"/atlas/materials/runtime/vendor/katex/dist/katex.mjs"}}</script>
+</head>
+<body class="book-body">
+
+  <header class="topbar">
+    <a href="/library/?lang=zh&page=%2Fart-history%2Fmediterranean%2F" class="brand">Atlas of Art History</a>
+    <span class="crumb">第 02 号 · 古代地中海</span>
+    <nav class="dots" id="dots" aria-label="页面"></nav>
+  </header>
+
+  <div class="scroll-space" id="space"></div>
+
+  <main class="book" id="book">
+    <section class="page left" id="left" aria-live="polite">
+      <article class="sheet" id="sheet"><div class="kicker"><span class="sk" style="width:6em">&nbsp;</span></div><h1><span class="sk" style="width:7em">&nbsp;</span></h1><p><span class="sk block" style="width:100%;margin:4px 0">&nbsp;</span><span class="sk block" style="width:100%;margin:4px 0">&nbsp;</span><span class="sk block" style="width:92%;margin:4px 0">&nbsp;</span><span class="sk block" style="width:60%;margin:4px 0">&nbsp;</span></p></article>
+      <article class="plate" id="plate" hidden></article>
+      <footer class="folio"><span>古代地中海</span><span id="folio">1</span></footer>
+    </section>
+
+    <section class="page right" id="right">
+      <div class="figure">
+        <canvas id="gl" aria-label="交互图形:随着时钟从公元前 3500 年走到公元 300 年,古代地中海的三十六件作品依次在地图上各自的遗址处升起;乌鲁克的塔庙一层层垒起,顶上是白庙,一位祭司沿着曲折的轴线登上去;纳尔迈调色板,国王举起权杖,站在跪着的敌人之上,分层排列;埃什嫩纳的还愿像,镶嵌的眼睛;书吏坐像;乌尔军旗从战争面转到和平面;吉萨三座金字塔依次升起,旁边是狮身人面像;孟卡拉和王后靠着背后的石板;卡纳克的多柱厅,光线透过高侧窗落下;阿顿的光线照向阿肯那顿一家;天平称量胡内费尔的心与玛特的羽毛;拉玛苏从正面转到侧面,露出它的第五条腿;雅典市集广场的建筑沿泛雅典娜大道一个时期一个时期地升起;佩普洛斯少女像,颜料时现时隐;躺在宴会榻上的伊特鲁里亚夫妇;三榻墓被剖开;尼俄伯子女瓶转动,显出它的地平线;赫格索墓碑;帕加马祭坛,巨人爬上它的台阶;亚历山大镶嵌画一块块镶嵌片地拼成;坐着的拳击手转过头;万神庙被剖开,露出恰好容纳其中的球体和穿过圆孔的阳光;卢多维西石棺上渐渐挤满人物;阿纳维索斯青年像从石块中迈步而出;持矛者转入对立式平衡;奥古斯都叠在持矛者的姿态之上;斗兽场一层一层升起,下面是拱顶;哈特谢普苏特的台地与坡道倚着悬崖;图坦卡蒙的神龛和棺椁层层打开,露出黄金;阿帕丹纳的柱子和行进的使团;雅典卫城与泛雅典娜游行队伍;沿轴线望去的韦蒂之家;一个写实的罗马头像与一个理想化的头像并排;图拉真记功柱,饰带盘旋而上;汉谟拉比法典上渐渐刻满法律条文;维爱的伊特鲁里亚神庙,阿波罗在屋脊上阔步;萨莫色雷斯的胜利女神在风中降落在船头。将鼠标移到某处并点击,即可拆解它。"></canvas>
+        <div id="labels" aria-hidden="true"></div>
+        <div class="corner tl" id="figno">图 2</div>
+        <div class="corner tr" id="figtitle"></div>
+        <div class="corner bl" id="hint">拖动旋转 · Shift 拖动平移 · 点击拆解</div>
+        <div class="corner br readout" id="readout"></div>
+      </div>
+    </section>
+
+    <div class="leaf" id="leaf" aria-hidden="true">
+      <div class="leaf-front"><span id="leafnext"></span></div>
+      <div class="leaf-back"><article class="sheet" id="leafsheet"></article></div>
+    </div>
+    <div class="spine" aria-hidden="true"></div>
+  </main>
+
+  <p class="scroll-cue" id="cue">滚动翻页</p>
+  
+<script type="module" src="/atlas/materials/runtime/atlasclass.app/zh/art-history/mediterranean/main.js"></script>
+</body>
+</html>

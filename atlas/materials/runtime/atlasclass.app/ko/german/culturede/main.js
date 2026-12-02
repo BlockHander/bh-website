@@ -1,0 +1,36 @@
+// Chapter 2: language and culture, on the shared book.
+import { startBook } from '../engine/book.js';
+import { buildWorld } from './world.js';
+import { PAGES, PLATES } from './pages.js';
+import * as M from './model.js';
+
+const last = (arr, f) => { let k = -1; arr.forEach((v, i) => { if (f(v)) k = i; }); return k; };
+const ALL = [...M.REGIONS, ...M.PINS];
+
+startBook({
+  no: 2, PAGES, PLATES, equations: false,
+  lookKeys: [],
+  buildWorld,
+  state: (clock, reduced) => ({ c: clock, reduced }),
+  readout(s, page) {
+    switch (page.scene) {
+      case 'map': { const k = M.regionNow(M.U(s, 'map')); return `독일어권 유럽
+${k < 0 ? "지역별 인사말" : `${ALL[k].name}: ${ALL[k].hi}`}`; }
+      case 'reg': { const x = M.SITUATIONS[M.turn(s, 'reg', M.SITUATIONS.length).k]; return `${x.en}: ${x.form}\n${x.de}`; }
+      case 'words': { const w = M.WORDS[M.turn(s, 'words', M.WORDS.length).k]; return `${w.en}\n${M.PLACES.map((p, i) => `${p}: ${w.w[i]}`).join(' · ')}`; }
+      case 'article': return `독자: 새 견습생, du로 호칭
+du로 부르는 상사: ${M.CHART.rows[2][1]}%(가상)`;
+      case 'report': { const p = M.reportU(M.U(s, 'report')); return p.tie > 0.5 && p.back < 0.5 ? `일치함: ${M.AGREE}` : M.VIEWS.map(v => `${v.en}: ${v.tone}`).join('\n'); }
+      case 'poem': { const p = M.poemU(M.U(s, 'poem')); return `${M.POEM.who}, ${M.POEM.title}\n${p.you > 0.5 && p.out < 0.5 ? "“you”로의 전환" : "세상의 고요"}`; }
+      case 'klammer': { const t = M.turn(s, 'klammer', 2), k = M.KLAMMER[t.k], go = M.klammerU(t.u).go > 0.5; return go ? `${k.perf.map(i => k.words[i]).join(' ')}.\n${k.words[k.aux]} second, ${k.words[k.part]} last` : `${k.now.map(i => k.words[i]).join(' ')}.\nthe present`; }
+      case 'aux': { const k = M.turn(s, 'aux', 6).k; return `${M.PERSONS[k]}
+haben: ${M.HABEN[k]} · sein: ${M.SEIN[k]}`; }
+      case 'line': { const p = M.lineU(M.U(s, 'line')), k = last(p.posts, v => v > 0.5); return k < 0 ? "한 번 저녁, 두 번 이야기" : p.spoken > 0.5 ? `spoken: ${M.STORY[k].perf}` : `written: ${M.STORY[k].prat}`; }
+      case 'idioms': { const d = M.IDIOMS[M.turn(s, 'idioms', M.IDIOMS.length).k]; return `${d.de.join(' ')}\n${d.means}`; }
+      case 'marks': { const k = last(M.marksU(M.U(s, 'marks')).fix, v => v > 0.5); return k < 0 ? M.MARKS.wrong.join(' ') : `${M.MARKS.right.join(' ')}\n${M.MARKS.fixes[k][1]}`; }
+      case 'sources': { const k = last(M.sourcesU(M.U(s, 'sources')), v => v > 0.5); return k < 0 ? "세 출처, 세 주장" : `${M.SOURCES[k].name} (${M.SOURCES[k].kind})\n${M.SOURCES[k].cite}`; }
+      case 'compare': { const k = last(M.compareU(M.U(s, 'compare')), v => v > 0.5); return k < 0 ? "두 가지 크리스마스" : `${M.COMPARE.rows[k].aspect}\n${M.COMPARE.rows[k].l} · ${M.COMPARE.rows[k].r}`; }
+    }
+    return '';
+  },
+});

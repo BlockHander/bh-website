@@ -1,0 +1,12 @@
+/* Reading and Writing K–2 figure labels: the letters on the tiles and the words on the blocks, upright and large, in the
+   book's tokens so dark mode turns them with the rest. */
+.lbl.let { font: 500 30px/1 var(--serif); color: var(--hi); }
+.lbl.let.sm { font-size: 22px; }
+.lbl.word { font: 500 19px/1 var(--serif); color: var(--hi); }
+.lbl.word.big { font-size: 24px; }
+.lbl.num { font: 500 24px/1 var(--serif); color: var(--hi); }
+.lbl.let.red, .lbl.word.red, .lbl.num.red { color: var(--red); }
+.lbl.let.blue, .lbl.word.blue, .lbl.num.blue { color: var(--blue, #3d63a8); }
+.lbl.let.grey, .lbl.word.grey, .lbl.num.grey { color: var(--mid); }
+.lbl.cap { font: 500 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+@media (max-width: 600px) { .lbl.let { font-size: 21px; } .lbl.let.sm { font-size: 16px; } .lbl.word { font-size: 13px; } .lbl.word.big { font-size: 17px; } .lbl.num { font-size: 18px; } .lbl.cap { font-size: 9px; } }

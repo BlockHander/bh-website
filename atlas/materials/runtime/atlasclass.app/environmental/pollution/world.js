@@ -1,0 +1,493 @@
+// The figure: one scene per idea, spread along +x, the camera flying between them page by page.
+// Graph paper from the calculus kit for the oxygen sag, oxygen solubility, waste totals and the dose–response curves;
+// paper solids for the river, the cell, the mangrove coast, the lake, the pyramid, the landfill, the treatment plant,
+// the body and the mosquito.
+// Colour code: red for the pollutant or harm the page is about (the point source, the mimic, the storm wave, the
+// bloom, the heat, the POP, the toxin, methane, organic waste, the dead, the inhaled particles, the parasite), blue
+// for a second actor (nonpoint runoff, the natural hormone, water, dissolved oxygen, leachate, waste kept from the
+// landfill, air bubbles, the effective dose, what is swallowed).
+import * as THREE from 'three';
+import { graphBoard, curve, dot, rod, setRod, putAt, bars, V } from '../kit.js';
+import { part, box, cyl, lines, arrow, setArrow, shadeMat } from '../engine/parts.js';
+import * as M from './model.js';
+import { COLOR } from '../engine/colors.js';
+
+// where each scene sits along x
+export const ST = { sources: 0, sag: 26, endo: 52, wet: 78, eutro: 104, thermal: 130, pops: 156, biomag: 182, landfill: 208,
+  msw: 234, sewage: 262, ld50: 290, dose: 316, health: 342, vector: 366 };
+const TAU = 2 * Math.PI;
+const { smooth, frac } = M;
+const ends = (u, e = 0.08) => smooth(0, e, u) * (1 - smooth(1 - e, 1, u));
+// wandering that closes on itself: integer harmonics of a loop's phase t
+const wob = (t, a, b, k1, k2) => 0.62 * Math.sin(TAU * k1 * t + a) + 0.38 * Math.sin(TAU * k2 * t + b);
+let seed = 7; const rand = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+
+const mark = (html, at, cls = 'mark') => ({ cls, html, at });
+const fade = (pal, op) => shadeMat(pal, { opacity: op });
+// a thin dashed line between two world points, moved with .set(a, b)
+function guide(parent, color = COLOR.axis) {
+  const geo = new THREE.BufferGeometry(), pos = new Float32Array(6);
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const l = new THREE.Line(geo, new THREE.LineDashedMaterial({ color, dashSize: 0.1, gapSize: 0.07 }));
+  l.userData = { noEdge: true }; l.frustumCulled = false; parent.add(l);
+  l.set = (a, b) => { pos.set([a.x, a.y, a.z, b.x, b.y, b.z]); geo.attributes.position.needsUpdate = true; l.computeLineDistances(); };
+  return l;
+}
+// a mesh placed every frame (never by the explode springs)
+const mover = (parent, geo, opts) => { const m = part(parent, geo, opts); m.userData.home = null; return m; };
+const ball = (r, w = 14, h = 10) => new THREE.SphereGeometry(r, w, h);
+// a fixed dashed segment on board B from (x0, y0) to (x1, y1)
+const dash = (B, x0, y0, x1, y1, n = 24) => { const s = []; for (let i = 0; i < n; i++) { const a = i / n, b = (i + 0.5) / n; s.push(...B.P(x0 + (x1 - x0) * a, y0 + (y1 - y0) * a, 0.01).toArray(), ...B.P(x0 + (x1 - x0) * b, y0 + (y1 - y0) * b, 0.01).toArray()); } return s; };
+
+export function buildWorld(E) {
+  const { scene, asm } = E;
+  const root = new THREE.Group(); scene.add(root);
+  const labels = [];
+  const ups = [];          // per-frame updates, each (state) => void
+
+  // ---------- 8.1 point and nonpoint sources: a factory pipe and farm runoff entering one river ----------
+  {
+    const x0 = ST.sources, R = M.RIVER, L = R.len, hw = R.w / 2;
+    const rv = asm('river', root, { title: 'The river', sub: 'flowing left to right' });
+    part(rv, box(L, 0.1, R.w, 0.02), { pal: 'blue', tone: 'lo', pos: [x0, -0.05, 0], name: 'River' });
+    const fl = arrow(rv, 'dark', { r: 0.04, head: 0.3, headR: 0.12, name: 'Flow' }); setArrow(fl, V(x0 - 6.8, 0.1, 0), V(1.6, 0, 0));
+    const bank = asm('banks', root, { title: 'The banks', sub: 'land on either side' });
+    part(bank, box(L, 0.3, 3, 0.03), { pal: 'base', tone: 'lo', pos: [x0, -0.05, -hw - 1.5], name: 'Far bank' });
+    part(bank, box(L, 0.3, 3, 0.03), { pal: 'base', tone: 'lo', pos: [x0, -0.05, hw + 1.5], name: 'Near bank' });
+    const fac = asm('factory', root, { title: 'A factory', sub: 'its wastewater leaves by one pipe' });
+    part(fac, box(2.2, 1.4, 1.4, 0.05), { pal: 'paper', tone: 'mid', pos: [x0 + R.pipe - 0.4, 0.8, -hw - 1.6], name: 'Factory' });
+    part(fac, cyl(0.16, 1.6, 20), { pal: 'dark', tone: 'mid', pos: [x0 + R.pipe + 0.3, 2.1, -hw - 1.8], name: 'Stack' });
+    const pp = asm('pipe', root, { title: 'The point source', sub: 'one discharge pipe you can point to' });
+    part(pp, cyl(0.12, 1.1, 16).rotateX(Math.PI / 2), { pal: 'red', tone: 'hi', pos: [x0 + R.pipe, 0.18, -hw - 0.45], name: 'Discharge pipe' });
+    const fd = asm('fields', root, { title: 'Farm fields', sub: 'fertilizer, manure and pesticide on the whole surface' });
+    for (let k = 0; k < 7; k++) part(fd, box(R.field[1] - R.field[0], 0.12, 0.18, 0.03), { pal: 'paper', tone: 'lo', pos: [x0 + (R.field[0] + R.field[1]) / 2, 0.16, hw + 0.6 + k * 0.36], name: 'Furrow' });
+    const pl = asm('plume', root, { title: 'Discharge', sub: 'the pollutant from the pipe, spreading downstream' });
+    const rn = asm('runoff', root, { title: 'Runoff', sub: 'rain washing the fields into the river along its whole length' });
+    const gp = ball(0.09), plume = Array.from({ length: R.plumes }, (_, k) => ({ k, s: 0.25 + 0.75 * ((k * 0.618) % 1), m: mover(pl, gp, { pal: 'red', tone: 'hi', name: 'Pollutant' }) }));
+    const seeps = Array.from({ length: R.seeps }, (_, k) => ({ k, x: R.field[0] + (R.field[1] - R.field[0]) * ((k * 0.381 + 0.05) % 1), z: hw + 0.6 + 2.2 * ((k * 0.73) % 1), m: mover(rn, gp, { pal: 'blue', tone: 'hi', name: 'Runoff' }) }));
+    labels.push(mark('point source', () => V(x0 + R.pipe, 1.0, -hw - 0.4)), mark('nonpoint source', () => V(x0 + 3.8, 0.9, hw + 2.9)),
+      mark('factory', () => V(x0 + R.pipe - 0.4, 1.9, -hw - 1.6), 'tick'), mark('farm fields', () => V(x0 + 3.8, 0.5, hw + 3.3), 'tick'),
+      mark('flow', () => V(x0 - 6.0, 0.45, 0), 'tick'));
+    ups.push(s => {
+      plume.forEach(P => { const u = M.riverU(s.c, P.k, R.plumes); P.m.position.set(x0 + R.pipe + u * 9, 0.08, -hw + 0.15 + u * 1.9 * P.s); P.m.scale.setScalar(ends(u, 0.1)); });
+      seeps.forEach(P => {
+        const u = M.riverU(s.c, P.k, R.seeps), a = smooth(0, 0.55, u), b = smooth(0.55, 1, u);
+        P.m.position.set(x0 + P.x + 2.2 * b, 0.25 - 0.17 * a, P.z + (hw - 0.2 - P.z) * a - 0.6 * b); P.m.scale.setScalar(ends(u, 0.1) * 0.85);
+      });
+    });
+  }
+
+  // ---------- 8.2 the oxygen sag curve: dissolved oxygen and BOD downstream of a sewage outfall ----------
+  {
+    const S = M.SAG, B = graphBoard(root, { at: [ST.sag - 4.4, -3.2, 0], x: S.x, y: [0, 10], unit: [0.042, 0.58], grid: [20, 1], ticks: [40, 2] });
+    const dg = asm('docurve', root, { title: 'Dissolved oxygen', sub: 'falls as microbes decay the waste, then recovers as air dissolves in' });
+    curve(B, dg, M.DO, S.x[0], S.x[1], { pal: 'red', r: 0.045, name: 'Dissolved oxygen' });
+    const bg = asm('bodcurve', root, { title: 'Biochemical oxygen demand', sub: 'the oxygen microbes will use to decay the waste' });
+    curve(B, bg, M.bod, S.x[0], -0.01, { pal: 'blue', r: 0.035, name: 'BOD' }); curve(B, bg, M.bod, 0, S.x[1], { pal: 'blue', r: 0.035, name: 'BOD' });
+    const og = asm('outfall', root, { title: 'The outfall', sub: 'sewage enters the river here' });
+    part(og, cyl(0.012, 10 * B.uy, 6), { pal: 'dark', tone: 'lo', pos: B.P(0, 5, 0.02).toArray(), name: 'Outfall' });
+    const fg = asm('fishline', root, { title: `${M.FISH_MIN} mg/L`, sub: 'below about this many fish are stressed' });
+    lines(fg, dash(B, S.x[0], M.FISH_MIN, S.x[1], M.FISH_MIN, 40), COLOR.axis);
+    const pt = mover(dg, ball(0.11, 20, 14), { pal: 'red', tone: 'hi', name: 'Oxygen here' });
+    const pb = mover(bg, ball(0.09, 20, 14), { pal: 'blue', tone: 'hi', name: 'BOD here' });
+    const gl = guide(root);
+    labels.push(...B.tickLabels({ xName: 'km downstream', yName: 'mg/L' }), mark('outfall', () => B.P(0, 9).add(V(0.7, 0, 0))),
+      mark('dissolved O₂', () => B.P(150, M.DO(150)).add(V(0, 0.4, 0))), mark('BOD', () => B.P(120, M.bod(120)).add(V(0, -0.35, 0))),
+      mark('lowest oxygen', () => B.P(M.SAG_XC, M.SAG_MIN).add(V(0, -0.4, 0)), 'tick'), mark(`${M.FISH_MIN} mg/L`, () => B.P(S.x[1], M.FISH_MIN).add(V(0.55, 0, 0)), 'tick'));
+    ups.push(s => { const x = M.sagX(s.c); putAt(B, pt, x, M.DO(x), 0.08); putAt(B, pb, x, M.bod(x), 0.08); gl.set(B.P(x, 0, 0.02), B.P(x, 10, 0.02)); });
+  }
+
+  // ---------- 8.3 endocrine disruptors: hormones and a mimic taking turns on six receptors ----------
+  {
+    const x0 = ST.endo, C = V(x0, 0.4, 0), n = M.ENDO.receptors;
+    const cg = asm('cell', root, { title: 'A target cell', sub: 'it answers a hormone only through its receptors' });
+    part(cg, ball(2.6, 48, 32), { pal: 'paper', tone: 'lo', pos: C.toArray(), name: 'Cell membrane', mat: fade('paper', 0.32) });
+    const ng = asm('nucleus', root, { title: 'The nucleus', sub: 'a receptor holding a hormone switches genes on here' });
+    part(ng, ball(0.75, 32, 20), { pal: 'base', tone: 'mid', pos: C.toArray(), name: 'Nucleus' });
+    const rg = asm('receptors', root, { title: 'Hormone receptors', sub: 'each fits one shape of molecule' });
+    const hg = asm('hormone', root, { title: 'The natural hormone', sub: 'estrogen, say: made by the body, released when it is needed' });
+    const mg = asm('mimic', root, { title: 'An endocrine disruptor', sub: 'a mimic: a foreign chemical shaped enough like the hormone to bind' });
+    const sg = asm('signal', root, { title: 'The response', sub: 'genes switched on, growth and development changed' });
+    const cup = new THREE.TorusGeometry(0.2, 0.06, 10, 24, Math.PI);
+    const R = Array.from({ length: n }, (_, k) => {
+      const th = TAU * k / n + 0.3, d = V(Math.cos(th), Math.sin(th), 0), mimic = k % 2 === 1;
+      const c = part(rg, cup, { pal: 'dark', tone: 'mid', name: 'Receptor' }); c.position.copy(C).addScaledVector(d, 1.55); c.rotation.z = th + Math.PI / 2;
+      return { k, d, mimic, m: mover(mimic ? mg : hg, mimic ? new THREE.OctahedronGeometry(0.17) : ball(0.16, 18, 12), { pal: mimic ? 'red' : 'blue', tone: 'hi', name: mimic ? 'Mimic' : 'Hormone' }),
+        a: arrow(sg, mimic ? 'red' : 'blue', { r: 0.03, head: 0.14, headR: 0.07, name: 'Signal' }) };
+    });
+    const p = V();
+    labels.push(mark('hormone', () => C.clone().add(V(-3.2, 2.4, 0))), mark('mimic', () => C.clone().add(V(3.3, 2.2, 0))),
+      mark('receptor', () => C.clone().addScaledVector(R[3].d, 1.55).add(V(-0.4, -0.45, 0)), 'tick'), mark('nucleus', () => C.clone().add(V(0, -1.05, 0.8)), 'tick'));
+    ups.push(s => {
+      const u = M.endoU(s.c);
+      R.forEach(r => {
+        const v = frac(u + r.k / n), inn = smooth(0, 0.28, v), out = smooth(0.72, 1, v);
+        const dist = 1.55 + 0.12 + 2.4 * (1 - inn) + 2.4 * out;
+        p.copy(C).addScaledVector(r.d, dist); p.y += 0.3 * Math.sin(Math.PI * (1 - inn + out));
+        r.m.position.copy(p); r.m.rotation.set(TAU * v, TAU * v, 0); r.m.scale.setScalar(ends(v, 0.06));
+        const live = M.bound(v);
+        setArrow(r.a, C.clone().addScaledVector(r.d, 1.38), r.d.clone().multiplyScalar(-0.6 * live), live);
+      });
+    });
+  }
+
+  // ---------- 8.4 a mangrove coast: a storm wave losing height as it crosses the forest ----------
+  {
+    // the forest's 100 m span 4 units; the crest starts M.WAVE.sea metres out
+    const x0 = ST.wet, belt = [x0 - 3, x0 - 3 + M.WAVE.belt * M.WAVE.scale], sea = [belt[1], belt[1] + M.WAVE.sea * M.WAVE.scale], WL = 0;   // water level y = 0
+    const ground = asm('shore', root, { title: 'The shore', sub: 'homes and farms behind the coast' });
+    part(ground, box(15.5, 0.5, 3.2, 0.03), { pal: 'base', tone: 'lo', pos: [x0 + 0.25, -1.25, 0], name: 'Seabed' });
+    part(ground, box(4.3, 1.6, 3.2, 0.03), { pal: 'base', tone: 'lo', pos: [x0 - 5.15, -0.2, 0], name: 'Land' });
+    part(ground, box(1.2, 0.9, 1.0, 0.04), { pal: 'paper', tone: 'mid', pos: [x0 - 5.6, 1.05, 0], name: 'House' });
+    part(ground, new THREE.ConeGeometry(0.95, 0.6, 4).rotateY(Math.PI / 4), { pal: 'paper', tone: 'mid', pos: [x0 - 5.6, 1.8, 0], name: 'Roof' });
+    const wg = asm('sea', root, { title: 'The sea', sub: 'shallow coastal water' });
+    part(wg, box(10.5, 1.0, 3.0, 0.02), { pal: 'blue', tone: 'faint', pos: [x0 + 2.25, -0.5, 0], name: 'Water', mat: fade('blue', 0.35) });
+    const mg = asm('mangroves', root, { title: 'Mangroves', sub: 'salt-tolerant trees of tropical coasts' });
+    const rg = asm('roots', root, { title: 'Prop roots', sub: 'a tangle that drags on moving water and traps sediment' });
+    for (let k = 0; k < 6; k++) {
+      const tx = belt[0] + 0.35 + k * 0.66, tz = ((k * 0.57) % 1 - 0.5) * 1.4, h = 1.5 + 0.3 * ((k * 0.37) % 1);
+      part(mg, cyl(0.07, h, 10), { pal: 'dark', tone: 'mid', pos: [tx, 0.15 + h / 2, tz], name: 'Trunk' });
+      part(mg, new THREE.SphereGeometry(0.45, 18, 12).scale(1, 0.6, 1), { pal: 'paper', tone: 'mid', pos: [tx, 0.3 + h, tz], name: 'Crown' });
+      for (let j = 0; j < 5; j++) {
+        const a = TAU * j / 5 + k, rr = rod(rg, { r: 0.03, pal: 'dark', tone: 'mid', name: 'Prop root' });
+        setRod(rr, V(tx, 0.55, tz), V(tx + 0.45 * Math.cos(a), -1.0, tz + 0.45 * Math.sin(a)));
+      }
+    }
+    const sg = asm('wave', root, { title: 'A storm wave', sub: 'its height falls the farther it travels through the trees' });
+    const N = 120, beads = Array.from({ length: N }, () => mover(wg, ball(0.05, 8, 6), { pal: 'blue', tone: 'mid', name: 'Water surface' }));
+    const hA = arrow(sg, 'red', { r: 0.04, head: 0.2, headR: 0.1, name: 'Wave height' });
+    labels.push(mark('mangroves', () => V((belt[0] + belt[1]) / 2, 2.9, 0)), mark('storm wave', () => V(sea[1] - 1, 1.7, 0)),
+      mark('the sea', () => V(x0 + 5.5, -1.7, 1.6), 'tick'), mark(`${M.WAVE.belt} m of forest`, () => V((belt[0] + belt[1]) / 2, -1.85, 1.6), 'tick'));
+    ups.push(s => {
+      const { d, H } = M.waveAt(s.c), xc = belt[1] - d * M.WAVE.scale;
+      beads.forEach((b, i) => { const x = belt[0] + (sea[1] - belt[0]) * i / (N - 1), g = Math.exp(-(((x - xc) / 0.7) ** 2)); b.position.set(x, WL + 1.2 * H * g, 1.3); });
+      setArrow(hA, V(xc, WL, 1.4), V(0, Math.max(1.2 * H, 0.001), 0), H > 0.02 ? 1 : 0);
+    });
+  }
+
+  // ---------- 8.5 eutrophication: one year in a lake fed by fertilizer runoff ----------
+  {
+    const x0 = ST.eutro, lake = [x0 - 3.2, x0 + 4.8], top = 0, bot = -3;
+    const lg = asm('lake', root, { title: 'The lake', sub: 'surface water lit by the sun, deep water below' });
+    part(lg, box(8, 3, 3, 0.03), { pal: 'blue', tone: 'faint', pos: [x0 + 0.8, -1.5, 0], name: 'Lake water', mat: fade('blue', 0.22) });
+    part(lg, box(8.4, 0.3, 3.2, 0.03), { pal: 'base', tone: 'lo', pos: [x0 + 0.8, -3.15, 0], name: 'Lake bed' });
+    const fg = asm('field', root, { title: 'A fertilized field', sub: 'nitrogen and phosphorus wash off in spring rain' });
+    part(fg, box(3.4, 3.6, 3.2, 0.03), { pal: 'base', tone: 'lo', pos: [x0 - 4.9, -1.5, 0], name: 'Field' });
+    for (let k = 0; k < 4; k++) part(fg, box(3.2, 0.1, 0.16, 0.03), { pal: 'paper', tone: 'lo', pos: [x0 - 4.9, 0.35, -1.1 + k * 0.72], name: 'Furrow' });
+    const ng = asm('nutrients', root, { title: 'Nitrogen and phosphorus', sub: 'nitrate and phosphate: the nutrients that limit algae' });
+    const ag = asm('algae', root, { title: 'The algal bloom', sub: 'fed by the nutrients, it shades the water below' });
+    const dg = asm('decay', root, { title: 'Dead algae and decomposers', sub: 'bacteria breaking the algae down use up the oxygen' });
+    const og = asm('oxygen', root, { title: 'Dissolved oxygen', sub: 'used by fish and by decomposers' });
+    const fh = asm('fishes', root, { title: 'Fish', sub: 'they leave the low-oxygen water, or die in it' });
+    const nut = Array.from({ length: 14 }, (_, k) => ({ k, m: mover(ng, ball(0.08), { pal: 'red', tone: 'hi', name: 'Nutrient' }) }));
+    const alg = Array.from({ length: 40 }, (_, k) => ({ k, x: lake[0] + 0.2 + 7.6 * rand(), z: -1.3 + 2.6 * rand(), lag: rand(),
+      live: mover(ag, new THREE.SphereGeometry(0.13, 12, 8).scale(1, 0.45, 1), { pal: 'red', tone: 'mid', name: 'Alga' }),
+      corpse: mover(dg, new THREE.SphereGeometry(0.11, 12, 8).scale(1, 0.45, 1), { pal: 'dark', tone: 'mid', name: 'Dead alga' }) }));
+    const bac = Array.from({ length: 18 }, (_, k) => ({ k, m: mover(dg, ball(0.05, 8, 6), { pal: 'ink', tone: 'mid', name: 'Decomposer' }), x: lake[0] + 0.3 + 7.4 * rand(), z: -1.3 + 2.6 * rand() }));
+    const oxy = Array.from({ length: 36 }, (_, k) => ({ k, x: lake[0] + 0.3 + 7.4 * rand(), y: bot + 0.3 + 2.4 * rand(), z: -1.2 + 2.4 * rand(), ph: rand() * TAU,
+      m: mover(og, ball(0.07, 10, 8), { pal: 'blue', tone: 'hi', name: 'Oxygen' }) }));
+    const fishGeo = new THREE.SphereGeometry(0.32, 16, 10).scale(1, 0.4, 0.3), tailGeo = new THREE.ConeGeometry(0.16, 0.3, 10).rotateZ(Math.PI / 2);
+    const fish = [0, 1, 2].map(k => { const g = new THREE.Group(); fh.add(g); part(g, fishGeo, { pal: 'paper', tone: 'mid', name: 'Fish' }); part(g, tailGeo, { pal: 'paper', tone: 'mid', name: 'Fish', pos: [-0.42, 0, 0] }); return { g, k }; });
+    let DOnow = M.EUTRO.DOtop;
+    labels.push(mark('runoff', () => V(x0 - 3.3, 0.9, 0)), mark('algal bloom', () => V(x0 + 2.2, 0.8, -1.2)), mark('bottom water', () => V(x0 + 4.3, -2.6, 1.6), 'tick'),
+      mark('hypoxic', () => DOnow < M.EUTRO.hypoxic ? V(x0 + 1, -2.4, 1.7) : null, 'mark'));
+    ups.push(s => {
+      const u = M.eutroU(s.c), nu = M.nutrients(u), bl = M.bloom(u), de = M.dead(u), DO = M.bottomDO(u), low = (M.EUTRO.DOtop - DO) / (M.EUTRO.DOtop - M.EUTRO.DOlow);
+      DOnow = DO;
+      nut.forEach(N => { const v = frac(u * 7 + N.k / nut.length), x = lake[0] - 2.4 + 4.2 * v; N.m.position.set(x, x < lake[0] ? 0.5 - 0.3 * (x - lake[0] + 2.4) / 2.4 : 0.15 - 0.7 * smooth(0, 1, (x - lake[0]) / 1.8), -0.9 + 1.8 * ((N.k * 0.618) % 1)); N.m.scale.setScalar(nu * ends(v, 0.15)); });
+      alg.forEach(A => {
+        const on = smooth(A.lag * 0.5, A.lag * 0.5 + 0.5, bl > 0 ? bl : 0);
+        A.live.position.set(A.x, top + 0.05, A.z); A.live.scale.setScalar(Math.max(on, 0.001)); A.live.visible = on > 0.01;
+        const sink = smooth(0.38 + 0.1 * A.lag, 0.56 + 0.1 * A.lag, u);
+        A.corpse.position.set(A.x, top - 0.1 - (top - bot - 0.25) * sink, A.z); A.corpse.visible = de > 0.01; A.corpse.scale.setScalar(Math.max(de, 0.001));
+      });
+      bac.forEach(b => { b.m.position.set(b.x, bot + 0.12, b.z); b.m.visible = de > 0.3; b.m.scale.setScalar(de); });
+      oxy.forEach(o => { const deep = (o.y - bot) / (top - bot) < 0.55, gone = deep && o.k / oxy.length < low; o.m.position.set(o.x + 0.1 * Math.sin(TAU * u * 3 + o.ph), o.y + 0.1 * Math.cos(TAU * u * 2 + o.ph), o.z); o.m.visible = !gone; });
+      fish.forEach(F => { const t = frac(u * 2 + F.k / 3), y = -1.9 + 0.3 * F.k + 1.3 * low; F.g.position.set(lake[0] + 4 + 3 * Math.sin(TAU * t), Math.min(y, -0.5), -0.6 + 0.6 * F.k); F.g.rotation.y = Math.cos(TAU * t) > 0 ? 0 : Math.PI; });
+    });
+  }
+
+  // ---------- 8.6 thermal pollution: oxygen solubility against water temperature ----------
+  {
+    const B = graphBoard(root, { at: [ST.thermal - 5.2, -3.2, 0], x: [0, 35], y: [0, 15], unit: [0.27, 0.4], grid: [5, 1], ticks: [5, 5] });
+    const cg = asm('sat', root, { title: 'Oxygen solubility', sub: 'the most oxygen fresh water can hold at each temperature' });
+    curve(B, cg, M.doSat, 0, 35, { pal: 'blue', r: 0.045, name: 'Saturation' });
+    for (const [T, d] of M.DO_TABLE) putAt(B, dot(cg, { r: 0.06, pal: 'dark', name: `${T} °C` }), T, d, 0.05);
+    const pg = asm('warm', root, { title: 'The river’s temperature', sub: `${M.THERMAL.up} °C upstream, ${M.THERMAL.out} °C below a power plant’s outfall` });
+    const pt = mover(pg, ball(0.12, 20, 14), { pal: 'red', tone: 'hi', name: 'This water' });
+    const th = asm('thermo', root, { title: 'A thermometer', sub: 'the warmer the water, the less oxygen it holds' });
+    part(th, cyl(0.16, 6.2, 20), { pal: 'paper', tone: 'lo', pos: [ST.thermal + 5.6, 0, 0], name: 'Thermometer', mat: fade('paper', 0.4) });
+    part(th, ball(0.3, 20, 14), { pal: 'red', tone: 'mid', pos: [ST.thermal + 5.6, -3.2, 0], name: 'Bulb' });
+    const col = mover(th, cyl(0.1, 1, 16), { pal: 'red', tone: 'mid', name: 'Mercury' });
+    const g1 = guide(root), g2 = guide(root);
+    labels.push(...B.tickLabels({ xName: '°C', yName: 'O₂ (mg/L)' }), mark('upstream', () => B.P(M.THERMAL.up, M.doSat(M.THERMAL.up)).add(V(-0.2, 0.55, 0)), 'tick'),
+      mark('below the outfall', () => B.P(M.THERMAL.out, M.doSat(M.THERMAL.out)).add(V(0.5, 0.55, 0)), 'tick'));
+    ups.push(s => {
+      const T = M.thermT(s.c), d = M.doSat(T); putAt(B, pt, T, d, 0.09); g1.set(B.P(T, 0, 0.02), B.P(T, d, 0.02)); g2.set(B.P(0, d, 0.02), B.P(T, d, 0.02));
+      const h = 0.4 + 5.3 * T / 35; col.scale.set(1, h, 1); col.position.set(ST.thermal + 5.6, -3.0 + h / 2, 0);
+    });
+  }
+
+  // ---------- 8.7 persistent organic pollutants: hopping from the warm tropics to the cold Arctic ----------
+  {
+    const x0 = ST.pops, Rr = 14, C = V(x0, -Rr - 1.5, 0), a0 = Math.PI / 2 + 0.36, a1 = Math.PI / 2 - 0.36;
+    const G = (a, h = 0) => V(C.x + (Rr + h) * Math.cos(a), C.y + (Rr + h) * Math.sin(a), 0);
+    const eg = asm('earth', root, { title: 'Earth’s surface', sub: 'from the tropics (left) to the Arctic (right)' });
+    // a curved slab of crust: the sector of a ring between radii r0 and r1, angles a0 … a1, 3 deep
+    const slab = (r0, r1, b0, b1) => { const sh = new THREE.Shape(); sh.absarc(0, 0, r1, b0, b1, false); sh.absarc(0, 0, r0, b1, b0, true); return new THREE.ExtrudeGeometry(sh, { depth: 3, bevelEnabled: false, curveSegments: 64 }).translate(0, 0, -1.5); };
+    part(eg, slab(Rr - 0.9, Rr, a1, a0), { pal: 'base', tone: 'lo', pos: C.toArray(), name: 'Ground' });
+    const ig = asm('ice', root, { title: 'The Arctic', sub: 'too cold for the chemicals to evaporate again' });
+    part(ig, slab(Rr - 0.02, Rr + 0.2, a1, a1 + 0.2), { pal: 'paper', tone: 'mid', pos: C.toArray(), name: 'Ice' });
+    const wg = asm('wind', root, { title: 'Wind', sub: 'carries the vapor toward the poles' });
+    const wa = arrow(wg, 'dark', { r: 0.04, head: 0.3, headR: 0.12, name: 'Wind' }); setArrow(wa, G(a0 - 0.05, 3.4), G(a1 + 0.12, 3.4).sub(G(a0 - 0.05, 3.4)));
+    const mg = asm('popmol', root, { title: 'A persistent organic pollutant', sub: 'DDT or a PCB: evaporates where warm, condenses where cold, never breaks down' });
+    const toks = Array.from({ length: M.POPS.n }, (_, k) => ({ k, off: (rand() - 0.5) * 0.08, z: (rand() - 0.5) * 2.2, m: mover(mg, new THREE.OctahedronGeometry(0.15), { pal: 'red', tone: 'hi', name: 'POP molecule' }) }));
+    // the hop sites: shorter hops as it gets colder
+    const sites = [0, 0.34, 0.6, 0.8, 0.94].map(f => a0 + (a1 + 0.12 - a0) * f), H = M.POPS.hops;
+    labels.push(mark('tropics: evaporates', () => G(a0 - 0.02, 0.7)), mark('Arctic: stays', () => G(a1 + 0.06, 1.0)), mark('wind', () => G(a0 - 0.15, 3.85), 'tick'));
+    ups.push(s => toks.forEach(T => {
+      const v = M.popU(s.c, T.k), hop = Math.min(v / 0.8, 1) * H, i = Math.min(Math.floor(hop), H - 1), w = hop - i;
+      const a = sites[i] + (sites[i + 1] - sites[i]) * smooth(0, 1, w) + T.off, h = v < 0.8 ? (2.6 - 0.5 * i) * Math.sin(Math.PI * w) : 0;
+      T.m.position.copy(G(a, 0.15 + h)); T.m.position.z = T.z; T.m.rotation.set(TAU * v * 2, TAU * v, 0); T.m.scale.setScalar(ends(v, 0.05));
+    }));
+  }
+
+  // ---------- 8.8 biomagnification: four levels, a tenth of the biomass each, the same toxin each ----------
+  {
+    const x0 = ST.biomag, y0 = -4, L = M.CHAIN, side = L.map((_, i) => 4.4 * (0.1 ** i) ** (1 / 3));
+    const base = i => y0 + side.slice(0, i).reduce((a, b) => a + b, 0);
+    const tg = asm('toxin', root, { title: 'The toxin', sub: 'stored in fat, so each eater keeps what its prey held' });
+    L.forEach((v, i) => {
+      const s = side[i], g = asm(`lv_${v.key}`, root, { title: v.name, sub: `${+M.ppm(i).toPrecision(2)} ppm of the toxin` });
+      part(g, box(s, s, s, 0.03), { pal: i ? 'paper' : 'base', tone: 'mid', pos: [x0, base(i) + s / 2, 0], name: v.name, mat: fade(i ? 'paper' : 'base', 0.35) });
+      for (let j = 0; j < M.BIOMAG.dots; j++) part(tg, ball(0.07, 10, 8), { pal: 'red', tone: 'hi', name: 'Toxin', pos: [x0 + (rand() - 0.5) * s * 0.8, base(i) + s * (0.1 + 0.8 * rand()), (rand() - 0.5) * s * 0.8] });
+      labels.push(mark(`${v.name}<br>${+M.ppm(i).toPrecision(2)} ppm`, () => V(x0 + side[0] / 2 + 2.0, base(i) + s / 2, side[0] / 2)));
+    });
+    const eg = asm('eaten', root, { title: 'Eating', sub: 'the toxin climbs with the food; little of it is lost' });
+    const pk = [];
+    for (let i = 0; i < 3; i++) for (let j = 0; j < 6; j++) pk.push({ i, j, m: mover(eg, ball(0.09, 12, 8), { pal: 'red', tone: 'hi', name: 'Toxin in food' }), x: (j / 5 - 0.5) * side[i] * 0.7 });
+    labels.push(mark(`× ${M.FACTOR} per level`, () => V(x0 - side[0] / 2 - 1.3, base(2), 0.3)));
+    ups.push(st => pk.forEach(P => {
+      const u = frac(st.c / M.BIOMAG.run + P.j / 6 + P.i / 3), a = V(x0 + P.x, base(P.i) + side[P.i] * 0.6, side[P.i] / 2 + 0.2), b = V(x0, base(P.i + 1) + side[P.i + 1] * 0.5, side[P.i + 1] / 2 + 0.2);
+      P.m.position.copy(a).lerp(b, u); P.m.position.y += Math.sin(Math.PI * u) * 0.5; P.m.scale.setScalar(ends(u, 0.1));
+    }));
+  }
+
+  // ---------- 8.9 a sanitary landfill in section ----------
+  {
+    const x0 = ST.landfill, W = 9, D = 3;
+    const gw = asm('groundwater', root, { title: 'Groundwater', sub: 'the aquifer the liners protect' });
+    part(gw, box(12, 0.8, D, 0.02), { pal: 'blue', tone: 'lo', pos: [x0, -5.2, 0], name: 'Groundwater', mat: fade('blue', 0.45) });
+    part(gw, box(12, 1.0, D, 0.02), { pal: 'base', tone: 'faint', pos: [x0, -4.3, 0], name: 'Native soil' });
+    const cl = asm('clayliner', root, { title: 'Compacted clay', sub: 'a thick layer that water passes very slowly' });
+    part(cl, box(W + 0.6, 0.4, D, 0.02), { pal: 'dark', tone: 'mid', pos: [x0, -3.6, 0], name: 'Clay liner' });
+    for (const sx of [-1, 1]) part(cl, box(0.3, 3.6, D, 0.02), { pal: 'dark', tone: 'mid', pos: [x0 + sx * (W / 2 + 0.15), -1.6, 0], name: 'Clay wall' });
+    const pl = asm('plastic', root, { title: 'Plastic liner', sub: 'a sheet of high-density polyethylene over the clay' });
+    part(pl, box(W, 0.08, D, 0.01), { pal: 'ink', tone: 'mid', pos: [x0, -3.36, 0], name: 'Plastic liner' });
+    const pg = asm('leachpipes', root, { title: 'Leachate collection', sub: 'perforated pipes in gravel carry the liquid to treatment' });
+    part(pg, box(W, 0.4, D, 0.02), { pal: 'base', tone: 'lo', pos: [x0, -3.12, 0], name: 'Gravel' });
+    const px = [-3, 0, 3];
+    for (const p of px) part(pg, cyl(0.14, D, 16).rotateX(Math.PI / 2), { pal: 'paper', tone: 'hi', pos: [x0 + p, -3.12, 0], name: 'Leachate pipe' });
+    const wc = asm('cells', root, { title: 'Waste cells', sub: 'compacted trash, covered with soil every day' });
+    for (let r = 0; r < 3; r++) {
+      for (let c = 0; c < 4; c++) part(wc, box(2.1, 0.8, D - 0.2, 0.04), { pal: 'paper', tone: 'lo', pos: [x0 - 3.3 + c * 2.2, -2.45 + r * 0.95, 0], name: 'Compacted waste' });
+      part(wc, box(W, 0.1, D - 0.1, 0.01), { pal: 'base', tone: 'faint', pos: [x0, -1.98 + r * 0.95, 0], name: 'Daily soil cover' });
+    }
+    const cp = asm('cap', root, { title: 'The cap', sub: 'clay, a liner and topsoil with grass: keeps rain out' });
+    part(cp, box(W + 0.6, 0.3, D, 0.02), { pal: 'dark', tone: 'mid', pos: [x0, 0.12, 0], name: 'Clay cap' });
+    part(cp, box(W + 0.6, 0.35, D, 0.02), { pal: 'base', tone: 'lo', pos: [x0, 0.45, 0], name: 'Topsoil' });
+    const wl = asm('wells', root, { title: 'Gas wells', sub: 'pipes that draw off the landfill gas' });
+    const wx = [-2.2, 2.2];
+    for (const w of wx) { part(wl, cyl(0.12, 4.0, 16), { pal: 'paper', tone: 'mid', pos: [x0 + w, -0.6, 1.62], name: 'Gas well' }); part(wl, cyl(0.12, 0.7, 16).rotateZ(Math.PI / 2), { pal: 'paper', tone: 'mid', pos: [x0 + w + 0.35, 1.4, 1.62], name: 'Gas line' }); }
+    const mg = asm('methane', root, { title: 'Methane', sub: 'from bacteria decomposing waste without oxygen: burned or used for power' });
+    const lg = asm('leachate', root, { title: 'Leachate', sub: 'rain and liquid that soak through the waste, picking up contaminants' });
+    const bub = Array.from({ length: M.FILL.bubbles }, (_, k) => ({ k, w: wx[k % 2], dx: (rand() - 0.5) * 2.6, y: -2.6 + 1.8 * rand(), m: mover(mg, ball(0.1, 12, 8), { pal: 'red', tone: 'hi', name: 'Methane' }) }));
+    const near = x => px.reduce((a, b) => Math.abs(b - x) < Math.abs(a - x) ? b : a);   // the pipe each drop runs to
+    const drp = Array.from({ length: M.FILL.drops }, (_, k) => { const x = (rand() - 0.5) * (W - 0.8); return { k, x, p: near(x), m: mover(lg, new THREE.SphereGeometry(0.08, 12, 8).scale(1, 1.4, 1), { pal: 'blue', tone: 'hi', name: 'Leachate' }) }; });
+    labels.push(mark('cap', () => V(x0 - W / 2 - 1.0, 0.4, 0)), mark('waste cells', () => V(x0 - W / 2 - 1.3, -1.5, 0)), mark('clay and plastic liners', () => V(x0 + W / 2 + 1.9, -3.5, 0)),
+      mark('leachate pipes', () => V(x0 - W / 2 - 1.3, -3.1, 0), 'tick'), mark('groundwater', () => V(x0 + W / 2 + 1.2, -5.2, 0), 'tick'), mark('methane', () => V(x0 + 2.2, 2.0, 1.62)));
+    ups.push(s => {
+      bub.forEach(B => { const u = frac(s.c / M.FILL.run + B.k / bub.length), a = smooth(0, 0.5, u); B.m.position.set(x0 + B.w + B.dx * (1 - a), B.y + (-0.6 - B.y) * a * 0.6 + 2.1 * smooth(0.5, 1, u), 1.62 + 0.2 * (1 - a)); B.m.scale.setScalar(ends(u, 0.08)); });
+      drp.forEach(Dp => { const u = frac(s.c / M.FILL.run + Dp.k / drp.length), a = smooth(0, 0.7, u); Dp.m.position.set(x0 + Dp.x + (Dp.p - Dp.x) * smooth(0.6, 0.8, u), -0.1 - 3.0 * a, 1.55); Dp.m.scale.setScalar(ends(u, 0.08)); });
+    });
+  }
+
+  // ---------- 8.10 where US municipal solid waste went in 2018: the landfill bar against the rest ----------
+  {
+    const B = graphBoard(root, { at: [ST.msw - 4.6, -3.2, 0], x: [0, 5], y: [0, 160], unit: [1.7, 0.04], grid: [0, 20], ticks: [0, 40] });
+    const rg = asm('landfillbar', root, { title: 'Landfilled', sub: `${M.MSW[0][1]} million tons: half of all the waste` });
+    const bg = asm('divertbars', root, { title: 'Kept out of landfills', sub: 'recycled, burned for energy, composted, or fed to animals and digesters' });
+    const red = bars(B, rg, 1, { pal: 'red', name: 'Landfilled' }), blue = bars(B, bg, 4, { pal: 'blue', name: 'Diverted' });
+    labels.push(...B.tickLabels({ xName: '', yName: 'million tons', xTicks: false }),
+      ...M.MSW.map(([, t, n], i) => mark(`${n}<br>${t}`, () => B.P(i + 0.5, 0).add(V(0, -0.55, 0.1)), 'tick')));
+    ups.push(s => {
+      const u = smooth(0, 1, M.ramp(s.c, M.MSW_RUN.run, M.MSW_RUN.rest));
+      red.set([[0.15, 0.85, M.MSW[0][1] * u]]); blue.set(M.MSW.slice(1).map(([, t], i) => [i + 1.15, i + 1.85, t * smooth(0.15 * i, 0.4 + 0.15 * i, u)]));
+    });
+  }
+
+  // ---------- 8.11 sewage treatment: screen, settling, aeration, settling, disinfection ----------
+  {
+    const x0 = ST.sewage, X = { screen: -8, primary: -4.6, aeration: 0, secondary: 4.6, disinfect: 7.8, out: 10 }, yW = 0.55;
+    const pipeG = asm('sewer', root, { title: 'The sewer', sub: 'raw sewage from homes and businesses' });
+    part(pipeG, cyl(0.16, 2.2, 16).rotateZ(Math.PI / 2), { pal: 'dark', tone: 'lo', pos: [x0 + X.screen - 1.4, yW, 0], name: 'Sewer' });
+    const sc = asm('screen', root, { title: 'Bar screen', sub: 'catches rags, plastic and grit' });
+    for (let k = 0; k < 6; k++) part(sc, cyl(0.03, 1.4, 8), { pal: 'dark', tone: 'mid', pos: [x0 + X.screen, 0.4, -0.6 + k * 0.24], name: 'Bar' });
+    const tank = (key, x, title, sub) => {
+      const g = asm(key, root, { title, sub });
+      part(g, cyl(1.3, 1.2, 40), { pal: 'paper', tone: 'lo', pos: [x0 + x, 0, 0], name: title, mat: fade('paper', 0.35) });
+      part(g, cyl(1.25, 0.18, 40), { pal: 'dark', tone: 'mid', pos: [x0 + x, -0.48, 0], name: 'Sludge' });
+      return g;
+    };
+    tank('primary', X.primary, 'Primary treatment', 'settling: about half the solids sink as sludge');
+    const ae = asm('aeration', root, { title: 'Secondary treatment', sub: 'air pumped in; bacteria eat the dissolved organic matter' });
+    part(ae, box(3.2, 1.2, 2.4, 0.03), { pal: 'paper', tone: 'lo', pos: [x0 + X.aeration, 0, 0], name: 'Aeration tank', mat: fade('paper', 0.35) });
+    tank('secondary', X.secondary, 'Secondary clarifier', 'the bacteria settle out; some go back to the aeration tank');
+    const ds = asm('disinfect', root, { title: 'Tertiary treatment and disinfection', sub: 'nitrogen and phosphorus removed; chlorine or UV light kills pathogens' });
+    part(ds, box(1.6, 1.0, 1.4, 0.03), { pal: 'paper', tone: 'lo', pos: [x0 + X.disinfect, 0, 0], name: 'Contact tank', mat: fade('paper', 0.35) });
+    for (let k = 0; k < 3; k++) part(ds, cyl(0.05, 1.1, 10).rotateX(Math.PI / 2), { pal: 'paper', tone: 'hi', pos: [x0 + X.disinfect - 0.5 + k * 0.5, 0.2, 0], name: 'UV lamp' });
+    const og = asm('effluent', root, { title: 'Treated effluent', sub: 'discharged to a river, or reused for irrigation' });
+    part(og, box(2.6, 0.1, 3, 0.02), { pal: 'blue', tone: 'lo', pos: [x0 + X.out + 1.1, -0.6, 0], name: 'River' });
+    const rg = asm('organic', root, { title: 'Organic matter', sub: 'its BOD: the oxygen it would take from a river' });
+    const sg = asm('solids', root, { title: 'Solids', sub: 'settle out as sludge, treated and landfilled, burned or spread as fertilizer' });
+    const ag = asm('air', root, { title: 'Air bubbles', sub: 'oxygen for the aerobic bacteria' });
+    const path = x => x < X.out ? yW : yW - 1.0 * smooth(X.out, X.out + 0.8, x);
+    const bodAt = x => { const b = M.STAGES.map(s => s.bod); return x < X.primary - 0.6 ? b[0] : x < X.aeration - 1.5 ? b[0] + (b[1] - b[0]) * smooth(X.primary - 0.6, X.primary + 0.6, x) : x < X.secondary - 1 ? b[1] + (b[2] - b[1]) * smooth(X.aeration - 1.5, X.aeration + 1.5, x) : b[2] + (b[3] - b[2]) * smooth(X.secondary - 0.6, X.secondary + 0.6, x); };
+    const parcels = Array.from({ length: M.SEWAGE.n }, (_, k) => ({ k, red: mover(rg, ball(0.2, 16, 10), { pal: 'red', tone: 'hi', name: 'Organic matter' }), sol: mover(sg, ball(0.1, 12, 8), { pal: 'ink', tone: 'mid', name: 'Solid' }), z: ((k * 0.618) % 1 - 0.5) * 1.2 }));
+    const bub = Array.from({ length: 16 }, (_, k) => ({ k, x: (rand() - 0.5) * 2.8, z: (rand() - 0.5) * 2, m: mover(ag, ball(0.07, 10, 8), { pal: 'blue', tone: 'hi', name: 'Air' }) }));
+    labels.push(mark('screen', () => V(x0 + X.screen, 1.6, 0), 'tick'), mark('primary', () => V(x0 + X.primary, 1.2, 0)), mark('secondary', () => V(x0 + X.aeration, 1.2, 0)),
+      mark('clarifier', () => V(x0 + X.secondary, 1.2, 0), 'tick'), mark('tertiary, disinfection', () => V(x0 + X.disinfect + 0.6, 1.75, 0), 'tick'), mark('river', () => V(x0 + X.out + 1.1, -1.0, 1.5), 'tick'),
+      mark('sludge', () => V(x0 + X.primary, -0.95, 1.4), 'tick'));
+    const x1 = X.screen - 2.4, x2 = X.out + 2.2;
+    ups.push(s => {
+      parcels.forEach(P => {
+        const u = M.sewU(s.c, P.k), x = x1 + (x2 - x1) * u, b = bodAt(x);
+        P.red.position.set(x0 + x, path(x), P.z); P.red.scale.setScalar(Math.cbrt(b / M.RAW_BOD) * ends(u, 0.05));
+        const drop = smooth(X.primary - 0.4, X.primary + 0.4, x);
+        P.sol.position.set(x0 + Math.min(x, X.primary + 0.4 * P.z), path(x) - 0.95 * drop - 0.18, P.z + 0.25); P.sol.scale.setScalar(ends(u, 0.05) * (1 - smooth(X.primary + 1.6, X.primary + 2.4, x)));
+      });
+      bub.forEach(B => { const u = frac(s.c / 3 + B.k / bub.length); B.m.position.set(x0 + X.aeration + B.x, -0.55 + 1.1 * u, B.z); B.m.scale.setScalar(ends(u, 0.15)); });
+    });
+  }
+
+  // ---------- 8.12 an LD50 test: five dose groups of 20 rats, deaths recorded, the 50% dose read off ----------
+  {
+    const T = M.TEST, B = graphBoard(root, { at: [ST.ld50 - 5.0, -2.2, 0], x: [0.5, 3.5], y: [0, 100], unit: [2.9, 0.05], grid: [0.5, 10], ticks: [0.5, 25] });
+    const alive = asm('rats', root, { title: 'The test animals', sub: `${T.n} rats in each dose group` });
+    const dead = asm('deaths', root, { title: 'Deaths', sub: 'counted after 14 days' });
+    const pts = asm('points', root, { title: 'Percent dead in each group', sub: 'one point per dose' });
+    const fit = asm('fit', root, { title: 'The fitted curve', sub: 'S-shaped against the log of the dose' });
+    const ldg = asm('ldmark', root, { title: 'The LD50', sub: `the dose that kills half: ${M.LD50_TEST} mg/kg` });
+    curve(B, fit, x => 100 * 1 / (1 + (M.LD50_TEST / 10 ** x) ** T.h), 0.5, 3.5, { pal: 'dark', tone: 'mid', r: 0.03, name: 'Fitted curve' });
+    lines(ldg, [...dash(B, 0.5, 50, Math.log10(M.LD50_TEST), 50, 12), ...dash(B, Math.log10(M.LD50_TEST), 0, Math.log10(M.LD50_TEST), 50, 12)], COLOR.red);
+    const geo = ball(0.07, 10, 8), groups = T.doses.map((d, g) => {
+      const lx = Math.log10(d), cx = B.P(lx, 0).x;
+      const rats = Array.from({ length: T.n }, (_, k) => { const p = V(cx - 0.3 + (k % 4) * 0.2, -3.0, 0.6 + Math.floor(k / 4) * 0.2); return { a: part(alive, geo, { pal: 'paper', tone: 'mid', pos: p.toArray(), name: 'Rat' }), d: part(dead, geo, { pal: 'red', tone: 'hi', pos: p.toArray(), name: 'Dead rat' }) }; });
+      const pt = dot(pts, { r: 0.1, pal: 'ink', name: `${d} mg/kg` }); putAt(B, pt, lx, 100 * T.deaths[g] / T.n, 0.06);
+      return { rats, pt, k: T.deaths[g] };
+    });
+    labels.push(...[10, 30, 100, 300, 1000].map(d => mark(`${d}`, () => B.P(Math.log10(d), 0).add(V(0, -0.3, 0)), 'tick')),
+      ...[25, 50, 75, 100].map(y => mark(`${y}`, () => B.P(0.5, y).add(V(-0.3, 0, 0)), 'tick')),
+      mark('dose (mg/kg, log scale)', () => B.P(2, 0).add(V(0, -0.7, 0)), 'axis'), mark('% dead', () => B.P(0.5, 100).add(V(0.4, 0.35, 0)), 'axis'),
+      mark('LD50', () => B.P(Math.log10(M.LD50_TEST), 50).add(V(0.45, -0.3, 0))));
+    ups.push(s => {
+      const u = M.testU(s.c);
+      groups.forEach(G => {
+        const k = M.deadNow(G.k, u);
+        G.rats.forEach((r, i) => { r.d.visible = i < k; r.a.visible = !r.d.visible; });
+        G.pt.visible = u >= 0.85;
+      });
+    });
+  }
+
+  // ---------- 8.13 dose–response: an effect curve and a lethal curve, the margin between them ----------
+  {
+    const D = M.DR, B = graphBoard(root, { at: [ST.dose - 4.6, -3.0, 0], x: [D.logMin, D.logMax], y: [0, 100], unit: [2.3, 0.058], grid: [0.5, 10], ticks: [1, 25] });
+    const eg = asm('edcurve', root, { title: 'The effective dose curve', sub: `half the population responds at ED50 = ${D.ED50} mg/kg` });
+    const lg = asm('ldcurve', root, { title: 'The lethal dose curve', sub: `half die at LD50 = ${D.LD50} mg/kg` });
+    const tg = asm('threshold', root, { title: 'The threshold', sub: 'below it, no measurable harm' });
+    curve(B, eg, x => 100 * M.resp(10 ** x, D.ED50), D.logMin, D.logMax, { pal: 'blue', r: 0.045, name: 'Effect' });
+    curve(B, lg, x => 100 * M.resp(10 ** x, D.LD50), D.logMin, D.logMax, { pal: 'red', r: 0.045, name: 'Death' });
+    lines(root, dash(B, D.logMin, 50, D.logMax, 50, 40), COLOR.axis);
+    lines(eg, dash(B, Math.log10(D.ED50), 0, Math.log10(D.ED50), 50, 12), COLOR.blue);
+    lines(lg, dash(B, Math.log10(D.LD50), 0, Math.log10(D.LD50), 50, 12), COLOR.red);
+    lines(tg, dash(B, Math.log10(M.LETHAL_1), 0, Math.log10(M.LETHAL_1), 20, 8), COLOR.axis);
+    const pe = mover(eg, ball(0.11, 20, 14), { pal: 'blue', tone: 'hi', name: 'Effect now' }), pl = mover(lg, ball(0.11, 20, 14), { pal: 'red', tone: 'hi', name: 'Death now' });
+    const gl = guide(root);
+    labels.push(...[0, 1, 2, 3].map(x => mark(`${10 ** x}`, () => B.P(x, 0).add(V(0, -0.3, 0)), 'tick')), ...[25, 50, 75, 100].map(y => mark(`${y}`, () => B.P(D.logMin, y).add(V(-0.3, 0, 0)), 'tick')),
+      mark('dose (mg/kg, log scale)', () => B.P(1.5, 0).add(V(0, -0.7, 0)), 'axis'), mark('% of population', () => B.P(D.logMin, 100).add(V(0.8, 0.35, 0)), 'axis'),
+      mark('ED50', () => B.P(Math.log10(D.ED50), 0).add(V(-0.35, 0.3, 0))), mark('LD50', () => B.P(Math.log10(D.LD50), 0).add(V(0.4, 0.3, 0))),
+      mark('effect', () => B.P(0.4, 80).add(V(0, 0, 0)), 'tick'), mark('death', () => B.P(3.0, 80).add(V(0.5, 0, 0)), 'tick'), mark('threshold', () => B.P(Math.log10(M.LETHAL_1), 20).add(V(0, 0.3, 0)), 'tick'));
+    ups.push(s => { const x = M.doseLog(s.c), d = 10 ** x; putAt(B, pe, x, 100 * M.resp(d, D.ED50), 0.08); putAt(B, pl, x, 100 * M.resp(d, D.LD50), 0.08); gl.set(B.P(x, 0, 0.02), B.P(x, 100, 0.02)); });
+  }
+
+  // ---------- 8.14 routes of exposure: breathed in, swallowed, through the skin ----------
+  {
+    const x0 = ST.health, C = V(x0, 0, 0);
+    const bg = asm('body', root, { title: 'The body', sub: 'exposed to many substances at once' });
+    part(bg, box(1.9, 2.8, 1.0, 0.4), { pal: 'paper', tone: 'lo', pos: [x0, -0.6, 0], name: 'Torso', mat: fade('paper', 0.3) });
+    part(bg, ball(0.55, 28, 18), { pal: 'paper', tone: 'mid', pos: [x0, 1.45, 0], name: 'Head' });
+    for (const sx of [-1, 1]) part(bg, box(0.42, 2.4, 0.45, 0.2), { pal: 'paper', tone: 'lo', pos: [x0 + sx * 1.25, -0.5, 0], name: 'Arm', mat: fade('paper', 0.5) });
+    const lu = asm('lungs', root, { title: 'The lungs', sub: 'where breathed-in particles and gases do their harm' });
+    for (const sx of [-1, 1]) part(lu, new THREE.SphereGeometry(0.42, 24, 16).scale(1, 1.5, 0.7), { pal: 'base', tone: 'mid', pos: [x0 + sx * 0.45, 0.0, 0], name: 'Lung' });
+    const air = rod(lu, { r: 0.05, pal: 'dark', tone: 'mid', name: 'Windpipe' }); setRod(air, V(x0, 1.15, 0.2), V(x0, 0.5, 0.2)); air.userData.home = air.position.clone();
+    const gu = asm('gut', root, { title: 'The gut', sub: 'where swallowed water and food are absorbed' });
+    part(gu, new THREE.SphereGeometry(0.4, 24, 16).scale(1.3, 0.8, 0.7), { pal: 'base', tone: 'mid', pos: [x0 + 0.1, -1.3, 0], name: 'Stomach' });
+    const ig = asm('inhaled', root, { title: 'Breathed in', sub: 'particulates, ozone, asbestos fibers' });
+    const sw = asm('swallowed', root, { title: 'Swallowed', sub: 'lead, mercury, pathogens in water and food' });
+    const sk = asm('dermal', root, { title: 'Through the skin', sub: 'some solvents and pesticides' });
+    const route = pts => new THREE.CatmullRomCurve3(pts.map(p => C.clone().add(V(...p))));
+    const R = [[ig, 'red', route([[-3.2, 2.2, 0.6], [-1.4, 1.5, 0.6], [0, 1.2, 0.5], [0, 0.6, 0.3], [-0.45, 0.0, 0.3]]), 'Particle'],
+      [ig, 'red', route([[-3.2, 1.7, 0.4], [-1.2, 1.3, 0.6], [0, 1.15, 0.5], [0.1, 0.6, 0.3], [0.45, -0.1, 0.3]]), 'Particle'],
+      [sw, 'blue', route([[3.2, 1.6, 0.6], [1.2, 1.3, 0.6], [0.1, 1.2, 0.5], [0.0, 0.2, 0.35], [0.1, -1.2, 0.35]]), 'Contaminant'],
+      [sk, 'dark', route([[3.4, -1.6, 0.6], [2.4, -1.0, 0.5], [1.5, -0.7, 0.3]]), 'Solvent']];
+    const toks = [];
+    R.forEach(([g, pal, cv, nm], r) => { for (let k = 0; k < M.ROUTES.n; k++) toks.push({ cv, k, r, m: mover(g, ball(0.08, 12, 8), { pal, tone: 'hi', name: nm }) }); });
+    labels.push(mark('inhaled', () => C.clone().add(V(-3.3, 2.6, 0.6))), mark('ingested', () => C.clone().add(V(3.3, 2.0, 0.6))), mark('absorbed through skin', () => C.clone().add(V(3.4, -2.0, 0.6)), 'tick'),
+      mark('lungs', () => C.clone().add(V(-0.9, -0.2, 0.7)), 'tick'), mark('gut', () => C.clone().add(V(0.9, -1.6, 0.7)), 'tick'));
+    ups.push(s => toks.forEach(T => { const u = M.routeU(s.c, T.k + T.r * 0.37); T.m.position.copy(T.cv.getPointAt(u)); T.m.scale.setScalar(ends(u, 0.08)); }));
+  }
+
+  // ---------- 8.15 a disease vector: a mosquito carries malaria parasites from person to person ----------
+  {
+    const x0 = ST.vector, PA = V(x0 - 3.2, 0, 0), PB = V(x0 + 3.2, 0, 0);
+    const person = (key, P, title) => {
+      const g = asm(key, root, { title, sub: 'parasites multiply in the blood' });
+      part(g, cyl(0.55, 2.6, 28), { pal: 'paper', tone: 'lo', pos: [P.x, -1.6, 0], name: 'Body', mat: fade('paper', 0.35) });
+      part(g, ball(0.48, 24, 16), { pal: 'paper', tone: 'mid', pos: [P.x, 0.2, 0], name: 'Head' });
+      part(g, cyl(0.16, 1.6, 14).rotateZ(Math.PI / 2.6), { pal: 'paper', tone: 'mid', pos: [P.x + (P.x < x0 ? 0.85 : -0.85), -1.0, 0.2], rot: [0, 0, P.x < x0 ? 0 : Math.PI], name: 'Arm' });
+      return g;
+    };
+    person('personA', PA, 'Person A'); person('personB', PB, 'Person B');
+    const pg = asm('parasites', root, { title: 'Plasmodium', sub: 'the malaria parasite: a single-celled protist' });
+    const inA = Array.from({ length: 8 }, () => mover(pg, ball(0.08, 10, 8), { pal: 'red', tone: 'hi', name: 'Parasite' }));
+    const inB = Array.from({ length: 8 }, () => mover(pg, ball(0.08, 10, 8), { pal: 'red', tone: 'hi', name: 'Parasite' }));
+    const inM = Array.from({ length: 5 }, () => mover(pg, ball(0.06, 10, 8), { pal: 'red', tone: 'hi', name: 'Parasite' }));
+    const mq = asm('mosquito', root, { title: 'An Anopheles mosquito', sub: 'the vector: it carries the parasite but is not the cause' });
+    const bug = new THREE.Group(); mq.add(bug);
+    part(bug, new THREE.SphereGeometry(0.22, 16, 10).scale(2.2, 0.7, 0.7), { pal: 'ink', tone: 'mid', name: 'Mosquito' });
+    const wings = [-1, 1].map(sd => { const w = part(bug, box(0.5, 0.02, 0.22, 0.01), { pal: 'paper', tone: 'mid', name: 'Wing', mat: fade('paper', 0.6) }); w.position.set(0, 0.12, sd * 0.2); return { w, sd }; });
+    part(bug, cyl(0.015, 0.4, 6).rotateZ(Math.PI / 2.4), { pal: 'ink', tone: 'mid', pos: [0.55, -0.12, 0], name: 'Proboscis' });
+    const homesA = inA.map((_, k) => V(PA.x + (rand() - 0.5) * 0.6, -2.6 + 2 * rand(), 0.3 * (rand() - 0.5)));
+    const homesB = inB.map((_, k) => V(PB.x + (rand() - 0.5) * 0.6, -2.6 + 2 * rand(), 0.3 * (rand() - 0.5)));
+    const biteA = V(PA.x + 1.5, -0.55, 0.4), biteB = V(PB.x - 1.5, -0.55, 0.4);
+    const fly = (a, b, w, up, z) => { const p = a.clone().lerp(b, smooth(0, 1, w)); p.y += up * Math.sin(Math.PI * w); p.z += z * Math.sin(Math.PI * w); return p; };
+    let lv = M.infection(0);
+    labels.push(mark('infected', () => (lv.a > 0.5 ? PA.clone().add(V(0, 1.1, 0)) : null)), mark('infected', () => (lv.b > 0.5 ? PB.clone().add(V(0, 1.1, 0)) : null)),
+      mark('mosquito', () => bug.position.clone().add(V(0, 0.5, 0)), 'tick'));
+    ups.push(s => {
+      const u = M.vecU(s.c);
+      lv = M.infection(u); const { a, b, load } = lv;
+      const p = u < 0.1 ? biteA.clone() : u < 0.4 ? fly(biteA, biteB, (u - 0.1) / 0.3, 2.2, 0) : u < 0.6 ? biteB.clone() : u < 0.9 ? fly(biteB, biteA, (u - 0.6) / 0.3, 1.2, 1.6) : biteA.clone();
+      p.y += 0.06 * Math.sin(TAU * u * 16);
+      // facing its way: toward A (left) while it bites A and flies back to it, toward B (right) otherwise
+      bug.position.copy(p); bug.rotation.y = u < 0.1 || u >= 0.6 ? Math.PI : 0;
+      wings.forEach(({ w, sd }) => { w.rotation.x = sd * 0.5 * Math.sin(TAU * u * 64); });
+      inA.forEach((m, k) => { m.position.copy(homesA[k]); m.position.y += 0.1 * Math.sin(TAU * (u * 2 + k / 8)); m.scale.setScalar(Math.max(a, 0)); m.visible = a > 0.02; });
+      inB.forEach((m, k) => { m.position.copy(homesB[k]); m.position.y += 0.1 * Math.sin(TAU * (u * 2 + k / 8)); m.scale.setScalar(Math.max(b, 0)); m.visible = b > 0.02; });
+      inM.forEach((m, k) => { m.position.copy(p).add(V(-0.25 + k * 0.12, 0, 0.18)); m.scale.setScalar(Math.max(load, 0)); m.visible = load > 0.02; });
+    });
+  }
+
+  return { labels, update: s => { for (const f of ups) f(s); } };
+}

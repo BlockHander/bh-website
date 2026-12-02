@@ -1,0 +1,179 @@
+// Introduction to security: every number the pages quote and the figure draws. Every person, organization, network
+// name, message, log and address here is hypothetical and says so: IP addresses are from the documentation ranges
+// (198.51.100.x, 203.0.113.x), domains end in the reserved .example. Each scene reads one clock (seconds) through
+// U(s, key), its place (0..1) in its own loop; with reduced motion each holds its still (STILL).
+
+export const frac = x => x - Math.floor(x);
+export const smooth = u => (u = Math.min(Math.max(u, 0), 1), u * u * (3 - 2 * u));
+export const ss = (a, b, u) => smooth((u - a) / (b - a));
+// up from a to b, back down from c to d: 0 at both ends of the loop, so it closes
+export const gb = (u, a, b, c, d) => ss(a, b, u) - ss(c, d, u);
+// a loop cut into n equal stages: which stage, and how far through it (0..1)
+export const stage = (u, n) => { const k = Math.min(n - 1, Math.floor(u * n)); return { k, w: u * n - k }; };
+
+export const RUN = { open: 18, se: 18, cues: 20, impact: 21, log: 18, dict: 16, strength: 15, mfa: 16, adv: 18, twin: 16, jam: 20, vpn: 12, clone: 18, llm: 20, review: 20, triage: 16 };
+export const STILL = { open: 7.6, se: 4.2, cues: 2.6, impact: 4.6, log: 15, dict: 13.5, strength: 13, mfa: 5.6, adv: 13.5, twin: 9.2, jam: 6.4, vpn: 2.4, clone: 9.4, llm: 13, review: 17.2, triage: 9 };
+export const U = (s, key) => frac((s.reduced ? STILL[key] : s.c) / RUN[key]);
+
+// the AP exam weights skills, not units (CED exam overview): each of the three is 25–40% of the multiple choice
+export const SKILLS = ["위험 분석", "위험 완화", "공격 탐지"];
+export const SKILL_W = '25–40%';
+export const PERIODS = 10;   // the CED's suggested class periods for Unit 1
+
+// ---------- opener: the unit's three avenues of attack, one after another ----------
+export const AVENUES = [['msg', "사람을 조종하는 메시지", "소셜 엔지니어링"], ['login', "약한 비밀번호 추측", "취약한 인증"], ['wifi', "가짜 Wi-Fi 네트워크", "공용 Wi-Fi"]];
+export const openAt = u => stage(u, AVENUES.length);
+
+// ---------- 1.1 social engineering: three channels, three things the adversary wants ----------
+export const CHANNELS = [['email', 'email'], ['text', "문자 메시지"], ['social', "소셜 미디어 메시지"]];
+export const ACTIONS = ["민감한 정보 털어놓게 하기 (elicitation)", "악성 파일 내려받게 하기", "악성 링크 클릭하게 하기"];
+export const seAt = u => stage(u, CHANNELS.length);
+
+// ---------- 1.1 intimidation and urgency: a hypothetical phishing email, its cues lit in turn ----------
+export const DEADLINE_H = 2;
+export const EMAIL = [
+  "From: PaperTrail Security <alerts@papertrai1-support.example>",
+  "To:   r.diaz@school.example",
+  `Subject: [긴급] ${DEADLINE_H}시간 후 계정 삭제`,
+  '',
+  "새로운 기기에서 로그인이 감지되었습니다.",
+  `${DEADLINE_H}시간 이내에 본인 확인을 하지 않으면`,
+  "계정이 영구적으로 삭제되고",
+  "모든 파일이 사라집니다.",
+  "지금 확인: papertrai1-support.example/verify",
+  "— PaperTrail 계정 팀",
+];
+// each cue: the lines it lights, its kind, and what it is
+export const CUES = [
+  { lines: [2, 5], kind: 'urgency', what: `마감 시한: ${DEADLINE_H}시간 이내에 조치` },
+  { lines: [6, 7], kind: 'intimidation', what: "위협: 계정과 파일이 사라짐" },
+  { lines: [0], kind: 'sender', what: "비슷하게 꾸민 발신자: “papertrai1”, l 대신 숫자 1" },
+  { lines: [8], kind: 'link', what: "링크가 papertrail.example이 아닌 비슷하게 꾸민 도메인으로 연결됨" },
+];
+export const cuesAt = u => stage(u, CUES.length);
+
+// ---------- 1.1 impacts: what a victim may hand over, and what it lets the adversary do ----------
+export const INFO = [["반려동물 이름", "Biscuit"], ['birthdate', "3월 4일"], ['school', "Lincoln High"]];
+export const CHALLENGE = { q: "첫 반려동물의 이름은?", a: INFO[0][1] };
+export const OTP = '482 913';
+export const MALWARE = 'update.exe';
+export const STOLEN = ["저장된 비밀번호", "브라우저 쿠키"];
+export const IMPACTS = ["개인 정보 → 사칭", "일회용 코드 → 피해자로 로그인", "악성코드 → 브라우저 데이터 탈취"];
+export const impactAt = u => stage(u, IMPACTS.length);
+
+// ---------- 1.2 signs of an online password attack: a login log (hypothetical) ----------
+const hms = s => [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map(v => String(v).padStart(2, '0')).join(':');
+export const HOME = { ip: '198.51.100.23', dev: 'known' };
+export const ATTACK = { ip: '203.0.113.77', dev: 'unknown', start: 3 * 3600 + 12 * 60 + 4, fails: 8, every: 4 };
+export const LOG = [
+  { day: "Sat", t: 10 * 3600 + 43 * 60 + 2, ...HOME, ok: true },
+  { day: "태양", t: 20 * 3600 + 51 * 60 + 17, ...HOME, ok: true },
+  ...Array.from({ length: ATTACK.fails }, (_, i) => ({ day: "Tue", t: ATTACK.start + i * ATTACK.every, ip: ATTACK.ip, dev: ATTACK.dev, ok: false })),
+  { day: "Tue", t: ATTACK.start + ATTACK.fails * ATTACK.every, ip: ATTACK.ip, dev: ATTACK.dev, ok: true },
+  { day: "Tue", t: 18 * 3600 + 34 * 60 + 50, ...HOME, ok: true },
+];
+export const logLine = e => `${e.day} ${hms(e.t)} ${e.ip.padEnd(14)} ${e.dev.padEnd(8)} ${e.ok ? 'success' : 'FAILED'}`;
+export const LOG_HEAD = "day time     IP address     device   result";
+export const failsFrom = ip => LOG.filter(e => e.ip === ip && !e.ok).length;
+export const BURST_S = (ATTACK.fails - 1) * ATTACK.every;                 // first failure to last
+export const BREACH = LOG.findIndex(e => e.ip === ATTACK.ip && e.ok);     // the success that ends the burst
+export const hourOf = e => e.t / 3600;
+export const logAt = u => ({ n: Math.floor(ss(0.06, 0.78, u) * LOG.length + 1e-9), fade: gb(u, 0, 0.03, 0.95, 1) });
+
+// ---------- 1.2 weak authentication: a dictionary built from a target's personal information ----------
+export const TARGET = { pet: "Biscuit", sister: "마야", born: 2009, month: 3 };
+export const D_WORDS = [TARGET.pet, TARGET.sister];
+export const D_NUMS = [String(TARGET.born % 100).padStart(2, '0'), String(TARGET.month).padStart(2, '0')];
+export const D_SYMS = ['!', '?', '#'];
+export const DICT = D_WORDS.flatMap(w => D_NUMS.flatMap(n => D_SYMS.map(s => w + n + s)));
+export const SECRET = `${TARGET.sister}${D_NUMS[0]}!`;                  // what the target actually chose: the pattern
+export const HIT = DICT.indexOf(SECRET);
+export const D_T = { build: 0.26, per: 0.06 };                            // the dictionary is built, then one guess per stage
+export const dictAt = u => { const g = (u - D_T.build) / D_T.per; return { build: ss(0.02, D_T.build, u), guess: u < D_T.build ? -1 : Math.min(HIT, Math.floor(g)), w: u < D_T.build ? 0 : Math.min(1, g - Math.min(HIT, Math.floor(g))), open: u > D_T.build + (HIT + 1) * D_T.per, fade: gb(u, 0, 0.02, 0.96, 1) }; };
+
+// ---------- 1.2 stronger authentication: how many passwords an attacker must try (hypothetical sizes) ----------
+export const RATE = 1000;                                                 // guesses a second by an automated tool (hypothetical)
+export const KINDS = [
+  { key: 'pattern', name: "단어 + 두 자리 숫자 + 기호", ex: 'Maya09!', count: 10000 * 100 * 32, how: "흔한 단어 10,000개 × 두 자리 숫자 100개 × 기호 32개" },
+  { key: 'phrase', name: "무작위 단어 다섯 개", ex: 'gravel-lantern-orbit-maple-sleet', count: 7776 ** 5, how: "7,776<sup>5</sup>: 단어 다섯 개, 각각 7,776개 목록에서 고름" },
+  { key: 'random', name: "무작위 문자 16개", ex: 'q7#Lm2$vR9!xT4@k', count: 94 ** 16, how: "94<sup>16</sup>: 문자 16개, 각각 키보드의 94개 중 하나" },
+];
+export const YEAR_S = 365.25 * 24 * 3600;
+export const allSeconds = k => k.count / RATE;
+export const avgSeconds = k => k.count / 2 / RATE;                        // on average the right one turns up halfway through
+export const log10 = Math.log10;
+export const strengthAt = u => ({ grow: KINDS.map((_, i) => ss(0.08 + i * 0.22, 0.24 + i * 0.22, u) * (1 - ss(0.94, 0.99, u))) });
+
+// ---------- 1.2 / 1.4 multifactor authentication: the stolen password alone is not enough ----------
+export const MFA_CODE = '731 806';
+export const mfaAt = u => { const side = u < 0.5 ? 0 : 1, w = (u - side * 0.5) * 2; return { side, pw: ss(0.08, 0.28, w), ok1: ss(0.3, 0.36, w), code: side ? ss(0.42, 0.62, w) : 0, ask: ss(0.38, 0.44, w), end: ss(0.66, 0.72, w), fade: gb(w, 0, 0.04, 0.94, 1) }; };
+
+// ---------- 1.3 adversaries: skill and motivation ----------
+export const MOTIVES = ['greed', 'recognition', "명분", 'revenge', 'politics', 'beliefs'];
+export const KNOWN_VULNS = 3;
+export const advAt = u => { const side = u < 0.5 ? 0 : 1, w = (u - side * 0.5) * 2; return { side, w, get: ss(0.05, 0.3, w), shot: ss(0.36, 0.7, w), fade: gb(w, 0, 0.03, 0.95, 1), motive: Math.floor(u * MOTIVES.length) % MOTIVES.length }; };
+
+// ---------- 1.3 an evil twin: a look-alike network name (hypothetical café) ----------
+export const SSID = { real: "Harbor Books Wi-Fi", twin: "Harbor Books WiFi" };
+export const NEARBY = [SSID.twin, SSID.real, 'DIRECT-printer-4F'];
+export const DNSQ = 'mybank.example';
+export const TWIN_PK = 4;                                                 // packets per loop: HTTPS and DNS in turn
+export const twinPacket = (u, k) => { const a = 0.18 + k * 0.19, p = (u - a) / 0.17; return p >= 0 && p <= 1 ? p : -1; };
+export const twinAt = u => ({ join: ss(0.04, 0.14, u), fade: gb(u, 0, 0.02, 0.96, 1) });
+export const isHttps = k => k % 2 === 0;
+
+// ---------- 1.3 jamming and war driving ----------
+export const JAM = { on: 0.3, off: 0.8, rings: 3 };                       // fractions of the loop; jam period is half the car's
+export const jamAt = u => { const v = frac(u * 2); return { v, jam: ss(JAM.on, JAM.on + 0.06, v) * (1 - ss(JAM.off, JAM.off + 0.06, v)) }; };
+export const BUILD = { w: 7, d: 4.4, ap: [2.1, -1.0], reach: 4.0, lap: 1.9 };   // building metres in figure units; car lap offset
+export const BEACON = { ssid: 'Northfield-Staff', security: 'WPA2' };
+// the car's lap: a rectangle around the building, once per loop; where it can hear the access point
+export const lapPoint = u => {
+  const W = BUILD.w / 2 + BUILD.lap, D = BUILD.d / 2 + BUILD.lap, per = 4 * (W + D), s = frac(u) * per;
+  const legs = [[2 * W, (t) => [-W + t, D]], [2 * D, (t) => [W, D - t]], [2 * W, (t) => [W - t, -D]], [2 * D, (t) => [-W, -D + t]]];
+  let d = s; for (const [len, f] of legs) { if (d <= len) return f(d); d -= len; } return [-W, D];
+};
+export const heard = ([x, y]) => Math.hypot(x - BUILD.ap[0], y - BUILD.ap[1]) <= BUILD.reach;
+export const outside = ([x, y]) => Math.abs(x) > BUILD.w / 2 || Math.abs(y) > BUILD.d / 2;
+// the fraction of the lap on which the beacon is heard (sampled), for the plate
+export const HEARD_FRAC = (() => { let n = 0; for (let i = 0; i < 400; i++) n += heard(lapPoint(i / 400)); return n / 400; })();
+
+// ---------- 1.3 a VPN: everything encrypted as far as the VPN operator ----------
+export const VPN_HOPS = [['laptop', "내 노트북"], ['ap', "카페 액세스 포인트"], ['isp', "서비스 제공자"], ['vpn', "VPN 서버"], ['web', 'website']];
+export const VPN_AT = 3;                                                  // the hop where the tunnel ends
+export const VPN_PK = 3;
+export const vpnPacket = (u, k) => { const p = frac(u * VPN_PK), j = Math.floor(u * VPN_PK); return j === k ? ss(0.06, 0.9, p) : -1; };
+
+// ---------- 1.4 a cloned voice, and the shared secret that stops it ----------
+export const POSTS = 3;
+export const SAMPLE_S = [14, 22, 9];                                      // seconds of the target's voice in each post (hypothetical)
+export const VOICE_S = SAMPLE_S.reduce((a, b) => a + b, 0);
+export const cloneAt = u => stage(u, 3);
+
+// ---------- 1.4 generative AI as an attacker's tool, and as a target ----------
+export const FALSE_FACT = "PaperTrail 고객센터: 555-0142";             // planted on a page (555-01xx numbers are fictional)
+export const PROMPT_SECRET = "내 사물함 번호는 18-04-27";
+export const LANGS = [["English", "계정이 잠겼습니다. 여기에서 인증하세요."], ["Español", "Su cuenta está bloqueada. Verifique aquí."], ["Français", "Votre compte est bloqué. Vérifiez ici."]];
+export const LLM_STEPS = ["잘못된 정보가 담긴 웹 페이지가 학습 데이터에 들어감", "개인 정보가 담긴 사용자의 프롬프트가 학습용으로 보관됨", "공격자가 조작한 프롬프트가 그것을 다시 끄집어냄", "어떤 언어로든 유창하게 쓴 피싱 메시지"];
+export const llmAt = u => stage(u, LLM_STEPS.length);
+
+// ---------- 1.5 AI recommends; a knowledgeable person reviews ----------
+export const RECS = [
+  { kind: 'firewall rule', text: "들어오는 telnet 차단(포트 23)", who: "보안 기술자", ok: true },
+  { kind: 'code fix', text: "데이터베이스 쿼리 전에 입력 검증", who: 'programmer', ok: true },
+  { kind: 'detection rule', text: "한 IP에서 1분 안에 로그인 실패 10번이면 경보", who: "탐지 엔지니어", ok: true },
+  { kind: 'access control', text: "모든 계정의 파일 서버 접근 권한 제거", who: "보안 기술자", ok: false },
+];
+export const reviewAt = u => { const { k, w } = stage(u, RECS.length); return { k, w, out: ss(0.04, 0.3, w), check: ss(0.36, 0.52, w), go: ss(0.56, 0.9, w) }; };
+export const APPLIED = RECS.filter(r => r.ok).length;
+
+// ---------- 1.5 triage: millions of events sorted into a few alerts (hypothetical network) ----------
+export const EVENTS = 4000000;                                            // events a day
+export const FLAG_RATE = 0.0001;                                          // the share the tool flags as likely malicious
+export const FLAGGED = EVENTS * FLAG_RATE;
+export const PER_MIN = 1, SHIFT_H = 8;                                    // an analyst looks carefully at one event a minute
+export const PER_SHIFT = PER_MIN * 60 * SHIFT_H;
+export const DAYS_ALL = EVENTS / PER_SHIFT;                               // analyst-shifts to look at every event
+export const BLOCKED_IP = '203.0.113.77';
+export const TRI = { n: 90, bad: [17, 52, 79] };                          // blocks drawn per loop, and which ones are flagged
+export const triageAt = u => ({ u, act: gb(u, 0.62, 0.68, 0.92, 0.97) });

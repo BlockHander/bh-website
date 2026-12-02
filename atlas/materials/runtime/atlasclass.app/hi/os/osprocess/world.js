@@ -1,0 +1,190 @@
+// The figure: one scene per idea, spread along +x. A process's memory is a column (its address space, low addresses
+// at the bottom); processes are blocks; the kernel's records of them (PCBs) are board panels; a pipe is a row of
+// slots in the kernel between two processes.
+// Color code: red is what the page is about (the heap that grows, the running process, the child fork() makes, the
+// bytes in the pipe); blue the second thing (the stack, a waiting process, the parent, values being restored).
+// Every moving thing runs on its scene's loop (model.js RUN).
+import * as THREE from 'three';
+import { V, mark, live, esc, arc, scaleIn, block, panel, listing, chip, strip, bar, rod, setRod, part, box, shadeMat } from '../os.js';
+import * as M from './model.js';
+
+export const ST = { space: 0, states: 40, ctx: 80, fork: 120, exec: 160, pipe: 200 };
+const tmp = V();
+
+// an address-space column at x, from y0, KB to height; returns setters for each segment
+function column(g, x, y0, kb, name) {
+  const H = kb => y0 + kb * 0.32;
+  part(g, box(1.9, M.SPACE_KB * 0.32 + 0.1, 1.5, 0.03), { pal: 'base', tone: 'faint', name, pos: [x, H(M.SPACE_KB / 2), 0], mat: shadeMat('base', { opacity: 0.3 }) });
+  const seg = (nm, pal) => bar(g, nm, pal, { h: 1, d: 1.4 });
+  return { H, seg, set: (b, a, z, pal) => { const y = (H(a) + H(z)) / 2, h = Math.max(0.001, H(z) - H(a)); b.m.visible = h > 0.01; b.m.scale.set(1.7, h - 0.04, 1.3); b.m.position.set(x, y, 0); if (pal) b.m.material = shadeMat(pal); } };
+}
+
+export function buildWorld(E) {
+  const { asm } = E, root = new THREE.Group(); E.scene.add(root);
+  const labels = [], ups = [];
+
+  // ---------- opener: one process's address space; the heap and the stack grow toward each other ----------
+  {
+    const ox = ST.space, y0 = 0.1;
+    const sg = asm('p_space', root, { title: "एड्रेस स्पेस", sub: `प्रोसेस की अपनी मेमोरी, 0 से ${M.SPACE_KB} KB` });
+    const c = column(sg, ox - 2.2, y0, M.SPACE_KB, "एड्रेस स्पेस");
+    const [code, data] = [c.seg("कोड: प्रोग्राम के इंस्ट्रक्शन", 'paper'), c.seg("डेटा: ग्लोबल वेरिएबल", 'paper')];
+    c.set(code, 0, 1); c.set(data, 1, 2);
+    const hg = asm('p_heap', root, { title: "हीप", sub: "malloc() की मेमोरी; ऊपर बढ़ता है" }), heap = c.seg("हीप", 'red');
+    const kg = asm('p_stack', root, { title: "चिमनी", sub: "हर कॉल का एक फ़्रेम; नीचे बढ़ता है" }), stack = c.seg("चिमनी", 'blue');
+    const rg = asm('p_regs', root, { title: "CPU के रजिस्टर", sub: "ये भी प्रोसेस का हिस्सा हैं: PC, SP और बाकी" });
+    chip(rg, V(ox + 3.8, 0, 0.4), 'CPU', { s: 1.2 });
+    const pc = rod(rg, { r: 0.04, pal: 'ink', tone: 'hi', name: "PC: अगला इंस्ट्रक्शन" }), sp = rod(rg, { r: 0.04, pal: 'blue', tone: 'hi', name: "SP: स्टैक का शीर्ष" });
+    const fg = asm('p_files', root, { title: "खुली फ़ाइलें", sub: "0, 1, 2 … से गिनी हुई (पहले stdin, stdout, stderr)" });
+    const pf = panel(fg, [ox + 3.8, 4.4, -1.4], 4.4, 1.9, "खुली फ़ाइलें");
+    let st = M.spaceAt(0);
+    labels.push(...[0, 4, 8, 12, 16].map(k => mark(`${k} KB`, V(ox - 3.3, c.H(k), 0.7), 'tick')),
+      mark('code', () => V(ox - 1.1, c.H(0.5), 0.8)), mark('data', () => V(ox - 1.1, c.H(1.5), 0.8)),
+      live(() => V(ox - 1.1, c.H((2 + st.heap) / 2), 0.8), () => "हीप ↑", "vec red"),
+      live(() => V(ox - 1.1, c.H((st.stack + M.STACK_TOP) / 2), 0.8), () => "स्टैक ↓", "vec blue"),
+      live(() => V(ox - 1.1, c.H((st.heap + st.stack) / 2), 0.8), () => `खाली: ${(st.stack - st.heap).toFixed(1)} KB`, 'mark'),
+      mark('PC', V(ox + 1.2, c.H(0.6) + 0.5, 0.9), 'vec'), mark('SP', () => V(ox + 1.2, c.H(st.stack) + 0.4, 0.9), "vec blue"),
+      ...["0  stdin  (कीबोर्ड)", "1  stdout (टर्मिनल)", "2  stderr (टर्मिनल)"].map((l, i) => mark(esc(l), pf.line(i, 0.42), 'code')));
+    ups.push(s => {
+      st = M.spaceAt(M.T(s, 'k_space'));
+      c.set(heap, 2, st.heap); c.set(stack, st.stack, M.STACK_TOP);
+      const chipTop = V(ox + 3.8, 0.4, 0.4);
+      setRod(pc, chipTop.clone().add(V(-0.6, 0, 0)), V(ox - 1.2, c.H(0.15 + 0.7 * st.pc), 0.4));
+      setRod(sp, chipTop.clone().add(V(-0.3, 0.1, 0)), V(ox - 1.2, c.H(st.stack), 0.4));
+    });
+  }
+
+  // ---------- the three states: one process's tour ----------
+  {
+    const ox = ST.states, P = { running: V(ox, 0, -2.6), ready: V(ox - 4.4, 0, 2.2), blocked: V(ox + 4.4, 0, 2.2) };
+    const ng = asm('p_nodes', root, { title: "तीन अवस्थाएँ", sub: "रनिंग, रेडी, ब्लॉक्ड" });
+    const pads = Object.fromEntries(M.STATES.map(sn => [sn, part(ng, new THREE.CylinderGeometry(1.5, 1.5, 0.3, 48), { pal: 'paper', tone: 'mid', name: sn[0].toUpperCase() + sn.slice(1), pos: P[sn].clone().setY(0.15).toArray() })]));
+    const eg = asm('p_edges', root, { title: "संक्रमण", sub: "शेड्यूल, प्रीएम्प्ट, I/O पर ब्लॉक्ड, I/O पूरा" });
+    const link = (a, b, off, nm) => { const r = rod(eg, { r: 0.04, name: nm }); const d = V().subVectors(P[b], P[a]).normalize(), n = V(-d.z, 0, d.x).multiplyScalar(off); setRod(r, P[a].clone().add(d.clone().multiplyScalar(1.6)).add(n).setY(0.2), P[b].clone().sub(d.clone().multiplyScalar(1.6)).add(n).setY(0.2)); };
+    link('ready', 'running', 0.35, "शेड्यूल हुई"); link('running', 'ready', 0.35, "प्रीएम्प्ट हुई"); link('running', 'blocked', 0, "ब्लॉक्ड: I/O का इंतज़ार"); link('blocked', 'ready', 0, "I/O पूरा");
+    part(ng, new THREE.SphereGeometry(0.2, 16, 12), { pal: 'ink', tone: 'mid', name: "CPU", pos: [ox, 0.5, -2.6] });
+    const pg = asm('p_proc', root, { title: "एक प्रक्रिया", sub: "CPU पर एक समय में एक" });
+    const p = block(pg, "प्रोसेस", 'red', [0.9, 0.6, 0.7]);
+    let st = M.statesAt(0);
+    labels.push(...M.STATES.map(sn => mark(sn, P[sn].clone().add(V(-0.6, -0.2, 2.0)), 'board')),
+      mark('scheduled', V(ox - 3.3, 0.3, -0.9), 'tick'), mark('preempted', V(ox - 1.2, 0.3, 0.9), 'tick'),
+      mark("I/O का इंतज़ार करती है", V(ox + 3.6, 0.3, -0.7), 'tick'), mark("I/O पूरा", V(ox + 0.6, 0.3, 3.0), 'tick'),
+      live(() => V(ox - 3.4, 3.2, 0), () => M.TOUR[st.k][2], "vec red"));
+    ups.push(s => {
+      st = M.statesAt(M.T(s, 'k_states'));
+      const [a, b] = M.TOUR[st.k];
+      p.position.copy(arc(tmp, P[a].clone().setY(0.6), P[b].clone().setY(0.6), st.move, a === b ? 0 : 1.2));
+      p.material = shadeMat(st.at === M.STATES[0] ? 'red' : st.at === M.STATES[2] ? 'dark' : 'blue');
+      M.STATES.forEach(sn => { pads[sn].material = shadeMat(sn === st.at ? 'base' : 'paper'); });
+    });
+  }
+
+  // ---------- the PCB and a context switch: save A, load B ----------
+  {
+    const ox = ST.ctx, yR = 1.2;
+    const cg = asm('p_cpuregs', root, { title: "CPU के रजिस्टर", sub: "जो भी प्रोसेस चल रही है वही इनकी मालिक है" });
+    chip(cg, V(ox, 0, 1.8), 'CPU', { s: 1.4 });
+    const regs = strip(cg, { x0: ox - 2.85, y: yR + 0.4, z: 1.8, n: M.REGS.length, w: 1.8, h: 0.5, d: 0.6, names: i => `रजिस्टर ${M.REGS[i]}` });
+    const ag = asm('p_pcbA', root, { title: `प्रोसेस ${M.PCB_A.pid} का PCB`, sub: "प्रोसेस A का कर्नेल रिकॉर्ड" });
+    const pa = panel(ag, [ox - 5.6, 3.0, -1.4], 5.0, 3.0, "PCB A");
+    const bg = asm('p_pcbB', root, { title: `प्रोसेस ${M.PCB_B.pid} का PCB`, sub: "प्रोसेस B का कर्नेल रिकॉर्ड" });
+    const pb = panel(bg, [ox + 5.6, 3.0, -1.4], 5.0, 3.0, "PCB B");
+    const fly = M.REGS.map((r, i) => block(cg, `रजिस्टर ${r}`, 'red', [0.36, 0.26, 0.26]));
+    let st = M.ctxAt(0);
+    // half 0: A was running and B is next; half 1 the reverse
+    const who = () => st.half === 0 ? [M.PCB_A, M.PCB_B, pa, pb] : [M.PCB_B, M.PCB_A, pb, pa];
+    const run = () => (st.half === 0) === (st.load < 0.5) ? 'A' : 'B';
+    const cpuVal = i => { const [o, n] = who(); return (st.load > 0.5 ? n : o).regs[i]; };
+    // what a PCB shows: its saved registers, or "(in the CPU)" while its process is the one running
+    const pcbVal = (P, i) => { const [o, n] = who(); const running = P === o ? st.save < 0.5 : st.load > 0.5; return running ? "(CPU में)" : P.regs[i]; };
+    labels.push(...M.REGS.map((r, i) => mark(r, regs.at(i).clone().add(V(-0.2, 0.55, 0.3)), 'tick')),
+      ...M.REGS.map((r, i) => live(() => regs.at(i).clone().add(V(-0.8, -0.6, 0.5)), () => esc(cpuVal(i)), 'val')),
+      ...[[M.PCB_A, pa, 'A'], [M.PCB_B, pb, 'B']].flatMap(([P, pn, nm]) => [
+        live(() => pn.line(0, 0.42), () => esc(`${nm} · pid ${P.pid} · ${run() === nm ? 'running' : 'ready'}`), 'code'),
+        ...M.REGS.map((r, i) => live(() => pn.line(i + 1.2, 0.42), () => esc(`${r.padEnd(4)} ${pcbVal(P, i)}`), 'code'))]),
+      live(() => V(ox - 2.6, 5.4, 0), () => st.load > 0.5 ? `लोड हुई: प्रोसेस ${run()} चलती है` : st.save > 0.1 ? `प्रोसेस ${run()} के रजिस्टर सेव हो रहे हैं` : `प्रोसेस ${run()} चल रही है`, 'board'));
+    ups.push(s => {
+      st = M.ctxAt(M.T(s, 'k_ctx'));
+      const [, , pOut, pIn] = who();
+      fly.forEach((b, i) => {
+        const R = regs.at(i).clone().add(V(0, 0.4, 0)), A = pOut.line(i + 1.2, 0.42).add(V(1.6, 0, 0.2)), B = pIn.line(i + 1.2, 0.42).add(V(1.6, 0, 0.2));
+        if (st.load > 0.01) { b.position.copy(arc(tmp, B, R, st.load, 1.2)); b.material = shadeMat('blue'); b.visible = st.load < 0.99; }
+        else { b.position.copy(arc(tmp, R, A, st.save, 1.2)); b.material = shadeMat('red'); b.visible = st.save > 0.01 && st.save < 0.99; }
+      });
+    });
+  }
+
+  // ---------- fork(): one process becomes two ----------
+  {
+    const ox = ST.fork;
+    const cg = asm('p_forkcode', root, { title: "प्रोग्राम", sub: "fork() एक बार बुलाती है; वह दो बार लौटता है" });
+    const pc = panel(cg, [ox - 4.6, 4.2, -1.6], 7.6, 3.8, "प्रोग्राम कोड");
+    const pg = asm('p_parent', root, { title: `पैरेंट, PID ${M.PARENT}`, sub: `fork() ${M.CHILD} लौटाता है, चाइल्ड की PID` });
+    const parent = part(pg, box(1.5, 1.0, 1.2, 0.05), { pal: 'blue', tone: 'mid', name: `पैरेंट प्रोसेस ${M.PARENT}`, pos: [ox + 1.6, 0.5, 0.6] });
+    const kg = asm('p_child', root, { title: `चाइल्ड, PID ${M.CHILD}`, sub: "पैरेंट की प्रति; fork() 0 लौटाता है" });
+    const child = block(kg, `चाइल्ड प्रोसेस ${M.CHILD}`, 'red', [1.5, 1.0, 1.2]);
+    let st = M.forkAt(0);
+    labels.push(...listing(M.FORK_CODE, pc.line(0), { lh: 0.42, now: () => st.copy < 0.05 ? 1 : st.child > 0.5 ? 4 : st.ret > 0.5 ? 6 : 1 }),
+      mark(`पैरेंट · PID ${M.PARENT}`, V(ox + 0.6, -0.3, 1.8), "vec blue"),
+      live(() => st.copy > 0.5 ? V(ox + 4.8, -0.3, 1.8) : null, () => `चाइल्ड · PID ${M.CHILD}`, "vec red"),
+      live(() => st.ret > 0.5 ? V(ox + 0.6, 1.6, 0.6) : null, () => `pid = ${M.CHILD}  x = ${M.X0}`, 'val blue'),
+      live(() => st.ret > 0.5 ? V(ox + 4.8, 1.6, 0.6) : null, () => `pid = 0  x = ${st.child > 0.5 ? M.X0 + 1 : M.X0}`, "val लाल"),
+      live(() => st.child > 0.5 ? V(ox - 0.6, 3.4, 0) : null, () => esc(`चाइल्ड: x = ${M.X0 + 1}   पैरेंट: चाइल्ड है ${M.CHILD}`), 'code'));
+    ups.push(s => {
+      st = M.forkAt(M.T(s, 'k_fork'));
+      child.position.copy(arc(tmp, V(ox + 1.6, 0.5, 0.6), V(ox + 5.8, 0.5, 0.6), st.copy, 1.2)); scaleIn(child, Math.min(1, st.copy * 3) * st.fade);
+    });
+  }
+
+  // ---------- exec() and wait(): a shell runs ls ----------
+  {
+    const ox = ST.exec;
+    const cg = asm('p_shell', root, { title: "शेल", sub: "fork, exec, wait: हर कमांड पर एक बार" });
+    const pc = panel(cg, [ox - 5.0, 4.2, -1.6], 7.4, 3.4, "शेल लूप");
+    const shell = part(cg, box(1.5, 1.0, 1.2, 0.05), { pal: 'blue', tone: 'mid', name: "शेल (पैरेंट)", pos: [ox + 0.6, 0.5, 0.6] });
+    const kg = asm('p_lschild', root, { title: "बच्चा", sub: "शेल की प्रति, फिर exec के बाद ls" });
+    const child = block(kg, "चाइल्ड प्रोसेस", 'red', [1.5, 1.0, 1.2]);
+    const zg = asm('p_zombie', root, { title: "एक ज़ॉम्बी", sub: "समाप्त; उसकी एग्ज़िट स्थिति लिए जाने का इंतज़ार कर रही है" });
+    const ghost = part(zg, box(1.5, 1.0, 1.2, 0.05), { pal: 'dark', tone: 'lo', name: "ज़ॉम्बी: केवल एग्ज़िट स्थिति", mat: shadeMat('dark', { opacity: 0.35 }), pos: [ox + 5.2, 0.5, 0.6] }); ghost.userData.home = null;
+    let st = M.execAt(0);
+    labels.push(...listing(M.SHELL, pc.line(0), { lh: 0.42, now: () => [2, 4, 5, 5, 5][st.k] }),
+      live(() => V(ox - 2.6, -0.6, 2.4), () => M.EXEC_STEPS[st.k], "vec red"),
+      mark('shell', V(ox + 0.2, -0.3, 1.8), "vec blue"),
+      live(() => st.k >= 1 && st.k < 4 ? V(ox + 4.6, 1.5, 0.6) : null, () => st.k >= 3 ? "exit(0): ज़ॉम्बी" : st.w > 0.5 || st.k > 1 ? "अब चल रहा है: ls" : "शेल की एक प्रति", "val लाल"),
+      live(() => st.k === 4 ? V(ox + 0.2, 1.5, 0.6) : null, () => "status = 0: समेटा गया", 'val blue'));
+    ups.push(s => {
+      st = M.execAt(M.T(s, 'k_exec'));
+      const out = st.k === 0 ? st.w : 1;
+      child.position.copy(arc(tmp, V(ox + 0.6, 0.5, 0.6), V(ox + 5.2, 0.5, 0.6), out, 1.2));
+      const alive = st.k < 3 || (st.k === 3 && st.w < 0.3);
+      scaleIn(child, alive ? Math.min(1, out * 3) * st.fade : 0);
+      child.material = shadeMat(st.k >= 1 && (st.k > 1 || st.w > 0.5) ? 'red' : 'blue');
+      ghost.visible = !alive && st.k <= 3;
+      shell.position.y = 0.5 + (st.k === 2 || st.k === 3 ? 0 : 0);
+    });
+  }
+
+  // ---------- pipes: ls | wc -l ----------
+  {
+    const ox = ST.pipe;
+    const wg = asm('p_writer', root, { title: "ls", sub: "अपना आउटपुट पाइप में लिखता है" });
+    part(wg, box(1.6, 1.0, 1.2, 0.05), { pal: 'paper', tone: 'mid', name: "ls (लिखने वाला)", pos: [ox - 6.4, 0.5, 0], ex: [-1, 0, 0] });
+    const rg = asm('p_reader', root, { title: "wc -l", sub: "पाइप पढ़ता है, पंक्तियाँ गिनता है" });
+    part(rg, box(1.6, 1.0, 1.2, 0.05), { pal: 'paper', tone: 'mid', name: "wc -l (पढ़ने वाला)", pos: [ox + 6.4, 0.5, 0], ex: [1, 0, 0] });
+    const pg = asm('p_pipebuf', root, { title: "पाइप", sub: `कर्नेल में एक बफ़र (Linux में ${M.PIPE_BYTES.toLocaleString('en-US')} बाइट)` });
+    part(pg, box(M.SLOTS * 1.0 + 0.6, 0.12, 1.4, 0.03), { pal: 'dark', tone: 'lo', name: "कर्नेल मेमोरी", pos: [ox, 0.06, 0] });
+    const slots = strip(pg, { x0: ox - (M.SLOTS - 1) * 0.5, y: 0.45, z: 0, n: M.SLOTS, w: 0.92, h: 0.6, d: 1.0, gap: 0.08, names: () => "पाइप बफ़र" });
+    let st = M.pipeAt(0);
+    labels.push(mark('ls', V(ox - 6.8, -0.3, 1.4), 'vec'), mark("wc -l", V(ox + 6.0, -0.3, 1.4), 'vec'),
+      mark("$ ls | wc -l", V(ox - 2.0, 3.4, 0), 'code'), mark("पाइप (कर्नेल)", V(ox - 1.6, -0.4, 1.4), 'mark'),
+      live(() => st.full ? V(ox - 7.6, 1.8, 0) : null, () => "पाइप भरा: ls ब्लॉक होता है", "vec red"),
+      live(() => st.empty ? V(ox + 5.0, 1.8, 0) : null, () => "पाइप खाली: wc ब्लॉक होता है", "vec blue"));
+    ups.push(s => {
+      st = M.pipeAt(M.T(s, 'k_pipe'));
+      // bytes leave from the reader's end, so the filled slots sit at the reader's side
+      for (let i = 0; i < M.SLOTS; i++) slots.set(M.SLOTS - 1 - i, i < Math.round(st.fill) ? 'red' : null);
+    });
+  }
+
+  return { labels, update: (s, look) => { for (const f of ups) f(s, look); } };
+}

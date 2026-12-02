@@ -1,0 +1,10 @@
+/* Science K–2 figure labels: upright numerals and short words on the figures (steps, counts, degrees), in the book's tokens
+   so dark mode turns them with the rest. */
+.lbl.num { font: 500 24px/1 var(--serif); color: var(--hi); }
+.lbl.num.big { font-size: 40px; }
+.lbl.num.sm { font-size: 17px; }
+.lbl.num.red { color: var(--red); }
+.lbl.num.blue { color: var(--blue, #3d63a8); }
+.lbl.num.grey { color: var(--mid); }
+.lbl.tick.k2 { transform: translate(-50%, -50%); font-size: 12px; }
+@media (max-width: 600px) { .lbl.num { font-size: 18px; } .lbl.num.big { font-size: 30px; } .lbl.num.sm { font-size: 13px; } .lbl.tick.k2 { font-size: 10px; } }

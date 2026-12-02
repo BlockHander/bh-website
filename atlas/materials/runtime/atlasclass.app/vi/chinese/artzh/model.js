@@ -1,0 +1,174 @@
+// Art and creativity (CED Unit 3, effective Fall 2026): everything the pages quote and the figure draws. The CED's
+// skills, learning objectives, task types and scoring rows are its own (pp. 45–56, 103, 131–139); the museum figures,
+// the radio report, the presentation, the research notes and the model talk are written for Atlas and hypothetical,
+// and the pages say so. Facts about real places and works, and their sources:
+//   UNESCO World Heritage List (whc.unesco.org): Imperial Palaces (the Forbidden City) 1987, Mogao Caves 1987,
+//   Mausoleum of the First Qin Emperor 1987, Classical Gardens of Suzhou 1997 (source: https://whc.unesco.org/en/list/439, /440, /441, /813); UNESCO Intangible Cultural Heritage
+//   lists (ich.unesco.org; source: https://ich.unesco.org/en/RL/00219 for paper-cut): Chinese paper-cut 2009, Chinese calligraphy 2009, Peking opera 2010.
+//   李白《静夜思》 as in 唐詩三百首 (https://zh.wikisource.org/w/index.php?title=靜夜思&action=raw); 李太白全集 and 全唐詩
+//   read 看月光 / 望山月, which the page says. Public domain.
+//   The Yingxian wooden pagoda (佛宫寺释迦塔, Shanxi) was built in 1056, under the Liao.
+//   画龙点睛: the story of the painter 张僧繇 in 张彦远《历代名画记》 (9th century), told here in Atlas's words.
+// Chinese is written once, in simplified characters; ../hant.js gives the traditional. Each scene reads one clock
+// (seconds); with reduced motion each holds its own still moment (STILL).
+export const frac = x => x - Math.floor(x);
+export const smooth = (a, b, u) => { const t = Math.min(Math.max((u - a) / (b - a), 0), 1); return t * t * (3 - 2 * t); };
+export const RUN = { map: 24, ppp: 15, bars: 16, trend: 18, talk: 20, link: 20, measure: 20, shide: 18, poem: 16, voice: 16, idiom: 16, research: 18, rubric: 20, frq: 16 };
+export const STILL = { map: 19, ppp: 11, bars: 12, trend: 14, talk: 17, link: 4, measure: 2, shide: 3, poem: 12, voice: 12, idiom: 14, research: 15, rubric: 9, frq: 11 };
+export const clk = (s, key) => s.reduced ? STILL[key] : s.c;
+export const U = (s, key) => frac(clk(s, key) / RUN[key]);
+export const turn = (s, key, n) => { const c = clk(s, key) % RUN[key], d = RUN[key] / n, k = Math.min(Math.floor(c / d), n - 1); return { k, u: (c - k * d) / d }; };
+export const LANG = 'zh-CN';
+
+// ---------- the unit (CED pp. 45–48): its essential questions, in the CED's Chinese ----------
+export const QUESTIONS = [
+  ['艺术和创造力是怎样影响人们的日常生活的？', "Nghệ thuật và sáng tạo có thể ảnh hưởng đến đời sống hằng ngày như thế nào?"],
+  ['艺术是怎样挑战和反映文化观点的？', "Nghệ thuật vừa thách thức vừa phản ánh các quan điểm văn hóa như thế nào?"],
+  ['社区是怎样重视艺术和创造力的？', "Các cộng đồng coi trọng nghệ thuật và sáng tạo như thế nào?"],
+  ['艺术是怎样记录历史的？', "Nghệ thuật được dùng để ghi lại lịch sử như thế nào?"],
+];
+// places of artistic heritage on the World Heritage List, with the year each was inscribed
+export const SITES = [
+  { zh: '故宫', py: 'Gu4gong1', en: "Tử Cấm Thành", where: "Bắc Kinh", lon: 116.4, lat: 39.9, year: 1987, what: "cung điện của các hoàng đế nhà Minh và nhà Thanh, xây năm 1406–1420" },
+  { zh: '莫高窟', py: 'Mo4gao1ku1', en: "Hang Mạc Cao", where: "Đôn Hoàng", lon: 94.8, lat: 40.1, year: 1987, what: "các ngôi chùa hang Phật giáo được vẽ qua hơn một nghìn năm trên Con đường Tơ lụa" },
+  { zh: '秦始皇陵', py: "Qin2 Shi3huang2 ling2", en: "lăng mộ của Tần Thủy Hoàng", where: "gần Tây An", lon: 109.3, lat: 34.4, year: 1987, what: "với đội quân đất nung (兵马俑), được tìm thấy năm 1974" },
+  { zh: '苏州园林', py: "Su1zhou1 yuan2lin2", en: "các khu vườn cổ điển của Tô Châu", where: "Tô Châu", lon: 120.6, lat: 31.3, year: 1997, what: "những khu vườn của các học giả: đá, nước, cây cối và công trình được bố cục như một bức tranh" },
+];
+export const mapU = u => SITES.map((_, i) => smooth(0.05 + 0.2 * i, 0.15 + 0.2 * i, u) * (1 - smooth(0.9, 0.98, u)));
+export const siteNow = u => { const r = mapU(u); let k = -1; r.forEach((v, i) => { if (v > 0.5) k = i; }); return k; };
+// intangible heritage the pages name: [Chinese, English, year inscribed]
+export const ICH = [['剪纸', 'paper-cut', 2009], ['书法', 'calligraphy', 2009], ['京剧', "Kinh kịch", 2010]];
+
+// ---------- 3.A.1 the upside-down 福 on a New Year door ----------
+export const PPP = [
+  { key: 'product', name: "Sản phẩm", zh: '产品', eg: "hình thoi giấy đỏ với chữ 福 (phúc lành) viết trên đó, và các hình cắt giấy trên cửa sổ" },
+  { key: 'practice', name: "Luyện tập", zh: '习俗', eg: "dán ngược chữ 福 trên cửa vào dịp Tết" },
+  { key: 'perspective', name: "Góc nhìn", zh: '观念', eg: "hi vọng phúc lành sẽ đến: 福倒了, “phúc bị ngược”, nghe như 福到了, “phúc đã đến”" },
+];
+export const pppU = u => ({ a: smooth(0.05, 0.2, u), b: smooth(0.25, 0.42, u), c: smooth(0.48, 0.62, u), back: smooth(0.88, 0.98, u) });
+
+// ---------- 1.A.2 article and chart: a city museum's visitors, in 10,000s a year (hypothetical) ----------
+export const VISITS = { title: "市博物馆参观人数（万人次）", unit: '万人次', rows: [[2019, 120], [2020, 40], [2021, 75], [2022, 90], [2023, 150], [2024, 160]] };
+export const LOW = VISITS.rows.reduce((b, r, i) => r[1] < VISITS.rows[b][1] ? i : b, 0);
+export const HIGH = VISITS.rows.reduce((b, r, i) => r[1] > VISITS.rows[b][1] ? i : b, 0);
+export const TIMES = VISITS.rows[HIGH][1] / VISITS.rows[LOW][1];   // 2024 against 2020: 倍
+export const ARTICLE = [
+  '二〇二〇年，市博物馆的参观人数只有四十万人次，是这几年最少的。',
+  '从二〇二一年开始，人数慢慢增加。',
+  '二〇二三年，博物馆推出了“夜游博物馆”活动，晚上也可以参观，参观人数一下子增加到一百五十万人次。',
+  '二〇二四年的参观人数是二〇二〇年的四倍。',
+  '馆长说，年轻人越来越喜欢在博物馆里拍照，再把照片分享到网上。',
+];
+export const barsU = u => VISITS.rows.map((_, i) => smooth(0.04 + 0.08 * i, 0.16 + 0.08 * i, u) * (1 - smooth(0.9, 0.98, u)));
+
+// ---------- 1.A.2 a trend: the share of a city's primary pupils in a traditional-arts class (hypothetical) ----------
+export const TREND = { rows: [[2018, 15], [2019, 17], [2020, 14], [2021, 19], [2022, 23], [2023, 27], [2024, 30]] };
+export const DOUBLE = TREND.rows.at(-1)[1] / TREND.rows[0][1];   // 30 / 15: 翻了一番
+export const REPORT = [
+  ['A', '最近几年，越来越多的小学生在课外学习书法、国画和民乐。'],
+  ['A', '二〇一八年，全市只有百分之十五的小学生参加传统艺术班；到了二〇二四年，这个数字上升到百分之三十，翻了一番。'],
+  ['A', '只有二〇二〇年，因为很多课外班停课，人数下降了一些。'],
+  ['B', '我女儿学书法学了三年。她说写毛笔字的时候心特别静。'],
+];
+export const trendU = u => ({ draw: smooth(0.06, 0.6, u), back: smooth(0.9, 0.98, u) });
+export const WORDS = [['增加', 'zeng1jia1', "tăng"], ['减少', 'jian3shao3', "giảm"], ['上升', 'shang4sheng1', "đi lên"], ['下降', 'xia4jiang4', "đi xuống"],
+  ['百分之三十', "bai3 fen1 zhi1 san1shi2", "30 phần trăm"], ['四倍', "si4 bei4", "gấp bốn lần"], ['翻了一番', "fan1 le5 yi4 fan1", 'doubled'], ['一下子', 'yi2xia4zi5', "bỗng chốc"]];
+
+// ---------- 1.B.4 a presentation's structure: a student's talk on Peking opera masks (written for Atlas) ----------
+export const TALK = [
+  ['A', '大家好！今天我想介绍京剧的脸谱。'],
+  ['A', '首先，什么是脸谱？京剧演员把颜色画在脸上，观众一看就知道这个人物是什么样的人。'],
+  ['A', '其次，不同的颜色有不同的意思。比如，红色表示忠诚和勇敢，关羽的脸就是红色的；黑色表示正直，包拯的脸是黑色的；白色常常表示奸诈，比如曹操。'],
+  ['A', '最后，现在的设计师也喜欢把脸谱用在T恤和海报上，所以脸谱不只在舞台上。'],
+  ['A', '总之，脸谱让观众很快就能了解人物，也是中国艺术的一张名片。谢谢大家！'],
+];
+// the five parts, each with the word that opens it
+export const PARTS = [['开头', 'introduction', '大家好'], ['首先', 'first', '首先'], ['其次', 'second', '其次'], ['最后', 'last', '最后'], ['总之', "tóm lại", '总之']];
+export const MASKS = [['红色', 'red', "trung thành và dũng cảm", '关羽'], ['黑色', 'black', 'uprightness', '包拯'], ['白色', 'white', 'treachery', '曹操']];
+export const talkU = u => PARTS.map((_, i) => smooth(0.06 + 0.16 * i, 0.16 + 0.16 * i, u) * (1 - smooth(0.9, 0.98, u)));
+
+// ---------- 2.D.2 cohesive devices: paired connectors around two clauses ----------
+export const LINKS = [
+  { a: '不但', b: '而且', c1: '她会画画', c2: '会写书法', py: "bu2dan4 … er2qie3", en: "không chỉ … mà còn", s: '她不但会画画，而且会写书法。' },
+  { a: '虽然', b: '但是', c1: '京剧很难懂', c2: '我很喜欢看', py: "sui1ran2 … dan4shi4", en: "mặc dù … (nhưng)", s: '虽然京剧很难懂，但是我很喜欢看。' },
+  { a: '因为', b: '所以', c1: '园林很美', c2: '游客很多', py: "yin1wei4 … suo3yi3", en: "vì … nên", s: '因为园林很美，所以游客很多。' },
+  { a: '除了', b: '以外，还', c1: '旗袍', c2: '设计西装', py: "chu2le5 … yi3wai4, hai2", en: "ngoài … ra, còn", s: '除了旗袍以外，她还设计西装。' },
+];
+export const linkU = u => ({ lift: smooth(0.05, 0.3, u), back: smooth(0.85, 1, u) });
+
+// ---------- 2.A.1 measure words for art ----------
+export const MEASURE = [
+  { n: '一', m: '幅', noun: '画', py: "yi4 fu2 hua4", en: "một bức tranh", why: "幅: tranh, cuộn tranh, thư pháp" },
+  { n: '一', m: '首', noun: '诗', py: "yi4 shou3 shi1", en: "một bài thơ", why: "首: thơ và bài hát" },
+  { n: '一', m: '座', noun: '塔', py: "yi2 zuo4 ta3", en: "một ngôi chùa tháp", why: "座: những vật lớn cố định: tòa nhà, cây cầu, ngọn núi" },
+  { n: '一', m: '件', noun: '旗袍', py: "yi2 jian4 qi2pao2", en: "một chiếc sườn xám", why: "件: quần áo mặc phần trên cơ thể, và các sự việc" },
+  { n: '一', m: '部', noun: '电影', py: "yi2 bu4 dian4ying3", en: "một bộ phim", why: "部: phim, tiểu thuyết và các tác phẩm dài khác" },
+];
+export const measureU = u => ({ swap: smooth(0.05, 0.25, u) });
+
+// ---------- 2.A.1 是……的: the detail of something already done, set between 是 and 的 ----------
+export const SHIDE = [
+  { w: ['这座木塔', '是', '一〇五六年', '建', '的'], focus: 'when', en: "Ngôi chùa tháp bằng gỗ này được xây vào năm 1056.", py: "shi4 … de5" },
+  { w: ['这件旗袍', '是', '在上海', '做', '的'], focus: 'where', en: "Chiếc sườn xám này được may ở Thượng Hải." },
+  { w: ['这幅画', '是', '用毛笔', '画', '的'], focus: 'how', en: "Bức tranh này được vẽ bằng cọ." },
+];
+export const PAGODA = 1056;
+
+// ---------- literary text: 静夜思 (as in 唐詩三百首), its rhymes and its parallel lines ----------
+export const POEM = {
+  title: "静夜思", author: '李白', dynasty: '唐',
+  lines: ['床前明月光', '疑是地上霜', '举头望明月', '低头思故乡'],
+  py: ["chuang2 qian2 ming2 yue4 guang1", "yi2 shi4 di4 shang4 shuang1", "ju3 tou2 wang4 ming2 yue4", "di1 tou2 si1 gu4 xiang1"],
+  en: ["Trước giường, ánh trăng sáng;", "Ngỡ là sương trên mặt đất.", "Ngẩng đầu ngắm trăng sáng,", "cúi đầu nhớ quê nhà."],
+  rhyme: [[0, 4], [1, 4], [3, 4]],              // 光 霜 乡: the -ang rhyme, lines 1, 2, 4
+  pair: [[2, 0], [2, 1], [3, 0], [3, 1]],       // 举头 / 低头: the parallel lines 3 and 4
+};
+export const poemU = u => ({ rhyme: smooth(0.08, 0.3, u), pair: smooth(0.4, 0.6, u), back: smooth(0.9, 0.98, u) });
+
+// ---------- 2.B.4 reading a line aloud: tones (Chao's numbers) and the pause after the second syllable ----------
+export const TONE = [t => 5, t => 3 + 2 * smooth(0.1, 1, t), t => 2 - 5.5 * t + 7.5 * t * t, t => 5 - 4 * smooth(0, 1, t)];
+export const LINE = { zh: [...'床前明月光'], tones: [2, 2, 2, 4, 1], pause: 2 };
+export const SLOT = 1.2, GAP = 0.9;   // a syllable's column, and the pause after the second syllable
+export const voiceU = u => smooth(0.05, 0.75, u) * (1 - smooth(0.92, 1, u));
+
+// ---------- 2.A.3 an idiom from a painter's story ----------
+export const IDIOM = { zh: [...'画龙点睛'], py: ['hua4', 'long2', 'dian3', 'jing1'], en: ['paint', 'dragon', 'dot', 'eye'],
+  means: "nét hoàn thiện cuối cùng làm cho cả tác phẩm sống động" };
+export const MORE = [['栩栩如生', "xu3xu3 ru2 sheng1", "sống động như thật"], ['美不胜收', "mei3 bu2 sheng4 shou1", "đẹp đến nỗi xem không xuể"],
+  ['独一无二', "du2 yi1 wu2 er4", "độc nhất vô nhị"], ['与众不同', "yu3 zhong4 bu4 tong2", "khác hẳn những cái còn lại"]];
+
+// ---------- 2.C.2 research: sources tied to claims, on the qipao (the notes written for Atlas) ----------
+// source (1920s Shanghai): https://english.shanghai.gov.cn/en-CultureHeritage/20231227/a52c5b48173c4e438c1d3655baa2e89d.html
+export const RESEARCH = {
+  topic: '旗袍', sources: [['博物馆网站', "trang web của một bảo tàng"], ['报纸文章', "một bài báo"], ['设计师采访', "một cuộc phỏng vấn với một nhà thiết kế"]],
+  claims: [['现代旗袍二十年代在上海形成', "sườn xám hiện đại hình thành ở Thượng Hải những năm 1920"], ['旗袍越来越合身', "nó ngày càng ôm sát hơn qua các thập kỉ"], ['年轻设计师把旗袍变得更现代', "các nhà thiết kế trẻ đang làm nó hiện đại"]],
+  weak: '中国女人都穿旗袍', weakEn: "Phụ nữ Trung Quốc ai cũng mặc sườn xám",
+};
+export const researchU = u => [0, 1, 2].map(i => smooth(0.08 + 0.22 * i, 0.24 + 0.22 * i, u) * (1 - smooth(0.9, 0.98, u)));
+
+// ---------- the Project Presentation (CED pp. 103, 131–135): 3 minutes to prepare, 3 to speak, 11 points ----------
+export const ROWS = [["Thực hiện nhiệm vụ", 2, "giải thích ít nhất ba yếu tố, với các chi tiết liên quan từ nghiên cứu của bạn"],
+  ["Hiểu biết văn hóa", 2, "các ví dụ cụ thể giải thích các quan điểm liên quan đến sản phẩm hoặc thực hành như thế nào"],
+  ["Tổ chức", 2, "phần mở đầu và phần kết, và các phương tiện liên kết dẫn dắt bài nói"],
+  ["Kiểm soát ngôn ngữ", 3, "vốn từ vựng và cấu trúc phong phú, các cách diễn đạt phù hợp văn hóa, không có lỗi gây cản trở"],
+  ["Cách trình bày", 2, "rõ ràng và tự tin, với nhịp độ, ngữ điệu và phát âm mà khán giả theo kịp mà không phải cố gắng"]];
+export const POINTS = ROWS.reduce((a, r) => a + r[1], 0);
+export const PREP = 3, SPEAK = 3;
+export const MODEL = [
+  ['A', '大家好。我研究的话题是苏州的刺绣，也就是苏绣。'],
+  ['A', '首先，苏绣有两千多年的历史，是中国四大名绣之一。'],
+  ['A', '其次，苏绣的针法很细，一幅作品常常要绣好几个月。'],
+  ['A', '另外，现在苏州有刺绣学校，年轻人也开始学这门手艺。'],
+  ['A', '我觉得，这说明苏州人很重视慢慢做、做到最好的精神。'],
+  ['A', '总之，苏绣不只是一种产品，也是一种生活态度。谢谢！'],
+];
+export const rubricU = u => ({ k: Math.min(Math.floor(u * ROWS.length), ROWS.length - 1) });
+
+// ---------- Section I, the free response (CED p. 101) ----------
+export const FRQ = [
+  { name: "Bài Thuyết trình Dự án", zh: '项目演讲', weight: 20, time: "3 phút chuẩn bị, 3 phút nói" },
+  { name: "Hỏi đáp về Dự án", zh: '项目问答', weight: 15, time: "4 câu hỏi, mỗi câu 40 giây" },
+  { name: "Kể lại Câu chuyện", zh: '看图写故事', weight: 7.5, time: "30 phút cho cả hai bài viết" },
+  { name: "Trả lời Email", zh: '回复电子邮件', weight: 7.5, time: '' },
+];
+export const frqU = u => FRQ.map((_, i) => smooth(0.06 + 0.18 * i, 0.18 + 0.18 * i, u) * (1 - smooth(0.9, 0.98, u)));

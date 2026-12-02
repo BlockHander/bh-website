@@ -1,0 +1,79 @@
+// The figure: two scenes along +x, the camera flying between them page by page.
+// The nation in 1861: the Union blue, the Confederacy red; per page, the blockade ships and the Mississippi (the
+// Anaconda Plan), the states where the Emancipation Proclamation applied, the battles, and Sherman's march. And the two
+// sides' resources as bars.
+// Colour code: red is the Confederacy (its states, its victories, its resources); blue is the Union; dark the border
+// slave states, where the Proclamation did not apply.
+import * as THREE from 'three';
+import { part, box } from '../engine/parts.js';
+import { fitMap, proj, ship, bar, strip, own, grow, mark, live, smooth, TAU, V } from '../ush.js';
+import { MISSISSIPPI } from '../lines.js';
+import * as M from './model.js';
+
+export const ST = { map: 0, sides: 60 };
+export const NA = { crop: [-108, -66, 24, 46], W: 26 };
+export const NP = proj('na', NA.crop, NA.W, ST.map);
+
+export function buildWorld(E) {
+  const { scene, asm } = E;
+  const root = new THREE.Group(); scene.add(root);
+  const labels = [], ups = [];
+  let now = 0;
+
+  // ---------- the map ----------
+  {
+    const land = asm('land', root, { title: "उत्तरी अमेरिका", sub: "ज़मीन, कागज़ की उभरी हुई आकृति के रूप में" });
+    const map = fitMap(land, 'na', NA.crop, NA.W, ST.map, 0, { graticule: 5, name: "भूमि" });
+    const usa = t => t.country === 'USA';
+    const cg = asm('confederacy', root, { title: "कॉन्फ़ेडरेट राज्य", sub: `${M.SIDES.csaStates} राज्य` });
+    const cL = map.layer(cg, { where: t => usa(t) && M.CSA.includes(t.state), pal: 'red', name: "कॉन्फ़ेडरेसी", lift: 0.45, grow: 0 });
+    const ug = asm('union', root, { title: "यूनियन", sub: `${M.SIDES.unionStates} राज्य, और पश्चिमी क्षेत्र` });
+    const uL = map.layer(ug, { where: t => usa(t) && !M.CSA.includes(t.state) && !M.BORDER.includes(t.state), pal: 'blue', name: "यूनियन", lift: 0.45, grow: 0 });
+    const bg = asm('border', root, { title: "सीमावर्ती राज्य", sub: "गुलामी वाले राज्य जो यूनियन में रहे: डेलावेयर, मैरीलैंड, केंटकी, मिज़ूरी और वेस्ट वर्जीनिया" });
+    const bU = map.layer(bg, { where: t => usa(t) && M.BORDER.includes(t.state), pal: 'blue', name: "सीमावर्ती राज्य", lift: 0.45, grow: 0 }), bD = map.layer(bg, { where: t => usa(t) && M.BORDER.includes(t.state), pal: 'dark', name: "सीमावर्ती राज्य", lift: 0.45, grow: 0 });
+    const ng = asm('blockade', root, { title: "एनाकोंडा योजना", sub: "दक्षिणी तट की नौसैनिक नाकाबंदी, और मिसिसिपी पर नियंत्रण" });
+    const ships = M.BLOCKADE.map(([lo, la], i) => { const s = own(ship(ng, { pal: 'blue', s: 0.9, masts: 2, name: "यूनियन का युद्धपोत" })); s.base = map.P(lo, la, 0).setY(0.05); s.ph = i; return s; });
+    const river = map.growRoute(ng, MISSISSIPPI.filter(p => p[0] <= 39.5).map(([la, lo]) => [lo, la]), { pal: 'blue', r: 0.09, lift: 0.55, name: "मिसिसिपी नदी" });
+    const pg = asm('battles', root, { title: "लड़ाइयाँ और जगहें", sub: "फ़ोर्ट सम्टर से एपोमैटॉक्स तक" });
+    const pins = M.PLACES.map(([n, d, lo, la, w]) => { const p = map.pin(pg, lo, la, { name: `${n}, ${d}`, pal: w === 'U' ? 'blue' : 'red', s: 1.6 }); labels.push(mark(n, () => p.visible ? map.P(lo, la, 1.2) : null)); return p; });
+    const sg = asm('march', root, { title: "शर्मन का कूच", sub: "अटलांटा से समुद्र तक, नवंबर–दिसंबर 1864, फिर उत्तर की ओर" });
+    const march = map.growRoute(sg, M.SHERMAN, { pal: 'blue', r: 0.09, lift: 0.6, name: "शर्मन का कूच" });
+    labels.push(mark("यूनियन", V(...NP(-86, 41)).setY(1.2), "vec blue"), mark("कॉन्फ़ेडरेसी", V(...NP(-87.5, 33)).setY(1.2), "vec red"));
+    ups.push((s, look) => {
+      const L = k => (look[k] ?? 0) > 0.5, d = M.drawn(s.c), em = L('emancip');
+      cL.all(1); uL.all(1); bU.all(em ? 0 : 1); bD.all(em ? 1 : 0);
+      map.flush();
+      const an = L('anaconda');
+      ships.forEach(sh => { grow(sh, an ? smooth(sh.ph / M.BLOCKADE.length * 0.5, sh.ph / M.BLOCKADE.length * 0.5 + 0.1, d) : 0); sh.position.copy(sh.base).add(V(0, 0.05 * Math.sin(TAU * s.c / 4 + sh.ph), 0)); });
+      river.visible = an; if (an) river.set(d);
+      march.visible = L('end'); if (L('end')) march.set(d);
+      for (const p of pins) p.visible = !em;
+    });
+  }
+
+  // ---------- the two sides' resources ----------
+  {
+    const X = ST.sides, H = 0.3;                               // world units per million people, and per 4 percent
+    const fg = asm('resources', root, { title: "दोनों पक्ष, 1861", sub: "लोग और कारखाने" });
+    strip(fg, 12, 4, [X, 0, 0], "ग्राफ़ पेपर");
+    const ub = asm('unionres', root, { title: "यूनियन", sub: `लगभग ${M.SIDES.unionPop} मिलियन लोग; कारखाने के सामान का लगभग ${M.SIDES.unionMfg}%` });
+    const rb = asm('csares', root, { title: "कॉन्फ़ेडरेसी", sub: `लगभग ${M.SIDES.csaPop} मिलियन लोग, जिनमें लगभग ${M.SIDES.enslaved} मिलियन गुलाम` });
+    const bars = [
+      bar(ub, { w: 1.2, d: 1.2, pal: 'blue', name: "यूनियन की आबादी", x: X - 4, y: 0.06 }), bar(rb, { w: 1.2, d: 1.2, pal: 'red', name: "कॉन्फ़ेडरेसी की आज़ाद आबादी", x: X - 2.4, y: 0.06 }),
+      bar(rb, { w: 1.2, d: 1.2, pal: 'dark', name: "कॉन्फ़ेडरेसी में गुलाम लोग", x: X - 2.4, y: 0.06 }),
+      bar(ub, { w: 1.2, d: 1.2, pal: 'blue', name: "कारखाने के सामान में यूनियन का हिस्सा", x: X + 2.4, y: 0.06 }), bar(rb, { w: 1.2, d: 1.2, pal: 'red', name: "कारखाने के सामान में कॉन्फ़ेडरेसी का हिस्सा", x: X + 4, y: 0.06 })];
+    const P = H, F = H * 25 / 100;                             // population: 0.3 per million; factory share: 0.3 per 4%
+    labels.push(mark("लोग (मिलियन में)", V(X - 3.2, -0.4, 2.0)), mark("कारखाने का सामान (%)", V(X + 3.2, -0.4, 2.0)),
+      mark(`${M.SIDES.unionPop}`, () => V(X - 4, M.SIDES.unionPop * P * M.sidesK(now) + 0.5, 0)), mark(`${M.SIDES.csaPop}`, () => V(X - 2.4, M.SIDES.csaPop * P * M.sidesK(now) + 0.5, 0)),
+      mark(`${M.SIDES.unionMfg}%`, () => V(X + 2.4, M.SIDES.unionMfg * F * M.sidesK(now) + 0.5, 0)), mark(`${100 - M.SIDES.unionMfg}%`, () => V(X + 4, (100 - M.SIDES.unionMfg) * F * M.sidesK(now) + 0.5, 0)),
+      mark('enslaved', V(X - 1.3, 0.6, 0.8), 'tick'));
+    ups.push(s => {
+      const k = M.sidesK(s.c), en = M.SIDES.enslaved * P * k;
+      bars[0].set(M.SIDES.unionPop * P * k);
+      bars[2].set(en); bars[1].set((M.SIDES.csaPop - M.SIDES.enslaved) * P * k); bars[1].position.y += en;
+      bars[3].set(M.SIDES.unionMfg * F * k); bars[4].set((100 - M.SIDES.unionMfg) * F * k);
+    });
+  }
+
+  return { labels, update: (s, look) => { now = s.c; for (const f of ups) f(s, look); } };
+}

@@ -1,0 +1,76 @@
+// Chapter 9: electrostatics, on the shared book.
+import { startBook } from '../engine/book.js';
+import { buildWorld } from './world.js';
+import { PAGES, PLATES, CH, RANGE } from './pages.js';
+import * as M from './model.js';
+
+const f = (x, n = 2) => (x < -1e-9 ? '−' : '') + Math.abs(x).toFixed(n);
+let own = false;   // a question's own numbers are in force: the page charts (drawn for the lesson's) hide their cursors
+
+startBook({
+  no: 9, PAGES, PLATES, clock0: 0,
+  lookKeys: [],
+  buildWorld(E) {
+    const W = buildWorld(E);
+    return { update: s => W.update(s), labels: W.labels, setMarks: W.setMarks };
+  },
+  state: (clock, reduced) => {
+    const c = reduced ? 3.2 : clock;
+    const pl = M.loop(c, M.PLATES.show * 1.45);
+    return {
+      clock: c,
+      induce: M.induce(reduced ? 6.5 : c % (M.INDUCE.run + M.REST)),
+      balloonGap: M.balloonGap(c), pairR: M.pairR(c), lineX: M.lineX(c), testR: M.testR(c),
+      dipoleX: M.dipoleX(c), dipoleY: M.dipoleY(c), rodA: M.rodA(c), rodB: M.rodB(c), ringZ: M.ringZ(c),
+      plates: { t: pl.t / M.PLATES.show * M.PLATES.tCross },     // real seconds: 4 ns shown in 3.2 s
+    };
+  },
+  // ---------- questions (premium): the numbers, and the state at one physics time ----------
+  setParams: (p = {}) => { M.setParams(p); own = Object.keys(p).length > 0; },
+  // every scene at physics time t, in seconds (plates: in ns, the electron's own time)
+  stateAt: t => ({
+    clock: t, induce: M.induce(t),
+    balloonGap: M.balloonGap(t), pairR: M.pairR(t), lineX: M.lineX(t), testR: M.testR(t),
+    dipoleX: M.dipoleX(t), dipoleY: M.dipoleY(t), rodA: M.rodA(t), rodB: M.rodB(t), ringZ: M.ringZ(t),
+    plates: { t: Math.min(t * 1e-9, M.PLATES.run) },
+  }),
+  // physics seconds (plates: ns) per real second, by scene, as the lesson shows them; and how long one run lasts
+  rate: scene => scene === 'plates' ? M.PLATES.tCross * 1e9 / M.PLATES.show : M.SLOW,
+  runOf: scene => ({ atoms: M.ORBIT_T, induce: M.INDUCE.run, coulomb: M.PAIR.T, line: M.LINE.T, point: M.POINT.T, dipole: M.DIPOLE.T,
+    rod: M.RODE.T, ring: M.RING.T, plates: M.PLATES.run * 1e9 })[scene],
+  readout(s, page) {
+    switch (page.scene) {
+      case 'atoms': return `उदासीन 0   आयन −1e   आयन +1e
+1 e = 1.60 × 10⁻¹⁹ C`;
+      case 'induce': { const st = s.induce; return `${st.stage}
+गोला ${f(st.Qnet / M.nC)} nC   छड़ ${st.rod ? f(st.dTip * 100, 0) + " cm दूर" : 'gone'}`; }
+      case 'coulomb': return `r ${f(s.pairR * 100, 1)} cm
+प्रत्येक पर F ${f(M.coulomb(M.PAIR.q1, M.PAIR.q2, s.pairR))} N, आकर्षण`;
+      case 'line': { const r = M.lineForces(s.lineX); return `x ${f(s.lineX * 100, 1)} cm   F_A ${f(r.FA[0], 3)} N   F_B ${f(r.FB[0], 3)} N
+ΣF ${f(r.net[0], 3)} N`; }
+      case 'point': { const E = M.pointMag(M.POINT.Q, s.testR); return `r ${f(s.testR * 100, 1)} cm   E ${f(E, 0)} N/C
+F = q₀E = ${f(M.POINT.q0 * E * 1e9, 1)} × 10⁻⁹ N`; }
+      case 'dipole': return `अक्ष x ${f(s.dipoleX * 100, 1)} cm: E ${f(M.dipoleAxis(s.dipoleX), 0)} N/C
+समद्विभाजक y ${f(s.dipoleY * 100, 1)} cm: E ${f(M.dipoleBisector(s.dipoleY), 0)} N/C`;
+      case 'rod': return `अक्ष a ${f(s.rodA * 100, 1)} cm: E ${f(M.rodAxis(s.rodA), 0)} N/C
+समद्विभाजक a ${f(s.rodB * 100, 1)} cm: E ${f(M.rodBisector(s.rodB), 0)} N/C`;
+      case 'ring': return `z ${f(s.ringZ * 100, 1)} cm   E ${f(M.ringAxis(s.ringZ), 0)} N/C
+शिखर ${f(M.ringAxis(M.RING_ZMAX), 0)} N/C, ${f(M.RING_ZMAX * 100, 1)} cm पर`;
+      case 'plates': { const e = M.electron(s.plates.t); return `t ${f(s.plates.t * 1e9)} ns   x ${f(e.x * 100)} cm   y ${f(e.y * 1000)} mm
+${e.inside ? `a ${(M.PLATES.a / 1e14).toFixed(2)} × 10¹⁴ m/s² ऊपर की ओर` : "प्लेटों के बाद: सरल रेखा"}`; }
+    }
+    return '';
+  },
+  onFrame(s, sheets) {
+    const put = (key, x, y) => { const r = RANGE[key]; for (const el of sheets) el.querySelectorAll(`circle[data-cursor="${key}"]`).forEach(c => { c.setAttribute('cx', CH.sx(Math.min(Math.max(x, r.x0), r.x1), r.x0, r.x1)); c.setAttribute('cy', CH.sy(Math.min(Math.max(y, r.y0), r.y1), r.y0, r.y1)); c.style.visibility = own ? 'hidden' : ''; }); };
+    const tI = s.clock % (M.INDUCE.run + M.REST);
+    put('induce', tI, s.induce.Qnet / M.nC);
+    put('coulomb', s.pairR * 100, M.coulomb(M.PAIR.q1, M.PAIR.q2, s.pairR));
+    put('line', s.lineX * 100, M.lineForces(s.lineX).net[0]);
+    put('field', s.testR * 100, M.pointMag(M.POINT.Q, s.testR) / 1000);
+    put('dipole', s.dipoleX * 100, M.dipoleAxis(s.dipoleX) / 1000);
+    put('rod', s.rodA * 100, M.rodAxis(s.rodA) / 1000);
+    put('ring', s.ringZ * 100, M.ringAxis(s.ringZ) / 1000);
+    const e = M.electron(s.plates.t); put('plates', e.x * 100, e.y * 1000);
+  },
+});

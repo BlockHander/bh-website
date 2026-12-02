@@ -1,0 +1,360 @@
+// Revolution and the Constitution, 1754–1800: every date, number and name the pages, figure, readout, plates and
+// questions use. Pure functions of the clock; each scene has a run (seconds) and every loop closes on itself.
+// Dates are decimal years (yr(1776, 7, 4)); places are [lon, lat].
+const TAU = 2 * Math.PI;
+export const frac = x => x - Math.floor(x);
+export const clamp01 = x => Math.min(Math.max(x, 0), 1);
+export const smooth = (a, b, x) => { const u = clamp01((x - a) / (b - a)); return u * u * (3 - 2 * u); };
+// a smooth back-and-forth between a and b, once every p seconds
+export const sweep = (c, a, b, p) => a + (b - a) * (1 - Math.cos(TAU * c / p)) / 2;
+const DAYS = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
+export const yr = (y, m = 1, d = 1) => y + (DAYS[m - 1] + d - 1) / 365;
+const MON = ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"];
+// a decimal year back to a month and year ('June 1788')
+export const monthOf = y => `${MON[Math.min(11, Math.floor(frac(y) * 12))]} ${Math.floor(y)}`;
+export const fmt = n => n.toLocaleString('en-US');
+// the step of a list [[date, …], …] in force at time y (the last one begun)
+export const at = (list, y) => { let s = null; for (const e of list) if (y >= e[0]) s = e; return s; };
+// a path of keyframes [[year, lon, lat], …] at year y: [lon, lat], or null outside it
+export function along(keys, y) {
+  if (y < keys[0][0] || y > keys[keys.length - 1][0]) return null;
+  for (let i = 1; i < keys.length; i++) if (y <= keys[i][0]) {
+    const [a, b] = [keys[i - 1], keys[i]], u = b[0] > a[0] ? smooth(0, 1, (y - a[0]) / (b[0] - a[0])) : 1;
+    return [a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u];
+  }
+  return [keys[keys.length - 1][1], keys[keys.length - 1][2]];
+}
+
+// ---------- page 0, the cover: Franklin's “Join, or Die” (Pennsylvania Gazette, May 9, 1754) ----------
+// the woodcut's eight pieces, head to tail (Delaware went with Pennsylvania; Georgia was left off)
+export const SNAKE = { date: "1754年5月9日", paper: "《宾夕法尼亚公报》", run: 14,
+  parts: ['N.E.', 'N.Y.', 'N.J.', 'P.', 'M.', 'V.', 'N.C.', 'S.C.'],
+  names: ["新英格兰", "纽约", "新泽西", "宾夕法尼亚", "马里兰", "弗吉尼亚", "北卡罗来纳", "南卡罗来纳"] };
+export const snakeU = c => frac(c / SNAKE.run);
+// piece k (0 the head) joins in turn from the head down, and comes apart again tail first: 0 cut apart, 1 joined
+export const snakePiece = (c, k) => { const u = snakeU(c); return smooth(0.1 + 0.045 * k, 0.32 + 0.045 * k, u) * (1 - smooth(0.8 + 0.012 * (7 - k), 0.9 + 0.012 * (7 - k), u)); };
+export const snakeJoin = c => Math.min(...SNAKE.parts.map((_, k) => snakePiece(c, k)));   // the whole snake: joined only when every piece is
+// the chapter's arc in one table (page 0)
+export const ARC = [
+  ['1754–1763', "七年战争：英国把法国逐出北美"],
+  ['1763–1775', "英国对殖民地征税并加强管控；殖民者反抗"],
+  ['1775–1783', "独立战争；1776年宣布独立"],
+  ['1781–1789', "《邦联条例》"],
+  ['1787–1791', "宪法起草、批准和修正（《权利法案》）"],
+  ['1789–1800', "华盛顿和亚当斯建立新政府；最初的政党"],
+];
+
+// ---------- 3.2 the Seven Years' War in North America ----------
+// claims are drawn by rules over the map's tiles (world.js), along these two lines. The divide is approximate: the
+// Appalachian crest, which the Proclamation of 1763 made the limit of settlement.
+export const DIVIDE = [[30.5, -82.2], [32.0, -82.9], [33.5, -83.5], [34.8, -83.3], [36.0, -82.0], [37.2, -80.6], [38.6, -79.6], [40.0, -78.7],
+  [41.0, -77.6], [42.0, -76.0], [43.0, -74.8], [44.0, -73.6], [45.0, -71.6], [45.6, -70.5], [46.3, -69.4], [47.5, -68.0]];   // [lat, lon]
+export const MISSISSIPPI = [[29.0, -89.3], [30.0, -91.2], [31.0, -91.6], [33.0, -91.1], [35.0, -90.1], [37.0, -89.2], [39.0, -90.4], [41.0, -91.0],
+  [43.0, -91.2], [45.0, -92.9], [47.2, -95.2], [53, -95.2]];
+export const lonAt = (line, lat) => {
+  if (lat <= line[0][0]) return line[0][1];
+  for (let i = 1; i < line.length; i++) if (lat <= line[i][0]) { const [a, b] = [line[i - 1], line[i]]; return a[1] + (b[1] - a[1]) * (lat - a[0]) / (b[0] - a[0]); }
+  return line[line.length - 1][1];
+};
+export const SYW = { from: yr(1754, 5, 1), to: yr(1763, 12, 1), run: 40,
+  debt: [75, 130],           // British national debt, £ millions, about, before and after the war (sources give 72–75 and 123–133)
+  troops: 10000,             // the standing army Britain kept in North America after 1763
+};
+export const sywYear = c => sweep(c, SYW.from, SYW.to, SYW.run);
+// when territory changed hands (for the tiles that did)
+export const TRANSFER = { louisbourg: yr(1758, 7, 26), duquesne: yr(1758, 11, 25), niagara: yr(1759, 7, 26), quebec: yr(1759, 9, 13),
+  montreal: yr(1760, 9, 8), fontainebleau: yr(1762, 11, 3), paris: yr(1763, 2, 10), proclamation: yr(1763, 10, 7) };
+// where each transfer spread from (the tiles that changed hands turn over outward from here): [lon, lat]
+export const TRANSFER_AT = { louisbourg: [-60.0, 45.9], duquesne: [-80.0, 40.44], niagara: [-79.06, 43.26], quebec: [-71.21, 46.81], montreal: [-73.57, 45.5],
+  fontainebleau: [-90.07, 29.95], paris: [-80.0, 40.44] };
+// British campaigns drawn on the map: [lon, lat] waypoints; set out (from), arrive, and the end (a defeat, a surrender)
+export const CAMPAIGNS = [
+  { name: "布拉多克，1755年", kind: 'army', from: yr(1755, 5, 29), arrive: yr(1755, 7, 9), to: yr(1755, 7, 9),            // from Fort Cumberland to the Monongahela
+    pts: [[-78.76, 39.65], [-79.2, 39.8], [-79.6, 40.1], [-79.87, 40.41]] },
+  { name: "福布斯，1758年", kind: 'army', from: yr(1758, 7, 1), arrive: yr(1758, 11, 25), to: yr(1758, 11, 25),           // (about) Carlisle, Raystown, Loyalhanna, the forks of the Ohio
+    pts: [[-77.19, 40.2], [-78.5, 40.02], [-79.24, 40.24], [-80.0, 40.44]] },
+  { name: "沃尔夫，1759年", kind: 'ship', from: yr(1759, 6, 4), arrive: yr(1759, 6, 27), to: yr(1759, 9, 13),             // Louisbourg up the St. Lawrence to Quebec; the siege to September 13
+    pts: [[-60.0, 45.9], [-60.4, 47.2], [-64.3, 49.1], [-67.6, 48.9], [-70.0, 47.6], [-71.21, 46.81]] },
+  { name: "阿默斯特，1760年", kind: 'army', from: yr(1760, 8, 10), arrive: yr(1760, 9, 6), to: TRANSFER.montreal,          // Oswego down the St. Lawrence to Montreal
+    pts: [[-76.51, 43.46], [-75.8, 44.3], [-74.8, 44.95], [-73.57, 45.5]] },
+];
+export const SYW_EVENTS = [
+  [yr(1754, 5, 28), "朱蒙维尔峡谷和必需堡", -79.6, 39.85, "年轻的乔治·华盛顿率领弗吉尼亚民兵伏击了一队法国人（5月28日）；法军迫使他交出必需堡（7月3日）。战争开始。"],
+  [yr(1754, 6, 19), "奥尔巴尼会议", -73.76, 42.65, "七个殖民地举行会议；富兰克林提出设立共同议会的奥尔巴尼联盟计划，遭到各殖民地议会和英国的一致拒绝。"],
+  [yr(1755, 7, 9), "布拉多克的失败", -79.87, 40.41, "法国和印第安人联军在迪凯纳堡附近击溃了布拉多克将军的英军。"],
+  [TRANSFER.louisbourg, "路易斯堡", -60.0, 45.9, "英军夺取了布雷顿角岛上的法国要塞（1758年7月），打开了圣劳伦斯河的通道。"],
+  [TRANSFER.duquesne, "杜肯堡", -80.0, 40.44, "法军放弃俄亥俄河分叉处的堡垒；英军将其重建为皮特堡。"],
+  [TRANSFER.quebec, "魁北克", -71.21, 46.81, "沃尔夫在亚伯拉罕平原击败蒙卡尔姆（1759年9月13日）；魁北克投降。"],
+  [TRANSFER.montreal, "蒙特利尔", -73.57, 45.5, "蒙特利尔投降（1760年9月）：新法兰西落入英国之手。"],
+  [TRANSFER.paris, "《巴黎条约》", null, null, "法国把加拿大及其在密西西比河以东的土地让给英国；西班牙把佛罗里达让给英国。法国此前已把河西的路易斯安那和新奥尔良割让给西班牙（1762年）。"],
+  [yr(1763, 5, 7), "庞蒂亚克战争", -83.05, 42.33, "庞蒂亚克（渥太华族）与结盟的各部族从1763年5月起攻击五大湖周围的英国堡垒。"],
+  [TRANSFER.proclamation, "1763年公告", null, null, "英国王室禁止殖民者在阿巴拉契亚分水岭以西定居。"],
+];
+
+// ---------- 3.3 taxation without representation: the acts and the answers, 1763–1775 ----------
+// kind: 'act' a British measure (red), 'resp' a colonial response (blue)
+export const ACTS = [
+  { key: 'sugar', y: yr(1764, 4, 5), kind: 'act', name: "《糖税法》", note: "把外国糖蜜的关税从每加仑6便士降到3便士，但严格执行；走私者由海事法庭审判，没有陪审团" },
+  { key: 'stamp', y: yr(1765, 3, 22), kind: 'act', name: "《印花税法》", note: "对印刷品直接征税：报纸、法律文件、执照、纸牌；自1765年11月1日起生效" },
+  { key: 'stampcongress', y: yr(1765, 10, 7), kind: 'resp', name: "印花税法大会", note: "九个殖民地；其《权利和不满宣言》（10月19日）否认议会有权向他们征税" },
+  { key: 'declaratory', y: yr(1766, 3, 18), kind: 'act', name: "废除；《宣示法》", note: "《印花税法》被废除，同一天议会宣布它可以“在一切情形下”约束殖民地" },
+  { key: 'townshend', y: yr(1767, 6, 29), kind: 'act', name: "《汤森法案》", note: "对进口的玻璃、铅、油漆、纸和茶叶征税，用来支付王室总督和法官的薪俸" },
+  { key: 'boycott', y: yr(1768, 8, 1), kind: 'resp', name: "不进口", note: "商人们约定不进口英国货；自由之女纺织土布" },
+  { key: 'massacre', y: yr(1770, 3, 5), kind: 'resp', name: "波士顿惨案", note: "士兵向人群开枪：五人死亡，其中有克里斯珀斯·阿塔克斯" },
+  { key: 'committees', y: yr(1772, 11, 2), kind: 'resp', name: "通讯委员会", note: "波士顿的委员会（1772年），然后是各殖民地之间的委员会（1773年）：共享各殖民地的消息和计划" },
+  { key: 'tea', y: yr(1773, 12, 16), kind: 'resp', name: "波士顿倾茶事件", note: "342箱东印度公司的茶叶被倒入波士顿港" },
+  { key: 'coercive', y: yr(1774, 3, 31), kind: 'act', name: "《强制法令》", note: "波士顿港被封闭；马萨诸塞的特许状政府被削弱；官员的审判被移走；军队驻扎民宅" },
+  { key: 'continental', y: yr(1774, 9, 5), kind: 'resp', name: "第一届大陆会议", note: "十二个殖民地（佐治亚除外）；大陆协会：由地方委员会执行的抵制" },
+  { key: 'lexington', y: yr(1775, 4, 19), kind: 'resp', name: "列克星敦和康科德", note: "民兵与前来收缴武器的英军遭遇：战争开始" },
+];
+export const TAX = { from: 1763.6, to: 1775.7, run: 30, chests: 342, killed: 5, sugarOld: 6, sugarNew: 3, colonies: 9,
+  soldiers: 8 };   // the soldiers of the 29th Regiment under Captain Preston who fired on King Street (all eight tried; two convicted of manslaughter)
+export const taxYear = c => TAX.from + (TAX.to - TAX.from) * smooth(0.02, 0.86, frac(c / TAX.run));
+
+// ---------- 3.4 the ideas: Common Sense and the Declaration ----------
+export const PRESS = { run: 10, pulls: 5,                       // pulls of the press per loop
+  cs: { date: "1776年1月10日", pages: 47, claim: 120000, claimMonths: 3, low: 75000 },   // Paine's claim; skeptics' upper limit (Loughran 2007, Raphael 2013)
+  dunlap: { date: "1776年7月4—5日", printed: 200, survive: 26 },   // the first printing of the Declaration: about 200 broadsides (Library of Congress)
+  books: [["洛克", "《政府论两篇》", 1689], ["孟德斯鸠", "《论法的精神》", 1748], ['Paine', "《常识》", 1776]] };
+export const pressU = c => frac(c / PRESS.run * PRESS.pulls);   // within one pull
+export const pulls = c => Math.floor(c / PRESS.run * PRESS.pulls);
+export const DECL = { adopted: "1776年7月4日", lee: "1776年7月2日", grievances: 27 };
+
+// ---------- 3.5 the Revolutionary War, 1775–1781 ----------
+export const WAR = { from: yr(1775, 4, 1), to: yr(1781, 11, 10), run: 64,
+  yorktown: { surrendered: 8000 },        // Cornwallis's soldiers and sailors, October 19, 1781, about (7,087 officers and men, with ~900 seamen)
+  valley: { died: 2000, of: 12000 },      // deaths at Valley Forge, winter 1777–78 (NPS: “almost 2,000”)
+  charleston: 5000,                       // Patriots captured at Charleston, May 1780 (about)
+  loyalists: [60000, 80000],              // Loyalists who left the United States (estimates; Jasanoff 2011: ~60,000 with 15,000 enslaved people)
+};
+export const warYear = c => sweep(c, WAR.from, WAR.to, WAR.run);
+// British-held ground: [name, lon, lat, radius°, from, to]
+export const OCCUPIED = [
+  ["Boston", -71.06, 42.36, 0.32, WAR.from, yr(1776, 3, 17)],
+  ["纽约", -73.97, 40.72, 0.55, yr(1776, 8, 27), yr(1783, 11, 25)],
+  ["纽波特", -71.31, 41.49, 0.28, yr(1776, 12, 8), yr(1779, 10, 25)],
+  ["费城", -75.16, 39.95, 0.42, yr(1777, 9, 26), yr(1778, 6, 18)],
+  ["佐治亚", -81.6, 32.4, 1.25, yr(1778, 12, 29), yr(1782, 7, 11)],
+  ["查尔斯顿", -79.93, 32.78, 0.6, yr(1780, 5, 12), yr(1782, 12, 14)],
+  ["南卡罗来纳内陆", -80.9, 34.2, 1.25, yr(1780, 6, 1), yr(1781, 6, 15)],
+  ["弗吉尼亚", -76.6, 37.15, 0.5, yr(1781, 5, 20), yr(1781, 10, 19)],
+];
+export const occupiedAt = (lon, lat, y) => OCCUPIED.some(([, a, b, r, f, t]) => y >= f && y < t && Math.hypot((lon - a) * Math.cos(lat * Math.PI / 180), lat - b) < r);
+export const BATTLES = [
+  [yr(1775, 4, 19), "列克星敦和康科德", -71.32, 42.46],
+  [yr(1775, 5, 10), "提康德罗加", -73.39, 43.84],
+  [yr(1775, 6, 17), "邦克山", -71.06, 42.38],
+  [yr(1775, 12, 31), "魁北克", -71.21, 46.81],
+  [yr(1776, 8, 27), "长岛", -73.95, 40.64],
+  [yr(1776, 12, 26), "特伦顿", -74.76, 40.22],
+  [yr(1777, 9, 11), "布兰迪万", -75.59, 39.88],
+  [yr(1777, 10, 17), "萨拉托加", -73.64, 43.01],
+  [yr(1777, 12, 19), "福吉谷", -75.45, 40.1],
+  [yr(1778, 6, 28), "蒙茅斯", -74.32, 40.26],
+  [yr(1778, 12, 29), "萨凡纳", -81.09, 32.08],
+  [yr(1780, 5, 12), "查尔斯顿", -79.93, 32.78],
+  [yr(1780, 8, 16), "卡姆登", -80.6, 34.25],
+  [yr(1780, 10, 7), "国王山", -81.39, 35.14],
+  [yr(1781, 1, 17), "考彭斯", -81.82, 35.14],
+  [yr(1781, 3, 15), "吉尔福德县府", -79.84, 36.13],
+  [yr(1781, 9, 5), "海角海战", -75.85, 36.95],
+  [yr(1781, 10, 19), "约克镇", -76.51, 37.24],
+];
+export const WAR_NOTES = [
+  [WAR.from, "列克星敦和康科德：战争开始"],
+  [yr(1775, 6, 17), "邦克山；华盛顿在剑桥就任统帅"],
+  [yr(1776, 3, 17), "英军撤离波士顿"],
+  [yr(1776, 7, 4), "宣布独立"],
+  [yr(1776, 8, 27), "长岛：豪夺取纽约"],
+  [yr(1776, 12, 26), "特伦顿：华盛顿渡过特拉华河"],
+  [yr(1777, 9, 26), "豪夺取费城"],
+  [yr(1777, 10, 17), "萨拉托加：伯戈因投降"],
+  [yr(1777, 12, 19), "在福吉谷过冬"],
+  [yr(1778, 2, 6), "与法国结盟"],
+  [yr(1778, 6, 18), "英军撤离费城"],
+  [yr(1778, 12, 29), "南方战略：萨凡纳被攻占"],
+  [yr(1780, 5, 12), "查尔斯顿陷落"],
+  [yr(1780, 10, 7), "国王山"],
+  [yr(1781, 1, 17), "考彭斯"],
+  [yr(1781, 5, 20), "康沃利斯进军弗吉尼亚"],
+  [yr(1781, 8, 19), "华盛顿和罗尚博向南进军"],
+  [yr(1781, 9, 5), "法国舰队控制切萨皮克湾"],
+  [yr(1781, 10, 19), "康沃利斯在约克镇投降"],
+];
+// armies and fleets: keyframes [year, lon, lat]
+export const MOVES = {
+  washington: [[WAR.from, -71.12, 42.38], [yr(1776, 3, 17), -71.12, 42.38], [yr(1776, 4, 13), -73.98, 40.76], [yr(1776, 9, 15), -73.98, 40.8], [yr(1776, 10, 28), -73.76, 41.03],
+    [yr(1776, 11, 25), -74.4, 40.55], [yr(1776, 12, 10), -74.95, 40.2], [yr(1776, 12, 26), -74.76, 40.22], [yr(1777, 1, 6), -74.48, 40.8], [yr(1777, 7, 20), -74.48, 40.8],
+    [yr(1777, 9, 11), -75.59, 39.88], [yr(1777, 10, 4), -75.18, 40.05], [yr(1777, 12, 19), -75.45, 40.1], [yr(1778, 6, 19), -75.45, 40.1], [yr(1778, 6, 28), -74.32, 40.26],
+    [yr(1778, 8, 10), -73.96, 41.39], [yr(1781, 8, 19), -73.96, 41.39], [yr(1781, 9, 2), -75.16, 39.95], [yr(1781, 9, 9), -76.08, 39.55], [yr(1781, 9, 26), -76.7, 37.27], [WAR.to, -76.55, 37.2]],
+  howe: [[WAR.from, -71.06, 42.36], [yr(1776, 3, 17), -71.06, 42.36], [yr(1776, 4, 10), -65.2, 43.6], [yr(1776, 6, 10), -65.2, 43.6], [yr(1776, 7, 3), -74.1, 40.58],
+    [yr(1776, 9, 15), -73.98, 40.76], [yr(1777, 7, 23), -73.98, 40.72], [yr(1777, 8, 5), -74.0, 38.6], [yr(1777, 8, 25), -75.85, 39.55], [yr(1777, 9, 11), -75.59, 39.88],
+    [yr(1777, 9, 26), -75.16, 39.95], [yr(1778, 6, 18), -75.16, 39.95], [yr(1778, 6, 28), -74.32, 40.26], [yr(1778, 7, 6), -73.98, 40.72], [WAR.to, -73.98, 40.72]],
+  burgoyne: [[yr(1777, 6, 13), -73.3, 45.2], [yr(1777, 7, 6), -73.39, 43.84], [yr(1777, 7, 30), -73.58, 43.27], [yr(1777, 9, 19), -73.64, 43.01], [yr(1777, 10, 17), -73.64, 43.01]],
+  cornwallis: [[yr(1780, 5, 12), -79.93, 32.78], [yr(1780, 8, 16), -80.6, 34.25], [yr(1780, 9, 26), -80.84, 35.23], [yr(1781, 1, 10), -81.0, 34.9], [yr(1781, 3, 15), -79.84, 36.13],
+    [yr(1781, 4, 7), -77.94, 34.23], [yr(1781, 5, 20), -77.4, 37.22], [yr(1781, 8, 2), -76.51, 37.24], [yr(1781, 10, 19), -76.51, 37.24]],
+  greene: [[yr(1780, 12, 2), -80.84, 35.23], [yr(1781, 2, 14), -79.6, 36.55], [yr(1781, 3, 15), -79.84, 36.13], [yr(1781, 4, 25), -80.6, 34.27], [yr(1781, 9, 8), -80.06, 33.4], [WAR.to, -80.06, 33.4]],
+  rochambeau: [[yr(1780, 7, 11), -71.31, 41.49], [yr(1781, 6, 10), -71.31, 41.49], [yr(1781, 7, 6), -73.85, 41.1], [yr(1781, 8, 19), -73.85, 41.1], [yr(1781, 9, 3), -75.2, 39.9],
+    [yr(1781, 9, 10), -76.1, 39.5], [yr(1781, 9, 26), -76.78, 37.3], [WAR.to, -76.6, 37.22]],
+  degrasse: [[yr(1781, 8, 15), -70.5, 32.2], [yr(1781, 8, 30), -76.0, 36.98], [WAR.to, -76.0, 36.98]],
+  graves: [[yr(1781, 8, 31), -73.8, 40.3], [yr(1781, 9, 5), -75.6, 36.92], [yr(1781, 9, 13), -74.6, 37.8], [yr(1781, 9, 20), -73.9, 40.35], [WAR.to, -73.9, 40.35]],
+};
+
+// ---------- 3.6 the Revolution's ideals at home: slavery ended in the North, state by state ----------
+// year it was abolished or put on a path to abolition, and how (Vermont was not yet a state)
+export const ABOLITION = [
+  ['VT', yr(1777, 7, 8), "1777年宪法（成年人）"],
+  ['PA', yr(1780, 3, 1), "渐进废奴法"],
+  ['MA', yr(1783, 4, 1), "法院判决（夸克·沃克案，1781—83年）"],
+  ['NH', yr(1783, 6, 1), "宪法被解读为终结了奴隶制；奴隶制逐渐消减"],
+  ['CT', yr(1784, 3, 1), "渐进废奴法"],
+  ['RI', yr(1784, 3, 1), "渐进废奴法"],
+  ['NY', yr(1799, 3, 29), "渐进废奴法"],
+  ['NJ', yr(1804, 2, 15), "渐进废奴法"],
+];
+export const ABOL = { from: 1776.0, to: 1805.0, run: 30, nwo: yr(1787, 7, 13), pa: yr(1780, 3, 1), ny: 1827 };
+export const abolYear = c => sweep(c, ABOL.from, ABOL.to, ABOL.run);
+export const SLAVE_STATES = ['DE', 'MD', 'VA', 'WV', 'KY', 'NC', 'TN', 'SC', 'GA'];
+export const GLOBAL = [
+  ["法国", 1789, "《人权和公民权宣言》（1789年8月）；参加过美国独立战争的拉法耶特在杰斐逊的建议下起草了它"],
+  ['Haiti', 1791, "圣多明各的奴隶起义（1791年）；杜桑·卢维杜尔；1804年独立，第一个黑人共和国"],
+  ["拉丁美洲", 1810, "反对西班牙的独立运动，1810年代—1820年代；西蒙·玻利瓦尔"],
+];
+
+// ---------- 3.7 the Articles of Confederation and the western lands ----------
+export const ARTICLES = { adopted: yr(1777, 11, 15), ratified: yr(1781, 3, 1), major: 9, amend: 13, states: 13, run: 20 };
+export const STATES13 = ['NH', 'MA', 'RI', 'CT', 'NY', 'NJ', 'PA', 'DE', 'MD', 'VA', 'NC', 'SC', 'GA'];
+export const IMPOST = { rate: 5, year: 1781, refused: 'RI', refusedYear: 1782 };   // a 5% import duty for Congress; Rhode Island alone said no
+// the loop: an amendment (needs 13) then an ordinary major measure (needs 9); k states vote yes in turn
+export const artU = c => frac(c / ARTICLES.run);
+export function artVote(c) {
+  const u = artU(c), half = u < 0.5, v = half ? u / 0.5 : (u - 0.5) / 0.5;
+  const need = half ? ARTICLES.amend : ARTICLES.major, cast = half ? 12 : ARTICLES.major;   // the impost: all but Rhode Island
+  const k = Math.min(cast, Math.floor(smooth(0.05, 0.75, v) * (cast + 0.999)));
+  return { half, v, need, cast, yes: k, kf: smooth(0.05, 0.75, v) * (cast + 0.999), done: v > 0.78, passed: k >= need };   // kf: the count, continuous
+}
+export const LAND = { year: 1785, township: 6, sections: 36, acres: 640, school: 16, price: 1, run: 20 };   // Land Ordinance, May 20, 1785
+export const NWO = { date: "1787年7月13日", assembly: 5000, statehood: 60000, states: [3, 5] };
+export const SHAYS = { from: yr(1786, 8, 29), armory: "1787年1月25日", place: "斯普林菲尔德" };   // courts closed from August 1786; the attack on the federal arsenal
+
+// ---------- 3.8 the Convention and ratification ----------
+export const CONVENTION = { opened: "1787年5月25日", signed: "1787年9月17日", delegates: 55, signers: 39, compromise: "1787年7月16日", slaveTrade: 1808 };
+// the House as the Constitution first allotted it (Art. I, §2), until a census: 65 seats
+export const HOUSE_1787 = { NH: 3, MA: 8, RI: 1, CT: 5, NY: 6, NJ: 4, PA: 8, DE: 1, MD: 6, VA: 10, NC: 5, SC: 5, GA: 3 };
+export const sum = o => Object.values(o).reduce((a, b) => a + b, 0);
+// ratification: [state, date, yes, no] (Documentary History of the Ratification; NARA)
+export const RATIFY = [
+  ['DE', yr(1787, 12, 7), 30, 0], ['PA', yr(1787, 12, 12), 46, 23], ['NJ', yr(1787, 12, 18), 38, 0], ['GA', yr(1788, 1, 2), 26, 0],
+  ['CT', yr(1788, 1, 9), 128, 40], ['MA', yr(1788, 2, 6), 187, 168], ['MD', yr(1788, 4, 28), 63, 11], ['SC', yr(1788, 5, 23), 149, 73],
+  ['NH', yr(1788, 6, 21), 57, 47], ['VA', yr(1788, 6, 25), 89, 79], ['NY', yr(1788, 7, 26), 30, 27], ['NC', yr(1789, 11, 21), 194, 77], ['RI', yr(1790, 5, 29), 34, 32],
+];
+export const RATIFY_DAY = ["1787年12月7日", "1787年12月12日", "1787年12月18日", "1788年1月2日", "1788年1月9日", "1788年2月6日", "1788年4月28日",
+  "1788年5月23日", "1788年6月21日", "1788年6月25日", "1788年7月26日", "1789年11月21日", "1790年5月29日"];
+// refusals before they ratified: North Carolina's first convention adjourned without ratifying; Rhode Island's voters rejected it
+export const REFUSED = { NC: yr(1788, 8, 2), RI: yr(1788, 3, 24) };
+export const RAT = { from: yr(1787, 11, 15), to: yr(1790, 7, 1), run: 36, needed: 9, inForce: "1789年3月4日", billProposed: "1789年9月25日", billRatified: "1791年12月15日" };
+export const ratYear = c => sweep(c, RAT.from, RAT.to, RAT.run);
+export const ratifiedBy = y => RATIFY.filter(r => y >= r[1]).length;
+export const FEDERALIST = { essays: 85, hamilton: 51, madison: 29, jay: 5, from: 1787, to: 1788 };
+
+// ---------- 3.9 the Constitution: the House as first apportioned by the census, the Senate, the checks ----------
+// 1790 census, total and enslaved, by the states of 1792 (Massachusetts with Maine; Census Bureau)
+export const CENSUS_1790 = {
+  NH: [141885, 158], MA: [475327, 0], RI: [68825, 948], CT: [237946, 2764], VT: [85539, 0], NY: [340120, 21324], NJ: [184139, 11423], PA: [434373, 3737],
+  DE: [59094, 8887], MD: [319728, 103036], VA: [747610, 292627], KY: [73677, 12430], NC: [393751, 100572], SC: [249073, 107094], GA: [82548, 29264],
+};
+export const RATIO = 33000;                                       // one representative per 33,000 (Apportionment Act of 1792)
+export const fedPop = ([tot, sl]) => tot - sl + 0.6 * sl;          // free persons and three-fifths of “all other Persons”
+export const SEATS = Object.fromEntries(Object.entries(CENSUS_1790).map(([s, p]) => [s, Math.floor(fedPop(p) / RATIO)]));
+export const SEATS_FREE = Object.fromEntries(Object.entries(CENSUS_1790).map(([s, [t, sl]]) => [s, Math.floor((t - sl) / RATIO)]));   // had the enslaved not been counted
+export const EXTRA = Object.fromEntries(Object.keys(SEATS).map(s => [s, SEATS[s] - SEATS_FREE[s]]));
+export const HOUSE_1792 = sum(SEATS), EXTRA_ALL = sum(EXTRA), SENATE_1792 = 2 * Object.keys(SEATS).length;
+export const CHECKS = [
+  ['veto', "总统可以否决议案", 'exec', 'legis'],
+  ['override', "国会可以以两院各三分之二多数推翻否决", 'legis', 'exec'],
+  ['nominate', "总统提名法官", 'exec', 'jud'],
+  ['confirm', "参议院确认或否决他们（并以三分之二多数批准条约）", 'legis', 'jud'],
+  ['impeach', "众议院弹劾，参议院审判总统或法官", 'legis', 'exec'],
+  ['review', "法院可以宣布法律无效（司法审查；在Marbury v. Madison一案，1803年中提出）", 'jud', 'legis'],
+];
+export const CON = { run: 24, override: '2/3', amend: ["两院的 2/3", "各州的 3/4"], justices: 6 };
+export const checkAt = c => Math.floor(frac(c / CON.run) * CHECKS.length);
+
+// ---------- 3.10 shaping a new republic: Hamilton's plan, and the 1790s ----------
+// Report on the Public Credit (January 1790), $ millions (rounded)
+export const DEBT = { foreign: 12, domestic: 40, state: 25, assumed: 21.5, run: 18 };
+export const DEBT_ALL = DEBT.foreign + DEBT.domestic + DEBT.state;
+export const BANK = { chartered: "1791年2月25日", years: 20, capital: 10, gov: 2 };   // the Bank of the United States
+export const WHISKEY = { excise: 1791, rising: 1794, militia: 12950 };
+export const debtU = c => frac(c / DEBT.run);
+export const NEUTRAL = { proclamation: "1793年4月22日", jay: 1794, jaySenate: [20, 10], pinckney: 1795, farewell: "1796年9月19日", xyz: 1797, alien: 1798, naturalize: [5, 14] };
+export const ELECTION_1796 = [["亚当斯", 71], ["杰斐逊", 68], ["托马斯·平克尼", 59], ["伯尔", 30]];
+export const ELECTION_1800 = [["杰斐逊", 73], ["伯尔", 73], ["亚当斯", 65], ["C. C. 平克尼", 64], ["杰伊", 1]];
+export const HOUSE_BALLOTS = 36;                                   // the House chose Jefferson on its 36th ballot, February 17, 1801
+
+// ---------- 3.11 an American identity: a Federal-style building, and the books ----------
+export const BANKHALL = { done: 1797, city: "费城", columns: 6, run: 18 };   // the First Bank of the United States
+export const BUILD = [[0, "台阶"], [0.14, "墙壁"], [0.3, "六根圆柱"], [0.46, "檐部"], [0.58, "山形墙"], [0.7, "竣工，1797年"]];
+export const identU = c => frac(c / BANKHALL.run);
+export const WORKS = [
+  ["克雷弗克", "《一个美国农民的来信》", 1782, "“那么，美国人，这新人，是什么样的人呢？”"],
+  ["诺亚·韦伯斯特", "“蓝皮拼写课本”", 1783, "为美国学校编的美式拼写"],
+  ["查尔斯·布罗克登·布朗", "《维兰德》", 1798, "一部美国哥特小说"],
+];
+export const PEALE = 1789;
+
+// ---------- 3.12 movement in the early republic, 1783–1800 ----------
+export const WEST = { from: 1783.5, to: 1800.5, run: 40, peace: yr(1783, 9, 3), pinckney: yr(1795, 10, 27), greenville: yr(1795, 8, 3), jay: yr(1796, 6, 1),
+  missionsBy1800: 18, missionsAll: 21, firstMission: 1769, lastMission: 1823 };
+export const westYear = c => sweep(c, WEST.from, WEST.to, WEST.run);
+export const ADMITTED = [['VT', yr(1791, 3, 4), "佛蒙特"], ['KY', yr(1792, 6, 1), "肯塔基"], ['TN', yr(1796, 6, 1), "田纳西"]];
+export const POP = { 1790: 3929214, 1800: 5308483 };                               // census totals (Census Bureau)
+export const POP_W = { KY: [73677, 220955], TN: [35691, 105602] };                 // 1790 (TN: the Southwest Territory), 1800
+export const ENSLAVED = { 1790: 697681, 1800: 893602 };
+// the Greenville line: the land the western confederacy ceded (most of present Ohio), [lon, lat]
+export const GREENVILLE = [[-81.7, 41.5], [-81.4, 40.6], [-84.8, 40.4], [-85.2, 38.75], [-84.5, 39.1], [-82.6, 38.4], [-80.6, 40.6], [-80.52, 42.0]];
+export const WEST_EVENTS = [
+  [yr(1785, 1, 21), "麦金托什堡", -80.3, 40.7, "与俄亥俄各部族签订的条约，多数部族拒绝承认"],
+  [yr(1788, 4, 7), "马里埃塔", -81.45, 39.42, "西北法令下的第一个定居点"],
+  [yr(1790, 10, 22), "哈马尔的失败", -85.14, 41.08, "西部联盟在基克伦加击溃一支美军"],
+  [yr(1791, 11, 4), "圣克莱尔的失败", -84.78, 40.41, "小龟（迈阿密族）和蓝夹克（肖尼族）摧毁了圣克莱尔的军队：约1,600人"],
+  [yr(1793, 6, 1), "轧棉机", -81.2, 32.1, "伊莱·惠特尼的轧棉机（1794年获专利）使高地棉有利可图：奴隶制向内陆推进"],
+  [yr(1794, 8, 20), "倒木之战", -83.69, 41.55, "安东尼·韦恩击败联盟；迈阿密堡的英军对联盟关上了大门"],
+  [yr(1794, 8, 1), "威士忌叛乱", -80.1, 40.2, "宾夕法尼亚西部的农民起来反对威士忌消费税"],
+  [WEST.greenville, "《格林维尔条约》", -84.63, 40.1, "联盟割让今俄亥俄州的大部分土地"],
+  [WEST.pinckney, "《平克尼条约》", -90.07, 29.95, "西班牙向美国人开放密西西比河和新奥尔良港；边界在北纬31°"],
+  [yr(1798, 4, 7), "密西西比领地", -90.5, 32.3, "由国会设立，允许奴隶制"],
+];
+// Spain's missions in Alta California founded by 1800 (Serra founded the first nine)
+export const MISSIONS = [
+  ["San Diego", 1769, -117.11, 32.78], ["San Carlos (Carmel)", 1770, -121.92, 36.54], ["圣安东尼奥", 1771, -121.25, 36.01], ["圣加布里埃尔", 1771, -118.11, 34.1],
+  ["San Luis Obispo", 1772, -120.66, 35.28], ["旧金山", 1776, -122.43, 37.76], ["San Juan Capistrano", 1776, -117.66, 33.5], ["Santa Clara", 1777, -121.94, 37.35],
+  ["San Buenaventura", 1782, -119.3, 34.28], ["Santa Barbara", 1786, -119.71, 34.44], ["La Purísima", 1787, -120.42, 34.67], ["Santa Cruz", 1791, -122.03, 36.98],
+  ["Soledad", 1791, -121.36, 36.4], ["San José", 1797, -121.92, 37.53], ["San Juan Bautista", 1797, -121.54, 36.85], ["San Miguel", 1797, -120.69, 35.75],
+  ["San Fernando", 1797, -118.46, 34.27], ["San Luis Rey", 1798, -117.32, 33.23],
+];
+export const ROUTES = {
+  wilderness: [[-79.4, 37.4], [-81.6, 36.7], [-83.68, 36.6], [-84.0, 37.2], [-84.5, 38.05]],          // Virginia → Cumberland Gap → Kentucky
+  ohio: [[-80.0, 40.44], [-80.7, 39.95], [-81.45, 39.42], [-82.4, 38.6], [-83.4, 38.65], [-84.51, 39.1]],   // Pittsburgh → Marietta → Cincinnati
+  tennessee: [[-80.2, 36.2], [-82.2, 36.3], [-83.9, 35.96], [-85.5, 36.1], [-86.78, 36.16]],           // North Carolina → Knoxville → Nashville
+};
+export const SPAIN_SOUTH = 31;            // the 1795 border; Spain had claimed up to about 32°28′N (the Yazoo strip)
+export const YAZOO = 32.47;
+
+// ---------- 3.13 continuity and change: population and events, 1750–1800 ----------
+// British mainland colonies, then the United States (Historical Statistics, series Z 1; censuses of 1790 and 1800), millions
+export const POPS = [[1750, 1.171], [1760, 1.594], [1770, 2.148], [1780, 2.780], [1790, 3.929], [1800, 5.308]];
+export const popAt = y => {
+  if (y <= POPS[0][0]) return POPS[0][1];
+  for (let i = 1; i < POPS.length; i++) if (y <= POPS[i][0]) { const [a, b] = [POPS[i - 1], POPS[i]]; return a[1] * (b[1] / a[1]) ** ((y - a[0]) / (b[0] - a[0])); }
+  return POPS[POPS.length - 1][1];
+};
+export const SYN = { from: 1754, to: 1800.9, run: 44 };
+export const synYear = c => sweep(c, SYN.from, SYN.to, SYN.run);
+export const SPANS = [[1754, 1763, "七年战争", 'red', 0], [1775, 1783, "独立战争", 'red', 0], [1781, 1789, "《条例》", 'blue', 1], [1789, 1800.9, "宪法", 'blue', 1]];
+export const SYN_EVENTS = [
+  [1754.4, "奥尔巴尼计划"], [1763.1, "《巴黎条约》；公告"], [1765.2, "《印花税法》"], [1770.2, "波士顿惨案"], [1773.9, "倾茶事件"],
+  [1776.5, "《独立宣言》"], [1777.8, "萨拉托加"], [1781.8, "约克镇"], [1783.7, "《巴黎条约》"], [1786.9, "谢司叛乱"],
+  [1787.4, "制宪会议"], [1789.3, "华盛顿就职"], [1791.9, "《权利法案》"], [1794.6, "威士忌叛乱"], [1795.6, "格林维尔、平克尼"],
+  [1796.7, "告别演说"], [1798.5, "《外侨与煽动叛乱法》"], [1800.9, "杰斐逊当选"],
+];

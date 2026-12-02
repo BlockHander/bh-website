@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>고대 지중해 · AP Art History</title>
+  <script>(() => { const d = document.documentElement, q = matchMedia('(prefers-color-scheme: dark)');
+  try { const t = localStorage.theme; if (t === 'light' || t === 'dark') d.dataset.theme = t; } catch {}
+  const dark = () => d.dataset.theme ? d.dataset.theme === 'dark' : q.matches;
+  const sync = () => document.querySelectorAll('.theme').forEach(b => { b.setAttribute('aria-pressed', String(dark())); b.setAttribute('aria-label', dark() ? 'Switch to light mode' : 'Switch to dark mode'); });
+  addEventListener('DOMContentLoaded', sync); addEventListener('load', sync);
+  q.addEventListener('change', () => { sync(); dispatchEvent(new Event('themechange')); });
+  const flip = () => { const t = dark() ? 'light' : 'dark';
+    if ((t === 'dark') === q.matches) { delete d.dataset.theme; try { localStorage.removeItem('theme'); } catch {} }
+    else { d.dataset.theme = t; try { localStorage.theme = t; } catch {} }
+    sync(); dispatchEvent(new Event('themechange')); };
+  // a cross-fade from the old colors to the new (site/theme.css times it), where the browser can; otherwise at once
+  addEventListener('click', e => { if (!e.target.closest('.theme')) return;
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return flip();
+    d.classList.add('theme-vt'); document.startViewTransition(flip).finished.finally(() => d.classList.remove('theme-vt')); }); })();</script>
+  <link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/fonts/fonts.46f78073.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/ko/art-history/atlas.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/ko/art-history/engine/book.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/ko/art-history/labels.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/ko/art-history/art.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/katex/katex.min.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/drawer.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/rewards.css">
+  <script type="importmap">{"imports":{"three":"/atlas/materials/runtime/vendor/three/build/three.module.js","three/addons/":"/atlas/materials/runtime/vendor/three/examples/jsm/","katex":"/atlas/materials/runtime/vendor/katex/dist/katex.mjs","https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.min.js":"/atlas/materials/runtime/vendor/three/build/three.module.js","https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.core.js":"/atlas/materials/runtime/vendor/three/build/three.core.js","https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.core.min.js":"/atlas/materials/runtime/vendor/three/build/three.core.js","https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/":"/atlas/materials/runtime/vendor/three/examples/jsm/","https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.mjs":"/atlas/materials/runtime/vendor/katex/dist/katex.mjs"}}</script>
+</head>
+<body class="book-body">
+
+  <header class="topbar">
+    <a href="/library/?lang=ko&page=%2Fart-history%2Fmediterranean%2F" class="brand">Atlas of Art History</a>
+    <span class="crumb">No. 02 · 고대 지중해</span>
+    <nav class="dots" id="dots" aria-label="페이지"></nav>
+  </header>
+
+  <div class="scroll-space" id="space"></div>
+
+  <main class="book" id="book">
+    <section class="page left" id="left" aria-live="polite">
+      <article class="sheet" id="sheet"><div class="kicker"><span class="sk" style="width:6em">&nbsp;</span></div><h1><span class="sk" style="width:7em">&nbsp;</span></h1><p><span class="sk block" style="width:100%;margin:4px 0">&nbsp;</span><span class="sk block" style="width:100%;margin:4px 0">&nbsp;</span><span class="sk block" style="width:92%;margin:4px 0">&nbsp;</span><span class="sk block" style="width:60%;margin:4px 0">&nbsp;</span></p></article>
+      <article class="plate" id="plate" hidden></article>
+      <footer class="folio"><span>고대 지중해</span><span id="folio">1</span></footer>
+    </section>
+
+    <section class="page right" id="right">
+      <div class="figure">
+        <canvas id="gl" aria-label="상호작용 그림: 기원전 3500년부터 기원후 300년까지 시계가 흐르면서 고대 지중해의 작품 서른여섯 점이 지도 위 각자의 장소에서 솟아오릅니다. 우루크의 지구라트가 층층이 쌓이고 그 위에 백색 신전이 놓이며 사제가 꺾인 축을 따라 올라갑니다. 나르메르 팔레트에서는 메이스를 치켜든 왕이 단(레지스터)에 새겨진 무릎 꿇은 적 위에 서 있습니다. 에슈눈나의 봉헌상은 상감한 눈을 하고 있고, 앉아 있는 서기상이 있습니다. 우르의 스탠더드는 전쟁 면에서 평화 면으로 돌아갑니다. 기자의 세 피라미드가 스핑크스 옆에서 차례로 솟아오르고, 멘카우레와 왕비는 뒤쪽 판에 붙어 서 있습니다. 카르나크의 다주실(하이포스타일 홀)에는 클리어스토리로 빛이 들어오고, 아텐의 광선이 아크나톤 가족에게 닿습니다. 저울은 후네페르의 심장을 마아트의 깃털과 비교해 달고, 라마수는 정면에서 측면으로 돌아 다섯 번째 다리를 드러냅니다. 아테네 아고라의 건물들은 시대별로 판아테나이아 가도를 따라 솟아오르고, 페플로스 코레는 채색이 나타났다 사라집니다. 에트루리아 부부는 연회 침상에 누워 있고, 트리클리니움 무덤은 단면이 드러납니다. 니오비드 크라테르는 바닥선과 함께 돌아가고, 헤게소의 스텔레가 있으며, 페르가몬 제단에서는 거인들이 계단 위로 기어오릅니다. 알렉산드로스 모자이크는 테세라 한 조각씩 맞춰지고, 앉아 있는 권투 선수는 고개를 돌립니다. 판테온은 단면이 드러나며 그 안에 들어맞는 구와 오쿨루스로 들어오는 햇빛이 보입니다. 루도비시 석관에는 인물이 가득 채워지고, 아나비소스 쿠로스는 돌덩이에서 걸어 나오며, 도리포로스는 콘트라포스토 자세로 바뀌고, 아우구스투스는 도리포로스의 자세 위에 겹쳐집니다. 콜로세움은 볼트 위로 층층이 솟아오르고, 하트셉수트의 테라스와 경사로는 절벽에 기대어 있으며, 투탕카멘의 성소와 관은 열려 황금이 드러납니다. 아파다나의 기둥과 행진하는 사절단, 판아테나이아 행렬이 있는 아크로폴리스, 축을 따라 본 베티의 집, 이상화된 머리 옆의 사실적인 로마 두상, 위로 감아 올라가는 프리즈를 가진 트라야누스 기둥, 법조문이 채워지는 함무라비 법전, 지붕 마루 위에서 성큼 걷는 아폴로가 있는 베이이의 에트루리아 신전, 바람 속에서 뱃머리에 내려앉는 사모트라케의 니케도 있습니다. 대상에 마우스를 올리고 클릭하면 분해됩니다."></canvas>
+        <div id="labels" aria-hidden="true"></div>
+        <div class="corner tl" id="figno">그림 2</div>
+        <div class="corner tr" id="figtitle"></div>
+        <div class="corner bl" id="hint">드래그하여 회전 · Shift+드래그로 이동 · 클릭하여 분해</div>
+        <div class="corner br readout" id="readout"></div>
+      </div>
+    </section>
+
+    <div class="leaf" id="leaf" aria-hidden="true">
+      <div class="leaf-front"><span id="leafnext"></span></div>
+      <div class="leaf-back"><article class="sheet" id="leafsheet"></article></div>
+    </div>
+    <div class="spine" aria-hidden="true"></div>
+  </main>
+
+  <p class="scroll-cue" id="cue">스크롤하여 페이지 넘기기</p>
+  
+<script type="module" src="/atlas/materials/runtime/atlasclass.app/ko/art-history/mediterranean/main.js"></script>
+</body>
+</html>

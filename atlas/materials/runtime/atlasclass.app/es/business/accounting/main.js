@@ -1,0 +1,55 @@
+// Chapter 4 of AP Business with Personal Finance: business finance and accounting (Unit 3, Part 2), on the shared book.
+import { startBook } from '../engine/book.js';
+import { buildWorld } from './world.js';
+import { PAGES, PLATES } from './pages.js';
+import * as M from './model.js';
+
+const $ = v => (v < -0.5 ? '−' : '') + '$' + Math.round(Math.abs(v)).toLocaleString('en-US');
+const pc = (v, n = 1) => `${(v * 100).toFixed(n)}%`;
+
+startBook({
+  no: 4, PAGES, PLATES, equations: false,
+  lookKeys: [],
+  buildWorld,
+  state: (clock, reduced) => ({ c: clock, reduced }),
+  readout(s, page) {
+    const c = M.clk(s);
+    switch (page.scene) {
+      case 'cover': return `${M.NAME}, Año 2 (hipotético)
+utilidad neta ${$(M.Y2.net)}   cambio en el efectivo ${$(M.CF2.net)}`;
+      case 'ledger': { const [A, L, E] = M.LEDGER[M.txNow(c).k]; return `activos ${$(A)}
+= pasivos ${$(L)} + patrimonio ${$(E)}`; }
+      case 'depts': return "la contabilidad registra e informa\nlas finanzas analizan y recomiendan";
+      case 'startup': return `únicos ${$(M.ONE_TIME)} + iniciales ${$(M.INITIAL)}
+costos de arranque ${$(M.STARTUP_TOTAL)}`;
+      case 'costs': { const q = Math.round(M.qAt(c)); return `${q} tazas: fijos ${$(M.FIXED)} + variables ${$(q * M.VC)}
+costos totales ${$(M.tc(q))}`; }
+      case 'breakeven': { const q = Math.round(M.qAt(c)), p = M.tr(q) - M.tc(q); return `${q} tazas: ingresos ${$(M.tr(q))}, costos ${$(M.tc(q))}
+${p < 0 ? 'loss' : 'profit'} ${$(Math.abs(p))}   equilibrio ${M.BE} tazas`; }
+      case 'capital': return `necesario ${$(M.NEED)}
+${$(M.OWNER)} + ${$(M.INVESTOR)} + ${$(M.LOAN)} reunidos`;
+      case 'returns': { const m = M.monthAt(c); return `mes ${m.toFixed(1)}: $${M.priceAt(m).toFixed(2)}
+rendimiento (${'$' + M.SHARE.div.toFixed(2)} + $${M.SHARE.gain.toFixed(2)}) ÷ $${M.SHARE.buy.toFixed(2)} = ${pc(M.SHARE.ret)}`; }
+      case 'pitch': return `${$(M.INVESTOR)} por ${pc(M.STAKE, 0)}
+valoración ${$(M.POST)}`;
+      case 'income': { const y = M.yearNow(c).k ? M.Y2 : M.Y1; return `Año ${M.yearNow(c).k + 1}: ingresos ${$(y.rev)}
+utilidad neta ${$(y.net)} (${pc(y.npm)} de los ingresos)`; }
+      case 'margins': return `bruta ${pc(M.Y1.gpm)} → ${pc(M.Y2.gpm)}   operativa ${pc(M.Y1.opm)} → ${pc(M.Y2.opm)}
+neta ${pc(M.Y1.npm)} → ${pc(M.Y2.npm)}`;
+      case 'plan': return `Año 3 proyectado: ingresos ${$(M.Y3.rev)}
+utilidad neta ${$(M.Y3.net)}`;
+      case 'balance': { const b = M.yearNow(c).k ? M.BS2 : M.BS1; return `activos ${$(b.A)}
+= pasivos ${$(b.L)} + patrimonio ${$(b.EQ)}`; }
+      case 'wc': { const [n, a, l] = M.WC_CASES[M.turn(c, 3).k]; return `${n}
+capital de trabajo ${$(a)} − ${$(l)} = ${$(a - l)}`; }
+      case 'networth': return `activos ${$(M.HH.A)} − pasivos ${$(M.HH.L)}
+patrimonio neto ${$(M.HH.NW)}`;
+      case 'cash': return `${$(M.CASH1)} + ${$(M.CF2.operating)} − ${$(-M.CF2.investing)} − ${$(-M.CF2.financing)}\n= ${$(M.CASH2)}`;
+      case 'bridge': return `utilidad neta ${$(M.Y2.net)}
+cambio en el efectivo ${$(M.CF2.net)}`;
+      case 'ethics': { const f = M.fakeAt(c); return `utilidad neta real ${$(M.Y2.net)}
+declarada ${$(M.Y2.net + (M.COOKED.net - M.Y2.net) * f)}`; }
+    }
+    return '';
+  },
+});

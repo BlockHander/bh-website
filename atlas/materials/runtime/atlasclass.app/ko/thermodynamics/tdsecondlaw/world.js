@@ -1,0 +1,153 @@
+// The figure: one scene per idea, spread along +x. Engines and refrigerators are drawn as energy-flow diagrams: a hot
+// reservoir (a red block) above, a cold one (a blue block) below, the device between, and streams of beads whose
+// counts stand for the amounts of energy. Colour code: red is heat (Q_H, Q_L, the hot reservoir); blue is work (W)
+// and the cold reservoir; dark is a device the second law forbids.
+import * as THREE from 'three';
+import { graphBoard, curve, dot, putAt, rod, setRod, region } from '../kit.js';
+import { part, box, cyl, zAxis, arrow, setArrow, shadeMat, swarm, atomGeo, glassMat, cylinder, energyBars, reservoir, stream, polyTube, mark, live, ends, V } from '../thermo.js';
+import * as M from './model.js';
+
+export const ST = { engine: 0, fridge: 32, irrev: 62, carnot: 88, limits: 118 };
+const f = (x, n = 0) => (x < -1e-9 ? '−' : '') + Math.abs(x).toFixed(n);
+
+export function buildWorld(E) {
+  const { scene, asm } = E;
+  const root = new THREE.Group(); scene.add(root);
+  const labels = [], ups = [];
+  const tmp = V(), tmp2 = V(), g3 = [0, 0, 0];
+  let cur = 0;
+  ups.push(s => { cur = s.c; });
+  // a device: a paper disc that turns (an engine, a compressor)
+  const device = (g, x, y, name) => { const d = new THREE.Group(); d.position.set(x, y, 0); g.add(d); part(d, zAxis(cyl(0.9, 0.5, 40)), { pal: 'paper', tone: 'mid', name }); for (let i = 0; i < 3; i++) part(d, box(1.5, 0.12, 0.56, 0.02), { pal: 'base', tone: 'mid', name, rot: [0, 0, i * Math.PI / 3] }); d.children.forEach(m => { m.userData.home = null; }); return d; };
+  // beads along a path, n of them, a whole number of passes per run
+  const flowOn = (st, n, run, laps = 2) => c => st.set(i => [(i / n + laps * c / run) % 1, 1]);
+
+  // ---------- 5.0 / 5.1 a heat engine between two reservoirs, and one the second law forbids ----------
+  {
+    const X = ST.engine, ex = X - 3.0;
+    const hg = asm('hot', root, { title: "고온 열원", sub: "T_H의 노: 식지 않으면서 열을 내준다" });
+    reservoir(hg, [ex, 3.4, 0], 'red', "뜨거운 열저장고");
+    const cg = asm('cold', root, { title: "저온 열원", sub: "T_L의 강이나 공기: 데워지지 않으면서 열을 받는다" });
+    reservoir(cg, [ex, -3.4, 0], 'blue', "차가운 열저장고");
+    const eg = asm('engine', root, { title: "열기관", sub: "사이클: 열이 들어오고, 일이 나가고, 나머지는 방출된다" });
+    const dev = device(eg, ex, 0, "열기관");
+    const fg = asm('flows', root, { title: "에너지의 흐름", sub: `들어오는 ${M.ENG.QH} MW, 일 ${M.ENG.W} MW, 방출 ${M.ENG_QL} MW` });
+    const nW = Math.round(M.ENG_N * M.ENG_ETA), nL = M.ENG_N - nW;
+    const sH = stream(fg, [V(ex, 2.7, 0.4), V(ex, 0.9, 0.4)], M.ENG_N, { pal: 'red', name: "Q_H, 들어오는 열", r: 0.11 });
+    const sW = stream(fg, [V(ex + 0.9, 0, 0.4), V(ex + 4.2, 0, 0.4)], nW, { pal: 'blue', name: "W, 나가는 일", r: 0.11 });
+    const sL = stream(fg, [V(ex, -0.9, 0.4), V(ex, -2.7, 0.4)], nL, { pal: 'red', name: "Q_L, 방출한 열", r: 0.11 });
+    const run = M.ENG.run, fH = flowOn(sH, M.ENG_N, run, 1), fW = flowOn(sW, nW, run, 1), fL = flowOn(sL, nL, run, 1);
+    // the engine the Kelvin–Planck statement forbids: heat in, all of it out as work
+    const ix = X + 5.2, ig = asm('kp', root, { title: "불가능: 완벽한 기관", sub: "켈빈-플랑크: 어떤 사이클도 열을 모두 일로 바꾸지 못한다" });
+    part(ig, box(3.0, 1.0, 1.6, 0.08), { pal: 'dark', tone: 'lo', name: "뜨거운 열저장고", mat: shadeMat('dark', { opacity: 0.35 }), pos: [ix, 3.4, 0] });
+    part(ig, zAxis(cyl(0.8, 0.45, 40)), { pal: 'dark', tone: 'lo', name: "불가능한 기관", mat: shadeMat('dark', { opacity: 0.35 }), pos: [ix, 0, 0] });
+    setArrow(arrow(ig, 'dark', { r: 0.07, head: 0.3, headR: 0.16, name: "Q_H" }), V(ix, 2.8, 0), V(0, -1.8, 0));
+    setArrow(arrow(ig, 'dark', { r: 0.07, head: 0.3, headR: 0.16, name: "W = Q_H" }), V(ix + 0.85, 0, 0), V(1.8, 0, 0));
+    labels.push(mark(`<i>T</i><sub>H</sub>`, () => V(ex - 2.5, 3.4, 0), "vec red"), mark(`<i>T</i><sub>L</sub>`, () => V(ex - 2.5, -3.4, 0), "vec blue"),
+      mark(`<i>Q</i><sub>H</sub> = ${M.ENG.QH} MW`, () => V(ex - 1.3, 1.8, 0), "vec red"), mark(`<i>W</i> = ${M.ENG.W} MW`, () => V(ex + 2.6, 0.55, 0), "vec blue"), mark(`<i>Q</i><sub>L</sub> = ${M.ENG_QL} MW`, () => V(ex - 1.3, -1.8, 0), "vec red"),
+      mark("저온 열원 없음:<br>불가능", () => V(ix, -1.4, 0)), mark(`η = ${f(100 * M.ENG_ETA)}%`, () => V(ex + 1.6, -1.0, 0), 'board'));
+    ups.push(s => { dev.rotation.z = -2 * Math.PI * s.c / M.ENG.run; fH(s.c); fW(s.c); fL(s.c); });
+  }
+
+  // ---------- 5.2 a refrigerator: work moves heat uphill; and the device the Clausius statement forbids ----------
+  {
+    const X = ST.fridge, fx = X - 3.0;
+    const hg = asm('kitchen', root, { title: "부엌, T_H", sub: "열이 버려지는 곳" });
+    reservoir(hg, [fx, 3.4, 0], 'red', "따뜻한 부엌");
+    const cg = asm('inside', root, { title: "냉장고 안, T_L", sub: "열을 빼내는 곳" });
+    reservoir(cg, [fx, -3.4, 0], 'blue', "차가운 공간");
+    const rg = asm('fridge', root, { title: "냉동기", sub: "일로 구동되는 사이클" });
+    const dev = device(rg, fx, 0, "냉동기");
+    const fg = asm('rflows', root, { title: "에너지의 흐름", sub: `Q_L ${M.FR.QL} W + W ${M.FR.W} W = Q_H ${M.FR_QH} W` });
+    const n = 21, nW = 6, nL = 15;
+    const sL = stream(fg, [V(fx, -2.7, 0.4), V(fx, -0.9, 0.4)], nL, { pal: 'red', name: "Q_L, 제거한 열", r: 0.11 });
+    const sW = stream(fg, [V(fx - 4.2, 0, 0.4), V(fx - 0.9, 0, 0.4)], nW, { pal: 'blue', name: "W, 들어간 일", r: 0.11 });
+    const sH = stream(fg, [V(fx, 0.9, 0.4), V(fx, 2.7, 0.4)], n, { pal: 'red', name: "Q_H, 방출한 열", r: 0.11 });
+    const fL = flowOn(sL, nL, M.FR.run, 1), fW = flowOn(sW, nW, M.FR.run, 1), fH = flowOn(sH, n, M.FR.run, 1);
+    const ix = X + 5.2, ig = asm('clausius', root, { title: "불가능: 공짜로 열을 높은 곳으로", sub: "클라우지우스: 어떤 사이클도 일을 들이지 않고 열을 찬 곳에서 뜨거운 곳으로 옮기지 못한다" });
+    part(ig, box(3.0, 1.0, 1.6, 0.08), { pal: 'dark', tone: 'lo', name: "따뜻함", mat: shadeMat('dark', { opacity: 0.35 }), pos: [ix, 3.4, 0] });
+    part(ig, box(3.0, 1.0, 1.6, 0.08), { pal: 'dark', tone: 'lo', name: "찬 것", mat: shadeMat('dark', { opacity: 0.35 }), pos: [ix, -3.4, 0] });
+    part(ig, zAxis(cyl(0.8, 0.45, 40)), { pal: 'dark', tone: 'lo', name: "불가능한 냉동기", mat: shadeMat('dark', { opacity: 0.35 }), pos: [ix, 0, 0] });
+    setArrow(arrow(ig, 'dark', { r: 0.06, head: 0.3, headR: 0.16, name: 'Q' }), V(ix, -2.8, 0), V(0, 1.8, 0)); setArrow(arrow(ig, 'dark', { r: 0.06, head: 0.3, headR: 0.16, name: 'Q' }), V(ix, 0.85, 0), V(0, 1.8, 0));
+    labels.push(mark(`<i>Q</i><sub>L</sub> = ${M.FR.QL} W`, () => V(fx - 1.3, -1.8, 0), "vec red"), mark(`<i>W</i> = ${M.FR.W} W`, () => V(fx - 2.6, 0.55, 0), "vec blue"), mark(`<i>Q</i><sub>H</sub> = ${M.FR_QH} W`, () => V(fx - 1.3, 1.8, 0), "vec red"),
+      mark("일 없음:<br>불가능", () => V(ix + 1.6, 0, 0)), mark(`COP<sub>R</sub> = ${f(M.COP_R, 1)}`, () => V(fx + 1.8, -1.0, 0), 'board'));
+    ups.push(s => { dev.rotation.z = 2 * Math.PI * s.c / M.FR.run; fL(s.c); fW(s.c); fH(s.c); });
+  }
+
+  // ---------- 5.3 an irreversible process: a block slides to a stop, warming the floor ----------
+  {
+    const X = ST.irrev, y0 = -1.2, x0 = X - 6.0, L = 8.0;
+    const fl = asm('floor', root, { title: "거친 바닥", sub: "마찰이 블록의 운동을 내부 에너지로 바꾼다" });
+    part(fl, box(L + 3, 0.3, 2.0, 0.03), { pal: 'base', tone: 'mid', name: "바닥", pos: [x0 + L / 2, y0 - 0.15, 0] });
+    const warm = swarm(fl, new THREE.SphereGeometry(0.07, 10, 8), 40, { pal: 'red', name: "데워진 바닥", o: [x0 + L / 2, y0, 0], r: 5 });
+    const bg = asm('block', root, { title: `${M.SLIDE.m} kg짜리 블록`, sub: `${M.SLIDE.V} m/s로 미끄러지다가 멈춤` });
+    const blk = part(bg, box(1.2, 1.0, 1.2, 0.05), { pal: 'paper', tone: 'mid', name: "블록" }); blk.userData.home = null;
+    const va = arrow(bg, 'blue', { r: 0.045, head: 0.22, headR: 0.12, name: "속도" });
+    const gg = asm('never', root, { title: "역과정", sub: "바닥은 식지 않고 블록을 다시 밀어 주지도 않는다" });
+    const ghost = part(gg, box(1.2, 1.0, 1.2, 0.05), { pal: 'dark', tone: 'lo', name: "역방향(결코 일어나지 않음)", mat: shadeMat('dark', { opacity: 0.25 }), pos: [x0 + L, y0 + 0.5, -1.6] });
+    setArrow(arrow(gg, 'dark', { r: 0.035, head: 0.2, headR: 0.1, name: "역방향(결코 일어나지 않음)" }), V(x0 + L - 0.8, y0 + 0.5, -1.6), V(-2.4, 0, 0));
+    const eb = asm('kebars', root, { title: "에너지가 가는 곳", sub: "운동 에너지가 내부 에너지로, 전부" });
+    const bx = [X + 3.6, X + 4.8], K = 0.25, setB = energyBars(eb, bx, y0 + 0.3, { k: K, pals: ['blue', 'red'], names: ["블록의 운동 에너지", "블록과 바닥이 얻은 내부 에너지"] });
+    labels.push(mark('KE', () => V(bx[0], y0 - 0.1, 0.5), "vec blue"), mark("Δ<i>U</i>", () => V(bx[1], y0 - 0.1, 0.5), "vec red"), mark(`${f(M.SLIDE_KE, 0)} J`, () => V((bx[0] + bx[1]) / 2, y0 + 0.3 + M.SLIDE_KE * K + 0.4, 0.5), 'tick'),
+      mark("저절로는 결코", () => V(x0 + L - 2.0, y0 + 1.3, -1.6)));
+    ups.push(s => {
+      const u = M.slideU(s.c), a = ends(u, 0.05), x = x0 + L * M.slideX(u), t = Math.min(u / 0.6, 1);
+      blk.position.set(x, y0 + 0.5, 0); blk.visible = a > 0.05;
+      setArrow(va, tmp.set(x + 0.7, y0 + 0.5, 0), tmp2.set(1.6 * (1 - t), 0, 0), a);
+      warm.begin(); for (let i = 0; i < 40; i++) { const xi = i / 40; if (xi < M.slideX(u)) warm.put(x0 + L * xi, y0 + 0.02, 0.6 * Math.sin(i * 2.4), a); } warm.end();
+      setB([M.SLIDE_KE * (1 - t) ** 2 * a, M.SLIDE_KE * (1 - (1 - t) ** 2) * a]);
+    });
+    ghost.userData.home = null;
+  }
+
+  // ---------- 5.4 the Carnot cycle: a cylinder of air on a hot reservoir, insulation, a cold reservoir, insulation ----------
+  {
+    const X = ST.carnot, cx = X - 6.4, y0 = -2.0, W = 2.4, D = 1.8, hk = 7.0;
+    const cg = asm('gas', root, { title: "공기 1 kg", sub: "카르노 기관의 작동 유체" });
+    const pg = asm('cpiston', root, { title: "마찰 없는 피스톤", sub: "천천히 움직임: 모든 상태가 평형 상태" });
+    const c0 = cylinder(cg, pg, { x: cx, y0, W, D, HC: 4.4, weight: false });
+    const sw = swarm(cg, atomGeo, M.CAR_GAS.length, { name: "공기", o: [cx, y0 + 1.5, 0], r: 2.5 });
+    const rg = asm('contact', root, { title: "실린더가 놓인 곳", sub: "고온 열원, 단열재, 저온 열원, 단열재" });
+    const under = [['red', "T_H의 고온 열원"], ['base', "단열재"], ['blue', "T_L의 저온 열원"], ['base', "단열재"]].map(([pal, nm]) => { const m = part(rg, box(W + 0.6, 0.6, D + 0.4, 0.05), { pal, tone: 'mid', name: nm, mat: shadeMat(pal, { opacity: 0.999 }) }); m.userData.home = null; return m; });
+    const B = graphBoard(root, { at: [X - 2.4, -2.6, 0], x: [0, 0.6], y: [0, 1800], unit: [11.5, 0.0027], grid: [0.05, 100], ticks: [0.2, 500] });
+    const yg = asm('cycle', root, { title: "P–v 선도 위의 카르노 사이클", sub: "두 단열선으로 이어진 두 등온선" });
+    M.LEGS.forEach((L, i) => polyTube(yg, Array.from({ length: 61 }, (_, k) => { const st = M.carAt(i, k / 60); return B.P(st.v, st.P, 0.025); }), { r: 0.025, pal: i % 2 ? 'dark' : i ? 'blue' : 'red', tone: 'mid', name: L.name }));
+    M.CSTATE.forEach((st, i) => { putAt(B, dot(yg, { r: 0.08, pal: 'ink', name: `상태 ${i + 1}` }), st.v, st.P, 0.05); labels.push(mark(`${i + 1}`, () => B.P(st.v, st.P).add(V(i < 2 ? 0.25 : -0.25, 0.3, 0)), 'board')); });
+    const ng = asm('cnow', root, { title: "지금의 상태", sub: "한 바퀴: 나가는 알짜 일, 둘러싼 넓이" });
+    const sd = dot(ng, { r: 0.13, pal: 'red', name: "현재 상태" });
+    const top = v => v < M.CAR.v2 ? M.Pof(M.CAR.TH, v) : M.CSTATE[1].P * (M.CAR.v2 / v) ** M.AIR.k;
+    const bot = v => v < M.CV4 ? M.CSTATE[0].P * (M.CAR.v1 / v) ** M.AIR.k : M.Pof(M.CAR.TL, v);
+    region(B, ng, { pal: 'blue', opacity: 0.18, name: "알짜 일" }).set(bot, top, M.CAR.v1, M.CV3);
+    labels.push(...B.tickLabels({ xName: "<i>v</i> (m³/kg)", yName: "<i>P</i> (kPa)", skipY: [1800] }),
+      mark(`<i>T</i><sub>H</sub> = ${M.CAR.TH} K`, () => B.P(0.19, 1500), "vec red"), mark(`<i>T</i><sub>L</sub> = ${M.CAR.TL} K`, () => B.P(0.46, 450), "vec blue"),
+      live(() => V(cx, y0 + 5.0, 0), () => { const st = M.carAt(M.legOf(cur), M.legU(cur)); return `${st.T.toFixed(0)} K`; }));
+    ups.push(s => {
+      const i = M.legOf(s.c), st = M.carAt(i, M.legU(s.c)), h = st.v * hk;
+      c0.set(h);
+      sw.begin(); M.CAR_GAS.forEach(g => { M.gasAt(g, s.c / M.CAR.run * 4 * Math.sqrt(st.T / 500), g3); sw.put(cx - W / 2 + 0.15 + g3[0] * (W - 0.3), y0 + 0.15 + g3[1] * (h - 0.3), -D / 2 + 0.15 + g3[2] * (D - 0.3)); }); sw.end();
+      under.forEach((m, k) => { m.visible = k === i; m.position.set(cx, y0 - 0.45, 0); });
+      putAt(B, sd, st.v, st.P, 0.1);
+    });
+  }
+
+  // ---------- 5.5 the Carnot limits: the best efficiency against the furnace temperature ----------
+  {
+    const X = ST.limits;
+    const B = graphBoard(root, { at: [X - 4.0, -2.6, 0], x: [0, 2000], y: [0, 1], unit: [0.0036, 4.4], grid: [100, 0.1], ticks: [500, 0.2] });
+    const lg = asm('etaCurve', root, { title: "카르노 효율", sub: `1 − T_L/T_H, T_L = ${M.LIM.TL} K` });
+    curve(B, lg, T => M.etaMax(T), M.LIM.TL, 2000, { r: 0.04, pal: 'red', name: "최대 효율" });
+    const xg = asm('example', root, { title: `${M.EX_ENG.TH} K와 ${M.EX_ENG.TL} K 사이의 기관`, sub: `기껏해야 ${f(100 * M.etaMax(M.EX_ENG.TH, M.EX_ENG.TL), 1)}%` });
+    putAt(B, dot(xg, { r: 0.09, pal: 'ink', name: "예제 기관" }), M.EX_ENG.TH, M.etaMax(M.EX_ENG.TH, M.EX_ENG.TL), 0.06);
+    const cl = asm('claim', root, { title: "주장된 기관", sub: `${M.CLAIM.TH} K와 ${M.CLAIM.TL} K 사이에서 ${f(100 * M.CLAIM_ETA)}%: 불가능` });
+    putAt(B, dot(cl, { r: 0.09, pal: 'dark', name: "주장된 기관" }), M.CLAIM.TH, M.CLAIM_ETA, 0.06);
+    const ng = asm('limNow', root, { title: "노의 온도와 그 한계", sub: "이 열원들 사이의 어떤 기관도 이보다 잘할 수 없다" });
+    const sd = dot(ng, { r: 0.12, pal: 'red', name: "지금의 한계" }), vr = rod(ng, { r: 0.014, pal: 'ink', tone: 'lo', name: "T_H" });
+    labels.push(...B.tickLabels({ xName: "<i>T</i><sub>H</sub> (K)", yName: "η<sub>max</sub>", skipY: [1] }),
+      mark(`${f(100 * M.etaMax(M.EX_ENG.TH, M.EX_ENG.TL), 1)}%`, () => B.P(M.EX_ENG.TH, M.etaMax(M.EX_ENG.TH, M.EX_ENG.TL)).add(V(-0.45, 0.3, 0)), 'tick'),
+      mark("주장: 곡선 위쪽", () => B.P(M.CLAIM.TH, M.CLAIM_ETA).add(V(0, 0.35, 0))),
+      live(() => B.P(M.limT(cur), M.etaMax(M.limT(cur))).add(V(0.6, -0.35, 0)), () => `${M.limT(cur).toFixed(0)} K: ${(100 * M.etaMax(M.limT(cur))).toFixed(1)}%`, "vec red"));
+    ups.push(s => { const T = M.limT(s.c); putAt(B, sd, T, M.etaMax(T), 0.1); setRod(vr, B.P(T, 0, 0.04), B.P(T, M.etaMax(T), 0.04)); });
+  }
+
+  return { labels, update: s => { for (const fn of ups) fn(s); } };
+}

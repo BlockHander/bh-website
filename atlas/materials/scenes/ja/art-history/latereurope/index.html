@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>近現代のヨーロッパとアメリカ · AP Art History</title>
+  <script>(() => { const d = document.documentElement, q = matchMedia('(prefers-color-scheme: dark)');
+  try { const t = localStorage.theme; if (t === 'light' || t === 'dark') d.dataset.theme = t; } catch {}
+  const dark = () => d.dataset.theme ? d.dataset.theme === 'dark' : q.matches;
+  const sync = () => document.querySelectorAll('.theme').forEach(b => { b.setAttribute('aria-pressed', String(dark())); b.setAttribute('aria-label', dark() ? 'Switch to light mode' : 'Switch to dark mode'); });
+  addEventListener('DOMContentLoaded', sync); addEventListener('load', sync);
+  q.addEventListener('change', () => { sync(); dispatchEvent(new Event('themechange')); });
+  const flip = () => { const t = dark() ? 'light' : 'dark';
+    if ((t === 'dark') === q.matches) { delete d.dataset.theme; try { localStorage.removeItem('theme'); } catch {} }
+    else { d.dataset.theme = t; try { localStorage.theme = t; } catch {} }
+    sync(); dispatchEvent(new Event('themechange')); };
+  // a cross-fade from the old colors to the new (site/theme.css times it), where the browser can; otherwise at once
+  addEventListener('click', e => { if (!e.target.closest('.theme')) return;
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return flip();
+    d.classList.add('theme-vt'); document.startViewTransition(flip).finished.finally(() => d.classList.remove('theme-vt')); }); })();</script>
+  <link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/fonts/fonts.46f78073.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/ja/art-history/atlas.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/ja/art-history/engine/book.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/ja/art-history/labels.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/ja/art-history/art.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/katex/katex.min.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/drawer.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/rewards.css">
+  <script type="importmap">{"imports":{"three":"/atlas/materials/runtime/vendor/three/build/three.module.js","three/addons/":"/atlas/materials/runtime/vendor/three/examples/jsm/","katex":"/atlas/materials/runtime/vendor/katex/dist/katex.mjs","https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.min.js":"/atlas/materials/runtime/vendor/three/build/three.module.js","https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.core.js":"/atlas/materials/runtime/vendor/three/build/three.core.js","https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.core.min.js":"/atlas/materials/runtime/vendor/three/build/three.core.js","https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/":"/atlas/materials/runtime/vendor/three/examples/jsm/","https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.mjs":"/atlas/materials/runtime/vendor/katex/dist/katex.mjs"}}</script>
+</head>
+<body class="book-body">
+
+  <header class="topbar">
+    <a href="/library/?lang=ja&page=%2Fart-history%2Flatereurope%2F" class="brand">Atlas of Art History</a>
+    <span class="crumb">No. 04 · 近現代のヨーロッパとアメリカ</span>
+    <nav class="dots" id="dots" aria-label="ページ"></nav>
+  </header>
+
+  <div class="scroll-space" id="space"></div>
+
+  <main class="book" id="book">
+    <section class="page left" id="left" aria-live="polite">
+      <article class="sheet" id="sheet"><div class="kicker"><span class="sk" style="width:6em">&nbsp;</span></div><h1><span class="sk" style="width:7em">&nbsp;</span></h1><p><span class="sk block" style="width:100%;margin:4px 0">&nbsp;</span><span class="sk block" style="width:100%;margin:4px 0">&nbsp;</span><span class="sk block" style="width:92%;margin:4px 0">&nbsp;</span><span class="sk block" style="width:60%;margin:4px 0">&nbsp;</span></p></article>
+      <article class="plate" id="plate" hidden></article>
+      <footer class="folio"><span>近現代のヨーロッパとアメリカ</span><span id="folio">1</span></footer>
+    </section>
+
+    <section class="page right" id="right">
+      <div class="figure">
+        <canvas id="gl" aria-label="インタラクティブな図：1750年から1980年までの年表。この単元の五十四点の作品が、それぞれの年に赤いピンとして立ち上がり、トピックごとに1行ずつ並ぶ。続いて作品を1点ずつ見ていく。絵画・版画・写真は白紙の板で、構図がひとりでに描かれていく。ソル・フアナの本とバッジ、「ぶらんこ」でぶらんこに乗る女性、剣に向かって集まるホラティウス兄弟の腕、アングルの引き伸ばされた背中、「民衆を導く自由の女神」のピラミッド、サン＝ラザール駅の蒸気、「星月夜」の渦と星、カサットのドライポイントの線とそのあとのアクアチントの調子、「叫び」を取り巻く帯、右から左へ読むゴーギャンのフリーズ、セザンヌの色面、「アヴィニョンの娘たち」の顔、クリムトの長方形と円、ブラックのステンシルの文字、カンディンスキーの色の音、キルヒナーの切れた手、モンドリアンの格子、ラムのサトウキビ畑の中の人物、ゴヤの銃、オックスボウと嵐、ターナーの溺れる奴隷たち、絵の外へ視線を向けるオランピア、コルヴィッツの嘆く人々、ステパーノワの滑る写真、日ごとに塗り継がれた漆喰の区画に描かれるリベラの壁画、デ・クーニングの筆致、「三等船室」の渡り板、「ザ・ベイ」のにじみ、そして二人のフリーダをつなぐ血管。建築は段階的に組み上がる紙の模型。モンティセロの本体・ポーチ・ドーム、バリーの左右対称の平面にかぶさるピュージンのゴシックの外皮、ニューキャッスル郡の家からすべり出すアーチの壁、サヴォア邸の五つの要点を一つずつ、カーソン・ピリー・スコット百貨店の鉄骨が1階ずつ立ち上がるようす、滝の上にせり出す落水荘のテラス、広場の奥に青銅のマリオンをまとって立つシーグラム・ビルディング。立体と彫刻は台座の上で回ったり動いたりする。ランプのまわりを回る太陽系儀の惑星、ファスケスと鋤を持つウードンのワシントン、まわるマティスの金魚、台座に持ち上げられて下ろされるカレーの市民六人、オッペンハイムのカップを覆っていく毛皮、壁から外されて仰向けにされた「泉」、キャタピラの上でせり上がる口紅、レンズを通った光がダゲレオタイプの板に届くようす、写真の看板が並ぶ街の上のナダールの気球、十二台のカメラを作動させるマイブリッジの馬、押しつけ合わされるブランクーシの二つの半身、パネル49のとなりで順番に1色ずつ色を受け取るローレンスの六十枚のパネル、色あせていくウォーホルのマリリン、クサマの鏡玉の野原、そしてスパイラル・ジェティの上に満ちては引いていくグレートソルト湖。ものにカーソルを合わせてクリックすると分解できる。"></canvas>
+        <div id="labels" aria-hidden="true"></div>
+        <div class="corner tl" id="figno">図4</div>
+        <div class="corner tr" id="figtitle"></div>
+        <div class="corner bl" id="hint">ドラッグで回転 · Shift+ドラッグで移動 · クリックで分解</div>
+        <div class="corner br readout" id="readout"></div>
+      </div>
+    </section>
+
+    <div class="leaf" id="leaf" aria-hidden="true">
+      <div class="leaf-front"><span id="leafnext"></span></div>
+      <div class="leaf-back"><article class="sheet" id="leafsheet"></article></div>
+    </div>
+    <div class="spine" aria-hidden="true"></div>
+  </main>
+
+  <p class="scroll-cue" id="cue">スクロールしてページをめくる</p>
+  
+<script type="module" src="/atlas/materials/runtime/atlasclass.app/ja/art-history/latereurope/main.js"></script>
+</body>
+</html>

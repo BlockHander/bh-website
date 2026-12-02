@@ -1,0 +1,161 @@
+// The figure: one scene per idea along +x, the camera flying between them page by page. A bee carrying pollen from
+// flower to flower, three plants in a two-week test of water and light, seeds travelling on the wind, on fur and on
+// water, a pond and a field with their living things counted, and a fuzzy stick used as a model bee. Colour code: red
+// is the helper the page is about (the bee, the pollen, the moving seeds, the counted living thing); blue is water.
+// Every number comes from model.js.
+import * as THREE from 'three';
+import { ball, ground, plant, tree, animal, bird, slab, swarm, mark, live, mover, pop, rng, ghost, V, TAU } from '../k2s.js';
+import { part, box, cyl } from '../engine/parts.js';
+import * as M from './model.js';
+
+// where each scene sits along x
+export const ST = { open: 0, test: 40, seeds: 80, pollen: 120, habitat: 160, model: 200 };
+
+export function buildWorld(E) {
+  const { scene, asm } = E;
+  const root = new THREE.Group(); scene.add(root);
+  const labels = [], ups = [];
+  let now = 0;
+  // a bee from paper solids, facing +x: a striped body, a head, two see-through wings; buzz(t) beats the wings
+  const bee = (parent, name = "벌") => {
+    const g = new THREE.Group(); parent.add(g);
+    part(g, new THREE.SphereGeometry(1, 24, 16), { pal: 'red', tone: 'hi', name: `${name}, 몸` }).scale.set(0.42, 0.26, 0.26);
+    for (const x of [-0.12, 0.08]) part(g, new THREE.TorusGeometry(0.25, 0.04, 6, 24).rotateY(Math.PI / 2), { pal: 'ink', tone: 'mid', name: `${name}, 줄무늬`, pos: [x, 0, 0] });
+    part(g, new THREE.SphereGeometry(0.16, 16, 12), { pal: 'ink', tone: 'mid', name: `${name}, 머리`, pos: [0.46, 0.04, 0] });
+    const wings = [-1, 1].map(sd => { const w = new THREE.Group(); w.position.set(0, 0.2, sd * 0.08); g.add(w); const m = part(w, new THREE.SphereGeometry(1, 16, 10), { pal: 'paper', tone: 'lo', name: `${name}, 날개`, mat: ghost('paper', 0.6), pos: [-0.05, 0.22, 0] }); m.scale.set(0.2, 0.3, 0.04); m.userData.home = null; w.userData.sd = sd; return w; });
+    const pol = Array.from({ length: 5 }, (_, i) => { const m = mover(g, new THREE.SphereGeometry(0.05, 8, 6), { pal: 'red', tone: 'mid', name: "벌에 묻은 꽃가루" }); m.position.set(-0.2 + i * 0.1, -0.2, 0.2 - (i % 2) * 0.1); return m; });
+    g.buzz = t => wings.forEach(w => { w.rotation.x = w.userData.sd * (0.3 + 0.4 * Math.sin(TAU * t)); });
+    g.pollen = k => pol.forEach((m, i) => { m.visible = k * pol.length > i; });
+    return g;
+  };
+  // flowers in a row on the ground, each a plant without a pot
+  const flowers = (parent, x0, step, n, h = 2.2, name = "꽃") => Array.from({ length: n }, (_, i) => { const p = plant(parent, { h, leaves: 2, pot: false, flowerPal: 'paper', name: `${name} ${i + 1}` }); p.position.set(x0 + i * step, 0, 0); return V(x0 + i * step, h + 0.12, 0); });
+
+  // ---------- opener: a bee carries pollen from flower to flower ----------
+  {
+    const ox = ST.open, step = 3.0;
+    ground(root, ox - 5, ox + 5, { d: 2.6 });
+    const fg = asm('flowers0', root, { title: "꽃", sub: "씨앗을 만들려면 다른 꽃의 꽃가루가 필요해요" });
+    const tops = flowers(fg, ox - step, step, M.FLOWERS);
+    const bg = asm('bee0', root, { title: "벌", sub: "꿀을 마시고, 가는 동안 꽃가루를 날라요" });
+    const b = bee(bg);
+    ups.push(t => { const { from, to, v } = visit(t); b.position.lerpVectors(tops[from], tops[to], v).add(V(0, 0.55 + Math.sin(Math.PI * v) * 1.2, 0.2)); b.rotation.y = to < from ? Math.PI : 0; b.buzz(M.U(t) * M.BUZZ); b.pollen(1); });
+  }
+  function visit(t) { return M.visit(t); }
+
+  // ---------- 8.1 three plants for two weeks: water and light, no water, no light ----------
+  {
+    const ox = ST.test, step = 3.2, K = 0.22, HMAX = Math.max(...M.TEST1.map(p => p.cm)) * K;   // K: metres in the figure per cm of plant
+    const g = asm('plants1', root, { title: "식물 세 개", sub: M.TEST1.map(p => p.name.toLowerCase()).join(' · ') });
+    const ps = M.TEST1.map((p, i) => { const q = plant(g, { h: HMAX, leaves: 2, flower: false, name: p.name }); q.position.set(ox + (i - 1) * step, 0, 0); return q; });
+    ground(root, ox - 5, ox + 5, { d: 2.6 });
+    const bxg = asm('box1', root, { title: "상자", sub: "빛을 막아요" });
+    part(bxg, box(1.8, 3.4, 1.6, 0.04), { pal: 'ink', tone: 'mid', name: "식물을 덮은 상자", pos: [ox + step, 1.7, -0.2], mat: ghost('ink', 0.35) });
+    const wg = asm('water1', root, { title: "물", sub: "식물 두 개는 날마다 물을 받아요" });
+    const drops = swarm(wg, new THREE.SphereGeometry(0.07, 8, 6).scale(1, 1.6, 1), 8, { pal: 'blue', name: "물" });
+    M.TEST1.forEach((p, i) => labels.push(mark(p.name.toLowerCase(), V(ox + (i - 1) * step, -0.6, 0.8))));
+    M.TEST1.forEach((p, i) => labels.push(live(() => V(ox + (i - 1) * step + 0.9, 0.6 + M.height1(now, i) * K + 0.6, 0), () => `${Math.round(M.height1(now, i))} cm`, "num sm")));
+    labels.push(live(() => V(ox, 4.8, 0), () => `${M.DAYS1}일 중 ${M.day1(now)}일째`, 'num'));
+    ups.push(t => {
+      ps.forEach((q, i) => { q.grow(M.height1(t, i) * K / HMAX); q.droop(M.droop1(t, i)); });
+      let k = 0; for (const i of [0, 2]) for (let j = 0; j < 4; j++) { const f = M.frac(M.U(t) * 8 + j / 4); drops.place(k++, ox + (i - 1) * step - 0.6 + j * 0.1, 0.9 + 1.4 * (1 - f), 0.4, f < 0.95 ? 1 : 0); }
+      drops.done();
+    });
+  }
+
+  // ---------- 8.2 how seeds travel: wind, fur, water ----------
+  {
+    const ox = ST.seeds;
+    ground(root, ox - 6, ox + 1.5, { d: 2.6 });
+    const wg = asm('wind2', root, { title: "민들레 씨앗", sub: M.WAYS2[0].how });
+    const stalk = plant(wg, { h: 1.8, leaves: 1, flower: false, pot: false, name: "민들레" }); stalk.position.set(ox - 4.5, 0, 0);
+    part(wg, new THREE.SphereGeometry(0.4, 16, 12), { pal: 'paper', tone: 'lo', name: "씨앗 머리", pos: [ox - 4.5, 2.0, 0], mat: ghost('paper', 0.5) });
+    const r = rng(4), path = Array.from({ length: M.SEEDS2 }, () => [r() * TAU, 0.5 + r() * 1.2]);
+    const seeds = swarm(wg, new THREE.SphereGeometry(0.06, 6, 4), M.SEEDS2, { pal: 'red', name: "민들레 씨앗" });
+    const fg = asm('fur2', root, { title: "도꼬마리 열매", sub: M.WAYS2[1].how });
+    const dog = animal(fg, { s: 0.9, name: "개", ears: 'flop' });
+    const burr = ball(fg, 0.16, { pal: 'red', tone: 'hi', name: "버" });
+    const ag = asm('water2', root, { title: "코코넛", sub: M.WAYS2[2].how });
+    slab(ag, [[0, -0.6], [5, -0.6], [5, 0], [0, 0]], { depth: 2.6, pal: 'blue', name: "바다", z: -1.3, opacity: 0.5 }).position.x = ox + 1.5;
+    const nut = ball(ag, 0.38, { pal: 'dark', name: "코코넛" });
+    labels.push(mark('wind', V(ox - 4.5, 3.6, 0)), mark('fur', V(ox - 1.6, 3.6, 0)), mark('water', V(ox + 4, 3.6, 0)));
+    ups.push(t => {
+      for (let i = 0; i < M.SEEDS2; i++) { const k = M.blow2(t, i), [a, h] = path[i]; seeds.place(i, ox - 4.5 + k * 3.5, 2.0 + h * Math.sin(Math.PI * k) + Math.sin(a + k * 6) * 0.15, Math.cos(a) * 0.3, k < 0.97 ? 1 : 0); }
+      seeds.done();
+      const w = M.walk2(t); dog.position.set(ox - 3 + 3.6 * w, 0, 0.6); dog.step(w * 8);
+      const on = w > 0.25; burr.position.copy(on ? dog.position.clone().add(V(-0.3, 1.0, 0.25)) : V(ox - 3 + 3.6 * 0.25 + 0.4, 0.18, 0.85));
+      const f = M.float2(t); nut.position.set(ox + 2.0 + 3.0 * f, -0.05 + Math.sin(TAU * 4 * f) * 0.06, 0); pop(nut, M.smooth(0, 0.05, f) * (1 - M.smooth(0.95, 1, f)), 0.38);
+    });
+  }
+
+  // ---------- 8.4 a pond and a field: many kinds of living things in each ----------
+  {
+    const ox = ST.habitat;
+    const pg = asm('pond4', root, { title: "연못", sub: `센 종류 ${M.POND4.length}: ${M.POND4.join(', ')}` });
+    slab(pg, [[-3.2, -0.5], [-0.4, -0.5], [-0.4, 0], [-3.2, 0]], { depth: 2.4, pal: 'blue', name: "연못 물", z: -1.2, opacity: 0.55 }).position.x = ox;
+    const fish = ball(pg, 0.25, { pal: 'paper', name: "물고기", sy: 0.5 }); fish.position.set(ox - 2.4, -0.25, 0.4);
+    const frog = ball(pg, 0.28, { pal: 'dark', name: "개구리", sy: 0.6, moving: false }); frog.position.set(ox - 1.0, 0.15, 0.6);
+    const duck = bird(pg, { s: 0.8, name: "오리" }); duck.position.set(ox - 2.0, 0.25, -0.4);
+    part(pg, cyl(0.35, 0.04, 24), { pal: 'paper', tone: 'mid', name: "수련", pos: [ox - 3.0, 0.02, 0.6] });
+    const fg = asm('field4', root, { title: "들판", sub: `센 종류 ${M.FIELD4.length}: ${M.FIELD4.join(', ')}` });
+    ground(fg, ox - 0.4, ox + 4.4, { d: 2.4 });
+    tree(fg, { h: 2.8, r: 0.9 }).position.set(ox + 3.2, 0, -0.5);
+    animal(fg, { s: 0.6, name: "토끼" }).position.set(ox + 1.0, 0, 0.6);
+    bird(fg, { s: 0.6, name: "새" }).position.set(ox + 3.4, 2.9, 0.2);
+    plant(fg, { h: 1.0, leaves: 1, pot: false, flowerPal: 'paper', name: "꽃" }).position.set(ox + 2.0, 0, 0.8);
+    const grass = swarm(fg, cyl(0.02, 0.35, 4).translate(0, 0.17, 0), 30, { pal: 'paper', name: "풀" }); { const r = rng(6); for (let i = 0; i < 30; i++) grass.place(i, ox - 0.2 + r() * 4.4, 0, -1 + r() * 2, 1); grass.done(); }
+    const where = { fish: () => fish.position, frog: () => frog.position, duck: () => duck.position, 'water lily': () => V(ox - 3.0, 0.02, 0.6), grass: () => V(ox + 0.4, 0.2, 0), tree: () => V(ox + 3.2, 2.0, -0.5), rabbit: () => V(ox + 1.2, 0.8, 0.6), bird: () => V(ox + 3.4, 2.9, 0.2), flower: () => V(ox + 2.0, 1.1, 0.8) };
+    const ring = mover(root, new THREE.TorusGeometry(0.45, 0.04, 8, 40), { pal: 'red', tone: 'hi', name: "경우의 수" });
+    labels.push(mark('pond', V(ox - 1.8, 3.8, 0)), mark('field', V(ox + 2.0, 3.8, 0)));
+    labels.push(live(() => V(ox, 4.6, 0), () => `${M.show4(now) ? 'field' : 'pond'}: ${M.counted4(now)}종류`, 'num'));
+    ups.push(t => {
+      const list = M.show4(t) ? M.FIELD4 : M.POND4, n = M.counted4(t);
+      fish.position.x = ox - 2.4 + Math.sin(TAU * M.U(t) * 2) * 0.5; duck.flap(M.U(t) * 4);
+      ring.visible = n > 0; if (n > 0) ring.position.copy(where[list[n - 1]]()).add(V(0, 0, 0.5));
+    });
+  }
+
+  // ---------- 8.5 a model pollinator: a fuzzy stick carries powder between two flowers ----------
+  {
+    const ox = ST.model, xa = ox - 2.2, xb = ox + 2.2, h = 1.8;
+    ground(root, ox - 4.5, ox + 4.5, { d: 2.6 });
+    const fg = asm('flowers5', root, { title: "종이 꽃 두 송이", sub: `가루가 꽃가루를 대신해요: 첫 번째 꽃에 ${M.DOTS5}점` });
+    for (const x of [xa, xb]) { part(fg, cyl(0.05, h, 8), { pal: 'paper', tone: 'mid', name: "줄기", pos: [x, h / 2, 0] }); part(fg, cyl(0.7, 0.08, 32), { pal: 'paper', tone: 'mid', name: "종이 꽃", pos: [x, h, 0] }); }
+    const r = rng(8), spots = Array.from({ length: M.DOTS5 }, () => { const a = r() * TAU, d = Math.sqrt(r()) * 0.5; return [Math.cos(a) * d, Math.sin(a) * d]; });
+    const dots = Array.from({ length: M.DOTS5 }, () => mover(fg, new THREE.SphereGeometry(0.06, 8, 6), { pal: 'red', tone: 'mid', name: "가루" }));
+    const sg = asm('stick5', root, { title: "모형 벌", sub: `솜털 막대: ${M.STUCK5}점이 묻었고 두 번째 꽃에 ${M.LEFT5}점이 남았어요` });
+    const stick = new THREE.Group(); sg.add(stick);
+    part(stick, cyl(0.16, 1.6, 16), { pal: 'paper', tone: 'mid', name: "솜털 막대", pos: [0, 0.8, 0] }).userData.home = null;
+    labels.push(mark("꽃 1", V(xa, -0.6, 0.8)), mark("꽃 2", V(xb, -0.6, 0.8)));
+    labels.push(live(() => V(ox, 4.0, 0), () => M.dropped5(now) ? `${M.LEFT5}점이 꽃 2로 옮겨졌어요` : M.picked5(now) ? `막대에 ${M.STUCK5}점` : `꽃 1에 ${M.DOTS5}점`, 'num'));
+    ups.push(t => {
+      const k = M.move5(t), d = M.dip5(t), x = xa + (xb - xa) * k; stick.position.set(x, h + 0.1 + (1 - d) * 0.6 + Math.sin(Math.PI * k) * 1.0, 0);
+      dots.forEach((m, i) => {
+        const [dx, dz] = spots[i];
+        if (i >= M.STUCK5 || !M.picked5(t)) m.position.set(xa + dx, h + 0.06, dz);
+        else if (i < M.LEFT5 && M.dropped5(t)) m.position.set(xb + dx, h + 0.06, dz);
+        else m.position.set(x + dx * 0.25, stick.position.y + 0.05, dz * 0.25 + 0.12);
+      });
+    });
+  }
+
+  // ---------- 8.3 pollen makes seeds: the bee's pollen lands on a flower, which then makes seeds ----------
+  {
+    const ox = ST.pollen, step = 3.6;
+    ground(root, ox - 4, ox + 4, { d: 2.6 });
+    const fg = asm('flower3', root, { title: "꽃 두 송이", sub: "한 꽃의 꽃가루가 다른 꽃이 씨앗을 만들게 도와요" });
+    const tops = flowers(fg, ox - step / 2, step, 2, 2.4);
+    const sg = asm('seeds3', root, { title: "새 씨앗", sub: "꽃가루가 오면 꽃 안에 생겨요" });
+    const seeds = Array.from({ length: 6 }, (_, i) => { const m = mover(sg, new THREE.SphereGeometry(0.09, 10, 8).scale(1, 1.5, 1), { pal: 'dark', tone: 'mid', name: "씨앗" }); const a = i * TAU / 6; m.position.copy(tops[1]).add(V(Math.cos(a) * 0.2, Math.sin(a) * 0.2, 0.25)); return m; });
+    const bg = asm('bee3', root, { title: "벌", sub: "첫 번째 꽃에서 두 번째 꽃으로 꽃가루를 날라요" });
+    const b = bee(bg);
+    labels.push(live(() => V(ox, 4.4, 0), () => M.U(now) < 0.4 ? "벌이 꽃가루를 묻혀요" : M.U(now) < 0.6 ? "꽃가루가 두 번째 꽃에 내려앉아요" : "꽃이 씨앗을 만들어요", 'num'));
+    ups.push(t => {
+      const u = M.U(t), k = M.hold(u, 0.15, 0.45, 0.9, 0.99);
+      b.position.lerpVectors(tops[0], tops[1], k).add(V(0, 0.55 + Math.sin(Math.PI * k) * 1.2, 0.2)); b.rotation.y = u > 0.6 && u < 0.99 && k < 0.98 ? Math.PI : 0; b.buzz(u * M.BUZZ); b.pollen(u < 0.5 ? 1 : 0.4);
+      const s = M.hold(u, 0.55, 0.75, 0.9, 0.99); seeds.forEach(m => pop(m, s));
+    });
+  }
+
+  return { labels, update: (s) => { now = s.c; for (const f of ups) f(s.c); } };
+}

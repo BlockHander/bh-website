@@ -1,0 +1,332 @@
+// The figure: one scene per idea, spread along +x, the camera flying between them page by page.
+// Graph paper from the calculus kit for every curve; resources as small paper solids; outputs and gaps as blocks.
+// Red marks what the page is about: what is given up (the opportunity cost), the moving point, the curve that shifts,
+// the shortage or surplus. Blue is the second thing: what is gained (output, the extra fish), the range of terms of
+// trade, and in the double shifts the supply curve beside a red demand.
+import * as THREE from 'three';
+import { graphBoard, curve, liveCurve, dot, rod, setRod, region, putAt, V } from '../kit.js';
+import { part, box, lines, shadeMat, arrow, setArrow } from '../engine/parts.js';
+import * as M from './model.js';
+import { COLOR } from '../engine/colors.js';
+
+// where each scene sits along x
+export const ST = { ppc: 0, scarce: 32, eff: 62, grow: 92, trade: 122, demand: 154, supply: 182, eq: 210, shift: 238, double: 268 };
+
+const mark = (html, at, cls = 'mark') => ({ cls, html, at });
+const live = (at, text, cls = 'mark') => ({ cls, html: '', at, text });
+const f1 = v => (v < -1e-9 ? '−' : '') + Math.abs(v).toFixed(1), f2 = v => (v < -1e-9 ? '−' : '') + Math.abs(v).toFixed(2);
+const usd = v => `$${v.toFixed(2)}`;
+// graph paper with its lower-left corner (of the data range) at world (ox, oy)
+const board = (parent, ox, oy, x, y, unit, grid, ticks = grid) =>
+  graphBoard(parent, { at: [ox - x[0] * unit[0], oy - y[0] * unit[1], 0], x, y, unit, grid, ticks });
+// a thin dashed line between two world points, moved with .set(a, b)
+function guide(parent, color = COLOR.mid) {
+  const geo = new THREE.BufferGeometry(), pos = new Float32Array(6);
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const l = new THREE.Line(geo, new THREE.LineDashedMaterial({ color, dashSize: 0.12, gapSize: 0.08 }));
+  l.userData = { noEdge: true }; l.frustumCulled = false; parent.add(l);
+  l.set = (a, b) => { pos.set([a.x, a.y, a.z, b.x, b.y, b.z]); geo.attributes.position.needsUpdate = true; l.computeLineDistances(); return l; };
+  return l;
+}
+// a block moved and sized every frame or once
+const unitBox = new THREE.BoxGeometry(1, 1, 1);
+function block(parent, pal, name, { opacity = 1, tone = 'mid' } = {}) {
+  const m = part(parent, unitBox, { pal, tone, name, mat: opacity < 1 ? shadeMat(pal, { opacity }) : undefined });
+  m.userData.home = null; return m;
+}
+const place = (m, x0, x1, y0, y1, z0, z1) => { m.visible = x1 - x0 > 1e-3 && y1 - y0 > 1e-3; m.scale.set(Math.max(x1 - x0, 1e-3), Math.max(y1 - y0, 1e-3), z1 - z0); m.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); };
+// a bar on board B from math (xa, 0) to (xb, h), standing d out of the paper
+const barOn = (B, m, xa, xb, h, d = 0.3) => { const a = B.P(xa, 0), b = B.P(xb, h); place(m, a.x, b.x, a.y, b.y, 0.02, 0.02 + d); };
+const moved = m => { m.userData.home = null; return m; };
+// up from the x-axis and across to the y-axis, through a point: the dashed reading lines of every market graph
+function readLines(B, parent) {
+  const up = guide(parent), across = guide(parent);
+  return (x, y) => { up.set(B.P(x, B.y0, 0.03), B.P(x, y, 0.03)); across.set(B.P(x, y, 0.03), B.P(B.x0, y, 0.03)); };
+}
+// a market board: Q across, P up; the same paper for every market scene
+const market = (parent, ox, oy, u = [0.055, 0.9]) => board(parent, ox, oy, [0, M.MK.qmax], [0, M.MK.pmax], u, [10, 0.5], [20, 1]);
+const dCurve = (B, a) => [Q => M.pd(Q, a), Math.max(0, M.qd(M.MK.pmax, a)), Math.min(M.MK.qmax, M.qd(0, a))];
+const sCurve = (B, b) => [Q => M.ps(Q, b), Math.max(0, M.qs(0, b)), Math.min(M.MK.qmax, M.qs(M.MK.pmax, b))];
+const setD = (cv, B, a) => cv.set(...dCurve(B, a)), setS = (cv, B, b) => cv.set(...sCurve(B, b));
+// the price and quantity read off the axes, where the dashed lines meet them (how the exam labels a graph)
+const axisReads = (B, q, p, cls = 'vec') => [live(() => B.P(q(), 0).add(V(0, -0.62, 0)), () => q().toFixed(0), cls), live(() => B.P(0, p()).add(V(-0.75, 0, 0)), () => usd(p()), cls)];
+const mktLabels = B => [...B.tickLabels({ xName: "<i>Q</i>", yName: "<i>P</i>", skipY: [6] }), mark("<i>P</i> tính bằng $ một cốc, <i>Q</i> tính bằng nghìn cốc mỗi ngày", () => B.P(60, 0).add(V(0, -1.1, 0)), 'tick')];
+
+export function buildWorld(E) {
+  const { scene, asm } = E;
+  const root = new THREE.Group(); scene.add(root);
+  const labels = [], ups = [];
+
+  // ---------- opener and 1.2: the bowed frontier, walked A → F; each extra fish costs more boats ----------
+  {
+    const B = board(root, ST.ppc - 7.4, -3, [0, 6], [0, 16], [0.95, 0.36], [0.5, 1], [1, 5]);
+    const fr = asm('frontier', root, { title: "Đường giới hạn khả năng sản xuất", sub: "mọi tổ hợp cá và thuyền tốt nhất mà hòn đảo có thể làm ra" });
+    curve(B, fr, M.boats, 0, M.MAXF, { r: 0.045, pal: 'ink', name: "Đường giới hạn khả năng sản xuất" });
+    M.TABLE.forEach(p => putAt(B, dot(fr, { r: 0.1, pal: 'ink', name: `Điểm ${p.name}` }), p.fish, p.boats, 0.05));
+    const st = asm('stairs', root, { title: "Các bước", sub: "xanh lam: thêm một đơn vị cá; đỏ: số thuyền phải từ bỏ để có nó" });
+    const across = M.OC.map(() => rod(st, { r: 0.04, pal: 'blue', name: "Thêm một đơn vị cá" }));
+    const drops = M.OC.map(() => block(st, 'red', "Số thuyền phải từ bỏ"));
+    const pt = asm('walker', root, { title: "Lựa chọn của nền kinh tế", sub: "một điểm trên đường cong, di chuyển từ A đến F" });
+    const ball = moved(dot(pt, { r: 0.2, pal: 'ink', name: "Cơ cấu đã chọn" }));
+    // the opportunity cost of each extra unit of fish, as a bar
+    const R = board(root, ST.ppc + 1.6, -3, [0, 5], [0, 6], [0.78, 0.9], [0, 1], [10, 1]);
+    const oc = asm('ocbars', root, { title: "Chi phí cơ hội của mỗi đơn vị cá", sub: "số thuyền phải từ bỏ cho nghìn tấn thứ 1, 2 … 5" });
+    const bars = M.OC.map(() => block(oc, 'red', "Số thuyền phải từ bỏ"));
+    let x = 0;
+    const ord = ['1st', '2nd', '3rd', '4th', '5th'];
+    labels.push(...B.tickLabels({ xName: 'fish', yName: 'boats', skipY: [15] }), ...R.tickLabels({ xTicks: false, xName: '', yName: "số thuyền phải từ bỏ", skipY: [6] }),
+      ...M.TABLE.map(p => mark(p.name, () => B.P(p.fish, p.boats).add(V(0.22, 0.28, 0)), 'tick')),
+      mark('15', () => B.P(0, 15).add(V(-0.08, 0, 0)), 'tick'),
+      ...ord.map((o, k) => mark(o, () => R.P(k + 0.5, 0).add(V(0, -0.3, 0)), 'tick')),
+      mark("đơn vị cá thêm", () => R.P(2.5, 0).add(V(0, -0.75, 0))),
+      ...M.OC.map((h, k) => live(() => x > k + 0.98 ? R.P(k + 0.5, h).add(V(0, 0.32, 0.3)) : null, () => `${h}`, "vec red")),
+      live(() => B.P(x, M.boats(x)).add(V(0.75, 0.4, 0)), () => `(${f1(x)}, ${f1(M.boats(x))})`, 'vec'));
+    ups.push(s => {
+      x = M.ppcX(M.clk(s, 'ppc'));
+      putAt(B, ball, x, M.boats(x), 0.12);
+      M.OC.forEach((h, k) => {
+        const p = M.clamp(x - k), hh = M.clamp(2 * p), vv = M.clamp(2 * p - 1), y0 = M.boats(k);
+        setRod(across[k], B.P(k, y0, 0.06), B.P(k + hh, y0, 0.06)); across[k].visible = hh > 0.01;
+        const a = B.P(k + 1, y0 - h * vv), b = B.P(k + 1, y0);
+        place(drops[k], a.x - 0.06, a.x + 0.06, a.y, b.y, 0.02, 0.22);
+        barOn(R, bars[k], k + 0.18, k + 0.82, h * M.clamp((p - 0.5) * 2), 0.45);
+      });
+    });
+  }
+
+  // ---------- 1.1 scarcity: a fixed set of resources, moved one unit at a time from boats to fish ----------
+  {
+    const S = 0.55, RH = 0.62, y0 = 0.4, W = 6 * S, H = 4 * RH, xf = ST.scarce - 5.9, xb = ST.scarce + 1.4;
+    const tr = asm('trays', root, { title: "Hai cách sử dụng", sub: "mỗi đơn vị nguồn lực chỉ làm việc đánh bắt cá hoặc đóng thuyền, không làm cả hai" });
+    for (const x0 of [xf, xb]) part(tr, box(W + 0.2, H + 0.2, 0.08, 0.02), { pal: 'board', tone: 'faint', name: x0 === xf ? "Làm nghề đánh cá" : "Làm nghề đóng thuyền", pos: [x0 + W / 2, y0 + H / 2, -0.04] });
+    const fa = asm('factors', root, { title: "Các yếu tố sản xuất", sub: "đất đai, lao động, vốn và tinh thần kinh doanh: tổng cộng 24 đơn vị, không hơn" });
+    const geos = [box(0.4, 0.4, 0.1, 0.02), new THREE.CylinderGeometry(0.13, 0.13, 0.4, 20), box(0.3, 0.3, 0.3, 0.03), new THREE.ConeGeometry(0.17, 0.4, 24)];
+    const slot = (x0, i) => V(x0 + S / 2 + Math.floor(i / 4) * S, y0 + (3.5 - i % 4) * RH, 0.2);
+    const toks = Array.from({ length: M.TOK.n }, (_, i) => moved(part(fa, geos[i % 4], { pal: 'paper', tone: 'mid', name: `${M.FACTORS[i % 4][0].toUpperCase() + M.FACTORS[i % 4].slice(1)}` })));
+    // the two outputs, each against what the islanders want
+    const U = [1.5, 0.17];
+    const G1 = board(root, ST.scarce - 5.2, -4.4, [0, 1], [0, 10], [1.5, 0.34], [0, 1], [10, 2]);
+    const G2 = board(root, ST.scarce + 2.1, -4.4, [0, 1], [0, 20], U, [0, 1], [10, 5]);
+    const out = asm('outputs', root, { title: "Những gì được sản xuất", sub: "cá và thuyền làm ra từ nguồn lực dùng trong mỗi ngành" });
+    const fishBar = block(out, 'blue', "Lượng cá sản xuất"), boatBar = block(out, 'blue', "Số thuyền sản xuất");
+    const wa = asm('wants', root, { title: "Những gì người ta muốn", sub: "nhiều hơn mức mà mọi cách sử dụng nguồn lực có thể tạo ra" });
+    barOn(G1, block(wa, 'dark', "Lượng cá muốn có", { opacity: 0.16, tone: 'faint' }), 0.2, 0.8, M.WANT.fish, 0.05);
+    barOn(G2, block(wa, 'dark', "Số thuyền muốn có", { opacity: 0.16, tone: 'faint' }), 0.2, 0.8, M.WANT.boats, 0.05);
+    let n = 0;
+    labels.push(...G1.tickLabels({ xTicks: false, xName: '', yName: '' }).slice(0, -2), ...G2.tickLabels({ xTicks: false, xName: '', yName: '' }).slice(0, -2),
+      mark('fishing', () => V(xf + W / 2, y0 + H + 0.45, 0), 'board'), mark('boatbuilding', () => V(xb + W / 2, y0 + H + 0.45, 0), 'board'),
+      ...M.FACTORS.map((f, r) => mark(f, () => V((xf + W + xb) / 2, y0 + (3.5 - r) * RH, 0))),
+      mark("cá (nghìn tấn)", () => G1.P(0.5, 0).add(V(0, -0.45, 0)), 'board'), mark('boats', () => G2.P(0.5, 0).add(V(0, -0.45, 0)), 'board'),
+      mark(`wanted ${M.WANT.fish}`, () => G1.P(1, M.WANT.fish).add(V(0.95, 0, 0)), "vec grey"), mark(`wanted ${M.WANT.boats}`, () => G2.P(1, M.WANT.boats).add(V(0.75, 0, 0)), "vec grey"),
+      live(() => G1.P(1, M.fishOf(n)).add(V(0.6, 0, 0)), () => f1(M.fishOf(n)), "vec blue"),
+      live(() => G2.P(1, M.boats(M.fishOf(n))).add(V(0.6, 0, 0)), () => `${f1(M.boats(M.fishOf(n)))}`, "vec blue"));
+    const red = shadeMat('red'), paper = shadeMat('paper');
+    ups.push(s => {
+      n = M.tokN(M.clk(s, 'scarce'));
+      const k = Math.floor(n), p = M.smooth(0.1, 0.9, n - k);
+      toks.forEach((m, i) => {
+        const a = slot(xb, i), b = slot(xf, i), u = i < k ? 1 : i === k ? p : 0;
+        m.position.lerpVectors(a, b, u); m.position.z += 1.4 * Math.sin(Math.PI * u);
+        m.material = i === k && p > 0.01 && p < 0.99 ? red : paper;
+      });
+      barOn(G1, fishBar, 0.25, 0.75, M.fishOf(n), 0.4);
+      barOn(G2, boatBar, 0.25, 0.75, M.boats(M.fishOf(n)), 0.4);
+    });
+  }
+
+  // ---------- 1.2 inside, on and outside the frontier; and a straight one ----------
+  {
+    const B = board(root, ST.eff - 6.8, -3, [0, 6], [0, 16], [0.95, 0.36], [0.5, 1], [1, 5]);
+    const fr = asm('effcurve', root, { title: "Đường giới hạn và miền nằm trong nó", sub: "trên hoặc bên trong đường: khả thi; bên ngoài: không khả thi với nguồn lực hiện nay" });
+    curve(B, fr, M.boats, 0, M.MAXF, { r: 0.045, pal: 'ink', name: "Đường giới hạn khả năng sản xuất" });
+    region(B, fr, { pal: 'blue', opacity: 0.1, name: "Khả thi" }).set(() => 0, M.boats, 0, M.MAXF);
+    const mv = asm('mover', root, { title: "Một điểm sản xuất", sub: "lần lượt bên trong, trên và bên ngoài đường cong" });
+    const ball = moved(dot(mv, { r: 0.2, pal: 'red', name: "Điểm sản xuất" }));
+    const L = board(root, ST.eff + 1.8, -3, [0, 5], [0, 10], [0.66, 0.36], [0.5, 1], [1, 2]);
+    const cn = asm('constant', root, { title: "Chi phí cơ hội không đổi", sub: "nguồn lực tốt như nhau cho cả hai: một đường thẳng" });
+    setRod(rod(cn, { r: 0.045, pal: 'ink', name: "Đường giới hạn thẳng" }), L.P(0, M.LIN.boats, 0.04), L.P(M.LIN.fish, 0, 0.04));
+    for (let k = 0; k < M.LIN.fish; k++) {
+      setRod(rod(cn, { r: 0.035, pal: 'blue', name: "Thêm một đơn vị cá" }), L.P(k, M.linB(k), 0.06), L.P(k + 1, M.linB(k), 0.06));
+      const a = L.P(k + 1, M.linB(k + 1)), b = L.P(k + 1, M.linB(k));
+      place(block(cn, 'red', "Số thuyền phải từ bỏ"), a.x - 0.06, a.x + 0.06, a.y, b.y, 0.02, 0.2);
+    }
+    let at = M.effAt(0);
+    labels.push(...B.tickLabels({ xName: 'fish', yName: 'boats' }), ...L.tickLabels({ xName: 'fish', yName: 'boats', skipY: [10] }),
+      mark('attainable', () => B.P(1.2, 3)), mark('unattainable', () => B.P(4.6, 12)),
+      mark("chi phí không đổi: đường thẳng", () => L.P(2.5, 10).add(V(0, 0.4, 0)), 'board'),
+      mark(`mỗi đơn vị cá: ${M.LIN_OC} thuyền`, () => L.P(3.3, 8.6)),
+      live(() => B.P(3, 16).add(V(0, 0.4, 0)), () => M.STOPS[at.k].kind, 'board'));
+    ups.push(s => { at = M.effAt(M.clk(s, 'eff')); putAt(B, ball, at.fish, at.boats, 0.12); });
+  }
+
+  // ---------- 1.2 the frontier shifts out, pivots, and shifts in ----------
+  {
+    const B = board(root, ST.grow - 3.6, -3, [0, 8], [0, 21], [0.78, 0.27], [0.5, 1], [1, 5]);
+    const g0 = asm('ppc0', root, { title: "Đường giới hạn hiện tại", sub: "nguồn lực và công nghệ như hiện có" });
+    curve(B, g0, M.boats, 0, M.MAXF, { r: 0.035, pal: 'dark', name: "Đường giới hạn ban đầu" });
+    const g1 = asm('ppc1', root, { title: "Đường giới hạn sau khi dịch chuyển", sub: "nguồn lực nhiều hơn hoặc ít hơn, công nghệ tốt hơn" });
+    const cv = liveCurve(B, g1, { r: 0.05, pal: 'red', name: "Đường giới hạn mới" });
+    let g = M.growAt(0);
+    labels.push(...B.tickLabels({ xName: 'fish', yName: 'boats' }),
+      mark("PPC<sub>0</sub>", () => B.P(1.6, M.boats(1.6)).add(V(-0.25, -0.35, 0)), "vec grey"),
+      live(() => g.g > 0.05 ? B.P(2.4 * g.kx, M.scaled(g.kx, g.ky)(2.4 * g.kx)).add(V(0.4, 0.35, 0)) : null, () => "PPC<sub>1</sub>", "vec red"),
+      live(() => B.P(4, 21).add(V(0, 0.45, 0)), () => M.GROW.cases[g.k].name, 'board'));
+    ups.push(s => { g = M.growAt(M.clk(s, 'grow')); cv.set(M.scaled(g.kx, g.ky), 0, M.MAXF * g.kx); cv.visible = g.g > 0.002; });
+  }
+
+  // ---------- 1.3 two countries: specialize, trade, and consume beyond the frontier ----------
+  {
+    const T = M.TR, U = [0.1, 0.13], X = [0, 65], Y = [0, 35];
+    const A = board(root, ST.trade - 8, -1.4, X, Y, U, [5, 5], [20, 10]);
+    const Bb = board(root, ST.trade + 1.2, -1.4, X, Y, U, [5, 5], [20, 10]);
+    const pa = asm('ppcA', root, { title: "Đường giới hạn của nước A", sub: `${T.A.wheat} lúa mì hoặc ${T.A.cloth} vải` });
+    setRod(rod(pa, { r: 0.045, pal: 'ink', name: "Đường giới hạn của A" }), A.P(0, T.A.cloth, 0.04), A.P(T.A.wheat, 0, 0.04));
+    const pb = asm('ppcB', root, { title: "Đường giới hạn của nước B", sub: `${T.B.wheat} lúa mì hoặc ${T.B.cloth} vải` });
+    setRod(rod(pb, { r: 0.045, pal: 'ink', name: "Đường giới hạn của B" }), Bb.P(0, T.B.cloth, 0.04), Bb.P(T.B.wheat, 0, 0.04));
+    const cs = asm('consume', root, { title: "Mỗi nước tiêu dùng gì", sub: "trước thương mại: nằm trên đường giới hạn; sau thương mại: nằm ngoài đường đó" });
+    putAt(A, dot(cs, { r: 0.12, pal: 'dark', name: "A khi không có thương mại" }), ...T.aut.A, 0.05);
+    putAt(Bb, dot(cs, { r: 0.12, pal: 'dark', name: "B khi không có thương mại" }), ...T.aut.B, 0.05);
+    const da = moved(dot(cs, { r: 0.2, pal: 'red', name: "A tiêu dùng" })), db = moved(dot(cs, { r: 0.2, pal: 'red', name: "B tiêu dùng" }));
+    const cr = asm('crates', root, { title: "Giao dịch thương mại", sub: `${T.sent} lúa mì từ A đổi lấy ${M.GOT} vải từ B` });
+    const wc = moved(part(cr, box(0.6, 0.45, 0.45, 0.04), { pal: 'blue', tone: 'mid', name: `${T.sent} lúa mì` }));
+    const cc = moved(part(cr, box(0.6, 0.45, 0.45, 0.04), { pal: 'dark', tone: 'mid', name: `${M.GOT} vải` }));
+    // the terms of trade: any price between the two opportunity costs helps both
+    const R = board(root, ST.trade - 4.2, -4.8, [0.25, 1.25], [0, 1], [8, 0.5], [0.05, 0], [0.25, 0]);
+    const tm = asm('terms', root, { title: "Tỉ lệ trao đổi", sub: "lượng vải trả cho mỗi lúa mì: nằm giữa hai chi phí cơ hội" });
+    region(R, tm, { pal: 'blue', opacity: 0.22, name: "Tỉ lệ trao đổi cả hai bên chấp nhận" }).set(() => 0, () => 1, M.OCW.A, M.OCW.B);
+    putAt(R, dot(tm, { r: 0.15, pal: 'red', name: "Tỉ lệ đã thỏa thuận" }), T.terms, 0.5, 0.05);
+    let t = M.tradeAt(0);
+    const arc = (a, b, u, h) => a.clone().lerp(b, u).add(V(0, h * Math.sin(Math.PI * u), 0.6 * Math.sin(Math.PI * u)));
+    labels.push(...A.tickLabels({ xName: 'wheat', yName: 'cloth' }), ...Bb.tickLabels({ xName: 'wheat', yName: 'cloth' }),
+      mark("Quốc gia A", () => A.P(32, 35).add(V(0, 0.4, 0)), 'board'), mark("Quốc gia B", () => Bb.P(32, 35).add(V(0, 0.4, 0)), 'board'),
+      mark(`1 lúa mì có giá ${M.OCW.A} vải`, () => A.P(36, 26)), mark(`1 lúa mì có giá ${M.OCW.B} vải`, () => Bb.P(38, 26)),
+      ...R.tickLabels({ xName: "vải trên mỗi đơn vị lúa mì", yName: '' }),
+      mark("Chi phí của A", () => R.P(M.OCW.A, 1).add(V(-0.3, 0.3, 0)), 'tick'), mark("Chi phí của B", () => R.P(M.OCW.B, 1).add(V(0.3, 0.3, 0)), 'tick'),
+      mark('terms', () => R.P(T.terms, 1).add(V(0, 0.3, 0)), "vec red"),
+      live(() => A.P(...t.A).add(V(0.5, 0.5, 0)), () => `(${t.A[0].toFixed(0)}, ${t.A[1].toFixed(0)})`, "vec red"),
+      live(() => Bb.P(...t.B).add(V(0.5, 0.5, 0)), () => `(${t.B[0].toFixed(0)}, ${t.B[1].toFixed(0)})`, "vec red"),
+      live(() => V(ST.trade - 0.4, 4.6, 0), () => t.phase, 'board'),
+      live(() => t.ship > 0.02 && t.ship < 0.98 ? wc.position.clone().add(V(0, 0.45, 0)) : null, () => `${T.sent} wheat`, "vec blue"),
+      live(() => t.ship > 0.02 && t.ship < 0.98 ? cc.position.clone().add(V(0, -0.45, 0)) : null, () => `${M.GOT} cloth`, "vec grey"));
+    ups.push(s => {
+      t = M.tradeAt(M.clk(s, 'trade'));
+      putAt(A, da, ...t.A, 0.12); putAt(Bb, db, ...t.B, 0.12);
+      wc.visible = cc.visible = t.ship > 0.01 && t.ship < 0.99;
+      wc.position.copy(arc(A.P(T.A.wheat, 4, 0.3), Bb.P(4, 4, 0.3), t.ship, 2.6));
+      cc.position.copy(arc(Bb.P(4, T.B.cloth, 0.3), A.P(T.A.wheat - 6, 14, 0.3), t.ship, 1.4));
+    });
+  }
+
+  // ---------- 1.4 demand / 1.5 supply: a movement along the curve, then a shift of it ----------
+  for (const [key, side] of [['demand', 'D'], ['supply', 'S']]) {
+    const B = market(root, ST[key] - 3.3, -2.7);
+    const isD = side === 'D', name = isD ? 'demand' : 'supply';
+    const g0 = asm(`${key}0`, root, { title: `Đường ${name} trước đây`, sub: isD ? "lượng cầu ở mỗi mức giá" : "lượng cung ở mỗi mức giá" });
+    if (isD) curve(B, g0, Q => M.pd(Q), 0, 100, { r: 0.035, pal: 'dark', name: "Cầu ban đầu" });
+    else curve(B, g0, Q => M.ps(Q), 0, 100, { r: 0.035, pal: 'dark', name: "Cung ban đầu" });
+    const g1 = asm(`${key}1`, root, { title: `Đường ${name} hiện tại`, sub: isD ? "dịch chuyển do một yếu tố quyết định cầu" : "dịch chuyển do một yếu tố quyết định cung" });
+    const cv = liveCurve(B, g1, { r: 0.05, pal: 'red', name: isD ? "Yêu sách" : "Cung" });
+    const pt = asm(`${key}pt`, root, { title: isD ? "Giá và lượng cầu" : "Giá và lượng cung", sub: "một điểm trên đường cong" });
+    const ball = moved(dot(pt, { r: 0.18, pal: 'ink', name: "Giá và lượng" }));
+    const read = readLines(B, pt);
+    let a = M.alongAt(0);
+    const q = () => isD ? M.qd(a.P, a.shift) : M.qs(a.P, a.shift);
+    const curveAt = (P, sh) => isD ? M.qd(P, sh) : M.qs(P, sh);
+    labels.push(...mktLabels(B),
+      mark(`${side}<sub>0</sub>`, () => B.P(curveAt(isD ? 4.6 : 5.4, 0), isD ? 4.6 : 5.4).add(V(isD ? -0.35 : -0.4, 0, 0)), "vec grey"),
+      live(() => a.mode === 'shift' && Math.abs(a.shift) > 8 ? B.P(Math.max(2, curveAt(isD ? 4.6 : 5.4, a.shift)), isD ? 4.6 : 5.4).add(V(0.4, 0, 0)) : null, () => `${side}<sub>1</sub>`, "vec red"),
+      live(() => B.P(60, 6).add(V(0, 0.45, 0)), () => a.mode === 'along'
+        ? `giá thay đổi: di chuyển dọc theo ${side}`
+        : `một yếu tố quyết định thay đổi: ${side} dịch chuyển ${a.shift > 0 ? 'right' : 'left'}`, 'board'),
+      ...axisReads(B, () => q(), () => a.P));
+    ups.push(s => {
+      a = M.alongAt(M.clk(s, key));
+      (isD ? setD : setS)(cv, B, a.shift);
+      putAt(B, ball, q(), a.P, 0.12); read(q(), a.P);
+    });
+  }
+
+  // ---------- 1.6 equilibrium, and the price held above or below it ----------
+  {
+    const B = market(root, ST.eq - 3.3, -2.7);
+    const mk = asm('mkt', root, { title: "Cầu và cung", sub: "thị trường cà phê" });
+    curve(B, mk, Q => M.pd(Q), 0, 100, { r: 0.04, pal: 'ink', name: "Yêu sách" });
+    curve(B, mk, Q => M.ps(Q), 0, 100, { r: 0.04, pal: 'ink', name: "Cung" });
+    const e0 = asm('eqpt', root, { title: "Vị trí cân bằng", sub: "nơi lượng cầu bằng lượng cung" });
+    putAt(B, dot(e0, { r: 0.17, pal: 'ink', name: "Vị trí cân bằng" }), M.E0.Q, M.E0.P, 0.1);
+    readLines(B, e0)(M.E0.Q, M.E0.P);
+    const gp = asm('gap', root, { title: "Thiếu hụt hay dư thừa", sub: "chênh lệch giữa lượng cầu và lượng cung tại mức giá được giữ cố định" });
+    const gap = rod(gp, { r: 0.08, pal: 'red', name: "Thiếu hụt hay dư thừa" });
+    const push = arrow(gp, 'red', { r: 0.04, head: 0.22, headR: 0.11, name: "Áp lực lên giá" });
+    const pl = asm('pline', root, { title: "Giá được giữ nguyên", sub: "một mức giá đặt lệch khỏi điểm cân bằng" });
+    const line = guide(pl, COLOR.ink);
+    const dd = moved(dot(pl, { r: 0.12, pal: 'ink', name: "Lượng cầu" })), ss = moved(dot(pl, { r: 0.12, pal: 'ink', name: "Lượng cung" }));
+    let P = M.E0.P;
+    const gapTxt = () => { const g = M.qs(P) - M.qd(P); return Math.abs(g) < 1 ? 'equilibrium' : g > 0 ? `dư thừa ${g.toFixed(0)}` : `thiếu hụt ${(-g).toFixed(0)}`; };
+    labels.push(...mktLabels(B), mark('D', () => B.P(98, 0.4).add(V(0.15, 0, 0)), 'vec'), mark('S', () => B.P(100, M.ps(100)).add(V(0.25, 0, 0)), 'vec'),
+      mark(`<i>P</i>* = ${usd(M.E0.P)}`, () => B.P(0, M.E0.P).add(V(-0.95, 0, 0)), 'tick'), mark(`<i>Q</i>* = ${M.E0.Q}`, () => B.P(M.E0.Q, 0).add(V(0, -0.55, 0)), 'tick'),
+      live(() => Math.abs(P - M.E0.P) > 0.12 ? B.P((M.qd(P) + M.qs(P)) / 2, P).add(V(0, P > M.E0.P ? 0.42 : -0.42, 0)) : null, gapTxt, "vec red"),
+      live(() => Math.abs(P - M.E0.P) > 0.12 ? B.P(M.qd(P), P).add(V(P > M.E0.P ? -0.3 : 0.3, -0.35, 0)) : null, () => "<i>Q</i><sub>d</sub>", 'tick'),
+      live(() => Math.abs(P - M.E0.P) > 0.12 ? B.P(M.qs(P), P).add(V(P > M.E0.P ? 0.3 : -0.3, -0.35, 0)) : null, () => "<i>Q</i><sub>s</sub>", 'tick'),
+      live(() => B.P(120, P).add(V(0.6, 0, 0)), () => usd(P), 'vec'));
+    ups.push(s => {
+      P = M.heldP(M.clk(s, 'eq'));
+      const a = M.qd(P), b = M.qs(P), off = Math.abs(P - M.E0.P);
+      line.set(B.P(0, P, 0.03), B.P(120, P, 0.03));
+      putAt(B, dd, a, P, 0.1); putAt(B, ss, b, P, 0.1);
+      setRod(gap, B.P(Math.min(a, b), P, 0.08), B.P(Math.max(a, b), P, 0.08));
+      const mid = B.P((a + b) / 2, P, 0.2), dir = P > M.E0.P ? -1 : 1;
+      setArrow(push, mid.add(V(0, dir * 0.12, 0)), V(0, dir * Math.min(0.8, off * 0.9), 0), off > 0.12 ? 1 : 0);
+    });
+  }
+
+  // ---------- 1.6 one curve shifts; the equilibrium slides to its new price and quantity ----------
+  {
+    const B = market(root, ST.shift - 3.3, -2.7);
+    const gh = asm('ghosts', root, { title: "Trước khi dịch chuyển", sub: "các đường cong và điểm cân bằng ban đầu" });
+    curve(B, gh, Q => M.pd(Q), 0, 100, { r: 0.03, pal: 'dark', name: "Cầu ban đầu" });
+    curve(B, gh, Q => M.ps(Q), 0, 100, { r: 0.03, pal: 'dark', name: "Cung ban đầu" });
+    putAt(B, dot(gh, { r: 0.13, pal: 'dark', name: "Điểm cân bằng ban đầu" }), M.E0.Q, M.E0.P, 0.08);
+    const cd = asm('dshift', root, { title: "Yêu sách", sub: "dịch chuyển khi một yếu tố quyết định của cầu thay đổi" });
+    const dv = liveCurve(B, cd, { r: 0.05, pal: 'ink', name: "Yêu sách" });
+    const cs = asm('sshift', root, { title: "Cung", sub: "dịch chuyển khi một yếu tố quyết định của cung thay đổi" });
+    const sv = liveCurve(B, cs, { r: 0.05, pal: 'ink', name: "Cung" });
+    const ep = asm('neweq', root, { title: "Điểm cân bằng mới", sub: "nơi các đường cong cắt nhau bây giờ" });
+    const ball = moved(dot(ep, { r: 0.2, pal: 'red', name: "Vị trí cân bằng" }));
+    const read = readLines(B, ep);
+    const red = shadeMat('red'), ink = shadeMat('ink');
+    let e = M.shiftAt(0);
+    labels.push(...mktLabels(B),
+      live(() => B.P(Math.max(0, M.qd(5.6, e.a)) + 2, 5.6).add(V(0.2, 0, 0)), () => e.which === 'D' && e.g > 0.05 ? "D<sub>1</sub>" : 'D', 'vec'),
+      live(() => B.P(Math.min(120, M.qs(5.6, e.b)), 5.6).add(V(0.3, 0, 0)), () => e.which === 'S' && e.g > 0.05 ? "S<sub>1</sub>" : 'S', 'vec'),
+      live(() => B.P(60, 6).add(V(0, 0.45, 0)), () => `${e.which === 'D' ? 'demand' : 'supply'} ${e.sgn > 0 ? 'increases' : 'decreases'}: ${["P ↑ Q ↑", "P ↓ Q ↓", "P ↓ Q ↑", "P ↑ Q ↓"][e.k]}`, 'board'),
+      ...axisReads(B, () => e.Q, () => e.P, "vec red"));
+    ups.push(s => {
+      e = M.shiftAt(M.clk(s, 'shift'));
+      setD(dv, B, e.a); setS(sv, B, e.b);
+      dv.material = e.which === 'D' ? red : ink; sv.material = e.which === 'S' ? red : ink;
+      putAt(B, ball, e.Q, e.P, 0.14); read(e.Q, e.P);
+    });
+  }
+
+  // ---------- 1.6 both curves shift: four cases, each run with demand shifting more, then supply ----------
+  {
+    const U = [0.036, 0.55];
+    M.DBL.cases.forEach((_, i) => {
+      const B = board(root, ST.double - 5.6 + (i % 2) * 6.4, i < 2 ? 0.9 : -4.3, [0, 120], [0, 6], U, [10, 0.5], [40, 2]);
+      const g = asm(`dbl${i}`, root, { title: M.dblNames[i], sub: M.dblSure[i] });
+      putAt(B, dot(g, { r: 0.1, pal: 'dark', name: "Điểm cân bằng ban đầu" }), M.E0.Q, M.E0.P, 0.06);
+      const dv = liveCurve(B, g, { r: 0.04, pal: 'red', name: "Yêu sách" }), sv = liveCurve(B, g, { r: 0.04, pal: 'blue', name: "Cung" });
+      const ball = moved(dot(g, { r: 0.15, pal: 'ink', name: "Vị trí cân bằng" }));
+      const read = readLines(B, g);
+      let e = M.dblAt(0, i);
+      const dir = (v, w) => Math.abs(v - w) < 0.02 ? '–' : v > w ? '↑' : '↓';
+      labels.push(...B.tickLabels({ xName: "<i>Q</i>", yName: "<i>P</i>", skipY: [6] }),
+        mark(M.dblNames[i], () => B.P(60, 6).add(V(0, 0.4, 0)), 'board'),
+        live(() => B.P(60, 0).add(V(0, -0.75, 0)), () => `${e.half ? 'supply' : 'demand'} dịch chuyển nhiều hơn: <i>P</i> ${dir(e.P, M.E0.P)} <i>Q</i> ${dir(e.Q, M.E0.Q)}`));
+      ups.push(s => { e = M.dblAt(M.clk(s, 'double'), i); setD(dv, B, e.a); setS(sv, B, e.b); putAt(B, ball, e.Q, e.P, 0.1); read(e.Q, e.P); });
+    });
+  }
+
+  return { labels, update: s => { for (const f of ups) f(s); } };
+}

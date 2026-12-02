@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>नेटवर्क की सुरक्षा · AP Cybersecurity</title>
+  <script>(() => { const d = document.documentElement, q = matchMedia('(prefers-color-scheme: dark)');
+  try { const t = localStorage.theme; if (t === 'light' || t === 'dark') d.dataset.theme = t; } catch {}
+  const dark = () => d.dataset.theme ? d.dataset.theme === 'dark' : q.matches;
+  const sync = () => document.querySelectorAll('.theme').forEach(b => { b.setAttribute('aria-pressed', String(dark())); b.setAttribute('aria-label', dark() ? 'Switch to light mode' : 'Switch to dark mode'); });
+  addEventListener('DOMContentLoaded', sync); addEventListener('load', sync);
+  q.addEventListener('change', () => { sync(); dispatchEvent(new Event('themechange')); });
+  const flip = () => { const t = dark() ? 'light' : 'dark';
+    if ((t === 'dark') === q.matches) { delete d.dataset.theme; try { localStorage.removeItem('theme'); } catch {} }
+    else { d.dataset.theme = t; try { localStorage.theme = t; } catch {} }
+    sync(); dispatchEvent(new Event('themechange')); };
+  // a cross-fade from the old colors to the new (site/theme.css times it), where the browser can; otherwise at once
+  addEventListener('click', e => { if (!e.target.closest('.theme')) return;
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return flip();
+    d.classList.add('theme-vt'); document.startViewTransition(flip).finished.finally(() => d.classList.remove('theme-vt')); }); })();</script>
+  <link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/fonts/fonts.46f78073.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/hi/cybersecurity/atlas.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/hi/cybersecurity/engine/book.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/hi/cybersecurity/code.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/katex/katex.min.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/drawer.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/rewards.css">
+  <script type="importmap">{"imports":{"three":"/atlas/materials/runtime/vendor/three/build/three.module.js","three/addons/":"/atlas/materials/runtime/vendor/three/examples/jsm/","katex":"/atlas/materials/runtime/vendor/katex/dist/katex.mjs","https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.min.js":"/atlas/materials/runtime/vendor/three/build/three.module.js","https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.core.js":"/atlas/materials/runtime/vendor/three/build/three.core.js","https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.core.min.js":"/atlas/materials/runtime/vendor/three/build/three.core.js","https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/":"/atlas/materials/runtime/vendor/three/examples/jsm/","https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.mjs":"/atlas/materials/runtime/vendor/katex/dist/katex.mjs"}}</script>
+</head>
+<body class="book-body">
+
+  <header class="topbar">
+    <a href="/library/?lang=hi&page=%2Fcybersecurity%2Fnetsec%2F" class="brand">साइबर सुरक्षा का Atlas</a>
+    <span class="crumb">क्र. 03 · नेटवर्क की सुरक्षा</span>
+    <nav class="dots" id="dots" aria-label="पृष्ठ"></nav>
+  </header>
+
+  <div class="scroll-space" id="space"></div>
+
+  <main class="book" id="book">
+    <section class="page left" id="left" aria-live="polite">
+      <article class="sheet" id="sheet"><div class="kicker"><span class="sk" style="width:6em">&nbsp;</span></div><h1><span class="sk" style="width:7em">&nbsp;</span></h1><p><span class="sk block" style="width:100%;margin:4px 0">&nbsp;</span><span class="sk block" style="width:100%;margin:4px 0">&nbsp;</span><span class="sk block" style="width:92%;margin:4px 0">&nbsp;</span><span class="sk block" style="width:60%;margin:4px 0">&nbsp;</span></p></article>
+      <article class="plate" id="plate" hidden></article>
+      <footer class="folio"><span>नेटवर्क की सुरक्षा</span><span id="folio">1</span></footer>
+    </section>
+
+    <section class="page right" id="right">
+      <div class="figure">
+        <canvas id="gl" aria-label="इंटरैक्टिव आकृति: दो फ़ायरवॉल के बीच स्क्रीन्ड सबनेट में एक वेब सर्वर, जो ग्राहक के HTTPS अनुरोध को आने देते हैं और हमलावर की जाँचों को रोकते हैं; गेटवे की तालिका को फिर से लिखती नकली ARP प्रतिक्रियाएँ, जिससे फ़्रेम घूमकर हमलावर से गुज़रते हैं; स्विच की MAC तालिका नकली पतों से तब तक भरी जाती है जब तक फ़्रेम हर पोर्ट पर बाढ़ बनकर नहीं फैलते, और पोर्ट सुरक्षा उस पोर्ट को बंद कर देती है; एक रोपा हुआ DNS रिकॉर्ड जो ब्राउज़र को हू-ब-हू दिखने वाले लॉगिन पृष्ठ पर भेजता है; स्मर्फ़ (smurf) हमले का ब्रॉडकास्ट अनुरोध जिससे हर डिवाइस पीड़ित को उत्तर लौटाता है; इमारत के बाहर रिसता एक्सेस पॉइंट का संकेत और एक रोग (rogue) एक्सेस पॉइंट, फिर संकेत घटाया गया; जोखिम के अनुसार क्रमबद्ध तीन नेटवर्क कमज़ोरियाँ; एक VPN सुरंग और एक स्प्लिट सुरंग; समतल नेटवर्क में फैलता मैलवेयर जो सबनेट के फ़ायरवॉल पर रुकता है; स्टेटलेस, स्टेटफ़ुल और नेक्स्ट-जेनरेशन फ़ायरवॉल जो वही पैकेट देखते हैं; ऊपर से पहले मेल खाने वाले नियम तक जाँची गई ACL; दो क्रमों में दो नियम; अलर्ट देता NIDS जबकि NIPS रोकता है, और SIEM को खिलाता है; अलर्ट की सीमा को खिसकाने पर AI अंक; सिग्नेचर-आधारित पहचान जो नए हमले को चूक जाती है, और बग़ल में आधाररेखा के विरुद्ध एक विसंगति चार्ट; और एक नेटवर्क लॉग जिसके संकेतक बारी-बारी से जल उठते हैं। किसी चीज़ पर होवर करें और उसे खोलकर समझने के लिए क्लिक करें।"></canvas>
+        <div id="labels" aria-hidden="true"></div>
+        <div class="corner tl" id="figno">चित्र 1</div>
+        <div class="corner tr" id="figtitle"></div>
+        <div class="corner bl" id="hint">घुमाने के लिए खींचिए · खिसकाने के लिए shift के साथ खींचिए · खोलने के लिए क्लिक कीजिए</div>
+        <div class="corner br readout" id="readout"></div>
+      </div>
+    </section>
+
+    <div class="leaf" id="leaf" aria-hidden="true">
+      <div class="leaf-front"><span id="leafnext"></span></div>
+      <div class="leaf-back"><article class="sheet" id="leafsheet"></article></div>
+    </div>
+    <div class="spine" aria-hidden="true"></div>
+  </main>
+
+  <p class="scroll-cue" id="cue">पृष्ठ पलटने के लिए स्क्रॉल करें</p>
+  
+<script type="module" src="/atlas/materials/runtime/atlasclass.app/hi/cybersecurity/netsec/main.js"></script>
+</body>
+</html>

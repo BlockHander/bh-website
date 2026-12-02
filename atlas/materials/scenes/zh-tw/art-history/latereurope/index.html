@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-tw">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>後期歐洲與美洲 · AP Art History</title>
+  <script>(() => { const d = document.documentElement, q = matchMedia('(prefers-color-scheme: dark)');
+  try { const t = localStorage.theme; if (t === 'light' || t === 'dark') d.dataset.theme = t; } catch {}
+  const dark = () => d.dataset.theme ? d.dataset.theme === 'dark' : q.matches;
+  const sync = () => document.querySelectorAll('.theme').forEach(b => { b.setAttribute('aria-pressed', String(dark())); b.setAttribute('aria-label', dark() ? 'Switch to light mode' : 'Switch to dark mode'); });
+  addEventListener('DOMContentLoaded', sync); addEventListener('load', sync);
+  q.addEventListener('change', () => { sync(); dispatchEvent(new Event('themechange')); });
+  const flip = () => { const t = dark() ? 'light' : 'dark';
+    if ((t === 'dark') === q.matches) { delete d.dataset.theme; try { localStorage.removeItem('theme'); } catch {} }
+    else { d.dataset.theme = t; try { localStorage.theme = t; } catch {} }
+    sync(); dispatchEvent(new Event('themechange')); };
+  // a cross-fade from the old colors to the new (site/theme.css times it), where the browser can; otherwise at once
+  addEventListener('click', e => { if (!e.target.closest('.theme')) return;
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return flip();
+    d.classList.add('theme-vt'); document.startViewTransition(flip).finished.finally(() => d.classList.remove('theme-vt')); }); })();</script>
+  <link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/fonts/fonts.46f78073.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/zh-tw/art-history/atlas.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/zh-tw/art-history/engine/book.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/zh-tw/art-history/labels.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/zh-tw/art-history/art.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/katex/katex.min.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/drawer.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/rewards.css">
+  <script type="importmap">{"imports":{"three":"/atlas/materials/runtime/vendor/three/build/three.module.js","three/addons/":"/atlas/materials/runtime/vendor/three/examples/jsm/","katex":"/atlas/materials/runtime/vendor/katex/dist/katex.mjs","https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.min.js":"/atlas/materials/runtime/vendor/three/build/three.module.js","https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.core.js":"/atlas/materials/runtime/vendor/three/build/three.core.js","https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.core.min.js":"/atlas/materials/runtime/vendor/three/build/three.core.js","https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/":"/atlas/materials/runtime/vendor/three/examples/jsm/","https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.mjs":"/atlas/materials/runtime/vendor/katex/dist/katex.mjs"}}</script>
+</head>
+<body class="book-body">
+
+  <header class="topbar">
+    <a href="/library/?lang=zh-tw&page=%2Fart-history%2Flatereurope%2F" class="brand">藝術史圖鑑</a>
+    <span class="crumb">第 04 號 · 後期歐洲與美洲</span>
+    <nav class="dots" id="dots" aria-label="頁面"></nav>
+  </header>
+
+  <div class="scroll-space" id="space"></div>
+
+  <main class="book" id="book">
+    <section class="page left" id="left" aria-live="polite">
+      <article class="sheet" id="sheet"><div class="kicker"><span class="sk" style="width:6em">&nbsp;</span></div><h1><span class="sk" style="width:7em">&nbsp;</span></h1><p><span class="sk block" style="width:100%;margin:4px 0">&nbsp;</span><span class="sk block" style="width:100%;margin:4px 0">&nbsp;</span><span class="sk block" style="width:92%;margin:4px 0">&nbsp;</span><span class="sk block" style="width:60%;margin:4px 0">&nbsp;</span></p></article>
+      <article class="plate" id="plate" hidden></article>
+      <footer class="folio"><span>後期歐洲與美洲</span><span id="folio">1</span></footer>
+    </section>
+
+    <section class="page right" id="right">
+      <div class="figure">
+        <canvas id="gl" aria-label="互動圖:一條從 1750 到 1980 的時間軸,本單元的五十四件作品在各自的年份以紅色圖釘升起,每個主題一列;接著依序呈現每件作品。繪畫、版畫與照片是空白的畫板,構圖會自己畫出來:胡安娜修女的書與徽章、《鞦韆》中盪著的女子、《荷拉斯兄弟之誓》中向劍匯聚的手臂、安格爾被拉長的背、《自由領導人民》的金字塔構圖、聖拉查車站的蒸汽、《星夜》的漩渦與星星、卡莎特的乾刻針線條再到飛塵腐蝕版的色調、《吶喊》周圍的色帶、高更由右向左閱讀的中楣、塞尚的色面、Les Demoiselles d’Avignon 的臉孔、克林姆的矩形與圓形、布拉克的模板字母、康丁斯基的色彩音符、克希納被截斷的手、蒙德里安的格線、林飛龍藏在甘蔗中的人物、哥雅的步槍、《牛軛湖》與風暴、透納的溺水奴隸、《奧林匹亞》望出畫外的目光、柯勒惠支的哀悼者、斯捷潘諾娃滑動的照片、里維拉一天天抹上灰泥所畫的壁畫、德庫寧的筆觸、《三等艙》的舷梯、《海灣》的浸染痕跡,以及連接兩個芙烈達的血管。建築是分階段升起的紙模型:蒙蒂塞洛的方塊、門廊與圓頂;普金覆在巴里對稱平面之上的哥德式外皮;從紐卡索郡住宅滑出的拱形屏;薩伏伊別墅的五個要點,一個接一個出現;卡森皮里斯科特百貨的鋼骨架逐層升起;落水山莊的露台滑出瀑布上方;西格拉姆大廈廣場後方帶有青銅窗框的高塔。物件與雕塑在底座上轉動或移動:太陽系儀的行星繞著燈轉,烏東的華盛頓與束棒和犁,馬諦斯的金魚繞圈,《加萊義民》的六位市民被抬上基座再放下,奧本海姆的杯子上長出毛皮,《噴泉》從牆上翻轉成平躺,口紅從履帶車上升起,光穿過透鏡落在銀版攝影底板上,納達爾的氣球飛在布滿攝影招牌的城市上空,邁布里奇的馬絆動十二台相機,布朗庫西的兩半緊貼在一起,勞倫斯的六十塊面板依序在第 49 號面板旁換上各個顏色,沃荷逐漸褪色的瑪麗蓮,草間彌生的鏡面球田野,以及大鹽湖在《螺旋形防波堤》上升起又退去。把滑鼠移到物件上並點擊,即可拆解。"></canvas>
+        <div id="labels" aria-hidden="true"></div>
+        <div class="corner tl" id="figno">圖 4</div>
+        <div class="corner tr" id="figtitle"></div>
+        <div class="corner bl" id="hint">拖曳以旋轉 · Shift 拖曳以平移 · 點擊以拆解</div>
+        <div class="corner br readout" id="readout"></div>
+      </div>
+    </section>
+
+    <div class="leaf" id="leaf" aria-hidden="true">
+      <div class="leaf-front"><span id="leafnext"></span></div>
+      <div class="leaf-back"><article class="sheet" id="leafsheet"></article></div>
+    </div>
+    <div class="spine" aria-hidden="true"></div>
+  </main>
+
+  <p class="scroll-cue" id="cue">捲動以翻頁</p>
+  
+<script type="module" src="/atlas/materials/runtime/atlasclass.app/zh-tw/art-history/latereurope/main.js"></script>
+</body>
+</html>

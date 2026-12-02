@@ -1,0 +1,33 @@
+// Chapter 6: planar kinetics of a rigid body, on the shared book.
+import { startBook } from '../engine/book.js';
+import { buildWorld } from './world.js';
+import { PAGES, PLATES } from './pages.js';
+import * as M from './model.js';
+
+const f = (x, n = 2) => { const a = Math.abs(x).toFixed(n); return (x < 0 && +a ? '−' : '') + a; };
+
+startBook({
+  no: 6, PAGES, PLATES, equations: false,
+  lookKeys: [],
+  buildWorld,
+  state: (clock, reduced) => ({ c: clock, reduced }),
+  readout(s, page) {
+    const u = M.phase(page.scene, s);
+    switch (page.scene) {
+      case 'open': { const t = M.raceT(u); return `t ${f(t)} s
+球 ${f(M.raceS(0, t))} m   圆盘 ${f(M.raceS(1, t))} m   圆环 ${f(M.raceS(2, t))} m`; }
+      case 'inertia': return `ω 中点 ${f(M.inW(M.AL_G, u))} rad/s
+ω 端点 ${f(M.inW(M.AL_END, u))} rad/s`;
+      case 'tip': { const a = M.tipOn(u) ? M.CAB.a : 0, nr = M.CAB.m * M.G / 2 + M.CAB.m * a * M.CAB.h / (2 * M.CAB.w); return `a ${f(a)} m/s²
+N 后 ${f(nr, 1)} N   N 前 ${f(M.CAB.m * M.G - nr, 1)} N`; }
+      case 'pinned': { const th = M.pinTh(u); return `θ ${f(th * 180 / Math.PI, 1)}°   ω ${f(M.pinW(th))} rad/s
+销钉 ${f(Math.hypot(M.pinAn(th), M.pinAt(th)))} N`; }
+      case 'incline': { const t = M.dkT(u); return `v_G ${f(M.A_DK * t)} m/s   a_G ${f(M.A_DK)} m/s²
+F ${f(M.F_DK)} N`; }
+      case 'strike': return u < M.HIT_U ? `球 ${f(M.HIT.v)} m/s
+H_O ${f(M.H_HIT)} kg·m²/s` : `θ ${f(M.strikeTh(u) * 180 / Math.PI, 1)}°
+刚碰后 H_O ${f(M.H_HIT)} kg·m²/s`;
+    }
+    return '';
+  },
+});

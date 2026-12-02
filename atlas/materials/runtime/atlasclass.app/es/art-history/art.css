@@ -1,0 +1,11 @@
+/* AP Art History: a required work set in the page's text as a plate (art-history/plates.js), its picture or a paper
+   placeholder of the same shape, and the CED caption under it */
+.sheet figure.work { margin: 14px 0 16px; }
+.sheet figure.work img, .sheet figure.work .ph { display: block; width: 100%; max-height: 300px; object-fit: contain; border-radius: 4px; }
+.sheet figure.work .ph { background: var(--card); box-shadow: inset 0 0 0 1px var(--faint); display: flex; align-items: center; justify-content: center; margin: 0 auto; max-width: 100%; }
+.sheet figure.work .ph span { font: 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--lo); }
+.sheet figure.work figcaption { font: 13px/1.4 var(--sans); color: var(--muted); margin-top: 6px; }
+.sheet figure.work figcaption b { font: 500 12px var(--mono); color: var(--text); }
+.sheet .works { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.sheet .works figure.work { margin: 10px 0; }
+.sheet figure.work figcaption .credit { display: block; font: 11px var(--sans); color: var(--lo); margin-top: 2px; }

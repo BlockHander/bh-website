@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>मूल अमेरिका · AP Art History</title>
+  <script>(() => { const d = document.documentElement, q = matchMedia('(prefers-color-scheme: dark)');
+  try { const t = localStorage.theme; if (t === 'light' || t === 'dark') d.dataset.theme = t; } catch {}
+  const dark = () => d.dataset.theme ? d.dataset.theme === 'dark' : q.matches;
+  const sync = () => document.querySelectorAll('.theme').forEach(b => { b.setAttribute('aria-pressed', String(dark())); b.setAttribute('aria-label', dark() ? 'Switch to light mode' : 'Switch to dark mode'); });
+  addEventListener('DOMContentLoaded', sync); addEventListener('load', sync);
+  q.addEventListener('change', () => { sync(); dispatchEvent(new Event('themechange')); });
+  const flip = () => { const t = dark() ? 'light' : 'dark';
+    if ((t === 'dark') === q.matches) { delete d.dataset.theme; try { localStorage.removeItem('theme'); } catch {} }
+    else { d.dataset.theme = t; try { localStorage.theme = t; } catch {} }
+    sync(); dispatchEvent(new Event('themechange')); };
+  // a cross-fade from the old colors to the new (site/theme.css times it), where the browser can; otherwise at once
+  addEventListener('click', e => { if (!e.target.closest('.theme')) return;
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return flip();
+    d.classList.add('theme-vt'); document.startViewTransition(flip).finished.finally(() => d.classList.remove('theme-vt')); }); })();</script>
+  <link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/fonts/fonts.46f78073.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/hi/art-history/atlas.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/hi/art-history/engine/book.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/hi/art-history/labels.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/hi/art-history/art.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/katex/katex.min.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/drawer.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/rewards.css">
+  <script type="importmap">{"imports":{"three":"/atlas/materials/runtime/vendor/three/build/three.module.js","three/addons/":"/atlas/materials/runtime/vendor/three/examples/jsm/","katex":"/atlas/materials/runtime/vendor/katex/dist/katex.mjs","https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.min.js":"/atlas/materials/runtime/vendor/three/build/three.module.js","https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.core.js":"/atlas/materials/runtime/vendor/three/build/three.core.js","https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.core.min.js":"/atlas/materials/runtime/vendor/three/build/three.core.js","https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/":"/atlas/materials/runtime/vendor/three/examples/jsm/","https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.mjs":"/atlas/materials/runtime/vendor/katex/dist/katex.mjs"}}</script>
+</head>
+<body class="book-body">
+
+  <header class="topbar">
+    <a href="/library/?lang=hi&page=%2Fart-history%2Findigenous%2F" class="brand">Atlas of Art History</a>
+    <span class="crumb">क्र. 05 · मूल अमेरिका</span>
+    <nav class="dots" id="dots" aria-label="पृष्ठ"></nav>
+  </header>
+
+  <div class="scroll-space" id="space"></div>
+
+  <main class="book" id="book">
+    <section class="page left" id="left" aria-live="polite">
+      <article class="sheet" id="sheet"><div class="kicker"><span class="sk" style="width:6em">&nbsp;</span></div><h1><span class="sk" style="width:7em">&nbsp;</span></h1><p><span class="sk block" style="width:100%;margin:4px 0">&nbsp;</span><span class="sk block" style="width:100%;margin:4px 0">&nbsp;</span><span class="sk block" style="width:92%;margin:4px 0">&nbsp;</span><span class="sk block" style="width:60%;margin:4px 0">&nbsp;</span></p></article>
+      <article class="plate" id="plate" hidden></article>
+      <footer class="folio"><span>मूल अमेरिका</span><span id="folio">1</span></footer>
+    </section>
+
+    <section class="page right" id="right">
+      <div class="figure">
+        <canvas id="gl" aria-label="इंटरैक्टिव आकृति: मूल अमेरिका के चौदह कार्य, अमेरिका के नक़्शे पर अपने-अपने स्थलों पर उभरते हुए, जैसे घड़ी 1000 ईसा-पूर्व से 1980 ईस्वी तक चलती है; मेसा वर्डे में अपने आले में क्लिफ़ पैलेस, जहाँ दोपहर का सूरज सर्दियों में कमरों तक पहुँचता है और गर्मियों में छज्जे से रुक जाता है; उसुमासिंता के ऊपर याक्सचिलान का भवन 23, जिसमें लिंटल 25 ऊपर उठाकर घुमाया गया है ताकि उसका तराशा हुआ निचला भाग दिखे; माचू पिचू की एक सीढ़ीदार वेदिका, जो पत्थर, बजरी, रेत और मिट्टी की परतों तक काटकर खोली गई है, जिनसे होकर बारिश का पानी बहता है; एक घूमती आकृति पर तिरछा पहना हुआ मनकों वाला थैला, जिसमें काँच के मनके एक-एक करके सिले जाते हैं; हिरन की रंगी हुई खाल, जिस पर सूर्य नृत्य के खंभे के चारों ओर नर्तक घूमते हैं और किनारे पर घुड़सवार बाइसन का पीछा करते हैं; पंखे की तरह खुलता पंखों का मुकुट; कोरिकांचा की मुड़ी हुई इंका दीवार, जिस पर सैंटो डोमिंगो का मठ उठा है और 1650 तथा 1950 के भूकंपों में हिलता है; धातु की चादर से बना खोखला मक्का का भुट्टा, जिसके दाने भीतर से ठप्पे से उभारे गए हैं; पूरी तरह तोकापु वाला अंगरखा, जो वर्ग-दर-वर्ग बुना गया है; काले-पर-काले बर्तन को कुंडली बनाकर, चमकाकर, रंगकर और गोबर के ढेर के नीचे पकाकर बनाया गया है; टेम्प्लो मेयर आधा कटा हुआ, जिसके सात चरण एक-दूसरे के चारों ओर बढ़ते हैं, जुड़वाँ मंदिरों और कोयोलशाउकी शिला के साथ; रूपांतरण मुखौटा, जो अपनी डोरियों पर खुलकर भीतर का चेहरा दिखाता है; चाविन दे उआन्तर की अँधेरी दीर्घाओं से लानसोन तक चलता एक तीर्थयात्री; और विशाल सर्प टीला, जो पूँछ से सिर तक खींचा जाता है जबकि ग्रीष्म संक्रांति का सूरज उसके सिर के साथ-साथ डूबता है। किसी चीज़ पर माउस ले जाइए और उसे खोलने के लिए क्लिक कीजिए।"></canvas>
+        <div id="labels" aria-hidden="true"></div>
+        <div class="corner tl" id="figno">चित्र 5</div>
+        <div class="corner tr" id="figtitle"></div>
+        <div class="corner bl" id="hint">घुमाने के लिए खींचिए · खिसकाने के लिए shift के साथ खींचिए · खोलने के लिए क्लिक कीजिए</div>
+        <div class="corner br readout" id="readout"></div>
+      </div>
+    </section>
+
+    <div class="leaf" id="leaf" aria-hidden="true">
+      <div class="leaf-front"><span id="leafnext"></span></div>
+      <div class="leaf-back"><article class="sheet" id="leafsheet"></article></div>
+    </div>
+    <div class="spine" aria-hidden="true"></div>
+  </main>
+
+  <p class="scroll-cue" id="cue">पृष्ठ पलटने के लिए स्क्रॉल करें</p>
+  
+<script type="module" src="/atlas/materials/runtime/atlasclass.app/hi/art-history/indigenous/main.js"></script>
+</body>
+</html>

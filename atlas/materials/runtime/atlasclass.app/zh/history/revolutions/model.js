@@ -1,0 +1,240 @@
+// Revolutions, c. 1750–1900: every date, number and name the pages, plates, readouts and questions use, and the clock of
+// each scene. Pure functions; every run is 30 s and every loop closes on it. Sources are noted line by line; where
+// historians' estimates differ (manufacturing shares, coal output, city populations) the pages say "about".
+const TAU = 2 * Math.PI;
+export const frac = x => x - Math.floor(x);
+export const clamp01 = x => Math.min(Math.max(x, 0), 1);
+export const smooth = (a, b, x) => { const u = clamp01((x - a) / (b - a)); return u * u * (3 - 2 * u); };
+export const sweep = (c, a, b, p) => a + (b - a) * (1 - Math.cos(TAU * c / p)) / 2;
+// a run's arc: rises over [a, b], holds, and eases back over [d, 1], so the loop closes
+const arc = (u, a = 0.04, b = 0.78, d = 0.9) => smooth(a, b, u) * (1 - smooth(d, 1, u));
+const lerpTable = (xs, ys, x) => { if (x <= xs[0]) return ys[0]; for (let i = 1; i < xs.length; i++) if (x <= xs[i]) return ys[i - 1] + (ys[i] - ys[i - 1]) * (x - xs[i - 1]) / (xs[i] - xs[i - 1]); return ys[ys.length - 1]; };
+
+export const PERIOD = { from: 1750, to: 1900, examShare: '12–15%' };
+export const RUN = 30;
+
+// ---------- the period's events (Britannica throughout). kind: rev political revolution and nationalism, ind industry
+// and technology, ref ideas, reforms and reactions. tl: shown on the 5.10 strip ----------
+export const EVENTS = [
+  { y: 1769, kind: 'ind', short: "瓦特的蒸汽机", tl: 1, text: "詹姆斯·瓦特为蒸汽机的分离式冷凝器申请专利" },
+  { y: 1771, kind: 'ind', short: "克罗姆福德工厂", text: "理查德·阿克赖特在克罗姆福德开办水力棉纺厂" },
+  { y: 1776, kind: 'rev', short: "独立", tl: 1, text: "《独立宣言》（7月4日）" },
+  { y: 1776, kind: 'ref', short: "《国富论》", text: "亚当·斯密出版《国富论》" },
+  { y: 1789, kind: 'rev', short: "法国大革命", tl: 1, text: "攻占巴士底狱（7月14日）；《人权和公民权宣言》（8月）" },
+  { y: 1791, kind: 'rev', short: 'Saint-Domingue', tl: 1, text: "圣多明各的黑奴发动起义（8月）" },
+  { y: 1804, kind: 'rev', short: 'Haiti', tl: 1, text: "海地宣布独立（1月1日）" },
+  { y: 1807, kind: 'ref', short: "禁止奴隶贸易", tl: 1, text: "英国废除大西洋奴隶贸易" },
+  { y: 1810, kind: 'rev', short: "伊达尔戈", tl: 1, text: "米格尔·伊达尔戈号召墨西哥人起义（9月16日）" },
+  { y: 1824, kind: 'rev', short: "阿亚库乔", tl: 1, text: "西班牙在南美洲的最后一支主力军队在阿亚库乔战败" },
+  { y: 1830, kind: 'ind', short: 'Liverpool–Manchester', tl: 1, text: "利物浦至曼彻斯特铁路通车，这是第一条城际蒸汽火车线路" },
+  { y: 1833, kind: 'ref', short: "《工厂法》", tl: 1, text: "英国《工厂法》限制纺织厂使用童工；英帝国废除奴隶制" },
+  { y: 1839, kind: 'ref', short: "坦齐马特", tl: 1, text: "奥斯曼帝国颁布《居尔哈内敕令》，开启坦齐马特改革" },
+  { y: 1848, kind: 'rev', short: "欧洲革命浪潮", tl: 1, text: "巴黎、维也纳、柏林、米兰和布达佩斯爆发革命" },
+  { y: 1848, kind: 'ref', short: "《共产党宣言》", tl: 1, text: "马克思和恩格斯发表《共产党宣言》" },
+  { y: 1856, kind: 'ind', short: "贝塞麦炼钢法", tl: 1, text: "亨利·贝塞麦宣布发明廉价炼钢法" },
+  { y: 1861, kind: 'ref', short: "农奴获得解放", tl: 1, text: "亚历山大二世解放俄国农奴" },
+  { y: 1861, kind: 'rev', short: 'Italy', tl: 1, text: "意大利王国宣告成立" },
+  { y: 1866, kind: 'ind', short: "大西洋电缆", tl: 1, text: "一条能长期使用的电报电缆连通爱尔兰和纽芬兰" },
+  { y: 1868, kind: 'ref', short: "明治维新", tl: 1, text: "明治维新：日本新政府着手推进工业化" },
+  { y: 1869, kind: 'ind', short: "苏伊士运河", tl: 1, text: "苏伊士运河通航；美国横贯大陆铁路接轨" },
+  { y: 1871, kind: 'rev', short: 'Germany', tl: 1, text: "德意志帝国在凡尔赛宣告成立（1月18日）" },
+  { y: 1876, kind: 'ind', short: "奥托发动机", text: "尼古拉斯·奥托制造出四冲程内燃机" },
+  { y: 1888, kind: 'ref', short: "巴西废奴", tl: 1, text: "巴西废除奴隶制，是美洲最后一个废奴的国家" },
+  { y: 1898, kind: 'rev', short: "古巴、菲律宾", tl: 1, text: "西班牙失去古巴和菲律宾" },
+];
+export const eventAt = (y, kinds) => { let e = null; for (const v of EVENTS) if (v.y <= y + 1e-6 && (!kinds || kinds.includes(v.kind))) e = v; return e; };
+
+// ---------- the cover and 5.2: the Atlantic world, 1750 → 1900 ----------
+export const ATL = { y0: 1750, y1: 1900 };
+export const atlYear = c => ATL.y0 + (ATL.y1 - ATL.y0) * arc(frac(c / RUN));
+const ORIG13 = ['NH', 'MA', 'ME', 'RI', 'CT', 'NY', 'NJ', 'PA', 'DE', 'MD', 'VA', 'WV', 'NC', 'SC', 'GA', 'VT', 'KY', 'TN', 'OH', 'IN', 'IL', 'MI', 'WI', 'AL', 'MS', 'MN'];   // the United States of 1783 (to the Mississippi), by today's states
+const MEXICO1821 = ['CA', 'NV', 'UT', 'AZ', 'NM', 'TX', 'CO'];   // roughly: Mexico's north before 1848
+// the new states, red as each wins independence (or, in Europe, unifies), spreading from a seed between d0 and d1.
+// Tiles go by today's borders: a schematic of when, not a survey of where. Dates: Britannica.
+export const NATIONS = [
+  { key: 'us', name: "美国", d0: 1776, d1: 1783, seed: [-75.2, 39.95], where: t => t.country === 'USA' && ORIG13.includes(t.state) },
+  { key: 'uswest', name: "美国，密西西比河以西", d0: 1803, d1: 1848, seed: [-90.2, 38.6], where: t => t.country === 'USA' && !ORIG13.includes(t.state) && !MEXICO1821.includes(t.state) && t.state !== 'FL' },
+  { key: 'fl', name: "佛罗里达（1819年前属西班牙）", d0: 1819, d1: 1821, seed: [-81.7, 30.3], where: t => t.state === 'FL' },
+  { key: 'haiti', name: 'Haiti', d0: 1791, d1: 1804, seed: [-72.2, 19.76], where: t => t.country === 'Haiti' },
+  { key: 'dr', name: "圣多明各（1822–1844年属海地）", d0: 1821, d1: 1822, seed: [-69.9, 18.5], where: t => t.country === 'Dominican Rep.' },
+  { key: 'mexico', name: 'Mexico', d0: 1810, d1: 1821, seed: [-100.93, 21.16], where: t => t.country === 'Mexico' || (t.country === 'USA' && MEXICO1821.includes(t.state)) },
+  { key: 'central', name: "中美洲", d0: 1821, d1: 1822, seed: [-90.5, 14.6], where: t => ["危地马拉", "洪都拉斯", "萨尔瓦多", "尼加拉瓜", "哥斯达黎加"].includes(t.country) },
+  { key: 'colombia', name: "新格拉纳达（哥伦比亚，含巴拿马）", d0: 1810, d1: 1819, seed: [-74.1, 4.6], where: t => t.country === 'Colombia' || t.country === 'Panama' },
+  { key: 'venezuela', name: 'Venezuela', d0: 1811, d1: 1821, seed: [-66.9, 10.5], where: t => t.country === 'Venezuela' },
+  { key: 'ecuador', name: 'Ecuador', d0: 1820, d1: 1822, seed: [-78.5, -0.2], where: t => t.country === 'Ecuador' },
+  { key: 'peru', name: 'Peru', d0: 1821, d1: 1824, seed: [-77.0, -12.05], where: t => t.country === 'Peru' },
+  { key: 'bolivia', name: 'Bolivia', d0: 1824, d1: 1825, seed: [-65.3, -19.0], where: t => t.country === 'Bolivia' },
+  { key: 'argentina', name: "阿根廷（联合省）", d0: 1810, d1: 1816, seed: [-58.4, -34.6], where: t => t.country === 'Argentina' },
+  { key: 'paraguay', name: 'Paraguay', d0: 1811, d1: 1812, seed: [-57.6, -25.3], where: t => t.country === 'Paraguay' },
+  { key: 'chile', name: 'Chile', d0: 1817, d1: 1818, seed: [-70.65, -33.45], where: t => t.country === 'Chile' },
+  { key: 'uruguay', name: 'Uruguay', d0: 1825, d1: 1828, seed: [-56.2, -34.9], where: t => t.country === 'Uruguay' },
+  { key: 'brazil', name: "巴西（佩德罗一世治下的帝国）", d0: 1822, d1: 1824, seed: [-46.6, -23.59], where: t => t.country === 'Brazil' },
+  { key: 'cuba', name: 'Cuba', d0: 1898, d1: 1899, seed: [-82.4, 23.1], where: t => t.country === 'Cuba' },
+  { key: 'greece', name: 'Greece', d0: 1821, d1: 1830, seed: [23.7, 38.0], where: t => t.country === 'Greece' },
+  { key: 'belgium', name: 'Belgium', d0: 1830, d1: 1831, seed: [4.35, 50.85], where: t => t.country === 'Belgium' },
+  { key: 'italy', name: 'Italy', d0: 1859, d1: 1870, seed: [7.69, 45.07], where: t => t.country === 'Italy' },
+  { key: 'germany', name: 'Germany', d0: 1866, d1: 1871, seed: [13.4, 52.5], where: t => t.country === 'Germany' },
+];
+// Italy did not unify outward from Turin, so its tiles carry their own dates: Lombardy 1859, the centre and the south
+// 1860, Venetia 1866, Rome 1870 (Piedmont itself, 1859)
+export const italyDate = t => t.lon > 11 && t.lat > 45 ? 1866 : t.lat > 41.2 && t.lat < 42.9 && t.lon > 11.4 ? 1870 : t.lat < 43 || t.lon > 9.5 ? 1860 : 1859;
+// what stayed a colony to 1900 (blue): British, Danish, Dutch, French and Spanish America
+export const COLONIES = ["加拿大", "格陵兰", "牙买加", "巴哈马", "波多黎各", "圭亚那", "苏里南", "伯利兹", "库拉索"];
+// the imperial homelands (dark); France turns red while it is a revolution (1789 to Napoleon's empire, 1804)
+export const EMPIRES = ['United Kingdom', "爱尔兰", "西班牙", "葡萄牙", 'France', "荷兰"];
+export const FRANCE_REV = [1789, 1804];
+// the pins of 5.2, rising as the year reaches them
+export const REVS = [
+  { key: 'philadelphia', y: 1776, name: "费城", lon: -75.2, lat: 39.95, text: "《独立宣言》" },
+  { key: 'tinta', y: 1780, name: "廷塔", lon: -71.4, lat: -14.1, text: "图帕克·阿马鲁二世领导的安第斯起义（1780–1781年）" },
+  { key: 'paris', y: 1789, name: "巴黎", lon: 2.35, lat: 48.86, text: "巴士底狱；人权宣言" },
+  { key: 'saint-domingue', y: 1791, name: "圣多明各", lon: -72.2, lat: 19.76, text: "催生海地的奴隶起义（1791–1804年）" },
+  { key: 'dolores', y: 1810, name: "多洛雷斯", lon: -100.93, lat: 21.16, text: "伊达尔戈的起义号召" },
+  { key: 'kingston', y: 1815, name: 'Kingston', lon: -76.8, lat: 17.97, text: "玻利瓦尔的《牙买加来信》" },
+  { key: 'athens', y: 1821, name: "雅典", lon: 23.7, lat: 38.0, text: "希腊独立战争（1821–1830年）" },
+  { key: 'ipiranga', y: 1822, name: "伊皮兰加", lon: -46.6, lat: -23.59, text: "佩德罗一世宣布巴西独立" },
+  { key: 'ayacucho', y: 1824, name: "阿亚库乔", lon: -74.22, lat: -13.16, text: "对西班牙的最后一场大战" },
+  { key: 'vienna', y: 1848, name: "维也纳", lon: 16.37, lat: 48.21, text: "1848年革命" },
+  { key: 'turin', y: 1861, name: "都灵", lon: 7.69, lat: 45.07, text: "意大利王国" },
+  { key: 'berlin', y: 1871, name: "柏林", lon: 13.4, lat: 52.5, text: "德意志帝国" },
+  { key: 'havana', y: 1898, name: "哈瓦那", lon: -82.4, lat: 23.1, text: "古巴从西班牙手中赢得独立" },
+];
+export const revAt = y => { let p = null; for (const r of REVS) if (r.y <= y + 1e-6) p = r; return p; };
+// Saint-Domingue in 1789 (Britannica; estimates vary): about 500,000 enslaved people, 30,000 whites, 28,000 free people of colour
+export const SAINT_DOMINGUE = { enslaved: 500000, white: 30000, free: 28000 };
+
+// ---------- 5.1 the Enlightenment: the books, and the documents they fed ----------
+export const BOOKS = [
+  { key: 'newton', who: "艾萨克·牛顿", title: "《原理》", y: 1687, idea: "自然受理性可以发现的规律支配" },
+  { key: 'locke', who: "约翰·洛克", title: "《政府论两篇》", y: 1689, idea: "生命、自由和财产的天赋权利；政府基于被统治者同意" },
+  { key: 'montesquieu', who: "孟德斯鸠", title: "《论法的精神》", y: 1748, idea: "立法权、行政权和司法权分立" },
+  { key: 'rousseau', who: "让-雅克·卢梭", title: "《社会契约论》", y: 1762, idea: "主权属于人民，公意" },
+  { key: 'voltaire', who: "伏尔泰", title: "《论宽容》", y: 1763, idea: "宗教宽容和言论自由" },
+  { key: 'smith', who: "亚当·斯密", title: "《国富论》", y: 1776, idea: "自由市场和分工" },
+  { key: 'wollstonecraft', who: "玛丽·沃斯通克拉夫特", title: "《女权辩护》", y: 1792, idea: "教育和女性的平等权利" },
+];
+export const DOCS = [
+  { key: 'independence', name: "《独立宣言》", y: 1776, from: ['locke'] },
+  { key: 'rights', name: "《人权和公民权宣言》", y: 1789, from: ['locke', 'montesquieu', 'rousseau'] },
+];
+export const BK = { y0: 1680, y1: 1800 };
+export const bookYear = c => BK.y0 + (BK.y1 - BK.y0) * arc(frac(c / RUN), 0.03, 0.8, 0.9);
+export const bookNow = y => { let b = null; for (const v of BOOKS) if (v.y <= y + 1e-6) b = v; return b; };
+// the widening of rights the Enlightenment fed (Britannica)
+export const RIGHTS = [
+  { y: 1791, what: "奥兰普·德·古热，《女权和女公民权宣言》" },
+  { y: 1807, what: "英国禁止大西洋奴隶贸易" },
+  { y: 1833, what: "英国废除帝国境内的奴隶制（1834年生效）" },
+  { y: 1848, what: "法国再次废除奴隶制，并赋予所有男子选举权；塞内卡福尔斯会议" },
+  { y: 1861, what: "俄国解放农奴" },
+  { y: 1865, what: "第十三条修正案终结美国的奴隶制" },
+  { y: 1888, what: "巴西废除奴隶制" },
+  { y: 1893, what: "新西兰赋予女性全国选举投票权" },
+];
+
+// ---------- 5.3 the steam engine and Britain's coal ----------
+export const ENGINE = { strokes: 10, newcomen: 1712, watt: 1769, rotary: 1782 };   // strokes per run; Boulton and Watt's rotary engine: early 1780s
+export const crank = c => TAU * ENGINE.strokes * c / RUN;
+// British coal output, millions of long tons: Flinn (1750, 1800) and Church (1830) estimates, then official returns
+// (1854 the first); every figure is rounded and the early ones are estimates
+export const COAL = [[1750, 5], [1800, 15], [1830, 30], [1854, 65], [1870, 110], [1900, 225]];
+export const coalU = (c, i) => { const u = frac(c / RUN); return smooth(0.05 + 0.12 * i, 0.14 + 0.12 * i, u) * (1 - smooth(0.92, 0.99, u)); };
+export const coalShown = c => { let k = -1; COAL.forEach((_, i) => { if (coalU(c, i) > 0.5) k = i; }); return k < 0 ? null : COAL[k]; };
+export const TEXTILE = { jenny: 1764, waterFrame: 1769, cromford: 1771, mule: 1779, powerLoom: 1785, gin: 1793, darby: 1709 };
+
+// ---------- 5.4 shares of world manufacturing output, % (Bairoch 1982, as tabled by Paul Kennedy, The Rise and Fall of
+// the Great Powers, 1987, Table 6). Estimates: Bairoch's Asian figures are debated, but the direction is not ----------
+export const SHARE_YEARS = [1750, 1800, 1830, 1860, 1880, 1900];
+export const SHARE = {
+  uk: { name: 'United Kingdom', v: [1.9, 4.3, 9.5, 19.9, 22.9, 18.5] },
+  france: { name: 'France', v: [4.0, 4.2, 5.2, 7.9, 7.8, 6.8] },
+  germany: { name: "德意志各邦 / 德国", v: [2.9, 3.5, 3.5, 4.9, 8.5, 13.2] },
+  habsburg: { name: "哈布斯堡帝国", v: [2.9, 3.2, 3.2, 4.2, 4.4, 4.7] },
+  italy: { name: "意大利各邦 / 意大利", v: [2.4, 2.5, 2.3, 2.5, 2.5, 2.5] },
+  russia: { name: 'Russia', v: [5.0, 5.6, 5.6, 7.0, 7.6, 8.8] },
+  usa: { name: "美国", v: [0.1, 0.8, 2.4, 7.2, 14.7, 23.6] },
+  japan: { name: 'Japan', v: [3.8, 3.5, 2.8, 2.6, 2.4, 2.4] },
+  china: { name: 'China', v: [32.8, 33.3, 29.8, 19.7, 12.5, 6.2] },
+  india: { name: "印度（含巴基斯坦）", v: [24.5, 19.7, 17.6, 8.6, 2.8, 1.7] },
+};
+export const SHARE_EUROPE = [23.2, 28.1, 34.2, 53.2, 61.3, 62.0];          // Europe as a whole, Russia included
+export const SHARE_THIRD = [73.0, 67.7, 60.9, 36.6, 20.9, 11.0];           // the rest of the world ("Third World")
+export const SHARE_PAL = { uk: 'red', france: 'red', germany: 'red', habsburg: 'red', italy: 'red', usa: 'red', russia: 'dark', japan: 'dark', china: 'blue', india: 'blue' };
+export const SHARE_LANDS = { uk: ['United Kingdom', "爱尔兰"], france: ['France'], germany: ['Germany'], habsburg: ["奥地利", "匈牙利", "捷克", "斯洛伐克", "克罗地亚", "波黑"], italy: ['Italy'],
+  russia: ['Russia', "乌克兰", "白俄罗斯", "波兰", "立陶宛", "拉脱维亚", "爱沙尼亚", "芬兰"], usa: ['USA'], japan: ['Japan'], china: ['China'], india: ["印度", "巴基斯坦", "孟加拉国"] };
+export const WORLD = { y0: 1750, y1: 1900 };
+export const shareYear = c => WORLD.y0 + (WORLD.y1 - WORLD.y0) * arc(frac(c / RUN), 0.04, 0.8, 0.9);
+export const shareAt = (k, y) => lerpTable(SHARE_YEARS, SHARE[k].v, y);
+export const shareCol = (k, y) => SHARE[k].v[SHARE_YEARS.indexOf(y)];
+
+// ---------- 5.5 railways, steamships and telegraph cables (Britannica). kind: rail red, cable blue, steam dark ----------
+export const NET = { y0: 1825, y1: 1900 };
+export const netYear = c => NET.y0 + (NET.y1 - NET.y0) * arc(frac(c / RUN), 0.04, 0.82, 0.9);
+const SUEZ = [[-0.1, 51.5], [-5.5, 48.6], [-9.8, 43.2], [-9.8, 37.4], [-5.8, 35.95], [2, 37.4], [11.5, 37.6], [20, 34.5], [32.3, 31.3], [32.55, 29.9], [35.5, 25.5], [40, 19], [43.4, 12.6], [45, 12.6], [58, 15.2], [72.8, 18.9]];
+export const ROUTES = [
+  { key: 'gwr', name: "“大西部号”，蒸汽动力从布里斯托尔驶往纽约", short: "蒸汽横渡大西洋", y: 1838, kind: 'steam', pts: [[-2.6, 51.4], [-10, 51], [-30, 47.5], [-55, 42.5], [-74, 40.6]] },
+  { key: 'india', name: "孟买–加尔各答铁路", short: "从孟买到加尔各答的铁路", y: 1870, y0: 1853, kind: 'rail', pts: [[72.8, 18.9], [77.4, 22.5], [79.9, 23.2], [82.9, 25.3], [86, 24], [88.4, 22.6]] },
+  { key: 'cable', name: "跨大西洋电报电缆", short: "大西洋电缆", y: 1866, kind: 'cable', pts: [[-10.3, 51.9], [-25, 52.6], [-40, 51], [-53.4, 47.8]] },
+  { key: 'uspac', name: "美国横贯大陆铁路", short: "横贯大陆铁路", y: 1869, y0: 1863, kind: 'rail', pts: [[-74, 40.7], [-80, 40.4], [-87.6, 41.9], [-95.9, 41.3], [-104.8, 41.1], [-112.5, 41.6], [-121.5, 38.6]] },
+  { key: 'suez', name: "经苏伊士运河的轮船，从伦敦到孟买", short: "经苏伊士到孟买", y: 1869, kind: 'steam', pts: SUEZ },
+  { key: 'redsea', name: "海底电缆，从英国到孟买", short: "通往印度的电缆", y: 1870, kind: 'cable', pts: SUEZ.map(([lo, la]) => [lo + 0.8, la - 1.2]) },
+  { key: 'cpr', name: "加拿大太平洋铁路", short: "加拿大太平洋铁路", y: 1885, y0: 1881, kind: 'rail', pts: [[-73.6, 45.5], [-79.4, 46.3], [-84.3, 46.5], [-89.2, 48.4], [-97.1, 49.9], [-106.6, 50.4], [-114, 51], [-123.1, 49.3]] },
+];
+export const routeU = (r, y) => r.y0 ? smooth(r.y0, r.y + 0.5, y) : smooth(r.y - 1, r.y + 0.5, y);
+export const routeNow = y => { let r = null; for (const v of ROUTES) if (v.y <= y + 1e-6 && (!r || v.y >= r.y)) r = v; return r; };
+export const FIRSTS = { rocket: 1829, lm: 1830, morse: 1844, cable1858: 1858, cable: 1866, suez: 1869, uspac: 1869, india: 1853, indiaMiles: 21, cpr: 1885, greatWestern: 1838, gwDays: 15, telephone: 1876 };
+
+// ---------- 5.6 the state's hand: Muhammad Ali's Egypt, Meiji Japan, Witte's Russia (Britannica) ----------
+export const STATE = { y0: 1800, y1: 1905 };
+export const stateYear = c => STATE.y0 + (STATE.y1 - STATE.y0) * arc(frac(c / RUN), 0.04, 0.82, 0.9);
+export const EGYPT = { from: 1805, to: 1848, balta: 1838, british: 1882 };   // Muhammad Ali's rule; the Anglo-Ottoman treaty of Balta Liman; British occupation
+export const MEIJI = { y: 1868, iwakura: [1871, 1873], rail: 1872, tomioka: 1872, conscription: 1873, constitution: 1889, yawata: 1901 };
+export const WITTE = { from: 1892, to: 1903, transsib: 1891, through: 1904, gold: 1897 };
+export const TRANSSIB = [[37.6, 55.75], [49.1, 55.8], [61.4, 55.2], [73.4, 55.0], [82.9, 55.0], [92.9, 56.0], [104.3, 52.3], [113.5, 52.0], [121, 48.5], [126.6, 45.8], [131.9, 43.1]];
+export const STATE_PINS = [
+  { name: "开罗：穆罕默德·阿里的工厂", y: 1818, lon: 31.24, lat: 30.05, pal: 'red' },
+  { name: "东京–横滨铁路", y: MEIJI.rail, lon: 139.7, lat: 35.68, pal: 'red' },
+  { name: "富冈制丝厂", y: MEIJI.tomioka, lon: 138.89, lat: 36.25, pal: 'red' },
+  { name: "八幡制铁所", y: MEIJI.yawata, lon: 130.8, lat: 33.87, pal: 'red' },
+  { name: "符拉迪沃斯托克（海参崴）", y: WITTE.transsib, lon: 131.9, lat: 43.1, pal: 'dark' },
+];
+// how hard the state is pushing industry, 0..1, by year: Egypt's rises under Muhammad Ali and fades once the 1838 treaty
+// and the 1841 settlement broke his monopolies and army; Japan's from 1868; Russia's with Witte
+export const egyptPush = y => smooth(EGYPT.from, 1820, y) * (1 - 0.65 * smooth(EGYPT.balta, EGYPT.to + 2, y));
+export const japanPush = y => smooth(MEIJI.y, 1890, y);
+export const russiaPush = y => 0.3 * smooth(1861, 1880, y) + 0.7 * smooth(WITTE.transsib, WITTE.to, y);
+export const transsibU = y => smooth(WITTE.transsib, WITTE.through, y);
+
+// ---------- 5.7 capital: shareholders, the exchange, the company ----------
+export const CAP = { per: 7.5 };   // s per round of money: four a run
+export const FINANCE = { smith: 1776, lse: 1801, nyse: 1792, limited: 1855, jointStock: 1856, ukGold: 1821, deGold: 1873, usGold: 1900, hsbc: 1865, lever: 1885, unilever: 1929, bonMarche: 1852 };
+
+// ---------- 5.8 workers and the law: the legal week of young people (13–18) in British textile mills (Factory Acts) ----------
+export const HOURS = [[1833, 69], [1847, 58], [1874, 56.5]];
+export const HOURS_RANGE = [1825, 1900];
+export const hoursAt = y => { let h = null; for (const [a, v] of HOURS) if (y >= a) h = v; return h; };
+export const LAB = { y0: 1825, y1: 1900 };
+export const labYear = c => LAB.y0 + (LAB.y1 - LAB.y0) * arc(frac(c / RUN), 0.04, 0.82, 0.9);
+// the strike's phases within a run: at work, walking out, out on strike, walking back
+export const STRIKE = { out0: 0.25, out1: 0.4, back0: 0.75, back1: 0.92 };
+export const strikeOut = c => { const u = frac(c / RUN); return smooth(STRIKE.out0, STRIKE.out1, u) * (1 - smooth(STRIKE.back0, STRIKE.back1, u)); };
+export const LABOR = { luddites: [1811, 1816], charter: 1838, manifesto: 1848, kapital: 1867, first: 1864, second: 1889, tuc: 1868, owen: 1800, harmony: 1825, bismarck: [1883, 1889], tanzimat: [1839, 1876], ottoConst: 1876, selfStr: [1861, 1895], jiangnan: 1865, hundredDays: 1898, boxers: [1899, 1901] };
+
+// ---------- 5.9 the industrial city: Manchester (census; Manchester township, then the city), thousands ----------
+export const MANCH = [[1801, 75], [1851, 303], [1901, 544]];
+export const LONDON = [[1801, 1.1], [1851, 2.7], [1901, 6.5]];   // millions, the Greater London area (census)
+export const CITY = { y0: 1801, y1: 1901, perHouse: 10, villas: 1830 };   // a red house per 10,000 people; villas from 1830
+export const cityYear = c => CITY.y0 + (CITY.y1 - CITY.y0) * arc(frac(c / RUN), 0.04, 0.8, 0.9);
+export const manchAt = y => lerpTable(MANCH.map(r => r[0]), MANCH.map(r => r[1]), y);
+// average age at death in Manchester, 1840s, by class (Edwin Chadwick, Report on the Sanitary Condition of the
+// Labouring Population, 1842; infants included, so low)
+export const CHADWICK = [["专业人士和乡绅", 38], ["商人及其家庭", 20], ["技工、劳工及其家庭", 17]];
+export const URBAN = { half: 1851 };   // the census year in which about half of Britain's people lived in towns
+
+// ---------- 5.10 the period on one strip ----------
+export const TIME = { from: 1750, to: 1900 };
+export const timeYear = c => TIME.from + (TIME.to - TIME.from) * arc(frac(c / RUN), 0.03, 0.85, 0.9);
+export const SPANS = [
+  { a: 1789, b: 1799, name: "法国大革命", kind: 'rev' }, { a: 1810, b: 1826, name: "拉丁美洲独立战争", kind: 'rev' },
+  { a: 1839, b: 1876, name: "坦齐马特", kind: 'ref' }, { a: 1861, b: 1895, name: "中国的自强运动", kind: 'ref' },
+];

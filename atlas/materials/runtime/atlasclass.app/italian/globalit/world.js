@@ -1,0 +1,265 @@
+// The figure: global contexts and the Argumentative Essay as paper, one scene per idea, spread along +x. Italy's
+// natural places and Italian communities across the Atlantic pinned on map relief; an audio report as a time line heard twice; a cable
+// car's travel times as bars; article claims tied to chart rows; a word lit by its context; se-clauses as tiles and a
+// lever; the imperfect subjunctive as a board; connectors as the tile between two clauses; the essay's three sources,
+// its claims tied to their evidence, its five paragraphs as a stack; the rubric as a board; the 55 minutes as a strip.
+// Colour code: red is what the page tests (the place now named, the second hearing, the quarter left out, the unknown
+// word, the result clause, the subjunctive form, the connector, the source or paragraph now in hand, the rubric row,
+// planning and revising time); blue is what it answers to (the country, the first hearing, the new travel time, the
+// clues, the condition, the sources, the evidence). Every loop closes on its scene's run.
+import * as THREE from 'three';
+import { part, box, cyl, V } from '../engine/parts.js';
+import { hexMap } from '../maps.js';
+import { tiles, timeline, switches, board, stack, columns, slab, group, paint, show, mark, live, rod, setRod, lerp } from '../lang.js';
+import * as M from './model.js';
+
+// where each scene sits along x
+export const ST = { map: 0, report: 60, cable: 100, link: 140, context: 180, real: 220, hypo: 260, imperf: 300, conn: 340, sources: 380, claims: 420, essay: 460, rubric: 500, timing: 540 };
+const { smooth } = M;
+const hue = t => `<span style="color:var(--red)">${t}</span>`;
+
+export function buildWorld(E) {
+  const { scene, asm } = E;
+  const root = new THREE.Group(); scene.add(root);
+  const labels = [], ups = [];
+
+  // ---------- the opener: six places of the Italian-speaking world, at home and across the ocean, one at a time ----------
+  {
+    const X = ST.map, land = asm('land', root, { title: 'Italy and the Atlantic world', sub: 'Europe and the Americas as paper relief' });
+    const map = hexMap(land, 'atlantic', { at: [X, 0, 0], width: 38, crop: [-100, 42, -40, 60], graticule: 15 });
+    const P = M.PLACES.map((p, i) => {
+      const a = asm(`p${i}`, root, { title: p.en, sub: p.what });
+      return { pin: map.pin(a, ...p.at, { pal: 'red', s: 2.2, name: p.it }), L: map.layer(a, { pal: 'blue', name: p.has.join(' and '), where: t => p.has.includes(t.country) }) };
+    });
+    let at = M.mapAt(0);
+    labels.push(...M.PLACES.map((p, i) => live(() => at.k === i && at.on > 0.5 ? map.P(...p.at, 1.2).add(V(0, 0, -0.6)) : null, () => p.it, 'vec red')));
+    ups.push(s => {
+      at = M.mapAt(M.U(s, 'map'));
+      P.forEach((q, i) => { const on = i === at.k ? at.on : 0; q.L.all(on); show(q.pin, 0.4 + 0.6 * on); });
+      map.flush();
+    });
+  }
+
+  // ---------- 1.B.3 an audio report heard twice: two spans along a time strip, notes rising over each ----------
+  {
+    const X = ST.report;
+    const tl = asm('plays', root, { title: 'Two hearings', sub: 'the first for the gist, the second for details and attitude' });
+    const T = timeline(tl, { at: [X, 0, 0], from: 0, to: 2, width: 14, name: 'The recording, played twice' });
+    const s1 = T.span(tl, { pal: 'blue', name: 'The first play' }), s2 = T.span(tl, { pal: 'red', name: 'The second play' });
+    const ra = asm('radio', root, { title: 'The audio report', sub: 'a village and its glacier (written for Atlas)' });
+    part(ra, box(1.8, 1.1, 0.9, 0.12), { pal: 'paper', name: 'The radio', pos: [X - 9.4, 0.55, 0] });
+    part(ra, cyl(0.32, 0.06, 24), { pal: 'dark', name: 'The speaker', pos: [X - 9.4, 0.6, 0.47], rot: [Math.PI / 2, 0, 0] });
+    let p = M.reportU(0);
+    const notes = M.PASSES.flatMap((ps, j) => ps.notes.map((n, i) => ({ n, j, t: j + (i + 0.5) / ps.notes.length })));
+    labels.push(...notes.map(({ n, j, t }, i) => live(() => (j ? p.b : p.a) > t - j && p.back < 0.5 ? T.P(t, 0.9 + 0.6 * (i % 2)) : null, () => n, j ? 'vec red' : 'vec blue')),
+      mark('1', () => T.P(0.5, -0.2).add(V(0, 0, 1.2)), 'tick'), mark('2', () => T.P(1.5, -0.2).add(V(0, 0, 1.2)), 'tick'));
+    ups.push(s => {
+      p = M.reportU(M.U(s, 'report'));
+      const o = 1 - p.back;
+      s1.set(0, Math.max(p.a * o, 1e-4)); s2.set(1, 1 + Math.max(p.b * o, 1e-4));
+    });
+  }
+
+  // ---------- 1.C.1 article and chart: a cable car climbs; travel times before (paper) and after (blue) ----------
+  {
+    const X = ST.cable, W = 1.3, k = 0.075;
+    const ch = asm('times', root, { title: 'Minutes to the center', sub: 'before and after the cable car (hypothetical)' });
+    slab(ch, 15, 0.2, 3, [X, 0.1, 1.5], { pal: 'base', tone: 'lo', name: 'The chart' });
+    const xs = i => X - 5.4 + i * 3.6;
+    const bars = M.COMMUTE.map((r, i) => {
+      const a = r.cable ? ch : asm('left', root, { title: r.quarter, sub: 'no station: almost no change' });
+      const mk = (pal, nm) => { const b = part(a, box(W, 1, 1.2, 0.04), { pal, name: nm, ex: [0, 0, 0.6] }); b.userData.home = null; return b; };
+      return { b0: mk('paper', `${r.quarter}, before: ${r.before} min`), b1: mk(r.cable ? 'blue' : 'red', `${r.quarter}, after: ${r.after} min`), r };
+    });
+    const cb = asm('cable', root, { title: 'The cable car', sub: 'four stations from the hillside to the metro' });
+    const A = V(X - 7.5, 1.6, -4.5), B = V(X + 7.5, 7.0, -4.5);
+    const line = rod(cb, { r: 0.05, pal: 'ink', tone: 'mid', name: 'The cable' }); setRod(line, A, B);
+    [0, 1 / 3, 2 / 3, 1].forEach((t, i) => { const q = A.clone().lerp(B, t); part(cb, cyl(0.07, q.y, 10), { pal: 'dark', name: `Station ${i + 1}`, pos: [q.x, q.y / 2, -4.5] }); part(cb, box(1.0, 0.2, 0.8, 0.04), { pal: 'base', name: `Station ${i + 1}`, pos: [q.x, q.y - 0.75, -4.5] }); });
+    const cabin = part(cb, box(0.8, 0.7, 0.7, 0.1), { pal: 'red', name: 'A cabin' }); cabin.userData.home = null;
+    let p = M.cableU(0);
+    labels.push(...M.COMMUTE.map((r, i) => mark(r.quarter, () => V(xs(i) + 0.7, 0.1, 3.4), 'tick')),
+      ...bars.flatMap(({ r }, i) => [live(() => p.before > 0.5 && p.back < 0.5 ? V(xs(i) - 0.75, 0.2 + r.before * k + 0.5, 1.5) : null, () => `${r.before}`, 'mark'),
+        live(() => p.after > 0.5 && p.back < 0.5 ? V(xs(i) + 0.75, 0.2 + r.after * k + 0.5, 1.5) : null, () => `${r.after}`, r.cable ? 'vec blue' : 'vec red')]));
+    ups.push(s => {
+      const u = M.U(s, 'cable'); p = M.cableU(u);
+      const o = 1 - p.back;
+      bars.forEach(({ b0, b1, r }, i) => {
+        const h0 = Math.max(r.before * k * p.before * o, 1e-3), h1 = Math.max(r.after * k * p.after * o, 1e-3);
+        b0.scale.set(1, h0, 1); b0.position.set(xs(i) - 0.75, 0.2 + h0 / 2, 1.5); b0.visible = h0 > 0.01;
+        b1.scale.set(1, h1, 1); b1.position.set(xs(i) + 0.75, 0.2 + h1 / 2, 1.5); b1.visible = h1 > 0.01;
+      });
+      // the cabin goes up and comes back once per run, so the loop closes
+      const t = 0.5 - 0.5 * Math.cos(2 * Math.PI * u);
+      cabin.position.copy(A).lerp(B, t).add(V(0, -0.5, 0));
+    });
+  }
+
+  // ---------- 1.C.2 the article's claims tied to the chart rows that bear them out ----------
+  {
+    const X = ST.link;
+    const lk = asm('ties', root, { title: 'Article and chart, connected', sub: 'each claim checked against a number' });
+    const C = columns(lk, M.LINKS.length, { at: [X, 0, 0], apart: 9, w: 4.4, names: (s, i) => s ? `Chart: ${M.LINKS[i].row}` : `Article: ${M.LINKS[i].claim}` });
+    let t = M.linkU(0);
+    labels.push(...M.LINKS.flatMap((l, i) => [mark(l.claim, () => C.at(0, i, 2.5).add(V(0, 0, 0.75)), 'mark'), mark(l.row, () => C.at(1, i, -2.5).add(V(0, 0, 0.75)), 'mark')]),
+      mark('articolo', () => C.top(0), 'vec blue'), mark('grafico', () => C.top(1), 'mark'));
+    ups.push(s => { t = M.linkU(M.U(s, 'link')); t.forEach((v, i) => C.tie(i, v)); });
+  }
+
+  // ---------- 1.B.5 an unknown word (red) and the clues around it (blue) ----------
+  {
+    const X = ST.context, W = M.CONTEXT.words;
+    const cx = asm('ctx', root, { title: 'A word in context', sub: 'the words around it narrow what it can mean' });
+    const T = tiles(cx, W, { at: [X, 0, 0], studs: false, name: k => k === M.CONTEXT.target ? 'The unknown word' : 'Its context' });
+    T.paint(M.CONTEXT.target, 'red');
+    let p = M.contextU(0), was = '';
+    labels.push(...W.map((w, k) => live(() => T.at(k, 0.25), () => w, 'mark')),
+      live(() => T.at(M.CONTEXT.target, 1.6), () => p.guess > 0.5 && p.back < 0.5 ? `= ${M.CONTEXT.en}` : '?', 'vec red'));
+    ups.push(s => {
+      p = M.contextU(M.U(s, 'context'));
+      const on = [p.c0, p.c1].map(v => v > 0.5 && p.back < 0.5), key = on.join();
+      M.CONTEXT.clues.forEach((k, i) => T.lift(k, 0.4 * Math.sin(Math.PI * [p.c0, p.c1][i]) ));
+      if (key !== was) { M.CONTEXT.clues.forEach((k, i) => T.paint(k, on[i] ? 'blue' : 'paper')); was = key; }
+    });
+  }
+
+  // ---------- 2.A.1 a real si-clause: the condition (blue) and what follows from it (red) ----------
+  {
+    const X = ST.real, W = M.REAL.words;
+    const rl = asm('realsi', root, { title: 'A real condition', sub: 'se + present → future: it may happen' });
+    const T = tiles(rl, W, { at: [X, 0, 0], studs: false, name: k => k === M.REAL.cond ? 'The condition' : k === M.REAL.result ? 'The result' : 'The sentence' });
+    T.paint(M.REAL.cond, 'blue'); T.paint(M.REAL.result, 'red');
+    const arc = rod(rl, { r: 0.05, pal: 'red', name: 'If this, then that' });
+    let u = 0;
+    labels.push(...W.map((w, k) => mark(w, () => T.at(k, 0.25))), mark(M.REAL.en, () => V(X, -0.2, 2.4), 'tick'));
+    ups.push(s => {
+      u = M.U(s, 'real');
+      const a = smooth(0.08, 0.22, u) * (1 - smooth(0.88, 1, u)), g = smooth(0.25, 0.5, u) * (1 - smooth(0.88, 1, u)), b = smooth(0.5, 0.62, u) * (1 - smooth(0.88, 1, u));
+      T.lift(M.REAL.cond, 0.6 * a); T.lift(M.REAL.result, 0.6 * b);
+      const A = T.at(M.REAL.cond, 0.6 * a + 0.1), B = T.at(M.REAL.result, 0.6 * b + 0.1);
+      setRod(arc, A, A.clone().lerp(B, Math.max(g, 1e-3))); arc.visible = g > 0.01;
+    });
+  }
+
+  // ---------- 2.A.1 a hypothetical si-clause: a lever flips the sentence from real to hypothetical ----------
+  {
+    const X = ST.hypo, H = M.HYPO, lens = H[0].words.map((_, k) => Math.max(...H.map(h => [...h.words[k]].length)));
+    const hy = asm('hyposi', root, { title: 'A hypothetical condition', sub: 'se + imperfect subjunctive → conditional' });
+    const T = tiles(hy, lens, { at: [X + 1.4, 0, 0], studs: false, name: k => k === M.HCOND ? 'The condition' : k === M.HRES ? 'The result' : 'The sentence' });
+    T.paint(M.HCOND, 'blue'); T.paint(M.HRES, 'red');
+    const lv = asm('lever', root, { title: 'Real or hypothetical', sub: 'the speaker’s choice, not the facts’' });
+    const Sw = switches(lv, 1, { at: [X - 9.4, 0, 0], gap: 2.2, names: () => 'Real or hypothetical' });
+    let p = M.hypoU(0);
+    const form = k => (k === M.HCOND ? p.cond : k === M.HRES ? p.res : 1) > 0.5 && p.back < 0.5 ? 1 : 0;
+    labels.push(...H[0].words.map((_, k) => live(() => T.at(k, 0.25), () => (k === M.HCOND || k === M.HRES) && form(k) ? hue(H[1].words[k]) : H[form(k)].words[k], 'mark')),
+      live(() => V(X, -0.2, 2.4), () => H[form(M.HRES)].en, 'tick'), live(() => Sw.at(0), () => p.cond > 0.5 && p.back < 0.5 ? 'ipotetico' : 'reale', 'vec red'));
+    ups.push(s => {
+      const u = M.U(s, 'hypo'); p = M.hypoU(u);
+      Sw.set(0, smooth(0.08, 0.18, u) * (1 - smooth(0.86, 0.96, u)));
+      T.lift(M.HCOND, 0.5 * Math.sin(Math.PI * smooth(0.16, 0.36, u))); T.lift(M.HRES, 0.5 * Math.sin(Math.PI * smooth(0.3, 0.5, u)));
+    });
+  }
+
+  // ---------- 2.A.1 the imperfect subjunctive: three verbs, a person at a time ----------
+  {
+    const X = ST.imperf;
+    const bd = asm('conj', root, { title: 'The imperfect subjunctive', sub: 'the imperfetto’s stem, plus -ssi' });
+    const B = board(bd, 6, 3, { at: [X, 0, 0], cw: 3, ch: 1.0, name: (r, c) => `${M.PERSONS[r]}: ${M.imperf(M.VERBS[c], r)}` });
+    let was = -1;
+    labels.push(...M.PERSONS.flatMap((_, r) => M.VERBS.map((v, c) => mark(M.imperf(v, r), () => B.at(r, c, 0.35)))),
+      ...M.PERSONS.map((p, r) => mark(p, () => B.row(r), 'tick')),
+      ...M.VERBS.map((v, c) => mark(`${v.inf} · ${v.pret}`, () => B.head(c, 0.6), 'vec blue')));
+    ups.push(s => {
+      const t = M.turn(s, 'imperf', 6), y = 0.3 * Math.sin(Math.PI * smooth(0, 0.3, t.u)) + 0.25 * smooth(0.3, 0.5, t.u) * (1 - smooth(0.8, 1, t.u));
+      for (let r = 0; r < 6; r++) for (let c = 0; c < 3; c++) B.raise(r, c, r === t.k ? y : 0);
+      if (was !== t.k) { for (let r = 0; r < 6; r++) for (let c = 0; c < 3; c++) B.paint(r, c, r === t.k ? 'red' : 'paper'); was = t.k; }
+    });
+  }
+
+  // ---------- 2.D.2 connectors: the tile between two clauses, and the relation it makes ----------
+  {
+    const X = ST.conn, C = M.CONN, lens = ['a', 'c', 'b'].map(f => Math.max(...C.map(x => [...x[f]].length)));
+    const cn = asm('connector', root, { title: 'A connector', sub: 'it names how two ideas relate' });
+    const T = tiles(cn, lens, { at: [X, 0, 0], studs: false, name: k => k === 1 ? 'The connector' : 'A clause' });
+    T.paint(1, 'red');
+    let t = { k: 0, u: 0 };
+    labels.push(...['a', 'c', 'b'].map((f, k) => live(() => T.at(k, 0.25), () => C[t.k][f], k === 1 ? 'vec red' : 'mark')),
+      live(() => V(X, -0.2, 2.4), () => C[t.k].rel, 'tick'));
+    ups.push(s => { t = M.turn(s, 'conn', C.length); T.lift(1, 0.6 * Math.sin(Math.PI * smooth(0, 0.25, t.u))); });
+  }
+
+  // ---------- the essay's three sources, dealt out one by one ----------
+  {
+    const X = ST.sources;
+    const pr = asm('prompt', root, { title: 'The prompt', sub: M.PROMPT });
+    slab(pr, 7, 0.16, 2.2, [X, 0.08, -3.4], { pal: 'board', name: 'The prompt' });
+    const sr = asm('three', root, { title: 'Three sources', sub: 'an audio, an article, a chart' });
+    const S = stack(sr, 3, { at: [X - 3.2, 0, 1.2], w: 3.2, d: 3.6, out: 3.4, names: k => M.SOURCES[k].it });
+    let t = { k: 0, u: 0 }, was = -1;
+    labels.push(mark(M.PROMPT, () => V(X - 3.4, 0.4, -3.4), 'board'),
+      ...M.SOURCES.map((sc, k) => live(() => S.sheets[k].position.x > 0.5 ? S.at(k, 0.3) : null, () => k === t.k ? hue(sc.it) : sc.it, 'mark')));
+    ups.push(s => {
+      const u = M.U(s, 'sources'), o = 1 - smooth(0.9, 1, u); t = M.turn(s, 'sources', 3);
+      for (let k = 0; k < 3; k++) { S.set(k, smooth(0.08 + 0.27 * k, 0.28 + 0.27 * k, u) * o); S.sheets[k].position.z = -1.2 * k * smooth(0.28 + 0.27 * k, 0.33 + 0.27 * k, u) * o; }
+      if (was !== t.k) { for (let k = 0; k < 3; k++) S.paint(k, k === t.k ? 'red' : 'paper'); was = t.k; }
+    });
+  }
+
+  // ---------- claims (left) tied to the sources that support them (right) ----------
+  {
+    const X = ST.claims;
+    const cl = asm('claimties', root, { title: 'Claims and their evidence', sub: 'every claim tied to at least one source' });
+    const C = columns(cl, M.CLAIMS.length, { at: [X, 0, 0], apart: 10, w: 4.8, pals: ['paper', 'blue'], names: (s, i) => s ? `Evidence: ${M.CLAIMS[i].srcs.join(' + ')}` : `Claim ${i + 1}: ${M.CLAIMS[i].it}` });
+    let u = 0;
+    const g = i => smooth(0.06 + 0.26 * i, 0.26 + 0.26 * i, u) * (1 - smooth(0.9, 0.98, u));
+    labels.push(...M.CLAIMS.flatMap((c, i) => [mark(c.it, () => C.at(0, i, 2.7).add(V(0, 0, 0.75)), 'mark'), live(() => C.at(1, i, -2.7).add(V(0, 0, 0.75)), () => c.srcs.map(x => `Fonte ${x.slice(1)}`).join(' + '), 'mark')]),
+      mark('argumentos', () => C.top(0), 'mark'), mark('fuentes', () => C.top(1), 'vec blue'));
+    ups.push(s => { u = M.U(s, 'claims'); M.CLAIMS.forEach((_, i) => { C.tie(i, g(i)); }); });
+  }
+
+  // ---------- the essay as a stack of five paragraphs, laid out in order ----------
+  {
+    const X = ST.essay;
+    const es = asm('paras', root, { title: 'Five paragraphs', sub: 'introduction, two claims, a concession, a conclusion' });
+    const S = stack(es, M.PARAS.length, { at: [X - 3, 0, 0], w: 3.4, d: 2.2, out: 6, names: k => M.PARAS[k].name });
+    let f = M.essayU(0), was = -1;
+    labels.push(...M.PARAS.map((p, k) => live(() => f[k] > 0.5 ? S.at(k, 0.3) : null, () => p.name.toLowerCase(), k === 0 ? 'vec red' : 'mark')));
+    ups.push(s => {
+      f = M.essayU(M.U(s, 'essay'));
+      f.forEach((v, k) => { S.set(k, v); S.sheets[k].position.z = (k - 2) * 2.6 * smooth(0.3, 1, v); S.sheets[k].position.y = S.sheets[k].base * (1 - smooth(0.3, 1, v)) + 0.7 * smooth(0, 0.3, v) * (1 - smooth(0.6, 1, v)); });
+      const cur = f.reduce((a, v, k) => v > 0.5 ? k : a, -1);
+      if (cur !== was) { S.sheets.forEach((_, k) => S.paint(k, k === cur ? 'red' : 'paper')); was = cur; }
+    });
+  }
+
+  // ---------- the rubric: five rows, each raised to its points ----------
+  {
+    const X = ST.rubric, R = M.RUBRIC;
+    const rb = asm('rows', root, { title: 'The scoring guidelines', sub: `${M.TOTAL} points in five rows` });
+    const B = board(rb, R.length, 3, { at: [X, 0, 0], cw: 2.2, ch: 1.0, name: (r, c) => c < R[r].pts ? `${R[r].name}: point ${c + 1}` : `${R[r].name}: no more points` });
+    R.forEach((r, i) => { for (let c = r.pts; c < 3; c++) { B.paint(i, c, 'base'); B.raise(i, c, -0.16); } });
+    let at = M.rubricAt(0), was = -1;
+    labels.push(...R.map((r, i) => mark(`${r.row} · ${r.name}`, () => B.row(i), 'tick')), live(() => B.head(1, 0.6), () => `${R[at.k].name}: ${R[at.k].pts}`, 'vec red'));
+    ups.push(s => {
+      at = M.rubricAt(M.U(s, 'rubric'));
+      R.forEach((r, i) => { for (let c = 0; c < r.pts; c++) B.raise(i, c, i === at.k ? 0.35 * smooth(c * 0.2, c * 0.2 + 0.25, at.u) * (1 - smooth(0.85, 1, at.u)) : 0); });
+      if (was !== at.k) { R.forEach((r, i) => { for (let c = 0; c < r.pts; c++) B.paint(i, c, i === at.k ? 'red' : 'paper'); }); was = at.k; }
+    });
+  }
+
+  // ---------- the 55 minutes: a strip of spans, and the clock walking along it ----------
+  {
+    const X = ST.timing;
+    const tm = asm('minutes', root, { title: 'The 55 minutes', sub: 'the CED’s 6-minute countdown, then a suggested plan' });
+    const T = timeline(tm, { at: [X, 0, 0], from: 0, to: M.MINUTES, width: 18, name: 'The 55 minutes' });
+    let t0 = 0;
+    const spans = M.PLAN.map(p => { const sp = T.span(tm, { pal: p.pal, name: `${p.name}: ${p.min} min`, d: 0.9 }); const a = t0; t0 += p.min; sp.set(a + 0.15, t0 - 0.15); return { sp, a, b: t0, p }; });
+    const nw = asm('now', root, { title: 'Now', sub: 'where the clock is' });
+    const pin = T.point(nw, 0, { pal: 'red', name: 'The clock' });
+    let m = 0;
+    labels.push(...spans.map(({ a, b, p }) => mark(`${p.min}`, () => T.P((a + b) / 2, 0.7), 'mark')), mark('0', () => T.P(0, -0.2).add(V(0, 0, 1.2)), 'tick'), mark(`${M.MINUTES} min`, () => T.P(M.MINUTES, -0.2).add(V(0.6, 0, 1.2)), 'tick'),
+      live(() => V(X, -0.2, 2.6), () => { const c = spans.find(x => m >= x.a && m < x.b) ?? spans.at(-1); return c.p.name; }, 'tick'));
+    ups.push(s => { m = M.timingAt(M.U(s, 'timing')); pin.position.x = X + T.X(m); });
+  }
+
+  return { labels, update: s => { for (const f of ups) f(s); } };
+}

@@ -1,4 +1,4 @@
-name: Deploy TSX showcase
+name: Deploy website
 
 on:
   push:
@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - "tsx-app/**"
+      - "atlas/**"
       - ".github/workflows/deploy-tsx-showcase.yml"
   workflow_dispatch:
 
@@ -47,6 +48,7 @@ jobs:
           rsync -a --exclude='/.git/' --exclude='/.github/' --exclude='/tsx-app/' ./ site/
           mkdir -p site/tsx
           cp -a tsx-app/dist/. site/tsx/
+          cp site/atlas/index.html site/atlas/404.html
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

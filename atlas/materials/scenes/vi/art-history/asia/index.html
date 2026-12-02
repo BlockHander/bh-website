@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Nam Á, Đông Á và Đông Nam Á · AP Art History</title>
+  <script>(() => { const d = document.documentElement, q = matchMedia('(prefers-color-scheme: dark)');
+  try { const t = localStorage.theme; if (t === 'light' || t === 'dark') d.dataset.theme = t; } catch {}
+  const dark = () => d.dataset.theme ? d.dataset.theme === 'dark' : q.matches;
+  const sync = () => document.querySelectorAll('.theme').forEach(b => { b.setAttribute('aria-pressed', String(dark())); b.setAttribute('aria-label', dark() ? 'Switch to light mode' : 'Switch to dark mode'); });
+  addEventListener('DOMContentLoaded', sync); addEventListener('load', sync);
+  q.addEventListener('change', () => { sync(); dispatchEvent(new Event('themechange')); });
+  const flip = () => { const t = dark() ? 'light' : 'dark';
+    if ((t === 'dark') === q.matches) { delete d.dataset.theme; try { localStorage.removeItem('theme'); } catch {} }
+    else { d.dataset.theme = t; try { localStorage.theme = t; } catch {} }
+    sync(); dispatchEvent(new Event('themechange')); };
+  // a cross-fade from the old colors to the new (site/theme.css times it), where the browser can; otherwise at once
+  addEventListener('click', e => { if (!e.target.closest('.theme')) return;
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return flip();
+    d.classList.add('theme-vt'); document.startViewTransition(flip).finished.finally(() => d.classList.remove('theme-vt')); }); })();</script>
+  <link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/fonts/fonts.46f78073.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/vi/art-history/atlas.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/vi/art-history/engine/book.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/vi/art-history/labels.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/vi/art-history/art.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/katex/katex.min.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/drawer.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/rewards.css">
+  <script type="importmap">{"imports":{"three":"/atlas/materials/runtime/vendor/three/build/three.module.js","three/addons/":"/atlas/materials/runtime/vendor/three/examples/jsm/","katex":"/atlas/materials/runtime/vendor/katex/dist/katex.mjs","https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.min.js":"/atlas/materials/runtime/vendor/three/build/three.module.js","https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.core.js":"/atlas/materials/runtime/vendor/three/build/three.core.js","https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.core.min.js":"/atlas/materials/runtime/vendor/three/build/three.core.js","https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/":"/atlas/materials/runtime/vendor/three/examples/jsm/","https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.mjs":"/atlas/materials/runtime/vendor/katex/dist/katex.mjs"}}</script>
+</head>
+<body class="book-body">
+
+  <header class="topbar">
+    <a href="/library/?lang=vi&page=%2Fart-history%2Fasia%2F" class="brand">Atlas of Art History</a>
+    <span class="crumb">Số 08 · Nam Á, Đông Á và Đông Nam Á</span>
+    <nav class="dots" id="dots" aria-label="Trang"></nav>
+  </header>
+
+  <div class="scroll-space" id="space"></div>
+
+  <main class="book" id="book">
+    <section class="page left" id="left" aria-live="polite">
+      <article class="sheet" id="sheet"><div class="kicker"><span class="sk" style="width:6em">&nbsp;</span></div><h1><span class="sk" style="width:7em">&nbsp;</span></h1><p><span class="sk block" style="width:100%;margin:4px 0">&nbsp;</span><span class="sk block" style="width:100%;margin:4px 0">&nbsp;</span><span class="sk block" style="width:92%;margin:4px 0">&nbsp;</span><span class="sk block" style="width:60%;margin:4px 0">&nbsp;</span></p></article>
+      <article class="plate" id="plate" hidden></article>
+      <footer class="folio"><span>Nam Á, Đông Á và Đông Nam Á</span><span id="folio">1</span></footer>
+    </section>
+
+    <section class="page right" id="right">
+      <div class="figure">
+        <canvas id="gl" aria-label="Hình tương tác: hai mươi mốt tác phẩm của Nam Á, Đông Á và Đông Nam Á nhô lên tại các địa điểm của chúng trên bản đồ châu Á khi đồng hồ chạy từ 300 TCN đến 1980 SCN; vương miện vàng Silla xoay, với các thanh dựng hình cây và gạc hươu; cặp bình David xoay cùng những con rồng màu coban và dòng chữ ghi niên đại; chân dung Sin Sukju được vẽ thành một hình tam giác quanh huy hiệu phẩm hàm của ông; các bức bình phong hoa mai của Korin mở ra hai bên dòng suối; đường cong của Cơn sóng lớn của Hokusai dâng lên trên những chiếc thuyền hướng về ngọn núi Phú Sĩ nhỏ bé; một người hành hương đi theo chiều kim đồng hồ quanh Đại Stupa ở Sanchi bên trong hàng lan can và bốn cổng của nó; một chiến binh đất nung được lắp ráp từng bộ phận trước các hàng quân của hố số 1; lá cờ hình chữ T của Đại phu nhân với ba cõi, linh hồn bà bay lên trời; tượng Đại Phật của chùa Todai-ji trong gian điện được cắt mở, gian điện rộng đầu tiên hiện ra như một bóng ma, các vị thần hộ pháp Nio ở cổng nam; các mái của đền Lakshmana nhô lên theo từng bậc đến tòa tháp trên thánh điện; những lữ khách di chuyển dưới chân ngọn núi của Phạm Khoan; Shiva Nataraja nhảy múa trong vòng lửa của ông; cuộn tranh Cuộc tập kích ban đêm được mở dài bằng một sải tay mỗi lần từ phải sang trái đến cung điện đang cháy; một du khách đi dọc trục bắc–nam của Tử Cấm Thành; các bản sao của áp phích Mao chất chồng lên đến chín trăm triệu; chín hình người của nhóm Phụng Tiên ở Long Môn nhô lên theo thứ bậc; một người hành hương leo lên Borobudur từng bậc thềm một; Angkor Wat được dựng từ hào nước vào trong đến năm ngọn tháp; Jahangir trao một cuốn sách cho một đạo trưởng Sufi trong khi các vị vua chờ đợi; một du khách băng qua khu vườn bốn phần của Taj Mahal để đến lăng mộ; và một người xem di chuyển dọc hiên của chùa Ryoan-ji, luôn có một tảng đá bị khuất. Di chuột vào một vật và nhấp vào nó để tách rời."></canvas>
+        <div id="labels" aria-hidden="true"></div>
+        <div class="corner tl" id="figno">Hình 8</div>
+        <div class="corner tr" id="figtitle"></div>
+        <div class="corner bl" id="hint">Kéo để xoay · giữ shift và kéo để dịch chuyển · nhấp để phân tích từng phần</div>
+        <div class="corner br readout" id="readout"></div>
+      </div>
+    </section>
+
+    <div class="leaf" id="leaf" aria-hidden="true">
+      <div class="leaf-front"><span id="leafnext"></span></div>
+      <div class="leaf-back"><article class="sheet" id="leafsheet"></article></div>
+    </div>
+    <div class="spine" aria-hidden="true"></div>
+  </main>
+
+  <p class="scroll-cue" id="cue">Cuộn để lật trang</p>
+  
+<script type="module" src="/atlas/materials/runtime/atlasclass.app/vi/art-history/asia/main.js"></script>
+</body>
+</html>

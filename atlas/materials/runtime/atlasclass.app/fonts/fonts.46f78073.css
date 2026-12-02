@@ -1,0 +1,169 @@
+/* tools/fonts.py: EB Garamond, Inter, JetBrains Mono (SIL Open Font License), cut to what the site uses */
+@font-face {
+  font-family: 'EB Garamond';
+  font-style: normal;
+  font-weight: 400;
+  font-display: optional;
+  src: url(/atlas/materials/runtime/atlasclass.app/fonts/EBGaramond-vi.5e890dc5.woff2) format('woff2');
+  unicode-range: U+0300-0301, U+1EA0-1EF1;
+}
+@font-face {
+  font-family: 'EB Garamond';
+  font-style: normal;
+  font-weight: 400;
+  font-display: optional;
+  src: url(/atlas/materials/runtime/atlasclass.app/fonts/EBGaramond-ext.306fb08c.woff2) format('woff2');
+  unicode-range: U+00A4, U+00A6, U+00A8, U+00B8, U+00D0, U+00F0, U+0100-0130, U+0132-0151, U+0154-017F, U+01A0-01A1, U+01AF-01B0, U+01CD-01DC, U+0218-021B, U+0232-0233, U+02B3, U+02B7, U+02C9, U+02E3, U+0386, U+0388-038A, U+038C, U+038E-038F, U+0391-03A1, U+03A3-03AA, U+03AC-03AF, U+03B1-03CA, U+03CC-03CE, U+040E, U+0410, U+0415-0416, U+041A, U+0422, U+0430, U+0435-0436, U+043A, U+0442, U+045E, U+1D38, U+1D3F, U+1D42-1D43, U+1D48, U+1D4F, U+1D57, U+1D62-1D63, U+1D9C, U+1E24-1E25, U+1E40-1E41, U+1E44-1E47, U+1E58-1E59, U+1E6C-1E6D, U+1E86-1E87, U+1E90-1E91, U+1EF2-1EF9, U+1F00-1F02, U+1F04, U+1F08-1F0A, U+1F0C, U+1F10-1F11, U+1F14, U+1F18-1F19, U+1F1C, U+1F20-1F21, U+1F24-1F29, U+1F2C-1F31, U+1F33-1F39, U+1F3B-1F41, U+1F43-1F45, U+1F48-1F49, U+1F4B-1F4D, U+1F50-1F51, U+1F54-1F56, U+1F59, U+1F5D, U+1F61, U+1F63-1F66, U+1F69, U+1F6B-1F6E, U+1F70, U+1F72, U+1F74, U+1F76, U+1F78, U+1F7A, U+1F7C, U+1FA4, U+1FAC, U+1FB3, U+1FB6-1FB7, U+1FBA, U+1FBC, U+1FBF-1FC0, U+1FC3-1FC4, U+1FC6-1FC8, U+1FCA, U+1FCC, U+1FD6, U+1FDA, U+1FE5-1FE6, U+1FEA, U+1FEC, U+1FF3, U+1FF6-1FF8, U+1FFA, U+1FFC, U+1FFE, U+20A6, U+20B9, U+2113;
+}
+@font-face {
+  font-family: 'EB Garamond';
+  font-style: normal;
+  font-weight: 400;
+  font-display: optional;
+  src: url(/atlas/materials/runtime/atlasclass.app/fonts/EBGaramond-core.6db0c3da.woff2) format('woff2');
+  unicode-range: U+0020-007E, U+00A0-00A3, U+00A5, U+00A7, U+00A9-00B7, U+00B9-00CF, U+00D1-00EF, U+00F1-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+0304, U+0308, U+2002, U+2009, U+200B, U+2013-2014, U+2018-2019, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2191, U+2193, U+2212;
+}
+@font-face {
+  font-family: 'EB Garamond';
+  font-style: normal;
+  font-weight: 500;
+  font-display: optional;
+  src: url(/atlas/materials/runtime/atlasclass.app/fonts/EBGaramond-vi.5e890dc5.woff2) format('woff2');
+  unicode-range: U+0300-0301, U+1EA0-1EF1;
+}
+@font-face {
+  font-family: 'EB Garamond';
+  font-style: normal;
+  font-weight: 500;
+  font-display: optional;
+  src: url(/atlas/materials/runtime/atlasclass.app/fonts/EBGaramond-ext.306fb08c.woff2) format('woff2');
+  unicode-range: U+00A4, U+00A6, U+00A8, U+00B8, U+00D0, U+00F0, U+0100-0130, U+0132-0151, U+0154-017F, U+01A0-01A1, U+01AF-01B0, U+01CD-01DC, U+0218-021B, U+0232-0233, U+02B3, U+02B7, U+02C9, U+02E3, U+0386, U+0388-038A, U+038C, U+038E-038F, U+0391-03A1, U+03A3-03AA, U+03AC-03AF, U+03B1-03CA, U+03CC-03CE, U+040E, U+0410, U+0415-0416, U+041A, U+0422, U+0430, U+0435-0436, U+043A, U+0442, U+045E, U+1D38, U+1D3F, U+1D42-1D43, U+1D48, U+1D4F, U+1D57, U+1D62-1D63, U+1D9C, U+1E24-1E25, U+1E40-1E41, U+1E44-1E47, U+1E58-1E59, U+1E6C-1E6D, U+1E86-1E87, U+1E90-1E91, U+1EF2-1EF9, U+1F00-1F02, U+1F04, U+1F08-1F0A, U+1F0C, U+1F10-1F11, U+1F14, U+1F18-1F19, U+1F1C, U+1F20-1F21, U+1F24-1F29, U+1F2C-1F31, U+1F33-1F39, U+1F3B-1F41, U+1F43-1F45, U+1F48-1F49, U+1F4B-1F4D, U+1F50-1F51, U+1F54-1F56, U+1F59, U+1F5D, U+1F61, U+1F63-1F66, U+1F69, U+1F6B-1F6E, U+1F70, U+1F72, U+1F74, U+1F76, U+1F78, U+1F7A, U+1F7C, U+1FA4, U+1FAC, U+1FB3, U+1FB6-1FB7, U+1FBA, U+1FBC, U+1FBF-1FC0, U+1FC3-1FC4, U+1FC6-1FC8, U+1FCA, U+1FCC, U+1FD6, U+1FDA, U+1FE5-1FE6, U+1FEA, U+1FEC, U+1FF3, U+1FF6-1FF8, U+1FFA, U+1FFC, U+1FFE, U+20A6, U+20B9, U+2113;
+}
+@font-face {
+  font-family: 'EB Garamond';
+  font-style: normal;
+  font-weight: 500;
+  font-display: optional;
+  src: url(/atlas/materials/runtime/atlasclass.app/fonts/EBGaramond-core.6db0c3da.woff2) format('woff2');
+  unicode-range: U+0020-007E, U+00A0-00A3, U+00A5, U+00A7, U+00A9-00B7, U+00B9-00CF, U+00D1-00EF, U+00F1-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+0304, U+0308, U+2002, U+2009, U+200B, U+2013-2014, U+2018-2019, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2191, U+2193, U+2212;
+}
+@font-face {
+  font-family: 'EB Garamond';
+  font-style: italic;
+  font-weight: 400;
+  font-display: optional;
+  src: url(/atlas/materials/runtime/atlasclass.app/fonts/EBGaramond-Italic-ext.b7bd5620.woff2) format('woff2');
+  unicode-range: U+00A4, U+00A6, U+00A8, U+00B8, U+00D0, U+00F0, U+0100-0130, U+0132-0151, U+0154-017F, U+01A0-01A1, U+01AF-01B0, U+01CD-01DC, U+0218-021B, U+0232-0233, U+02B3, U+02B7, U+02C9, U+02E3, U+0300-0301, U+0386, U+0388-038A, U+038C, U+038E-038F, U+0391-03A1, U+03A3-03AA, U+03AC-03AF, U+03B1-03CA, U+03CC-03CE, U+040E, U+0410, U+0415-0416, U+041A, U+0422, U+0430, U+0435-0436, U+043A, U+0442, U+045E, U+1D38, U+1D3F, U+1D42-1D43, U+1D48, U+1D4F, U+1D57, U+1D62-1D63, U+1D9C, U+1E24-1E25, U+1E40-1E41, U+1E44-1E47, U+1E58-1E59, U+1E6C-1E6D, U+1E86-1E87, U+1E90-1E91, U+1EA0-1EF9, U+1F00-1F02, U+1F04, U+1F08-1F0A, U+1F0C, U+1F10-1F11, U+1F14, U+1F18-1F19, U+1F1C, U+1F20-1F21, U+1F24-1F29, U+1F2C-1F31, U+1F33-1F39, U+1F3B-1F41, U+1F43-1F45, U+1F48-1F49, U+1F4B-1F4D, U+1F50-1F51, U+1F54-1F56, U+1F59, U+1F5D, U+1F61, U+1F63-1F66, U+1F69, U+1F6B-1F6E, U+1F70, U+1F72, U+1F74, U+1F76, U+1F78, U+1F7A, U+1F7C, U+1FA4, U+1FAC, U+1FB3, U+1FB6-1FB7, U+1FBA, U+1FBC, U+1FBF-1FC0, U+1FC3-1FC4, U+1FC6-1FC8, U+1FCA, U+1FCC, U+1FD6, U+1FDA, U+1FE5-1FE6, U+1FEA, U+1FEC, U+1FF3, U+1FF6-1FF8, U+1FFA, U+1FFC, U+1FFE, U+20A6, U+20B9, U+2113;
+}
+@font-face {
+  font-family: 'EB Garamond';
+  font-style: italic;
+  font-weight: 400;
+  font-display: optional;
+  src: url(/atlas/materials/runtime/atlasclass.app/fonts/EBGaramond-Italic-core.d976e3d1.woff2) format('woff2');
+  unicode-range: U+0020-007E, U+00A0-00A3, U+00A5, U+00A7, U+00A9-00B1, U+00B4-00B7, U+00BA-00CF, U+00D1-00EF, U+00F1-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+0304, U+0308, U+2002, U+2009, U+200B, U+2013-2014, U+2018-2019, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2191, U+2193, U+2212;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: optional;
+  src: url(/atlas/materials/runtime/atlasclass.app/fonts/Inter-vi.f3f58987.woff2) format('woff2');
+  unicode-range: U+0300-0301, U+1EA0-1EF1;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: optional;
+  src: url(/atlas/materials/runtime/atlasclass.app/fonts/Inter-ext.ad9970fd.woff2) format('woff2');
+  unicode-range: U+00A4, U+00A6, U+00A8, U+00B8, U+00D0, U+00F0, U+0100-0130, U+0132-0148, U+014A-0151, U+0154-017F, U+01A0-01A1, U+01AF-01B0, U+01CD-01DC, U+0218-021B, U+0232-0233, U+02B3, U+02B7, U+02C9, U+02E3, U+037D, U+0386, U+0388-038A, U+038C, U+038E-038F, U+0391-03A1, U+03A3-03AA, U+03AC-03AF, U+03B1-03CA, U+03CC-03CE, U+03FF, U+040E, U+0410, U+0415-0416, U+041A, U+0422, U+0430, U+0435-0436, U+043A, U+0442, U+045E, U+1D43, U+1D48, U+1D4F, U+1D57, U+1D62-1D63, U+1D9C, U+1E24-1E25, U+1E40-1E41, U+1E44-1E47, U+1E58-1E59, U+1E6C-1E6D, U+1E86-1E87, U+1E90-1E91, U+1EF2-1EF9, U+1F00-1F02, U+1F04, U+1F08-1F0A, U+1F0C, U+1F10-1F11, U+1F14, U+1F18-1F19, U+1F1C, U+1F20-1F21, U+1F24-1F29, U+1F2C-1F31, U+1F33-1F39, U+1F3B-1F41, U+1F43-1F45, U+1F48-1F49, U+1F4B-1F4D, U+1F50-1F51, U+1F54-1F56, U+1F59, U+1F5D, U+1F61, U+1F63-1F66, U+1F69, U+1F6B-1F6E, U+1F70, U+1F72, U+1F74, U+1F76, U+1F78, U+1F7A, U+1F7C, U+1FA4, U+1FAC, U+1FB3, U+1FB6-1FB7, U+1FBA, U+1FBC, U+1FBF-1FC0, U+1FC3-1FC4, U+1FC6-1FC8, U+1FCA, U+1FCC, U+1FD6, U+1FDA, U+1FE5-1FE6, U+1FEA, U+1FEC, U+1FF3, U+1FF6-1FF8, U+1FFA, U+1FFC, U+1FFE, U+20A6, U+20B9, U+2113;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: optional;
+  src: url(/atlas/materials/runtime/atlasclass.app/fonts/Inter-core.29fd61c4.woff2) format('woff2');
+  unicode-range: U+0020-007E, U+00A0-00A3, U+00A5, U+00A7, U+00A9-00AC, U+00AE-00B7, U+00B9-00CF, U+00D1-00EF, U+00F1-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+0304, U+0308, U+2002, U+2009, U+200B, U+2013-2014, U+2018-2019, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2191, U+2193, U+2212;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: optional;
+  src: url(/atlas/materials/runtime/atlasclass.app/fonts/Inter-vi.f3f58987.woff2) format('woff2');
+  unicode-range: U+0300-0301, U+1EA0-1EF1;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: optional;
+  src: url(/atlas/materials/runtime/atlasclass.app/fonts/Inter-ext.ad9970fd.woff2) format('woff2');
+  unicode-range: U+00A4, U+00A6, U+00A8, U+00B8, U+00D0, U+00F0, U+0100-0130, U+0132-0148, U+014A-0151, U+0154-017F, U+01A0-01A1, U+01AF-01B0, U+01CD-01DC, U+0218-021B, U+0232-0233, U+02B3, U+02B7, U+02C9, U+02E3, U+037D, U+0386, U+0388-038A, U+038C, U+038E-038F, U+0391-03A1, U+03A3-03AA, U+03AC-03AF, U+03B1-03CA, U+03CC-03CE, U+03FF, U+040E, U+0410, U+0415-0416, U+041A, U+0422, U+0430, U+0435-0436, U+043A, U+0442, U+045E, U+1D43, U+1D48, U+1D4F, U+1D57, U+1D62-1D63, U+1D9C, U+1E24-1E25, U+1E40-1E41, U+1E44-1E47, U+1E58-1E59, U+1E6C-1E6D, U+1E86-1E87, U+1E90-1E91, U+1EF2-1EF9, U+1F00-1F02, U+1F04, U+1F08-1F0A, U+1F0C, U+1F10-1F11, U+1F14, U+1F18-1F19, U+1F1C, U+1F20-1F21, U+1F24-1F29, U+1F2C-1F31, U+1F33-1F39, U+1F3B-1F41, U+1F43-1F45, U+1F48-1F49, U+1F4B-1F4D, U+1F50-1F51, U+1F54-1F56, U+1F59, U+1F5D, U+1F61, U+1F63-1F66, U+1F69, U+1F6B-1F6E, U+1F70, U+1F72, U+1F74, U+1F76, U+1F78, U+1F7A, U+1F7C, U+1FA4, U+1FAC, U+1FB3, U+1FB6-1FB7, U+1FBA, U+1FBC, U+1FBF-1FC0, U+1FC3-1FC4, U+1FC6-1FC8, U+1FCA, U+1FCC, U+1FD6, U+1FDA, U+1FE5-1FE6, U+1FEA, U+1FEC, U+1FF3, U+1FF6-1FF8, U+1FFA, U+1FFC, U+1FFE, U+20A6, U+20B9, U+2113;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: optional;
+  src: url(/atlas/materials/runtime/atlasclass.app/fonts/Inter-core.29fd61c4.woff2) format('woff2');
+  unicode-range: U+0020-007E, U+00A0-00A3, U+00A5, U+00A7, U+00A9-00AC, U+00AE-00B7, U+00B9-00CF, U+00D1-00EF, U+00F1-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+0304, U+0308, U+2002, U+2009, U+200B, U+2013-2014, U+2018-2019, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2191, U+2193, U+2212;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: optional;
+  src: url(/atlas/materials/runtime/atlasclass.app/fonts/Inter-vi.f3f58987.woff2) format('woff2');
+  unicode-range: U+0300-0301, U+1EA0-1EF1;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: optional;
+  src: url(/atlas/materials/runtime/atlasclass.app/fonts/Inter-ext.ad9970fd.woff2) format('woff2');
+  unicode-range: U+00A4, U+00A6, U+00A8, U+00B8, U+00D0, U+00F0, U+0100-0130, U+0132-0148, U+014A-0151, U+0154-017F, U+01A0-01A1, U+01AF-01B0, U+01CD-01DC, U+0218-021B, U+0232-0233, U+02B3, U+02B7, U+02C9, U+02E3, U+037D, U+0386, U+0388-038A, U+038C, U+038E-038F, U+0391-03A1, U+03A3-03AA, U+03AC-03AF, U+03B1-03CA, U+03CC-03CE, U+03FF, U+040E, U+0410, U+0415-0416, U+041A, U+0422, U+0430, U+0435-0436, U+043A, U+0442, U+045E, U+1D43, U+1D48, U+1D4F, U+1D57, U+1D62-1D63, U+1D9C, U+1E24-1E25, U+1E40-1E41, U+1E44-1E47, U+1E58-1E59, U+1E6C-1E6D, U+1E86-1E87, U+1E90-1E91, U+1EF2-1EF9, U+1F00-1F02, U+1F04, U+1F08-1F0A, U+1F0C, U+1F10-1F11, U+1F14, U+1F18-1F19, U+1F1C, U+1F20-1F21, U+1F24-1F29, U+1F2C-1F31, U+1F33-1F39, U+1F3B-1F41, U+1F43-1F45, U+1F48-1F49, U+1F4B-1F4D, U+1F50-1F51, U+1F54-1F56, U+1F59, U+1F5D, U+1F61, U+1F63-1F66, U+1F69, U+1F6B-1F6E, U+1F70, U+1F72, U+1F74, U+1F76, U+1F78, U+1F7A, U+1F7C, U+1FA4, U+1FAC, U+1FB3, U+1FB6-1FB7, U+1FBA, U+1FBC, U+1FBF-1FC0, U+1FC3-1FC4, U+1FC6-1FC8, U+1FCA, U+1FCC, U+1FD6, U+1FDA, U+1FE5-1FE6, U+1FEA, U+1FEC, U+1FF3, U+1FF6-1FF8, U+1FFA, U+1FFC, U+1FFE, U+20A6, U+20B9, U+2113;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: optional;
+  src: url(/atlas/materials/runtime/atlasclass.app/fonts/Inter-core.29fd61c4.woff2) format('woff2');
+  unicode-range: U+0020-007E, U+00A0-00A3, U+00A5, U+00A7, U+00A9-00AC, U+00AE-00B7, U+00B9-00CF, U+00D1-00EF, U+00F1-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+0304, U+0308, U+2002, U+2009, U+200B, U+2013-2014, U+2018-2019, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2191, U+2193, U+2212;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: optional;
+  src: url(/atlas/materials/runtime/atlasclass.app/fonts/JetBrainsMono-ext.a433d603.woff2) format('woff2');
+  unicode-range: U+00A4, U+00A6, U+00A8, U+00B8, U+00D0, U+00F0, U+0100-0130, U+0134-0151, U+0154-017F, U+01A0-01A1, U+01AF-01B0, U+01CD-01CE, U+0218-021B, U+0232-0233, U+02C9, U+0300-0301, U+0386, U+0388-038A, U+038C, U+038E-038F, U+0391-03A1, U+03A3-03AA, U+03AC-03AF, U+03B1-03CA, U+03CC-03CE, U+040E, U+0410, U+0415-0416, U+041A, U+0422, U+0430, U+0435-0436, U+043A, U+0442, U+045E, U+1EA0-1EBE, U+1EC0-1EC6, U+1EC8-1EF9, U+2113;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: optional;
+  src: url(/atlas/materials/runtime/atlasclass.app/fonts/JetBrainsMono-core.8e0b1d5c.woff2) format('woff2');
+  unicode-range: U+0020-007E, U+00A0-00A3, U+00A5, U+00A7, U+00A9-00B7, U+00B9-00CF, U+00D1-00EF, U+00F1-00FF, U+0131, U+0152-0153, U+02BC, U+0304, U+0308, U+1EBF, U+1EC7, U+2013-2014, U+2018-2019, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2191, U+2193, U+2212;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: optional;
+  src: url(/atlas/materials/runtime/atlasclass.app/fonts/JetBrainsMono-ext.a433d603.woff2) format('woff2');
+  unicode-range: U+00A4, U+00A6, U+00A8, U+00B8, U+00D0, U+00F0, U+0100-0130, U+0134-0151, U+0154-017F, U+01A0-01A1, U+01AF-01B0, U+01CD-01CE, U+0218-021B, U+0232-0233, U+02C9, U+0300-0301, U+0386, U+0388-038A, U+038C, U+038E-038F, U+0391-03A1, U+03A3-03AA, U+03AC-03AF, U+03B1-03CA, U+03CC-03CE, U+040E, U+0410, U+0415-0416, U+041A, U+0422, U+0430, U+0435-0436, U+043A, U+0442, U+045E, U+1EA0-1EBE, U+1EC0-1EC6, U+1EC8-1EF9, U+2113;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: optional;
+  src: url(/atlas/materials/runtime/atlasclass.app/fonts/JetBrainsMono-core.8e0b1d5c.woff2) format('woff2');
+  unicode-range: U+0020-007E, U+00A0-00A3, U+00A5, U+00A7, U+00A9-00B7, U+00B9-00CF, U+00D1-00EF, U+00F1-00FF, U+0131, U+0152-0153, U+02BC, U+0304, U+0308, U+1EBF, U+1EC7, U+2013-2014, U+2018-2019, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2191, U+2193, U+2212;
+}

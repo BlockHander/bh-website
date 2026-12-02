@@ -1,0 +1,163 @@
+// Materials and processes: every number the pages quote and the figure draws. The CED's definitions and field limits
+// are quoted from the AP Art and Design CED (effective Fall 2026). The forms (the carved block, the modeled mound, the
+// pot, the print) are invented; ceramic shrinkage and print layer height are typical values, and the text says so.
+// Each scene reads one clock (seconds); with reduced motion each holds its own still moment (STILL).
+export const frac = x => x - Math.floor(x);
+export const smooth = (a, b, u) => { const t = Math.min(Math.max((u - a) / (b - a), 0), 1); return t * t * (3 - 2 * t); };
+export const RUN = { add: 16, carve: 18, cast: 20, joints: 12, armature: 16, coil: 18, fire: 16, fiber: 20, found: 16, print: 20, attr: 16, synth: 18 };
+export const STILL = { add: 11, carve: 12.6, cast: 13.6, joints: 6, armature: 12, coil: 11.5, fire: 13.5, fiber: 15, found: 11, print: 15, attr: 6, synth: 15 };
+export const clk = (s, key) => s.reduced ? STILL[key] : s.c;
+export const U = (s, key) => frac(clk(s, key) / RUN[key]);
+const pc = x => `${Math.round(100 * x)}%`;
+
+// ---------- 3.A.1 the three components ----------
+export const EK = {
+  materials: "材料是藝術家與設計師用來製作藝術與設計作品的物質。",
+  processes: "過程是製作藝術與設計作品所涉及的實體與概念活動，包括各種應用。",
+  ideas: "想法是用來製作藝術與設計作品的概念。",
+};
+// the four families of process the opener sets side by side
+export const FAMILIES = [
+  { key: 'add', name: "塑造", verb: 'adds', what: "材料被堆疊起來" },
+  { key: 'carve', name: "雕刻", verb: 'removes', what: "材料被去除" },
+  { key: 'cast', name: "型別轉換", verb: 'replaces', what: "模具的空腔被填滿" },
+  { key: 'joints', name: "組構", verb: 'joins', what: "分開的部分被組裝起來" },
+];
+
+// ---------- additive: lumps pressed on one at a time ----------
+export const ADD = { n: 26, base: 9 };   // the first ring of 9 stays down all loop
+export const addCount = u => u > 0.95 ? ADD.base : Math.min(ADD.n, ADD.base + Math.floor(smooth(0.04, 0.8, u) * (ADD.n - ADD.base + 0.999)));
+export const addOut = u => 1 - smooth(0.86, 0.94, u);
+
+// ---------- subtractive: a block of 6 × 8 × 6 cubes; the form is what is kept ----------
+// each layer keeps the cubes within a radius of the vertical axis: 0.8 keeps 4, 1.6 keeps 12, 2.2 keeps 16, 2.6 keeps 24
+export const CARVE = { nx: 6, ny: 8, nz: 6, keepR: [2.2, 1.6, 2.2, 2.6, 2.2, 0.8, 1.6, 0.8] };
+export const CELLS = (() => {
+  const out = [];
+  for (let j = 0; j < CARVE.ny; j++) for (let i = 0; i < CARVE.nx; i++) for (let k = 0; k < CARVE.nz; k++) {
+    const x = i - (CARVE.nx - 1) / 2, z = k - (CARVE.nz - 1) / 2, d = Math.hypot(x, z) - CARVE.keepR[j];
+    out.push({ x, y: j + 0.5, z, keep: d <= 0, d });
+  }
+  // the carver works from the outside in: the cubes farthest outside the form go first
+  const gone = out.filter(c => !c.keep).sort((a, b) => b.d - a.d || b.y - a.y);
+  gone.forEach((c, r) => { c.rank = r; });
+  return out;
+})();
+export const BLOCK_N = CARVE.nx * CARVE.ny * CARVE.nz;                  // 288
+export const KEPT = CELLS.filter(c => c.keep).length;                     // 104
+export const REMOVED = BLOCK_N - KEPT;                                    // 184
+export const REMOVED_SHARE = REMOVED / BLOCK_N;
+export const carveP = u => smooth(0.05, 0.72, u);                       // 0 → 1: share of the removals made
+export const carveBack = u => smooth(0.88, 0.98, u);                    // a new block for the next loop
+export const carvedNow = u => u > 0.88 ? 0 : Math.min(REMOVED, Math.floor(carveP(u) * REMOVED));
+
+// ---------- casting: a positive, a two-part mold (the negative), a pour, a cast ----------
+export const CAST_STEPS = [
+  { at: 0, text: "原型：用黏土塑造的陽模" },
+  { at: 0.12, text: "模具的兩半在它周圍成形：陰模" },
+  { at: 0.26, text: "模具打開；原型被取出" },
+  { at: 0.42, text: "模具在它的空腔上合起來" },
+  { at: 0.5, text: "澆注：液態材料填滿空腔" },
+  { at: 0.64, text: "凝固；模具打開" },
+  { at: 0.72, text: "鑄件：用新材料複製的陽模" },
+];
+export const castStep = u => CAST_STEPS.filter(s => u >= s.at).pop().text;
+export const castU = u => ({
+  orig: smooth(0, 0.08, u) * (1 - smooth(0.9, 1, u)), lift: smooth(0.32, 0.42, u),
+  close: smooth(0.12, 0.22, u) * (1 - smooth(0.26, 0.32, u)) + smooth(0.42, 0.48, u) * (1 - smooth(0.64, 0.72, u)),
+  pour: smooth(0.5, 0.62, u), slide: smooth(0.74, 0.84, u), out: smooth(0.9, 1, u),
+});
+
+// ---------- construction: six ways to join two parts ----------
+// holds: what keeps it together; apart: can it be taken apart without breaking (null: depends on how the lap is fixed)
+export const JOINTS = [
+  { key: 'slot', name: "投票口", holds: "零件本身的形狀：兩道切縫互相嵌合", apart: true },
+  { key: 'tab', name: "卡榫", holds: "舌片穿過切縫後折起", apart: true },
+  { key: 'lap', name: "搭接", holds: "重疊，用膠水、銷釘或螺絲固定", apart: null },
+  { key: 'pin', name: "銷釘", holds: "穿過兩個零件的木釘或鉚釘", apart: true },
+  { key: 'glue', name: "膠合", holds: "面與面之間的一層黏著劑", apart: false },
+  { key: 'weld', name: "焊接", holds: "金屬本身在接縫處熔化並融合", apart: false },
+];
+export const jointW = u => smooth(0.08, 0.42, u) * (1 - smooth(0.84, 0.98, u));   // 0 apart → 1 joined
+
+// ---------- armature: a wire skeleton, then clay over it ----------
+export const ARM = { lumps: 60 };
+// the wire stays up all loop; the clay never drops below a third, so any moment shows the armature carrying mass
+export const armU = u => ({ wire: 1, clay: 0.3 + 0.7 * smooth(0.06, 0.66, u) * (1 - smooth(0.84, 1, u)), out: 0 });
+export const armStep = u => armU(u).clay > 0.97 ? "鐵絲撐起的量體" : "壓在鐵絲骨架上的黏土";
+
+// ---------- ceramics: a coil pot, smoothed ----------
+export const COIL = { n: 9, r: [1.5, 1.85, 2.1, 2.2, 2.1, 1.9, 1.65, 1.5, 1.55], t: 0.28 };   // each coil's radius (figure units) and thickness
+export const coilCount = u => u > 0.95 ? 0 : Math.min(COIL.n, Math.floor(smooth(0.04, 0.6, u) * (COIL.n + 0.999)));
+export const coilSmooth = u => smooth(0.64, 0.8, u);                   // the coils blend into one wall
+export const coilOut = u => smooth(0.88, 0.95, u);
+export const HAND = [
+  { key: 'pinch', name: "捏塑", how: "一球黏土用拇指和手指打開並捏薄" },
+  { key: 'coil', name: "盤築", how: "一條條黏土繩疊起並接成壁面" },
+  { key: 'slab', name: "薄片", how: "黏土擀平後裁切，並在邊緣接合" },
+  { key: 'wheel', name: "車輪", how: "黏土置中，在旋轉的轉盤上拉坯" },
+];
+
+// ---------- ceramics: drying and firing, and shrinkage ----------
+// SHRINK: total linear shrinkage from wet clay to the final firing. A typical value for a stoneware body; clay suppliers
+// list each body's own figure, and it varies with the clay and how hot it is fired.
+export const SHRINK = 0.12;
+export const FIRE_STAGES = [
+  { key: 'wet', name: "濕黏土", what: "剛做好：柔軟、可塑、原尺寸" },
+  { key: 'green', name: "素坯", what: "乾燥、未燒：易碎；乾燥收縮已完成" },
+  { key: 'bisque', name: "素燒", what: "第一次燒成：堅硬、永久，仍有孔隙可上釉" },
+  { key: 'glaze', name: "釉燒", what: "釉熔成玻璃質的外層；黏土達到最終尺寸" },
+];
+export const POT = { h: 10 };                                  // inches, as made
+export const LIN = 1 - SHRINK;                                 // 0.88: every length after firing
+export const POT_FIRED = POT.h * LIN;                          // 8.8 in
+export const VOL = LIN ** 3;                                   // 0.681: volume scales as the cube
+export const VOL_LOSS = 1 - VOL;                               // 31.9%
+export const TARGET = 9;                                       // inches wanted after firing
+export const MAKE_AT = TARGET / LIN;                           // 10.23 in, made wet
+// one pot through the four stages; its scale eases from 1 to LIN (drying first, then firing)
+export const fireStage = u => Math.min(3, Math.floor(smooth(0.04, 0.84, u) * 4));
+export const fireScale = u => 1 - SHRINK * (0.6 * smooth(0.12, 0.3, u) + 0.4 * smooth(0.42, 0.78, u)) * (1 - smooth(0.9, 1, u));
+
+// ---------- fiber: weaving, weft over and under the warp ----------
+export const WEAVE = { warp: 9, rows: 10 };
+export const rowsNow = u => u > 0.95 ? 0 : Math.min(WEAVE.rows, Math.floor(smooth(0.04, 0.78, u) * (WEAVE.rows + 0.999)));
+export const weaveOut = u => smooth(0.86, 0.94, u);
+export const rowP = u => frac(smooth(0.04, 0.78, u) * (WEAVE.rows + 0.999));   // how far the current row has gone across
+
+// ---------- found objects and assemblage ----------
+export const FOUND = [
+  { key: 'crate', name: "一片木箱板條" }, { key: 'can', name: "一個鐵罐" }, { key: 'ring', name: "一個橡膠圈" },
+  { key: 'funnel', name: "一個漏斗" }, { key: 'ball', name: "一顆球" }, { key: 'plate', name: "一個平蓋子" }, { key: 'pipe', name: "一截管子" },
+];
+export const foundW = u => smooth(0.06, 0.66, u) * (1 - smooth(0.86, 0.98, u));
+
+// ---------- digital fabrication: a 3-D print, layer by layer ----------
+export const PRINT = { h: 60, layer: 0.2, fine: 0.1, drawn: 30, base: 6 };   // base: drawn slices already printed when the loop starts   // mm; 0.2 mm is a common default layer height
+export const LAYERS = Math.round(PRINT.h / PRINT.layer);           // 300
+export const LAYERS_FINE = Math.round(PRINT.h / PRINT.fine);       // 600
+export const PER_DRAWN = LAYERS / PRINT.drawn;                     // each drawn slice stands for 10 layers
+export const printP = u => (PRINT.base + (PRINT.drawn - PRINT.base) * smooth(0.03, 0.82, u)) / PRINT.drawn;
+export const printOut = u => smooth(0.88, 0.97, u);
+export const printLayer = u => Math.min(LAYERS, Math.floor(printP(u) * LAYERS));
+
+// ---------- 1.F.1 inherent and interpreted ----------
+export const INHERENT = ['weight', 'hardness', 'grain', 'color', 'weathering'];
+export const attrW = u => smooth(0.1, 0.4, u) * (1 - smooth(0.6, 0.9, u));      // 0 on the pile → 1 on the plinth
+export const attrPlace = u => attrW(u) > 0.5 ? "放在底座上，附標籤卡" : "在一堆木材中";
+
+// ---------- 2.C.1 unrelated, related, synthesized ----------
+export const SYN = [
+  { key: 'unrelated', name: "無關", text: "在作品中視覺上無關或不相連" },
+  { key: 'related', name: "有關", text: "有關聯或相連" },
+  { key: 'synth', name: "綜合", text: "整合或融合的視覺佐證" },
+];
+export const synU = u => ({ link: smooth(0.28, 0.4, u) * (1 - smooth(0.88, 0.96, u)), merge: smooth(0.56, 0.72, u) * (1 - smooth(0.84, 0.94, u)) });
+export const synStage = u => { const p = synU(u); return p.merge > 0.5 ? 2 : p.link > 0.5 ? 1 : 0; };
+// Selected Works rubric, criterion C, at each score point
+export const RUBRIC_C = ["很少或沒有", "很少或沒有", "明顯，但不清楚或呈現不一致", "明顯", "明顯且展現綜合"];
+
+// ---------- the written fields (characters, including spaces) ----------
+export const SW = { ideas: 250, materials: 150, processes: 250, digital: 200, citation: 200 };
+export const SI = { materials: 150, processes: 350, digital: 200, citation: 200 };
+export { pc };

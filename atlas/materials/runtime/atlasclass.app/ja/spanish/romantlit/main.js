@@ -1,0 +1,27 @@
+// Chapter 4: la literatura romántica, realista y naturalista, on the shared book.
+import { startBook } from '../engine/book.js';
+import { buildWorld } from './world.js';
+import { PAGES, PLATES } from './pages.js';
+import * as M from './model.js';
+
+startBook({
+  no: 4, PAGES, PLATES, equations: false,
+  lookKeys: [],
+  buildWorld,
+  state: (clock, reduced) => ({ c: clock, reduced }),
+  readout(s, page) {
+    switch (page.scene) {
+      case 'map': { const y = Math.round(M.mapU(M.U(s, 'map')).year), now = M.PERIODS.filter(p => y >= p.a && y <= p.b).map(p => p.name); return `${y}\n${now.length ? now.join(' · ') : "ロマン派の前"}`; }
+      case 'storm': { const p = M.stormU(M.U(s, 'storm')); return p.rise > 0.3 ? "「Yo en ti me elevo」\n高められた自己" : p.rain > 0.3 ? "“todo es confusión, horror profundo”" : p.come > 0.3 ? "“Huracán, huracán, venir te siento”" : "「en calma / Siniestra, misteriosa」の大地"; }
+      case 'rima': { const k = Math.min(Math.floor(M.rimaU(M.U(s, 'rima')).go), 3); return `3組のうち${k}組
+endecasílabos + heptasílabo：pie quebrado`; }
+      case 'medio': return `一つの人生にかかる${M.FORCES.length}つの力
+遺伝 · 環境 · 貧困 · 習慣`;
+      case 'medias': { const p = M.mediasU(M.U(s, 'medias')); return p.ship > 0.3 ? "“Y nunca más el barco la recibió”" : p.hurt > 0.5 ? "“Del ojo lastimado, no veía.”" : p.see > 0.5 ? "“¿Qué novidá es ésa?”" : "火は「ardía mal」"; }
+      case 'barco': return `${M.PORTS.map(q => q.name).join(', ')} → ${M.DEST.map(d => d.name).join(', ')}
+イルダラは残る`;
+      case 'compare': { const p = M.compareU(M.U(s, 'compare')); return p.theme > 0.5 ? "技法 + 技法 → 比較される一つの主題" : p.b > 0.5 ? "テキスト2：anáfora" : "テキスト1：apóstrofe"; }
+    }
+    return '';
+  },
+});

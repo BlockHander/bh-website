@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Châu Phi · AP Art History</title>
+  <script>(() => { const d = document.documentElement, q = matchMedia('(prefers-color-scheme: dark)');
+  try { const t = localStorage.theme; if (t === 'light' || t === 'dark') d.dataset.theme = t; } catch {}
+  const dark = () => d.dataset.theme ? d.dataset.theme === 'dark' : q.matches;
+  const sync = () => document.querySelectorAll('.theme').forEach(b => { b.setAttribute('aria-pressed', String(dark())); b.setAttribute('aria-label', dark() ? 'Switch to light mode' : 'Switch to dark mode'); });
+  addEventListener('DOMContentLoaded', sync); addEventListener('load', sync);
+  q.addEventListener('change', () => { sync(); dispatchEvent(new Event('themechange')); });
+  const flip = () => { const t = dark() ? 'light' : 'dark';
+    if ((t === 'dark') === q.matches) { delete d.dataset.theme; try { localStorage.removeItem('theme'); } catch {} }
+    else { d.dataset.theme = t; try { localStorage.theme = t; } catch {} }
+    sync(); dispatchEvent(new Event('themechange')); };
+  // a cross-fade from the old colors to the new (site/theme.css times it), where the browser can; otherwise at once
+  addEventListener('click', e => { if (!e.target.closest('.theme')) return;
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return flip();
+    d.classList.add('theme-vt'); document.startViewTransition(flip).finished.finally(() => d.classList.remove('theme-vt')); }); })();</script>
+  <link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/fonts/fonts.46f78073.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/vi/art-history/atlas.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/vi/art-history/engine/book.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/vi/art-history/labels.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/vi/art-history/art.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/katex/katex.min.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/drawer.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/rewards.css">
+  <script type="importmap">{"imports":{"three":"/atlas/materials/runtime/vendor/three/build/three.module.js","three/addons/":"/atlas/materials/runtime/vendor/three/examples/jsm/","katex":"/atlas/materials/runtime/vendor/katex/dist/katex.mjs","https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.min.js":"/atlas/materials/runtime/vendor/three/build/three.module.js","https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.core.js":"/atlas/materials/runtime/vendor/three/build/three.core.js","https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.core.min.js":"/atlas/materials/runtime/vendor/three/build/three.core.js","https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/":"/atlas/materials/runtime/vendor/three/examples/jsm/","https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.mjs":"/atlas/materials/runtime/vendor/katex/dist/katex.mjs"}}</script>
+</head>
+<body class="book-body">
+
+  <header class="topbar">
+    <a href="/library/?lang=vi&page=%2Fart-history%2Fafrica%2F" class="brand">Atlas of Art History</a>
+    <span class="crumb">Số 06 · Châu Phi</span>
+    <nav class="dots" id="dots" aria-label="Trang"></nav>
+  </header>
+
+  <div class="scroll-space" id="space"></div>
+
+  <main class="book" id="book">
+    <section class="page left" id="left" aria-live="polite">
+      <article class="sheet" id="sheet"><div class="kicker"><span class="sk" style="width:6em">&nbsp;</span></div><h1><span class="sk" style="width:7em">&nbsp;</span></h1><p><span class="sk block" style="width:100%;margin:4px 0">&nbsp;</span><span class="sk block" style="width:100%;margin:4px 0">&nbsp;</span><span class="sk block" style="width:92%;margin:4px 0">&nbsp;</span><span class="sk block" style="width:60%;margin:4px 0">&nbsp;</span></p></article>
+      <article class="plate" id="plate" hidden></article>
+      <footer class="folio"><span>Châu Phi</span><span id="folio">1</span></footer>
+    </section>
+
+    <section class="page right" id="right">
+      <div class="figure">
+        <canvas id="gl" aria-label="Hình tương tác: mười bốn tác phẩm của châu Phi nhô lên tại các vùng quê hương của chúng trên bản đồ lục địa khi đồng hồ chạy từ 1000 đến 1980; Đại giáo đường Hồi giáo Djenné trên bệ của nó suốt một năm, bùn mới lan lên tường qibla vào mùa xuân và nước lũ sông Bani dâng quanh nó; một tấm phù điêu đồng thau Benin có các hình người nhô lên theo độ cao quy định bởi thứ bậc, bên cạnh một cột cung điện treo đầy phù điêu; Ngai Vàng từ trên cao hạ xuống, xoay nghiêng sang một bên và đặt lên chiếc ghế của chính nó; một tượng ndop của người Kuba, một vị vua ngồi với cái đầu bằng một phần ba chiều cao và biểu tượng của ông, một chiếc trống, đặt trước mặt; một tượng quyền năng của người Kongo, hai tay chống hông, đang thu thập đinh; một mặt nạ Pwo của người Chokwe xoay bên cạnh người đàn ông nhảy múa với nó; một ikenga của người Igbo với sừng cừu và con dao ở tay phải; một mặt nạ voi của người Bamileke với đôi tai hình đĩa và các tấm đính hạt cườm; cột hiên của Olowe xứ Ise, người vợ cả nâng mái nhà phía sau vị vua ngự trên ngai khi khối gỗ quanh họ được đẽo bỏ; một mặt nạ chân dung của người Baule được nhảy múa bên cạnh người phụ nữ mà nó khắc họa; một mặt nạ Sande nhô lên từ mặt nước, các vòng cổ như những gợn sóng; một bảng ghi nhớ của người Luba được đọc từng hạt cườm một; một tượng thủ hộ của người Fang được nhấc ra khỏi hộp thánh cốt rồi đặt lại; và Đại Vòng Thành của Great Zimbabwe nhô lên từng lớp quanh tòa tháp hình nón của nó khi các cách diễn giải về người xây nên nó thay đổi. Di chuột vào một vật và nhấp vào nó để tách rời."></canvas>
+        <div id="labels" aria-hidden="true"></div>
+        <div class="corner tl" id="figno">Hình 1</div>
+        <div class="corner tr" id="figtitle"></div>
+        <div class="corner bl" id="hint">Kéo để xoay · giữ shift và kéo để dịch chuyển · nhấp để phân tích từng phần</div>
+        <div class="corner br readout" id="readout"></div>
+      </div>
+    </section>
+
+    <div class="leaf" id="leaf" aria-hidden="true">
+      <div class="leaf-front"><span id="leafnext"></span></div>
+      <div class="leaf-back"><article class="sheet" id="leafsheet"></article></div>
+    </div>
+    <div class="spine" aria-hidden="true"></div>
+  </main>
+
+  <p class="scroll-cue" id="cue">Cuộn để lật trang</p>
+  
+<script type="module" src="/atlas/materials/runtime/atlasclass.app/vi/art-history/africa/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>グローバル・コンテンポラリー · AP Art History</title>
+  <script>(() => { const d = document.documentElement, q = matchMedia('(prefers-color-scheme: dark)');
+  try { const t = localStorage.theme; if (t === 'light' || t === 'dark') d.dataset.theme = t; } catch {}
+  const dark = () => d.dataset.theme ? d.dataset.theme === 'dark' : q.matches;
+  const sync = () => document.querySelectorAll('.theme').forEach(b => { b.setAttribute('aria-pressed', String(dark())); b.setAttribute('aria-label', dark() ? 'Switch to light mode' : 'Switch to dark mode'); });
+  addEventListener('DOMContentLoaded', sync); addEventListener('load', sync);
+  q.addEventListener('change', () => { sync(); dispatchEvent(new Event('themechange')); });
+  const flip = () => { const t = dark() ? 'light' : 'dark';
+    if ((t === 'dark') === q.matches) { delete d.dataset.theme; try { localStorage.removeItem('theme'); } catch {} }
+    else { d.dataset.theme = t; try { localStorage.theme = t; } catch {} }
+    sync(); dispatchEvent(new Event('themechange')); };
+  // a cross-fade from the old colors to the new (site/theme.css times it), where the browser can; otherwise at once
+  addEventListener('click', e => { if (!e.target.closest('.theme')) return;
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return flip();
+    d.classList.add('theme-vt'); document.startViewTransition(flip).finished.finally(() => d.classList.remove('theme-vt')); }); })();</script>
+  <link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/fonts/fonts.46f78073.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/ja/art-history/atlas.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/ja/art-history/engine/book.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/ja/art-history/labels.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/ja/art-history/art.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/katex/katex.min.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/drawer.css">
+<link rel="stylesheet" href="/atlas/materials/runtime/atlasclass.app/rewards.css">
+  <script type="importmap">{"imports":{"three":"/atlas/materials/runtime/vendor/three/build/three.module.js","three/addons/":"/atlas/materials/runtime/vendor/three/examples/jsm/","katex":"/atlas/materials/runtime/vendor/katex/dist/katex.mjs","https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.min.js":"/atlas/materials/runtime/vendor/three/build/three.module.js","https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.core.js":"/atlas/materials/runtime/vendor/three/build/three.core.js","https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.core.min.js":"/atlas/materials/runtime/vendor/three/build/three.core.js","https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/":"/atlas/materials/runtime/vendor/three/examples/jsm/","https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.mjs":"/atlas/materials/runtime/vendor/katex/dist/katex.mjs"}}</script>
+</head>
+<body class="book-body">
+
+  <header class="topbar">
+    <a href="/library/?lang=ja&page=%2Fart-history%2Fglobalcontemporary%2F" class="brand">Atlas of Art History</a>
+    <span class="crumb">No. 10 · グローバル・コンテンポラリー</span>
+    <nav class="dots" id="dots" aria-label="ページ"></nav>
+  </header>
+
+  <div class="scroll-space" id="space"></div>
+
+  <main class="book" id="book">
+    <section class="page left" id="left" aria-live="polite">
+      <article class="sheet" id="sheet"><div class="kicker"><span class="sk" style="width:6em">&nbsp;</span></div><h1><span class="sk" style="width:7em">&nbsp;</span></h1><p><span class="sk block" style="width:100%;margin:4px 0">&nbsp;</span><span class="sk block" style="width:100%;margin:4px 0">&nbsp;</span><span class="sk block" style="width:92%;margin:4px 0">&nbsp;</span><span class="sk block" style="width:60%;margin:4px 0">&nbsp;</span></p></article>
+      <article class="plate" id="plate" hidden></article>
+      <footer class="folio"><span>グローバル・コンテンポラリー</span><span id="folio">1</span></footer>
+    </section>
+
+    <section class="page right" id="right">
+      <div class="figure">
+        <canvas id="gl" aria-label="インタラクティブな図：時計が各年を過ぎるにつれて、現代美術の二十七作品が、作者の生誕地で世界地図の上に立ち上がる。バスキアの三枚のパネルは、二人のジャズ奏者の上に言葉が書かれ、消されている。アバカノヴィッチの中空の麻布の胴体は、丸太の台の上で回る。ストーリー・キルトは、パッチワークの縁取りと、モナ・リザの前で踊る人々を描く。テレビ受像機がアメリカ合衆国の形に積み上げられ、ネオンで縁取られ、画面が波のように切り替わる。色のついた形が、描かれたスタジアムに渦を巻いて流れ込む。ベトナム戦争戦没者慰霊碑の黒い二枚の壁は、戦死の順に名前で埋まり、ワシントン記念塔とリンカーン記念堂を指す。インクの線が紙ににじむ。吊るされた巻物と開かれた本の部屋で、一つの活字が作り出された文字を刷る。シャーマンは赤い衣のユディトとなり、幕の前で首を掲げる。四枚のカンヴァスが点の層で満たされていく。グッゲンハイム美術館ビルバオのチタンの形が川辺にそびえる。蓮の上に浮かぶ女神を楽士たちが囲む。鑑賞者が投影された光の中を歩き、その影が切り紙のシルエットとつながる。タービン・ホールの床に沿って亀裂が開き、やがて埋められる。ハディドのギャラリーが、古い兵舎の隣で幾重にも流れ重なる。磁器の種が床に注がれ、その中の一粒が手で描かれる。磁器のピンナップが漫画のヒョウを抱きしめる。空のカヌーがカンヴァスにあり、その上で交易品が揺れる。ベールをかぶった顔にペルシア語の文字が書かれ、ライフルが顔を分ける。装飾された理髪店の椅子の上で、ビデオモニターが次々に点く。コンビーフの缶が一つ一つ積まれて、雄牛をかたどる。女とオオカミが寄り添って横たわる。ワックスプリントの布をまとった首のない人物がブランコに乗り、スリッパが宙に舞う。ボトルキャップの吊り飾りが襞を変える。コラージュの人物が模様の毛布の上で組み上がる。曲がりくねる公園の小道に沿ってサフラン色の門が並び、歩く人が通り過ぎる。スクリーンが回り、一方の面には水に溺れる男、もう一方の面には炎に焼かれる男が映る。ものにカーソルを合わせ、クリックして分解しよう。"></canvas>
+        <div id="labels" aria-hidden="true"></div>
+        <div class="corner tl" id="figno">図10</div>
+        <div class="corner tr" id="figtitle"></div>
+        <div class="corner bl" id="hint">ドラッグで回転 · Shift+ドラッグで移動 · クリックで分解</div>
+        <div class="corner br readout" id="readout"></div>
+      </div>
+    </section>
+
+    <div class="leaf" id="leaf" aria-hidden="true">
+      <div class="leaf-front"><span id="leafnext"></span></div>
+      <div class="leaf-back"><article class="sheet" id="leafsheet"></article></div>
+    </div>
+    <div class="spine" aria-hidden="true"></div>
+  </main>
+
+  <p class="scroll-cue" id="cue">スクロールしてページをめくる</p>
+  
+<script type="module" src="/atlas/materials/runtime/atlasclass.app/ja/art-history/globalcontemporary/main.js"></script>
+</body>
+</html>

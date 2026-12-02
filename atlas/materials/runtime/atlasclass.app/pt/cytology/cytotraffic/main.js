@@ -1,0 +1,27 @@
+// Chapter 4: vesicle traffic, on the shared book.
+import { startBook } from '../engine/book.js';
+import { buildWorld } from './world.js';
+import { PAGES, PLATES } from './pages.js';
+import * as M from './model.js';
+
+startBook({
+  no: 4, PAGES, PLATES, equations: false,
+  lookKeys: [],
+  buildWorld,
+  // the still moment: a deep coated bud with dynamin on its neck
+  state: (clock, reduced) => ({ c: reduced ? 7.4 : clock }),
+  readout({ c }, page) {
+    switch (page.scene) {
+      case 'bud': return `passo ${M.budStage(c) + 1} de 5
+${M.budStep(c)}`;
+      case 'snare': return `passo ${M.fuseStage(c) + 1} de 5
+${M.fuseStep(c)}`;
+      case 'golgi': return "as cisternas amadurecem de cis → trans\na carga viaja; as enzimas voltam em vesículas COPI";
+      case 'secrete': return `Ca²⁺ citosólico ${M.caAt(c)} µM
+${M.caAt(c) > 0.5 ? "os grânulos se fundem" : "os grânulos esperam"}`;
+      case 'ldl': return `passo ${M.ldlStage(c) + 1} de 5
+${M.ldlStep(c)}`;
+    }
+    return '';
+  },
+});

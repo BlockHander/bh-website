@@ -1,0 +1,156 @@
+// The figure for Early humans and the farming revolution: one scene per idea along +x, the camera flying between them.
+// Colour code. Peopling the world (cover, 1.2, 1.3): blue Africa, our species' home; red the lands people reach as the
+// years pass, and the paths they spread along. The dig (1.1): red the find being uncovered now. The farming map (1.4):
+// red the places farming began, spreading out from each. The village (1.5, 1.6): red the stored surplus and the
+// specialists it feeds, blue the grain in the fields. Every loop closes on its scene's run (model.js).
+import * as THREE from 'three';
+import { part, box, cyl, shadeMat } from '../engine/parts.js';
+import { hexMap, pawn, placed, camAt as cam, mark, mover, sc, smooth, block, temple, wall, rng, V } from '../ancient.js';
+import * as M from './model.js';
+
+export const ST = { spread: 0, dig: 52, farm: 96, village: 148 };
+const MAP = { key: 'world', w: 36, crop: [-170, 190, -56, 76] };
+// the world point over (lon, lat) on the scene's map, for the pages' cameras
+export const camAt = (scene, lon, lat) => cam(MAP.key, ST[scene], MAP.w, MAP.crop, lon, lat);
+
+export function buildWorld(E) {
+  const { scene, asm } = E;
+  const root = new THREE.Group(); scene.add(root);
+  const labels = [], ups = [];
+  const mapAt = (X, parent) => hexMap(parent, MAP.key, { ...placed(MAP.key, X, MAP.w, MAP.crop), graticule: 30, name: "陸地" });
+
+  // ---------- cover, 1.2, 1.3: our species spreads out of Africa ----------
+  {
+    const X = ST.spread, map = mapAt(X, asm('land', root, { title: "世界", sub: "畫上今天的海岸線;冰河期時,海面較低" }));
+    const ya = map.tiles.map(t => M.nearestWay(t.lon, t.lat).ya);
+    const hg = asm('home', root, { title: "非洲", sub: `我們這個物種的家鄉:最古老的化石約有 ${M.k(M.SAPIENS)} 年的歷史` });
+    const home = map.layer(hg, { pal: 'blue', name: "非洲", where: t => ya[t.i] > M.SPREAD.from, grow: 0 }).all(1);
+    const pg = asm('people', root, { title: "人類抵達的土地", sub: "狩獵採集者,一次幾十個人,歷時幾萬年" });
+    const spread = map.layer(pg, { pal: 'red', name: "人類抵達", where: t => ya[t.i] <= M.SPREAD.from });
+    const rg = asm('paths', root, { title: "擴散的路徑", sub: "沿著海岸和河谷,以及冰河期露出來的陸橋" });
+    const paths = M.PATHS.map(p => ({ p, r: map.growRoute(rg, p.pts, { pal: 'red', r: 0.07, lift: 0.12, name: "擴散的路徑", n: 120 }), who: pawn(rg, { pal: 'red', name: "狩獵採集者", s: 1.6 }) }));
+    paths.forEach(q => q.who.traverse(o => { if (o.userData) o.userData.home = null; }));
+    const P = (lo, la, y = 0.5) => map.P(lo, la, y);
+    labels.push(mark("非洲", () => P(20, 2)), mark("歐洲", () => P(15, 56)), mark("亞洲", () => P(95, 50)), mark("澳洲", () => P(134, -30)),
+      mark("美洲", () => P(-95, 5)), mark("白令陸橋 →", () => P(172, 58), 'tick'), mark("← 從西伯利亞來", () => P(-150, 72), 'tick'));
+    ups.push(s => {
+      spread.set(t => M.reached(ya[t.i], s.c)); home.all(1);
+      const y = M.yaOf(s.c), fade = 1 - smooth(0.93, 0.99, M.spreadU(s.c));
+      for (const q of paths) {
+        const u = Math.min(Math.max((q.p.a - y) / (q.p.a - q.p.b), 0), 1);
+        q.r.set(u * fade > 0 ? u : 0); q.r.visible = q.r.visible && fade > 0.02;
+        const live = u > 0.01 && u < 0.999 && fade > 0.5;
+        sc(q.who, live ? 1 : 0); if (live) q.who.position.copy(q.r.at(u));
+      }
+      map.flush();
+    });
+  }
+
+  // ---------- 1.1 the dig: the deeper the layer, the older it is ----------
+  {
+    const X = ST.dig, W = 9, D = 4, H = 1.1, n = M.LAYERS.length;
+    const pals = ['paper', 'base', 'dark', 'base'];
+    const lg = asm('layers', root, { title: "土壤的地層", sub: "一層鋪在另一層上：越深越古老" });
+    // each layer: a left and a right slab that stay, and a middle slab the dig takes away
+    const mids = M.LAYERS.map((L, i) => {
+      const y = -i * H - H / 2;
+      for (const sx of [-1, 1]) part(lg, box((W - 2.4) / 2, H * 0.98, D, 0.02), { pal: pals[i], tone: 'mid', name: `地層:${L.name}`, pos: [X + sx * (W + 2.4) / 4, y, 0] });
+      part(lg, box(2.4, H * 0.98, D / 2 - 0.6, 0.02), { pal: pals[i], tone: 'mid', name: `地層:${L.name}`, pos: [X, y, -D / 4 - 0.3] });
+      return mover(lg, box(2.4, H * 0.98, D / 2 + 0.6, 0.02), { pal: pals[i], tone: 'mid', name: `地層:${L.name}`, pos: [X, y, D / 4 - 0.3] });
+    });
+    // the finds, one in each layer, at the middle of the dig
+    const fg = asm('finds', root, { title: "文物", sub: "人們製造後留下的東西" });
+    const coin = part(fg, cyl(0.22, 0.05, 24), { pal: 'paper', tone: 'mid', name: "一枚現代硬幣" });
+    const pot = new THREE.Group(); fg.add(pot);
+    const dbl = shadeMat('paper').clone(); dbl.side = THREE.DoubleSide;   // curved sherds: both faces show
+    for (const [a, dx] of [[0, -0.25], [1.2, 0.2], [2.6, 0.05]]) part(pot, new THREE.CylinderGeometry(0.4, 0.34, 0.3, 16, 1, true, a, 1.1), { pal: 'paper', tone: 'mid', name: "陶罐碎片", pos: [dx, 0.15, 0], mat: dbl });
+    const seeds = new THREE.Group(); fg.add(seeds);
+    const r = rng(41); for (let i = 0; i < 14; i++) part(seeds, new THREE.SphereGeometry(0.06, 10, 8), { pal: 'dark', tone: 'mid', name: "燒焦的小麥種子", pos: [(r() - 0.5) * 0.7, 0.06, (r() - 0.5) * 0.5] });
+    const point = part(fg, new THREE.ConeGeometry(0.16, 0.7, 4), { pal: 'base', tone: 'mid', name: "一個石製矛頭", rot: [0, 0, Math.PI / 2] });
+    const finds = [coin, pot, seeds, point];
+    finds.forEach(f => { f.userData.home = null; f.traverse(o => { if (o.userData) o.userData.home = null; }); });
+    // the red copy of each find, shown while it is the one being uncovered
+    const ng = asm('newfind', root, { title: "正被挖出的東西", sub: "它所在的地層決定它的年代:越深,越古老" });
+    const now = mover(ng, new THREE.SphereGeometry(0.12, 16, 12), { pal: 'red', tone: 'hi', name: "正被挖出的東西" });
+    const ag = asm('archaeologist', root, { title: "考古學家", sub: "一層一層地挖,並記錄每樣東西的位置" });
+    const who = pawn(ag, { pal: 'blue', name: "考古學家", s: 3 }); who.position.set(X - 2.2, 0, 1.2);
+    labels.push(...M.LAYERS.map((L, i) => mark(`${L.name}<br><small>${i ? `約 ${M.k(L.ya)} 年前` : 'today'}</small>`, () => V(X + W / 2 + 1.6, -i * H - H / 2, 0), 'tick')),
+      mark("更古老 ↓", () => V(X - W / 2 - 1.0, -n * H / 2, 0), 'axis'));
+    ups.push(s => {
+      const d = M.digDepth(s.c), cur = M.digLayer(s.c);
+      // each find rides the floor of the dig down through its layer, and shows once the dig is most of the way through it
+      mids.forEach((m, i) => { const left = 1 - Math.min(Math.max(d - i, 0), 1); m.scale.set(1, Math.max(left, 1e-3), 1); m.position.y = -(i + 1) * H + H * 0.98 * left / 2; m.visible = left > 0.01;
+        finds[i].position.set(X, -(i + 1) * H + H * 0.98 * left + (i === 3 ? 0.16 : 0.02), 0.6); finds[i].visible = d > i + 0.55; });
+      const show = d > cur + 0.55 && d < n - 0.02; now.visible = show;
+      if (show) now.position.copy(finds[cur].position).add(V(0, 0.7, 0));
+    });
+  }
+
+  // ---------- 1.4 the farming revolution: farming begins on its own in several places, then spreads ----------
+  {
+    const X = ST.farm, map = mapAt(X, asm('farmland', root, { title: "世界", sub: "農業各自獨立開始的地方" }));
+    const cg = asm('centers', root, { title: "農業開始的地方", sub: "至少在五個地方,各自獨立開始" });
+    const near = map.tiles.map(t => { let b = null, d = Infinity; for (const f of M.FARMS) { const e = Math.hypot((t.lon - f.lon) * Math.cos(t.lat * Math.PI / 180), t.lat - f.lat); if (e < d) { d = e; b = f; } } return { f: b, d }; });
+    const fl = map.layer(cg, { pal: 'red', name: "農地", where: t => near[t.i].d < 11 });
+    const pins = M.FARMS.map(f => map.pin(cg, f.lon, f.lat, { pal: 'ink', name: `${f.where}: ${f.crops}`, s: 1.6 }));
+    const P = (lo, la, y = 0.9) => map.P(lo, la, y);
+    labels.push(...M.FARMS.map(f => ({ ...mark('', () => M.farmOn(f, now) > 0.5 ? P(f.lon, f.lat) : null), text: () => `${f.where}<br><small>${M.bce(f.y)}</small>` })));
+    let now = 0;
+    ups.push(s => {
+      now = s.c; const y = M.farmYear(s.c), out = 1 - smooth(0.93, 0.99, M.farmU(s.c));
+      fl.set(t => { const { f, d } = near[t.i]; const r = Math.max(0, (y - f.y) / 450); return d < r ? out : 0; });
+      M.FARMS.forEach((f, i) => sc(pins[i], M.farmOn(f, s.c)));
+      map.flush();
+    });
+  }
+
+  // ---------- 1.5, 1.6 a farming village: fields, houses, the stored surplus, and the jobs it feeds ----------
+  {
+    const X = ST.village;
+    part(root, box(16, 0.2, 9, 0.03), { pal: 'board', tone: 'faint', name: "地面", pos: [X, -0.1, 0] });
+    // fields of grain: rows of stalks that grow and are cut each year
+    const gg = asm('fields', root, { title: "穀物的田地", sub: "小麥和大麥,每年播種和收成" });
+    const stalk = new THREE.CylinderGeometry(0.03, 0.05, 1, 6); stalk.translate(0, 0.5, 0);
+    const stalks = [];
+    for (let i = 0; i < 9; i++) for (let j = 0; j < 7; j++) stalks.push(mover(gg, stalk, { pal: 'blue', tone: 'lo', name: "穀粒", pos: [X - 7 + i * 0.36, 0, -3.6 + j * 0.42] }));
+    for (let i = 0; i < 9; i++) for (let j = 0; j < 7; j++) stalks.push(mover(gg, stalk, { pal: 'blue', tone: 'lo', name: "穀粒", pos: [X - 7 + i * 0.36, 0, 0.8 + j * 0.42] }));
+    // houses packed wall to wall, entered by ladders through the roof (as at Çatalhöyük)
+    const hg = asm('houses', root, { title: "泥磚房子", sub: "緊緊挨在一起,從屋頂進出" });
+    const HOUSES = [[0, -1.2], [1.1, -1.2], [2.2, -1.2], [0, 0], [1.1, 0], [2.2, 0], [3.3, -0.6], [0.55, 1.2], [1.65, 1.2]];
+    for (const [hx, hz] of HOUSES) {
+      block(hg, { w: 1.05, d: 1.15, h: 0.7, pal: 'paper', name: "泥磚房子", pos: [X + hx, 0, hz] });
+      part(hg, box(0.04, 0.6, 0.2, 0.01), { pal: 'dark', tone: 'mid', name: "屋頂的梯子", pos: [X + hx + 0.2, 0.95, hz], rot: [0, 0, 0.35] });
+    }
+    // the storeroom and its baskets of surplus grain
+    const sg = asm('surplus', root, { title: "剩餘糧食", sub: `村子吃不完的穀物:這裡每年 ${M.SURPLUS} 籃(假設的數字)` });
+    block(sg, { w: 1.6, d: 1.2, h: 0.5, pal: 'base', name: "倉庫", pos: [X + 5.2, 0, -1.2] });
+    const baskets = Array.from({ length: M.SURPLUS * M.VILLAGE.years }, (_, i) => mover(sg, cyl(0.16, 0.26, 14, 0.2), { pal: 'red', tone: 'mid', name: "一籃穀物", pos: [X + 4.65 + (i % 4) * 0.37, 0.63, -1.6 + Math.floor(i / 4) * 0.4] }));
+    // farmers, and the specialists the surplus can feed
+    const pg = asm('farmers', root, { title: "農民", sub: "農耕村落裡的大多數人種植食物" });
+    const farmers = Array.from({ length: 5 }, () => pawn(pg, { pal: 'paper', name: "農夫", s: 2.2 }));
+    farmers.forEach(f => f.traverse(o => { if (o.userData) o.userData.home = null; }));
+    const jg = asm('specialists', root, { title: "特化種", sub: "由剩餘糧食養活的人,可以自由做別的工作" });
+    const jobs = M.JOBS.map((j, i) => { const p = pawn(jg, { pal: 'red', name: j[0].toUpperCase() + j.slice(1), s: 2.2 }); p.position.set(X + 4.6 + i * 0.6, 0, 0.6); p.traverse(o => { if (o.userData) o.userData.home = null; }); return p; });
+    // the town it becomes: a wall and a temple (1.6)
+    const tg = asm('town', root, { title: "從村落到城市", sub: "城牆、神殿,以及管理它們的領袖" });
+    const townParts = [wall(tg, [X - 1.4, -2.2], [X + 6.6, -2.2]), wall(tg, [X - 1.4, 2.4], [X + 6.6, 2.4]), wall(tg, [X - 1.4, -2.2], [X - 1.4, 2.4]), wall(tg, [X + 6.6, -2.2], [X + 6.6, 2.4]),
+      (() => { const t = temple(tg, { w: 1.6, d: 1.1, h: 0.95, cols: 4, rows: 3, name: "神廟" }); t.position.set(X + 4.7, 0, 1.6); return t; })()];
+    townParts.forEach(o => o.traverse(m => { if (m.userData) m.userData.home = null; }));
+    labels.push(mark('fields', () => V(X - 5.6, 0.4, -4.4)), mark('houses', () => V(X + 1.1, 1.5, -2.0)), mark('storeroom', () => V(X + 5.2, 1.4, -2.2)),
+      { ...mark('', () => V(X, 3.8, 0), 'board'), text: () => `第 ${M.villYear(now) + 1} 年:${M.season(now)}<br><small>儲存的剩餘糧食:${Math.floor(M.stored(now) + 1e-6)} 籃</small>` });
+    let now = 0;
+    ups.push((s, lk) => {
+      now = s.c; const g = M.grain(s.c), st = M.stored(s.c), city = lk.city || 0;
+      for (const m of stalks) { m.scale.set(1, Math.max(g * 0.75, 1e-3), 1); m.visible = g > 0.02; }
+      baskets.forEach((b, i) => sc(b, Math.min(Math.max(st - i, 0), 1)));
+      // farmers walk out to the fields at planting and harvest, home in between
+      const work = Math.max(smooth(0, 0.08, M.seasonU(s.c)) * (1 - smooth(0.2, 0.3, M.seasonU(s.c))), smooth(0.55, 0.62, M.seasonU(s.c)) * (1 - smooth(0.74, 0.8, M.seasonU(s.c))));
+      farmers.forEach((f, i) => f.position.set(X - 0.6 - work * (4.4 - i * 0.4), 0, -0.4 + (i - 2) * 0.9 * (0.4 + work)));
+      // a specialist appears for every four baskets in store (more once the village is a town)
+      jobs.forEach((p, i) => sc(p, Math.max(Math.min(st / 4 - i, 1), city)));
+      townParts.forEach(o => sc(o, city));
+    });
+  }
+
+  return { labels, update: (s, look) => { for (const f of ups) f(s, look); } };
+}

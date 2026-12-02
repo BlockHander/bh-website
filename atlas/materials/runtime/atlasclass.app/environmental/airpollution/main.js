@@ -1,0 +1,30 @@
+// Chapter 7: atmospheric pollution, on the shared book.
+import { startBook } from '../engine/book.js';
+import { buildWorld } from './world.js';
+import { PAGES, PLATES } from './pages.js';
+import * as M from './model.js';
+
+const F = (x, n = 1) => (x < -5e-4 ? '−' : '') + Math.abs(x).toFixed(n);
+const clock = h => `${String(Math.floor(h)).padStart(2, '0')}:${String(Math.floor(h % 1 * 60)).padStart(2, '0')}`;
+
+startBook({
+  no: 7, PAGES, PLATES, equations: false,
+  lookKeys: [],
+  buildWorld,
+  state: (clock, reduced) => ({ c: reduced ? 6.5 : clock, reduced }),
+  readout({ c }, page) {
+    switch (page.scene) {
+      case 'stack': return `primary: CO₂, SO₂, NO₂, CO, PM\nsecondary: H₂SO₄, O₃`;
+      case 'smog': { const u = M.frac(c, M.SMOG.run); return `without VOCs  ozone ${u >= M.PH.o3 && u < M.PH.meet ? 1 : 0}\nwith VOCs     ozone ${u >= M.PH.o3 && u < 0.9 ? 1 : 0}${u >= M.PH.meet ? ', kept' : ''}`; }
+      case 'day': { const h = M.dayHour(c); return `${clock(h)}   NO ${Math.round(M.NO(h))}   NO₂ ${Math.round(M.NO2c(h))} ppb\nO₃ ${Math.round(M.O3(h))} ppb   standard ${M.O3_STD} ppb`; }
+      case 'inv': { const k = M.invK(c), I = M.INV; return `ground ${F(M.temp(0, k))} °C   ${I.top} m ${F(M.temp(I.top, k))} °C\nsmoke ceiling ${Math.round(M.ceiling(k))} m`; }
+      case 'pm': return `hair ${M.PM.hair} µm   PM₁₀ ${M.PM.pm10} µm   PM₂.₅ ${M.PM.pm25} µm\nhair’s cross-section ${M.HAIR_PM25}× a PM₂.₅ particle’s`;
+      case 'radon': return `basement radon ${F(M.radonLevel(c))} pCi/L\nEPA action level ${M.RADON.action} pCi/L   fan ${M.fanOn(c) ? 'on' : 'off'}`;
+      case 'cat': return `${M.CAT_EQ[0]}   ${M.CAT_EQ[1]}\n${M.CAT_EQ[2]}`;
+      case 'esp': return `particulates removed ≥ ${Math.round(M.ESP.eff * 100)}%\nSO₂ removed ≥ ${Math.round(M.ESP.scrub * 100)}%`;
+      case 'acid': return `rain pH ${M.ACID.rain}   clean rain ${M.ACID.clean}\nlimestone lake ${F(M.lakeA(c))}   granite lake ${F(M.lakeB(c))}`;
+      case 'noise': { const r = 2 ** M.noiseLog2(c), L = M.level(r); return `distance ${F(r)} m   level ${F(L)} dB\nsafe exposure ${L > M.NOISE.limit ? `${F(M.safeHours(L), 2)} h` : `${M.NOISE.hours} h or more`}`; }
+    }
+    return '';
+  },
+});

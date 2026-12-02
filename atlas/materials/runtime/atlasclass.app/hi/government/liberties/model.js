@@ -1,0 +1,189 @@
+// Civil liberties and civil rights: every date, case and number the pages quote and the figure draws. Each scene
+// reads one clock (seconds) and loops on its own run; with reduced motion each holds its own still moment (STILL).
+// The cases and dates are real (verified); the district grid of 3.12 is a hypothetical state, and says so.
+
+export const frac = (c, run) => ((c % run) + run) % run / run;
+export const smooth = u => (u = Math.min(Math.max(u, 0), 1), u * u * (3 - 2 * u));
+export const ramp = (a, b, u) => smooth((u - a) / (b - a));
+export const STILL = { bill: 1.3, relig: 5.6, gate: 5, tests: 10.5, press: 8, guns: 12.5, balance: 2.4, incorp: 13.5, accused: 8.8, privacy: 12, brown: 9, chain: 3.6, long: 13.6, districts: 6, seats: 7 };
+export const clk = (s, key) => s.reduced ? STILL[key] : s.c;
+
+// ---------- 3.1 the Bill of Rights: ten amendments, ratified December 15, 1791 ----------
+export const RATIFIED = "15 December 1791";
+export const AMEND = [
+  ['I', "धर्म, भाषण, प्रेस, सभा, याचिका", "कांग्रेस न कोई धर्म स्थापित कर सकती है, न उसके स्वतंत्र पालन को रोक सकती है, न भाषण या प्रेस की स्वतंत्रता, शांतिपूर्ण सभा के अधिकार, या सरकार से याचिका करने के अधिकार को सीमित कर सकती है।"],
+  ['II', "हथियार रखने और धारण करने का अधिकार", "शस्त्र रखने और धारण करने का व्यक्तिगत अधिकार (Heller, 2008), जो राज्यों पर बाध्यकारी है (McDonald, 2010)।"],
+  ['III', "सैनिकों को ठहराने पर रोक", "शांति के समय मालिक की सहमति के बिना किसी घर में कोई सैनिक नहीं ठहराया जा सकता। कभी समाविष्ट नहीं हुआ: Supreme Court में कोई मामला नहीं आया।"],
+  ['IV', "तलाशी और ज़ब्ती", "अनुचित तलाशी और ज़ब्ती नहीं; वारंट के लिए संभावित कारण आवश्यक है। अवैध रूप से ज़ब्त साक्ष्य बाहर रखे जाते हैं (Mapp, 1961)।"],
+  ['V', "ग्रैंड जूरी, दोहरा संकट, आत्म-दोषारोपण, उचित विधि-प्रक्रिया, अधिग्रहण", "किसी पर एक ही अपराध के लिए दो बार मुकदमा नहीं चल सकता, उसे अपने विरुद्ध गवाह बनने के लिए विवश नहीं किया जा सकता, और उचित विधि-प्रक्रिया के बिना उसे जीवन, स्वतंत्रता या संपत्ति से वंचित नहीं किया जा सकता।"],
+  ['VI', "शीघ्र सार्वजनिक सुनवाई, जूरी, वकील", "आपराधिक मामलों में: निष्पक्ष जूरी द्वारा शीघ्र और सार्वजनिक सुनवाई, गवाहों का सामना करने का अधिकार, और वकील की सहायता (Gideon, 1963)।"],
+  ['VII', "दीवानी मुकदमों में जूरी", "बीस डॉलर से अधिक के संघीय दीवानी मुकदमों में जूरी सुनवाई। कभी समाविष्ट नहीं हुआ।"],
+  ['VIII', "अत्यधिक ज़मानत या जुर्माना नहीं, क्रूर और असामान्य दंड नहीं", "अत्यधिक ज़मानत और जुर्माने, तथा क्रूर और असामान्य दंड निषिद्ध हैं। जुर्माना-खंड Timbs (2019) से राज्यों पर बाध्यकारी है।"],
+  ['IX', "जनता के पास सुरक्षित अधिकार", "कुछ अधिकारों की सूची देने से उन अन्य अधिकारों का निषेध नहीं होता जो जनता के पास हैं।"],
+  ['X', "राज्यों या जनता के लिए आरक्षित शक्तियाँ", "जो शक्तियाँ संयुक्त राज्य को नहीं सौंपी गईं, और न राज्यों के लिए निषिद्ध हैं, वे राज्यों या जनता के लिए आरक्षित हैं।"],
+];
+// one government action every BILL.each seconds, each stopped by the next amendment in turn
+export const BILL = { each: 2.4 };
+BILL.run = BILL.each * AMEND.length;
+export const billAt = c => { const t = frac(c, BILL.run) * AMEND.length, k = Math.floor(t), u = t - k; return { k, push: ramp(0, 0.4, u) * (1 - ramp(0.78, 1, u)), hit: ramp(0.32, 0.42, u) * (1 - ramp(0.72, 0.8, u)) }; };
+
+// ---------- 3.2 religion: the lane between the two clauses ----------
+// x: −1 the Establishment wall (government sponsoring religion), +1 the Free Exercise wall (government burdening it).
+// A case at ±1 is a government action that crossed the wall and was struck down.
+export const RELIG = [
+  { name: "Everson v. Board of Education", short: "Everson", year: 1947, x: -0.45, row: 0, act: "New Jersey अभिभावकों का बस किराया लौटाता है, जिसमें चर्च-विद्यालयों के विद्यार्थी भी शामिल हैं", out: "बरकरार रखा गया: पुलिस और अग्निशमन सुरक्षा की तरह एक सामान्य लाभ" },
+  { name: "Engel v. Vitale", short: "Engel", year: 1962, x: -1, row: 1, act: "New York के Regents सार्वजनिक विद्यालयों की कक्षाओं के लिए रोज़ पढ़ी जाने वाली एक प्रार्थना लिखते हैं", out: "6–1 से रद्द: सरकार द्वारा लिखी प्रार्थना धर्म की स्थापना है" },
+  { name: "Lemon v. Kurtzman", short: "Lemon", year: 1971, x: -1, row: 2, act: "राज्य चर्च-विद्यालयों के शिक्षकों के वेतन का एक भाग देते हैं", out: "निरस्त: अत्यधिक उलझाव (लेमन परीक्षण)" },
+  { name: "Wisconsin v. Yoder", short: "Yoder", year: 1972, x: 1, row: 0, act: "विस्कॉन्सिन अमिश बच्चों के लिए आठवीं कक्षा के बाद भी विद्यालय जाना अनिवार्य करता है", out: "लागू रूप में निरस्त, 7–0 (डगलस आंशिक असहमति में): यह अमिश जीवन-शैली पर बोझ डालता है" },
+  { name: "Employment Division v. Smith", short: "Smith", year: 1990, x: 0.45, row: 1, act: "ओरेगन धार्मिक पियोटे के सेवन के कारण नौकरी से निकाले गए दो व्यक्तियों को बेरोज़गारी भत्ता देने से मना करता है", out: "बरक़रार, 6–3: एक तटस्थ कानून जो सब पर लागू होता है" },
+  { name: "Kennedy v. Bremerton", short: "Kennedy", year: 2022, x: 1, row: 2, act: "एक विद्यालय ज़िला एक कोच को अनुशासित करता है, जो खेल के बाद मैदान के बीच अकेले प्रार्थना करता था", out: "निरस्त, 6–3: लेमन परीक्षण को इतिहास और परंपरा के पक्ष में अलग रखा गया" },
+];
+export const REL = { each: 3.5 };
+REL.run = REL.each * RELIG.length;
+export const relAt = c => { const t = frac(c, REL.run) * RELIG.length, k = Math.floor(t), u = t - k; return { k, go: ramp(0.05, 0.45, u) * (1 - ramp(0.82, 1, u)) }; };
+
+// ---------- 3.3 Tinker: students through the schoolhouse gate ----------
+export const TINKER = { year: 1969, vote: '7–2', run: 12, n: 8, bands: [1, 4, 6] };
+
+// ---------- 3.3 from clear and present danger (Schenck, 1919) to imminent lawless action (Brandenburg, 1969) ----------
+export const TESTS = { y0: 1919, y1: 1969, run: 14, R: 4, r0: 3.1, r1: 0.95 };
+// the year shown at clock c: held at 1919, carried to 1969, held, carried back
+export const testYear = c => { const u = frac(c, TESTS.run), w = ramp(0.12, 0.45, u) * (1 - ramp(0.8, 0.98, u)); return TESTS.y0 + (TESTS.y1 - TESTS.y0) * w; };
+export const testR = y => TESTS.r0 + (TESTS.r1 - TESTS.r0) * (y - TESTS.y0) / (TESTS.y1 - TESTS.y0);
+// four kinds of speech, at a distance from the centre that grows with how far the words are from causing harm now
+export const PEGS = [
+  { r: 0.45, a: 30, t: "भीड़ को किसी इमारत पर हमला करने के लिए उकसाना, तुरंत" },
+  { r: 1.75, a: 200, t: "यह सिखाना कि किसी दिन हिंसा उचित हो सकती है" },
+  { r: 2.35, a: 320, t: "एक क्लान नेता का रैली में दिया गया भाषण (Brandenburg)" },
+  { r: 2.8, a: 110, t: "सैन्य भर्ती का विरोध करने का आग्रह करने वाले पर्चे (Schenck)" },
+];
+export const testName = y => y < (TESTS.y0 + TESTS.y1) / 2 ? "स्पष्ट और तात्कालिक खतरा" : "आसन्न विधिविरुद्ध कार्य";
+
+// ---------- 3.4 the Pentagon Papers: a prior restraint, lifted ----------
+export const PRESS = { run: 16, down: 0.28, up: 0.64, n: 12, vote: '6–3', dates: ["13 June 1971", "15 June 1971", "30 June 1971"] };
+export const pressGate = c => { const u = frac(c, PRESS.run); return ramp(PRESS.down, PRESS.down + 0.06, u) * (1 - ramp(PRESS.up, PRESS.up + 0.06, u)); };
+export const pressPhase = c => { const u = frac(c, PRESS.run); return u < PRESS.down ? 0 : u < PRESS.up + 0.03 ? 1 : 2; };
+
+// ---------- 3.5 the Second Amendment, case by case ----------
+export const GUN = { y0: 2006, y1: 2026, run: 16 };
+export const GUNCASES = [
+  { name: "D.C. v. Heller", year: 2008, vote: '5–4', tiles: [[0, 0]], what: "घर में हैंडगन रखने का व्यक्तिगत अधिकार, संघीय कानून के विरुद्ध (डिस्ट्रिक्ट ऑफ कोलंबिया)" },
+  { name: "McDonald v. Chicago", year: 2010, vote: '5–4', tiles: [[1, 0]], what: "वही अधिकार चौदहवें संशोधन के माध्यम से राज्यों और नगरों पर भी बाध्यकारी है" },
+  { name: "NYSRPA v. Bruen", year: 2022, vote: '6–3', tiles: [[0, 1], [1, 1]], what: "यह अधिकार सार्वजनिक स्थान पर बंदूक ले जाने तक विस्तृत है; बंदूक कानून को देश की ऐतिहासिक परंपरा के अनुरूप होना चाहिए" },
+  { name: "United States v. Rahimi", year: 2024, vote: '8–1', tiles: [], what: "घरेलू हिंसा संबंधी निरोधक आदेश वाले व्यक्ति को निरस्त्र करना बरक़रार रखा: इस अधिकार की वे सीमाएँ हैं जिन्हें इतिहास समर्थन देता है" },
+];
+export const gunYear = c => { const u = frac(c, GUN.run); return GUN.y0 + (GUN.y1 - GUN.y0) * ramp(0.04, 0.8, u); };
+export const gunCase = y => GUNCASES.filter(k => k.year <= y).at(-1);
+
+// ---------- 3.6 the balance: individual liberty against public order and safety ----------
+export const BAL = [
+  { name: "Schenck v. United States", year: 1919, side: -1, t: "युद्धकाल में अनिवार्य सैन्य भर्ती के विरुद्ध पर्चे", w: 'order' },
+  { name: "Tinker v. Des Moines", year: 1969, side: 1, t: "स्कूल में काली armbands", w: 'liberty' },
+  { name: "New York Times v. United States", year: 1971, side: 1, t: "पेंटागन पेपर्स का प्रकाशन", w: 'liberty' },
+  { name: "Texas v. Johnson", year: 1989, side: 1, t: "विरोध में झंडा जलाना", w: 'liberty' },
+  { name: "Morse v. Frederick", year: 2007, side: -1, t: "एक विद्यालयी कार्यक्रम में “BONG HiTS 4 JESUS” का बैनर", w: 'order' },
+  { name: "United States v. Rahimi", year: 2024, side: -1, t: "घरेलू हिंसा संबंधी निरोधक आदेश के अधीन रहते हुए बंदूक रखना", w: 'order' },
+];
+export const BALS = { each: 3.2 };
+BALS.run = BALS.each * BAL.length;
+export const balAt = c => { const t = frac(c, BALS.run) * BAL.length, k = Math.floor(t), u = t - k; return { k, drop: ramp(0.02, 0.3, u), tilt: BAL[k].side * ramp(0.25, 0.5, u) * (1 - ramp(0.85, 1, u)), fade: 1 - ramp(0.85, 0.97, u) }; };
+
+// ---------- 3.7 selective incorporation: each right made binding on the states by its case ----------
+export const FOURTEENTH = 1868;
+export const INC = [
+  ['V', "अधिग्रहण पर उचित मुआवज़ा", "Chicago, B. & Q. R.R. v. Chicago", 1897],
+  ['I', 'speech', "Gitlow v. New York", 1925],
+  ['I', 'press', "Near v. Minnesota", 1931],
+  ['I', 'assembly', "De Jonge v. Oregon", 1937],
+  ['I', "धर्म का स्वतंत्र पालन", "Cantwell v. Connecticut", 1940],
+  ['I', 'establishment', "Everson v. Board of Education", 1947],
+  ['IV', "अपवर्जन नियम", "Mapp v. Ohio", 1961],
+  ['VIII', "क्रूर और असामान्य दंड", "Robinson v. California", 1962],
+  ['VI', 'counsel', "Gideon v. Wainwright", 1963],
+  ['V', 'self-incrimination', "Malloy v. Hogan", 1964],
+  ['VI', "आपराधिक मुकदमों में जूरी", "Duncan v. Louisiana", 1968],
+  ['V', "दोहरा खतरा", "Benton v. Maryland", 1969],
+  ['II', "हथियार रखने और धारण करने का अधिकार", "McDonald v. Chicago", 2010],
+  ['VIII', "अत्यधिक जुर्माने", "Timbs v. Indiana", 2019],
+].map(([am, right, kase, year]) => ({ am, right, kase, year }));
+export const NOT_INC = [['III', "सैनिकों को ठहराना", "कोई मामला नहीं"], ['V', "ग्रैंड जूरी अभियोग", "Hurtado, 1884"], ['VII', "दीवानी जूरी", "Bombolis, 1916"]].map(([am, right, why]) => ({ am, right, why }));
+export const INCR = { y0: 1860, y1: 2030, run: 20 };
+export const incYear = c => { const u = frac(c, INCR.run); return INCR.y0 + (2026 - INCR.y0) * ramp(0.03, 0.8, u); };
+export const incCount = y => INC.filter(r => r.year <= y).length;
+export const incLast = y => INC.filter(r => r.year <= y).at(-1);
+
+// ---------- 3.8 the accused, stage by stage ----------
+export const STAGES = [
+  { am: 'IV', at: 'search', what: "बिना वारंट या संभावित कारण के जब्त किए गए साक्ष्य बाहर कर दिए जाते हैं", kase: "Mapp v. Ohio, 1961" },
+  { am: 'V', at: 'questioning', what: "हिरासत में पूछताछ से पहले: चुप रहने और वकील का अधिकार", kase: "Miranda v. Arizona, 1966" },
+  { am: 'VI', at: 'trial', what: "एक वकील, जिसका खर्च राज्य उठाता है यदि अभियुक्त वहन नहीं कर सकता", kase: "Gideon v. Wainwright, 1963" },
+  { am: 'VIII', at: 'sentence', what: "कोई क्रूर और असामान्य दंड नहीं, कोई अत्यधिक जुर्माना नहीं", kase: "Timbs v. Indiana, 2019" },
+];
+export const ACC = { run: 16 };
+// where the accused is along the path (0 → 4 stations) and the stage reached
+// how far along the four stations (0 → 4); the last tenth of the run fades back to the start
+export const accAt = c => { const u = frac(c, ACC.run); return { s: Math.min(u / 0.88, 1) * 4, fade: ramp(0.9, 0.99, u) }; };
+export const accStage = s => Math.min(Math.floor(s), 3);
+
+// ---------- 3.9 privacy ----------
+export const PRIV = [
+  { name: "Griswold v. Connecticut", year: 1965, t: "निजता का अधिकार: विवाहित जोड़े गर्भनिरोधक का उपयोग कर सकते हैं" },
+  { name: "Roe v. Wade", year: 1973, vote: '7–2', t: "चौदहवें संशोधन के सम्यक् प्रक्रिया खंड के अंतर्गत निजता में गर्भपात शामिल है; त्रिमासिक ढाँचा" },
+  { name: "Planned Parenthood v. Casey", year: 1992, t: "Roe का मूल बरक़रार; त्रिमासिक ढाँचे की जगह अनुचित बोझ का मानक" },
+  { name: "Dobbs v. Jackson Women’s Health Organization", year: 2022, vote: "6–3 (पलटने के लिए 5–4)", t: "Roe और Casey पलट दिए गए: संविधान गर्भपात का कोई अधिकार नहीं देता; प्रश्न फिर जनता और उसके निर्वाचित प्रतिनिधियों के पास लौट जाता है" },
+];
+export const PRV = { y0: 1960, y1: 2030, run: 16 };
+export const privYear = c => { const u = frac(c, PRV.run); return PRV.y0 + (2026 - PRV.y0) * ramp(0.03, 0.82, u); };
+
+// ---------- 3.10 Brown: one wall comes down ----------
+export const BROWN = { plessy: 1896, year: 1954, vote: '9–0', ii: 1955, run: 16, rows: 4, cols: 3 };
+// u: 0–.25 separate; .25–.45 the wall sinks; .45–.8 desks rearranged into one room; then the loop fades back
+export const brownAt = c => { const u = frac(c, BROWN.run); return { u, wall: ramp(0.22, 0.42, u), mix: ramp(0.42, 0.78, u), fade: ramp(0.9, 0.99, u), year: u < 0.22 ? BROWN.plessy : BROWN.year }; };
+
+// ---------- 3.10–3.11 movement → law → court ----------
+export const CHAIN = [
+  { move: "बर्मिंघम अभियान, 1963", law: "Civil Rights Act, 1964", court: "बरक़रार: Heart of Atlanta Motel v. United States, 1964", short: "बरकरार रखा गया, 1964" },
+  { move: "सेल्मा से मोंटगोमरी मार्च, 1965", law: "Voting Rights Act, 1965", court: "बरक़रार: South Carolina v. Katzenbach, 1966; इसका कवरेज फ़ॉर्मूला निरस्त: Shelby County v. Holder, 2013", short: "बरकरार रखा गया, 1966; सूत्र रद्द, 2013" },
+  { move: "महिला आंदोलन", law: "Title IX, 1972", court: "न्यायालयों और संघीय एजेंसियों के माध्यम से लागू", short: "अदालत में लागू किया गया" },
+];
+export const CH = { each: 5 };
+CH.run = CH.each * CHAIN.length;
+export const chainAt = c => { const t = frac(c, CH.run) * CHAIN.length, k = Math.floor(t), u = t - k; return { k, u, a: ramp(0.05, 0.4, u), b: ramp(0.45, 0.8, u), fade: 1 - ramp(0.88, 0.98, u) }; };
+
+// ---------- 3.12 from emancipation to equal protection ----------
+export const LONG = [   // L: the label's level on the board; r: label to the left of its pin, so no pin crosses a label
+  { year: 1791, t: "Bill of Rights", L: 0 },
+  { year: 1863, t: "Emancipation Proclamation", red: true, L: 1, r: true },
+  { year: 1865, t: "13वाँ संशोधन", red: true, L: 2, r: true },
+  { year: 1868, t: "14वाँ संशोधन", L: 3 },
+  { year: 1870, t: "15वाँ संशोधन", L: 2 },
+  { year: 1896, t: "Plessy v. Ferguson", grey: true, L: 0 },
+  { year: 1920, t: "19वाँ संशोधन", L: 1 },
+  { year: 1954, t: "Brown v. Board", L: 0, r: true },
+  { year: 1964, t: "Civil Rights Act", L: 2, r: true },
+  { year: 1965, t: "Voting Rights Act", L: 3, r: true },
+];
+export const LNG = { y0: 1780, y1: 1975, run: 16 };
+export const longYear = c => { const u = frac(c, LNG.run); return LNG.y0 + (LNG.y1 - LNG.y0) * ramp(0.03, 0.85, u); };
+
+// ---------- 3.12 Shaw v. Reno: a hypothetical state of 12 × 8 precincts, four districts of 24 ----------
+export const GRID = { w: 12, h: 8, run: 14 };
+const band = x => Math.round(3 + 2.2 * Math.sin((x + 0.5) * 0.62));   // the lower row of the winding band
+// the minority group lives along a winding band, with a few precincts elsewhere
+export const MINOR = (() => {
+  const s = new Set();
+  for (let x = 0; x < GRID.w; x++) { const b = band(x); [b, b + 1].forEach((y, j) => { if ((x * 7 + j * 3) % 11 !== 4) s.add(`${x},${y}`); }); }
+  [[1, 7], [10, 0], [5, 0], [9, 7]].forEach(([x, y]) => s.add(`${x},${y}`));
+  return s;
+})();
+export const COMPACT = (() => { const s = new Set(); for (let x = 0; x < 3; x++) for (let y = 0; y < GRID.h; y++) s.add(`${x},${y}`); return s; })();
+export const SNAKE = (() => { const s = new Set(); for (let x = 0; x < GRID.w; x++) { const b = band(x); s.add(`${x},${b}`); s.add(`${x},${b + 1}`); } return s; })();
+const share = d => [...d].filter(k => MINOR.has(k)).length / d.size;
+export const SH_COMPACT = share(COMPACT), SH_SNAKE = share(SNAKE), SH_ALL = MINOR.size / (GRID.w * GRID.h);
+export const distU = c => { const u = frac(c, GRID.run); return ramp(0.15, 0.45, u) * (1 - ramp(0.7, 0.95, u)); };
+export const SHAW = { year: 1993, vote: '5–4', callais: 2026 };
+
+// ---------- 3.13 affirmative action: 100 seats ----------
+export const SEATS = { n: 100, reserved: 16, bakke: 1978, grutter: 2003, sffa: 2023, run: 15 };
+export const seatsAt = c => { const u = frac(c, SEATS.run); return { u, quota: 1 - ramp(0.25, 0.35, u), plus: ramp(0.3, 0.4, u) * (1 - ramp(0.62, 0.72, u)), year: u < 0.3 ? 1974 : u < 0.67 ? SEATS.bakke : SEATS.sffa, fade: ramp(0.92, 0.995, u) }; };
+export const seatEra = y => y < SEATS.bakke ? "कोटा: 16 सीटें आरक्षित" : y < SEATS.sffa ? "नस्ल कई कारकों में से एक (Bakke, Grutter)" : "नस्ल-सजग प्रवेश समाप्त (SFFA)";
