@@ -17,7 +17,7 @@ permissions:
 
 concurrency:
   group: github-pages
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -45,7 +45,7 @@ jobs:
       - name: Assemble the existing site and showcase
         run: |
           mkdir site
-          rsync -a --exclude='/.git/' --exclude='/.github/' --exclude='/tsx-app/' --exclude='/site/' ./ site/
+          rsync -a --info=progress2 --exclude='/.git/' --exclude='/.github/' --exclude='/tsx-app/' --exclude='/site/' ./ site/
           mkdir -p site/tsx
           cp -a tsx-app/dist/. site/tsx/
           cp site/atlas/index.html site/atlas/404.html
