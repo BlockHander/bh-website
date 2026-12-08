@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A molekulák világa · Szerves kémia interaktív tankönyv</title>
+  <meta name="description" content="Első elvekből felépített, interaktív magyar szerves kémia nagyZH tanulóportál: 8 modul, 7 manipulálható labor, 161 típuskérdés, 22 nagyZH feladattípus és 15 előadásvideó.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="hu_HU">
+  <meta property="og:title" content="A molekulák világa · Szerves kémia nagyZH">
+  <meta property="og:description" content="Első elvekből felépített, diasor-hű szerves kémia tankönyv: 8 modul, 161 típuskérdés, 22 nagyZH feladat és 7 interaktív labor.">
+  <meta property="og:image" content="./og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="A molekulák világa · Szerves kémia nagyZH">
+  <meta name="twitter:description" content="8 modul · 161 típuskérdés · 22 nagyZH feladat · 7 interaktív kémiai labor.">
+  <meta name="twitter:image" content="./og.png">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=Source+Serif+4:wght@700&subset=latin-ext&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Ugrás a tananyaghoz</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="?view=tananyag" data-nav-view="tananyag" aria-label="A molekulák világa kezdőlap">
+        <svg class="brand-svg" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+          <polygon points="16,3 27,9.5 27,22.5 16,29 5,22.5 5,9.5" fill="none" stroke="#0D6E6E" stroke-width="2.2" stroke-linejoin="round"/>
+          <circle cx="16" cy="16" r="5.5" fill="none" stroke="#0D6E6E" stroke-width="1.6"/>
+          <circle cx="27" cy="9.5" r="2.6" fill="#1D4ED8"/>
+        </svg>
+        <span class="brand-text">MolVil</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Fő navigáció">
+        <button type="button" class="nav-btn is-active" data-nav-view="tananyag" aria-current="page">
+          <span>Tananyag</span><span class="nav-count">8</span>
+        </button>
+        <button type="button" class="nav-btn" data-nav-view="kerdesek">
+          <span>Típuskérdés</span><span class="nav-count">161</span>
+        </button>
+        <button type="button" class="nav-btn" data-nav-view="feladatok">
+          <span>NagyZH</span><span class="nav-count">22</span>
+        </button>
+        <button type="button" class="nav-btn" data-nav-view="laborok">
+          <span>Laborok</span><span class="nav-count">7</span>
+        </button>
+        <button type="button" class="nav-btn" data-nav-view="alapok">
+          <span>Alapok</span><span class="nav-count">52</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="search-shell">
+          <label class="sr-only" for="global-search">Keresés a tananyagban</label>
+          <input id="global-search" class="search-input" type="search" placeholder="Keresés..." autocomplete="off" spellcheck="false">
+          <span class="kbd-hint" id="search-kbd" aria-hidden="true">Ctrl+K</span>
+        </div>
+
+        <button type="button" id="mobile-search-btn" class="icon-btn mobile-only" aria-label="Keresés megnyitása" aria-expanded="false">
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <circle cx="8.5" cy="8.5" r="5.5"/>
+            <path d="M13 13l4.5 4.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <button type="button" id="mastery-btn" class="mastery-btn" aria-haspopup="dialog" aria-controls="progress-dialog">
+          <span class="mastery-dot" aria-hidden="true"></span>
+          <span id="mastery-summary">0% kész</span>
+        </button>
+
+        <button type="button" id="mobile-menu-btn" class="menu-btn mobile-only" aria-haspopup="dialog" aria-controls="mobile-menu">
+          Menü
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-search-drawer" class="mobile-search-drawer" hidden>
+      <div class="mobile-search-inner">
+        <label class="sr-only" for="mobile-search-input">Keresés</label>
+        <input id="mobile-search-input" class="search-input-mobile" type="search" placeholder="Keresés modulokra, kérdésekre, laborokra..." autocomplete="off" spellcheck="false">
+        <button type="button" id="mobile-search-close" class="btn-ghost">Bezárás</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="app-shell">
+    <section class="hero-band" id="initial-hero" aria-label="Bevezető áttekintés">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="hero-course">A molekulák világa · Szerves kémia nagyZH tankönyv</p>
+          <h1>Értsd a molekulák okát, ne csak a szabályt</h1>
+          <p class="hero-lede">Nyolc egymásra épülő szerves kémiai modul első elvekből levezetve: intuíció, elektronikus mechanizmus, hét élő laboratórium, 161 típuskérdés és 22 nagyZH-feladat.</p>
+          <div class="hero-actions">
+            <button type="button" class="btn-primary" id="hero-start-btn">1. modul megnyitása</button>
+            <button type="button" class="btn-secondary" id="hero-labs-btn">7 laboratórium</button>
+            <span class="hero-stat-line" id="hero-stat-line">0/29 lecke kész · 0/22 nagyZH · 15 előadásvideó</span>
+          </div>
+        </div>
+
+        <aside class="specimen-float" id="hero-specimen" data-wd-float aria-label="Interaktív kémiai mintakártya">
+          <div class="specimen-head">
+            <span class="specimen-title">Élő molekulavizsgáló</span>
+            <div class="specimen-tabs" role="tablist" aria-label="Minta váltása">
+              <button type="button" class="spec-tab is-active" role="tab" aria-selected="true" data-spec="smiles">SMILES</button>
+              <button type="button" class="spec-tab" role="tab" aria-selected="false" data-spec="newman">Newman</button>
+              <button type="button" class="spec-tab" role="tab" aria-selected="false" data-spec="nmr">NMR</button>
+            </div>
+          </div>
+          <div class="specimen-stage svg-stage" id="specimen-stage">
+            <svg class="specimen-svg" viewBox="0 0 320 148" width="320" height="148" role="img" aria-label="Alanin vázszerkezet">
+              <line x1="56" y1="88" x2="124" y2="88" stroke="#0D6E6E" stroke-width="2.5"/>
+              <line x1="124" y1="88" x2="124" y2="38" stroke="#0F172A" stroke-width="2.5"/>
+              <line x1="124" y1="88" x2="196" y2="88" stroke="#0F172A" stroke-width="2.5"/>
+              <line x1="193" y1="88" x2="193" y2="38" stroke="#1D4ED8" stroke-width="2.2"/>
+              <line x1="199" y1="88" x2="199" y2="38" stroke="#1D4ED8" stroke-width="2.2"/>
+              <line x1="196" y1="88" x2="262" y2="118" stroke="#0D6E6E" stroke-width="2.5"/>
+              <circle cx="56" cy="88" r="16" fill="#E6F4F4" stroke="#0D6E6E" stroke-width="1.5"/>
+              <circle cx="124" cy="38" r="16" fill="#FFFFFF" stroke="#475569" stroke-width="1.5"/>
+              <circle cx="196" cy="38" r="16" fill="#EAF0FF" stroke="#1D4ED8" stroke-width="1.5"/>
+              <circle cx="262" cy="118" r="16" fill="#E6F4F4" stroke="#0D6E6E" stroke-width="1.5"/>
+              <text x="56" y="93" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#084C4C">NH2</text>
+              <text x="124" y="43" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#0F172A">CH3</text>
+              <text x="196" y="43" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#1E3A8A">O</text>
+              <text x="262" y="123" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#084C4C">OH</text>
+            </svg>
+          </div>
+          <div class="specimen-foot">
+            <span class="mono-tag" id="specimen-caption">NC(C)C(=O)O · 2-aminopropánsav</span>
+            <button type="button" class="specimen-launch" id="specimen-open-lab">Teljes labor</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <div id="view-root" class="view-root"></div>
+
+    <noscript>
+      <div class="noscript-box">
+        <h2>JavaScript szükséges az interaktív laborokhoz és a keresőhöz</h2>
+        <p>A portál működéséhez (interaktív SMILES, Newman, CIP, Hückel, aminosav pI, kinetikai és NMR laborok, azonnali keresés, haladásmentés) engedélyezd a JavaScriptet a böngésződben.</p>
+        <ul>
+          <li>01. Bevezetés a szerves kémiába (SMILES, Lewis, rezonancia, sp²/sp³, másodrendű erők)</li>
+          <li>02. Szerves kémiai nevezéktan és konformáció (bután Newman, ciklohexán szék)</li>
+          <li>03. Izoméria és sztereokémia (CIP R/S, Fischer VCR, diasztereomerek)</li>
+          <li>04. Gyűrűs vegyületek és aromaticitás (Hückel 4n+2, Frost-kör, heterociklusok)</li>
+          <li>05. Fehérjék, örökítőanyag és szénhidrátok építőkövei (aminosav ikerion, DNS/RNS)</li>
+          <li>06. Reakciókinetika (ütközéselmélet, Arrhenius, kinetikus vs termodinamikus kontroll)</li>
+          <li>07. Reakciótípusok és mechanizmusok (SN1/SN2, E1/E2, addíciók, oxidáció)</li>
+          <li>08. Spektroszkópia: UV-Vis, IR, MS, ¹H-NMR és ¹³C-NMR</li>
+        </ul>
+      </div>
+    </noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-meta">
+        <strong>A molekulák világa · Szerves kémia nagyZH tanulóportál</strong>
+        <p>Nyolc szerves modul, 161 típuskérdés, 22 nagyZH feladattípus, 7 laboratórium és 15 előadásvideó egy helyen.</p>
+      </div>
+      <div class="footer-links">
+        <button type="button" class="footer-link" data-nav-view="tananyag">Tananyag</button>
+        <button type="button" class="footer-link" data-nav-view="kerdesek">Típuskérdések</button>
+        <button type="button" class="footer-link" data-nav-view="feladatok">NagyZH feladatok</button>
+        <button type="button" class="footer-link" data-nav-view="laborok">Laborok</button>
+        <button type="button" class="footer-link" data-nav-view="alapok">Alapok (1. ZH)</button>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="mobile-menu" class="mobile-sheet" aria-label="Navigációs menü">
+    <div class="sheet-head">
+      <span class="sheet-title">Navigáció</span>
+      <button type="button" id="mobile-menu-close" class="btn-ghost">Bezárás</button>
+    </div>
+    <nav class="sheet-nav" aria-label="Mobil nézetváltó">
+      <button type="button" class="sheet-nav-btn" data-nav-view="tananyag">Tananyag (8 modul)</button>
+      <button type="button" class="sheet-nav-btn" data-nav-view="kerdesek">161 Típuskérdés</button>
+      <button type="button" class="sheet-nav-btn" data-nav-view="feladatok">22 NagyZH Feladat</button>
+      <button type="button" class="sheet-nav-btn" data-nav-view="laborok">7 Interaktív Labor</button>
+      <button type="button" class="sheet-nav-btn" data-nav-view="alapok">Alapok (52 db 1. ZH)</button>
+      <button type="button" id="sheet-progress-btn" class="sheet-nav-btn">Haladásom (0% kész)</button>
+    </nav>
+    <div class="sheet-modules" id="sheet-modules"></div>
+  </dialog>
+
+  <dialog id="progress-dialog" class="modal-sheet" aria-label="Tanulási haladás áttekintése">
+    <div class="sheet-head">
+      <h2 class="sheet-title">Tanulási haladásod</h2>
+      <button type="button" id="progress-close" class="btn-ghost">Bezárás</button>
+    </div>
+    <div id="progress-body" class="progress-body"></div>
+  </dialog>
+
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
