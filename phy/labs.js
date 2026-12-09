@@ -92,8 +92,10 @@ export function mountLab(container, labId) {
         <button type="button" class="lab-pill" data-p="zh24">2024 ZH (5∥45+5,5)∥10</button>
         <button type="button" class="lab-pill" data-p="gyak">2. ZH gyak (10∥40+22)∥20</button>
       </div>
+      <div class="svg-stage" style="padding:12px;margin:10px 0" data-svg></div>
       <div class="lab-readout" data-out></div>
     `;
+    const svgBox = container.querySelector("[data-svg]");
     const out = container.querySelector("[data-out]");
     function update() {
       const r12 = (r1 * r2) / (r1 + r2);
@@ -101,10 +103,32 @@ export function mountLab(container, labId) {
       const re = (rTop * r4) / (rTop + r4);
       const iTot = u / re;
       const iTop = u / rTop;
+      const iBot = u / r4;
       const uR3 = iTop * r3;
       const u12 = iTop * r12;
+      svgBox.innerHTML = `<svg viewBox="0 0 360 148" width="360" height="148" class="lab-svg" role="img" aria-label="Élő egyenáramú hálózat és árameloszlás">
+        <line x1="20" y1="74" x2="64" y2="74" stroke="#E2E8F0" stroke-width="2"/>
+        <circle cx="20" cy="74" r="3.5" fill="#F59E0B"/>
+        <path d="M64 74 L64 38 L88 38 M154 38 L180 38 L180 74" fill="none" stroke="#E2E8F0" stroke-width="1.8"/>
+        <path d="M64 74 L88 74 M154 74 L180 74" fill="none" stroke="#E2E8F0" stroke-width="1.8"/>
+        <rect x="88" y="28" width="66" height="20" rx="3" fill="#172436" stroke="#F59E0B" stroke-width="1.6"/>
+        <text x="121" y="42" text-anchor="middle" font-size="10.5" font-family="ui-monospace, monospace" fill="#FCD34D">R1=${num(r1,1)}Ω</text>
+        <rect x="88" y="64" width="66" height="20" rx="3" fill="#172436" stroke="#F59E0B" stroke-width="1.6"/>
+        <text x="121" y="78" text-anchor="middle" font-size="10.5" font-family="ui-monospace, monospace" fill="#FCD34D">R2=${num(r2,1)}Ω</text>
+        <line x1="180" y1="56" x2="202" y2="56" stroke="#E2E8F0" stroke-width="1.8"/>
+        <rect x="202" y="46" width="68" height="20" rx="3" fill="#13263A" stroke="#38BDF8" stroke-width="1.6"/>
+        <text x="236" y="60" text-anchor="middle" font-size="10.5" font-family="ui-monospace, monospace" fill="#7DD3FC">R3=${num(r3,1)}Ω</text>
+        <path d="M270 56 L296 56 L296 114 L208 114 M134 114 L42 114 L42 74" fill="none" stroke="#E2E8F0" stroke-width="1.8"/>
+        <rect x="134" y="104" width="74" height="20" rx="3" fill="#2A1B14" stroke="#FB923C" stroke-width="1.6"/>
+        <text x="171" y="118" text-anchor="middle" font-size="10.5" font-family="ui-monospace, monospace" fill="#FDBA74">R4=${num(r4,1)}Ω</text>
+        <line x1="296" y1="74" x2="340" y2="74" stroke="#E2E8F0" stroke-width="2"/>
+        <circle cx="340" cy="74" r="3.5" fill="#F59E0B"/>
+        <text x="20" y="16" font-size="10.5" font-family="ui-monospace, monospace" fill="#FCD34D">U=${u}V · I_fő=${num(iTot)}A</text>
+        <text x="195" y="16" font-size="10.5" font-family="ui-monospace, monospace" fill="#7DD3FC">I_f=${num(iTop)}A · I_a=${num(iBot)}A</text>
+        <text x="20" y="140" font-size="10.5" font-family="ui-monospace, monospace" fill="#CBD5E1">R_e=${num(re)}Ω · U₁₂=${num(u12)}V · U₃=${num(uR3)}V</text>
+      </svg>`;
       out.innerHTML = `<p class="mono-tag">R₁₂ = ${num(r12)} Ω · Felső ág R₁₂+R₃ = ${num(rTop)} Ω · <strong>R_e = ${num(re)} Ω</strong></p>
-        <p class="lab-note">Főáram I = ${num(iTot)} A · Felső ág I_felső = ${num(iTop)} A · R₁∥R₂ feszültsége U₁₂ = ${num(u12)} V · R₃ feszültsége = ${num(uR3)} V · Összteljesítmény P = ${num(u * iTot)} W.</p>`;
+        <p class="lab-note">Főáram I = ${num(iTot)} A · Felső ág I_felső = ${num(iTop)} A · Alsó ág I_alsó = ${num(iBot)} A · R₁∥R₂ feszültsége U₁₂ = ${num(u12)} V · Összteljesítmény P = ${num(u * iTot)} W.</p>`;
     }
     container.querySelectorAll("input").forEach((inp) => {
       inp.addEventListener("input", () => {
@@ -156,11 +180,15 @@ export function mountLab(container, labId) {
       const rad = (alpha * Math.PI) / 180;
       const x2 = 160 + Math.cos(rad) * 80;
       const y2 = 70 - Math.sin(rad) * 55;
-      svgBox.innerHTML = `<svg viewBox="0 0 320 110" width="320" height="110" class="lab-svg" role="img" aria-label="Mágneses tér és vezető">
-        <line x1="30" y1="70" x2="290" y2="70" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="4 3"/>
-        <text x="275" y="84" font-size="11" fill="#7DD3FC">B</text>
-        <line x1="160" y1="70" x2="${x2}" y2="${y2}" stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round"/>
-        <text x="${x2 + 8}" y="${y2}" font-size="11" fill="#FCD34D">I (${alpha}°)</text>
+      const fLen = Math.min(48, Math.max(8, F * 65));
+      svgBox.innerHTML = `<svg viewBox="0 0 360 130" width="360" height="130" class="lab-svg" role="img" aria-label="Mágneses tér és vezető">
+        <line x1="28" y1="84" x2="320" y2="84" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="4 3"/>
+        <text x="304" y="98" font-size="11" font-family="ui-monospace, monospace" fill="#7DD3FC">B=${num(B,1)}T</text>
+        <line x1="160" y1="84" x2="${x2.toFixed(1)}" y2="${(y2 + 14).toFixed(1)}" stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round"/>
+        <text x="${(x2 + 8).toFixed(1)}" y="${(y2 + 14).toFixed(1)}" font-size="11" font-family="ui-monospace, monospace" fill="#FCD34D">I=${num(I,1)}A (${alpha}°)</text>
+        <line x1="160" y1="84" x2="160" y2="${(84 - fLen).toFixed(1)}" stroke="#FDBA74" stroke-width="2.5" stroke-dasharray="3 2"/>
+        <circle cx="160" cy="${(84 - fLen).toFixed(1)}" r="3.5" fill="#FDBA74"/>
+        <text x="168" y="${(84 - fLen + 4).toFixed(1)}" font-size="10.5" font-family="ui-monospace, monospace" fill="#FDBA74">F=${num(F,3)}N</text>
       </svg>`;
       out.innerHTML = `<p class="mono-tag">Lorentz-erő F = B·I·l·sin(α) = <strong>${num(F, 4)} N</strong></p>
         <p class="lab-note">Ha ebből a l = ${lCm} cm-es drótból körhurkot hajlítunk: sugár R = l/(2π) = ${num(R * 100, 2)} cm → körhurok középpontján B = μ₀I/(2R) = <strong>${(B_loop * 1e6).toFixed(2)} μT</strong>.</p>`;
@@ -189,8 +217,10 @@ export function mountLab(container, labId) {
         <label class="lab-field"><span>C (μF)</span><input type="range" min="1" max="200" step="1" value="${Cuf}" data-k="C"><output data-o="C">${Cuf} μF</output></label>
         <label class="lab-field"><span>f (Hz)</span><input type="range" min="10" max="400" step="5" value="${f}" data-k="f"><output data-o="f">${f} Hz</output></label>
       </div>
+      <div class="svg-stage" style="padding:12px;margin:10px 0" data-svg></div>
       <div class="lab-readout" data-out></div>
     `;
+    const svgBox = container.querySelector("[data-svg]");
     const out = container.querySelector("[data-out]");
     function update() {
       const w = 2 * Math.PI * f;
@@ -202,6 +232,49 @@ export function mountLab(container, labId) {
       const phi = (Math.atan2(X, R) * 180) / Math.PI;
       const f0 = 1 / (2 * Math.PI * Math.sqrt(L * C));
       const I = U / Z;
+
+      // Phasor triangle (left half x: 20..165)
+      const scaleZ = 92 / Math.max(Z, 40);
+      const pxR = Math.max(18, R * scaleZ);
+      const pxX = Math.max(-52, Math.min(52, X * scaleZ));
+      const baseY = 82;
+      const tipX = 24 + pxR;
+      const tipY = baseY - pxX;
+
+      // Resonance curve I(freq) from 10..400 Hz (right half x: 196..364, y: 20..126)
+      const iMax = U / R;
+      const pts = [];
+      for (let ff = 10; ff <= 400; ff += 6) {
+        const ww = 2 * Math.PI * ff;
+        const zz = Math.hypot(R, ww * L - 1 / (ww * C));
+        const ii = U / zz;
+        const gx = 196 + ((ff - 10) / 390) * 164;
+        const gy = 124 - (ii / iMax) * 96;
+        pts.push(`${gx.toFixed(1)},${gy.toFixed(1)}`);
+      }
+      const curX = 196 + ((f - 10) / 390) * 164;
+      const curY = 124 - (I / iMax) * 96;
+      const f0Clamped = Math.max(10, Math.min(400, f0));
+      const f0X = 196 + ((f0Clamped - 10) / 390) * 164;
+
+      svgBox.innerHTML = `<svg viewBox="0 0 380 148" width="380" height="148" class="lab-svg" role="img" aria-label="RLC fázisdiagram és rezonanciagörbe">
+        <line x1="20" y1="${baseY}" x2="170" y2="${baseY}" stroke="#64748B" stroke-width="1"/>
+        <line x1="24" y1="18" x2="24" y2="136" stroke="#64748B" stroke-width="1"/>
+        <line x1="24" y1="${baseY}" x2="${tipX.toFixed(1)}" y2="${baseY}" stroke="#F59E0B" stroke-width="3"/>
+        <line x1="${tipX.toFixed(1)}" y1="${baseY}" x2="${tipX.toFixed(1)}" y2="${tipY.toFixed(1)}" stroke="#38BDF8" stroke-width="2.5"/>
+        <line x1="24" y1="${baseY}" x2="${tipX.toFixed(1)}" y2="${tipY.toFixed(1)}" stroke="#FDBA74" stroke-width="2.2" stroke-dasharray="4 3"/>
+        <text x="24" y="14" font-size="10" font-family="ui-monospace, monospace" fill="#CBD5E1">Fázor |Z|=${num(Z,0)}Ω (${num(phi,1)}°)</text>
+        <text x="24" y="143" font-size="10" font-family="ui-monospace, monospace" fill="#FCD34D">R=${R}Ω</text>
+        <text x="90" y="143" font-size="10" font-family="ui-monospace, monospace" fill="#7DD3FC">X=${num(X,0)}Ω</text>
+
+        <line x1="196" y1="124" x2="366" y2="124" stroke="#64748B" stroke-width="1.2"/>
+        <line x1="196" y1="18" x2="196" y2="128" stroke="#64748B" stroke-width="1.2"/>
+        ${f0 >= 10 && f0 <= 400 ? `<line x1="${f0X.toFixed(1)}" y1="22" x2="${f0X.toFixed(1)}" y2="124" stroke="#38BDF8" stroke-width="1.2" stroke-dasharray="3 3"/>` : ""}
+        <polyline points="${pts.join(" ")}" fill="none" stroke="#38BDF8" stroke-width="2.2"/>
+        <circle cx="${curX.toFixed(1)}" cy="${curY.toFixed(1)}" r="4.5" fill="#F59E0B" stroke="#0B1018" stroke-width="1.5"/>
+        <text x="196" y="14" font-size="10" font-family="ui-monospace, monospace" fill="#7DD3FC">I(f) görbe · f₀=${num(f0,1)} Hz</text>
+        <text x="196" y="143" font-size="10" font-family="ui-monospace, monospace" fill="#FCD34D">f=${f}Hz → I=${num(I)}A</text>
+      </svg>`;
       out.innerHTML = `<p class="mono-tag">X_L = ${num(XL)} Ω · X_C = ${num(XC)} Ω · <strong>|Z| = ${num(Z)} Ω</strong> · φ = ${num(phi, 1)}°</p>
         <p class="lab-note">U = 230 V mellett I_eff = ${num(I)} A · Thomson-rezonancia f₀ = 1/(2π√LC) = <strong>${num(f0, 1)} Hz</strong> (rezonancián |Z|_min = R = ${R} Ω!).</p>`;
     }
@@ -230,8 +303,10 @@ export function mountLab(container, labId) {
         <label class="lab-field"><span>Közeg törésmutató n</span><input type="range" min="1.0" max="2.0" step="0.05" value="${n}" data-k="n"><output data-o="n">${n}</output></label>
         <label class="lab-field"><span>Beesési szög α (°)</span><input type="range" min="0" max="85" step="5" value="${alpha}" data-k="a"><output data-o="a">${alpha}°</output></label>
       </div>
+      <div class="svg-stage" style="padding:12px;margin:10px 0" data-svg></div>
       <div class="lab-readout" data-out></div>
     `;
+    const svgBox = container.querySelector("[data-svg]");
     const out = container.querySelector("[data-out]");
     function update() {
       const k = t === f ? Infinity : (f * t) / (t - f);
@@ -240,6 +315,46 @@ export function mountLab(container, labId) {
       const beta = (Math.asin(Math.sin((alpha * Math.PI) / 180) / n) * 180) / Math.PI;
       const brewster = (Math.atan(n) * 180) / Math.PI;
       const crit = n > 1 ? (Math.asin(1 / n) * 180) / Math.PI : 90;
+
+      // Scale optical axis around lens at cx = 190
+      const cx = 190, cy = 74;
+      const maxDist = Math.max(100, t * 1.15, Number.isFinite(k) ? Math.min(220, Math.abs(k) * 1.15) : 120, f * 1.3);
+      const pxPerCm = 156 / maxDist;
+      const fPx = f * pxPerCm;
+      const tPx = t * pxPerCm;
+      const objX = cx - tPx;
+      const objTopY = cy - 30;
+      let imgHtml = "";
+      if (!Number.isFinite(k)) {
+        const slope = (cy - objTopY) / tPx;
+        imgHtml = `
+          <polyline points="${objX.toFixed(1)},${objTopY} ${cx},${objTopY} 365,${(objTopY + (365 - cx) * (30 / fPx)).toFixed(1)}" fill="none" stroke="#F59E0B" stroke-width="1.8"/>
+          <line x1="${objX.toFixed(1)}" y1="${objTopY}" x2="365" y2="${(cy + (365 - cx) * slope).toFixed(1)}" stroke="#38BDF8" stroke-width="1.6"/>
+        `;
+      } else {
+        const kClamped = Math.max(-220, Math.min(220, k));
+        const imgX = cx + kClamped * pxPerCm;
+        const imgH = Math.max(-56, Math.min(56, 30 * (kClamped / t)));
+        const imgTipY = cy + imgH;
+        const dashed = k < 0 ? 'stroke-dasharray="4 3"' : "";
+        imgHtml = `
+          <polyline points="${objX.toFixed(1)},${objTopY} ${cx},${objTopY} ${(cx + fPx).toFixed(1)},${cy} ${k > 0 ? `${imgX.toFixed(1)},${imgTipY.toFixed(1)}` : ""}" fill="none" stroke="#F59E0B" stroke-width="1.8"/>
+          ${k < 0 ? `<line x1="${cx}" y1="${objTopY}" x2="${imgX.toFixed(1)}" y2="${imgTipY.toFixed(1)}" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="4 3"/>` : ""}
+          <line x1="${objX.toFixed(1)}" y1="${objTopY}" x2="${k > 0 ? imgX.toFixed(1) : "355"}" y2="${k > 0 ? imgTipY.toFixed(1) : (cy + (355 - cx) * (30 / tPx)).toFixed(1)}" stroke="#38BDF8" stroke-width="1.6"/>
+          ${k < 0 ? `<line x1="${objX.toFixed(1)}" y1="${objTopY}" x2="${imgX.toFixed(1)}" y2="${imgTipY.toFixed(1)}" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="4 3"/>` : ""}
+          <line x1="${imgX.toFixed(1)}" y1="${cy}" x2="${imgX.toFixed(1)}" y2="${imgTipY.toFixed(1)}" stroke="#F59E0B" stroke-width="2.6" ${dashed}/>
+        `;
+      }
+
+      svgBox.innerHTML = `<svg viewBox="0 0 380 148" width="380" height="148" class="lab-svg" role="img" aria-label="Élő gyűjtőlencse sugármenet">
+        <line x1="14" y1="${cy}" x2="366" y2="${cy}" stroke="#64748B" stroke-width="1.2"/>
+        <ellipse cx="${cx}" cy="${cy}" rx="7" ry="54" fill="rgba(56, 189, 248, 0.16)" stroke="#38BDF8" stroke-width="2"/>
+        <circle cx="${(cx - fPx).toFixed(1)}" cy="${cy}" r="3" fill="#38BDF8"/><text x="${(cx - fPx).toFixed(1)}" y="${cy + 14}" text-anchor="middle" font-size="10" fill="#7DD3FC">F</text>
+        <circle cx="${(cx + fPx).toFixed(1)}" cy="${cy}" r="3" fill="#38BDF8"/><text x="${(cx + fPx).toFixed(1)}" y="${cy + 14}" text-anchor="middle" font-size="10" fill="#7DD3FC">F'</text>
+        <line x1="${objX.toFixed(1)}" y1="${cy}" x2="${objX.toFixed(1)}" y2="${objTopY}" stroke="#F1F5F9" stroke-width="2.6"/>
+        ${imgHtml}
+        <text x="16" y="16" font-size="10.5" font-family="ui-monospace, monospace" fill="#FCD34D">t=${t}cm · f=${f}cm · k=${num(k,1)}cm · N=${num(N,2)}×</text>
+      </svg>`;
       out.innerHTML = `<p class="mono-tag">Képtávolság k = <strong>${num(k, 1)} cm</strong> · Nagyítás N = ${num(N, 2)}× (${kind})</p>
         <p class="lab-note">Snellius (levegő → közeg n=${n}): törési szög β = ${num(beta, 1)}° · Brewster-szög α_B = ${num(brewster, 1)}° · Teljes visszaverődés határszöge (közeg → levegő) α_h = ${num(crit, 1)}°.</p>`;
     }
@@ -272,8 +387,10 @@ export function mountLab(container, labId) {
       <button type="button" class="lab-pill is-active" data-m="series">Soros LED-ek (pl. 2024 ZH 4.)</button>
       <button type="button" class="lab-pill" data-m="parallel">Párhuzamos LED-ek (pl. Gyakorló 5.)</button>
     </div>
+    <div class="svg-stage" style="padding:12px;margin:10px 0" data-svg></div>
     <div class="lab-readout" data-out></div>
   `;
+  const svgBox = container.querySelector("[data-svg]");
   const out = container.querySelector("[data-out]");
   function update() {
     const uLed = mode === "series" ? count * uf : uf;
@@ -281,6 +398,39 @@ export function mountLab(container, labId) {
     const uRes = uSup - uLed;
     const lamNm = Math.round(1240 / uf);
     const color = lamNm > 620 ? "vörös" : lamNm > 585 ? "narancs/sárga" : lamNm > 500 ? "zöld" : "kék/ibolya";
+    const ledHex = lamNm > 620 ? "#EF4444" : lamNm > 585 ? "#F59E0B" : lamNm > 500 ? "#10B981" : "#38BDF8";
+
+    // Plot I-U characteristic curve + load line (x: 42..350 for 0..maxU, y: 122..22 for 0..maxI)
+    const maxU = Math.max(uSup, uLed + 2, 12);
+    const maxImA = Math.max(iTotA * 1000 * 1.45, 80);
+    const mapX = (uv) => 42 + (uv / maxU) * 304;
+    const mapY = (ima) => 122 - Math.min(1, ima / maxImA) * 96;
+    const kneePts = [];
+    for (let uStep = 0; uStep <= maxU; uStep += maxU / 40) {
+      const iCurve = uStep < uLed * 0.8 ? 0.5 : (iTotA * 1000) * Math.exp((uStep - uLed) * 2.2);
+      kneePts.push(`${mapX(uStep).toFixed(1)},${mapY(iCurve).toFixed(1)}`);
+    }
+
+    let loadLine = "";
+    let qDot = "";
+    if (uRes > 0) {
+      const R = uRes / iTotA;
+      const iShortMa = (uSup / R) * 1000;
+      loadLine = `<line x1="${mapX(0).toFixed(1)}" y1="${mapY(iShortMa).toFixed(1)}" x2="${mapX(uSup).toFixed(1)}" y2="${mapY(0).toFixed(1)}" stroke="#38BDF8" stroke-width="2" stroke-dasharray="5 3"/>`;
+      qDot = `<circle cx="${mapX(uLed).toFixed(1)}" cy="${mapY(iTotA * 1000).toFixed(1)}" r="5" fill="${ledHex}" stroke="#F8FAFC" stroke-width="1.5"/>`;
+    }
+
+    svgBox.innerHTML = `<svg viewBox="0 0 380 148" width="380" height="148" class="lab-svg" role="img" aria-label="LED I-U jelleggörbe és munkapont">
+      <line x1="42" y1="122" x2="354" y2="122" stroke="#64748B" stroke-width="1.2"/>
+      <line x1="42" y1="18" x2="42" y2="126" stroke="#64748B" stroke-width="1.2"/>
+      <polyline points="${kneePts.join(" ")}" fill="none" stroke="${ledHex}" stroke-width="2.6"/>
+      ${loadLine}
+      ${qDot}
+      <text x="46" y="14" font-size="10" font-family="ui-monospace, monospace" fill="#FCD34D">I–U karakterisztika (${mode === "series" ? "soros" : "párhuzamos"}) · U_ny=${num(uLed)}V</text>
+      <text x="348" y="138" text-anchor="end" font-size="10" font-family="ui-monospace, monospace" fill="#CBD5E1">U_táp=${uSup}V</text>
+      <text x="46" y="138" font-size="10" font-family="ui-monospace, monospace" fill="#7DD3FC">λ≈${lamNm}nm (${color})</text>
+    </svg>`;
+
     if (uRes <= 0) {
       out.innerHTML = `<p class="mono-tag" style="color:#FDBA74">A tápfeszültség (${uSup} V) kisebb vagy egyenlő a LED nyitófeszültségével (${num(uLed)} V) — a LED-ek nem nyitnak ki!</p>`;
       return;
