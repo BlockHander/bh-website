@@ -4,10 +4,6 @@ on:
   push:
     branches:
       - main
-    paths:
-      - "tsx-app/**"
-      - "atlas/**"
-      - ".github/workflows/deploy-tsx-showcase.yml"
   workflow_dispatch:
 
 permissions:
