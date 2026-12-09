@@ -51,7 +51,7 @@ export const PAGES = [
   {
     kicker: '5.3', title: "收缩–扩张喷管", sub: "火箭如何达到超声速",
     body: `
-      <p class="lede">在亚声速流动中,变窄的管道使空气加速,就像<a href="/atlas/atlas/zh/physics/fluids/">流体</a>一章中那样。在超声速流动中则相反:空气膨胀得太快,于是变宽的管道反而使它加速。</p>
+      <p class="lede">在亚声速流动中,变窄的管道使空气加速,就像<a href="/atlas/zh/physics/fluids/">流体</a>一章中那样。在超声速流动中则相反:空气膨胀得太快,于是变宽的管道反而使它加速。</p>
       <div class="eq">${tex(String.raw`\frac{dA}{A} = \left(M^2 - 1\right)\frac{du}{u}`)}</div>
       <p>所以要达到超声速,空气必须挤过一个最窄的地方,即<b>喉部</b> <i>A</i>*,恰好在 1 马赫,然后变宽。每个位置的马赫数只取决于那里的面积:</p>
       <div class="eq">${tex(String.raw`\frac{A}{A^*} = \frac{1}{M}\left[\frac{2}{\gamma+1}\left(1 + \frac{\gamma-1}{2}M^2\right)\right]^{\frac{\gamma+1}{2(\gamma-1)}}`)}</div>

@@ -51,7 +51,7 @@ export const PAGES = [
   {
     kicker: '5.3', title: "Nozel menumpu–mencapah", sub: "bagaimana roket menjadi supersonik",
     body: `
-      <p class="lede">Dalam aliran subsonik, saluran yang menyempit melajukan udara, seperti dalam <a href="/atlas/atlas/ms/physics/fluids/">Bendalir</a>. Dalam aliran supersonik, ia sebaliknya: udara kini mengembang begitu pantas sehingga saluran yang melebar melajukannya.</p>
+      <p class="lede">Dalam aliran subsonik, saluran yang menyempit melajukan udara, seperti dalam <a href="/atlas/ms/physics/fluids/">Bendalir</a>. Dalam aliran supersonik, ia sebaliknya: udara kini mengembang begitu pantas sehingga saluran yang melebar melajukannya.</p>
       <div class="eq">${tex(String.raw`\frac{dA}{A} = \left(M^2 - 1\right)\frac{du}{u}`)}</div>
       <p>Jadi untuk menjadi supersonik, udara mesti melalui titik tersempit, <b>kerongkong</b> <i>A</i>*, tepat pada Mach 1, kemudian melebar. Nombor Mach di setiap tempat hanya bergantung pada luas di situ:</p>
       <div class="eq">${tex(String.raw`\frac{A}{A^*} = \frac{1}{M}\left[\frac{2}{\gamma+1}\left(1 + \frac{\gamma-1}{2}M^2\right)\right]^{\frac{\gamma+1}{2(\gamma-1)}}`)}</div>

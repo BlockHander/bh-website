@@ -51,7 +51,7 @@ export const PAGES = [
   {
     kicker: '5.3', title: "O bocal convergente-divergente", sub: "como um foguete se torna supersônico",
     body: `
-      <p class="lede">No escoamento subsônico, um duto que se estreita acelera o ar, como em <a href="/atlas/atlas/pt/physics/fluids/">Fluidos</a>. No supersônico é o contrário: o ar agora se expande tão depressa que um duto que se alarga o acelera.</p>
+      <p class="lede">No escoamento subsônico, um duto que se estreita acelera o ar, como em <a href="/atlas/pt/physics/fluids/">Fluidos</a>. No supersônico é o contrário: o ar agora se expande tão depressa que um duto que se alarga o acelera.</p>
       <div class="eq">${tex(String.raw`\frac{dA}{A} = \left(M^2 - 1\right)\frac{du}{u}`)}</div>
       <p>Assim, para ficar supersônico, o ar precisa passar por um ponto mais estreito, a <b>garganta</b> <i>A</i>*, exatamente em Mach 1, e depois se alargar. O número de Mach em cada lugar depende só da área ali:</p>
       <div class="eq">${tex(String.raw`\frac{A}{A^*} = \frac{1}{M}\left[\frac{2}{\gamma+1}\left(1 + \frac{\gamma-1}{2}M^2\right)\right]^{\frac{\gamma+1}{2(\gamma-1)}}`)}</div>

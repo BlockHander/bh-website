@@ -51,7 +51,7 @@ export const PAGES = [
   {
     kicker: '5.3', title: "수축-확대 노즐", sub: "로켓이 초음속이 되는 방법",
     body: `
-      <p class="lede">아음속 흐름에서는 <a href="/atlas/atlas/ko/physics/fluids/">유체</a>에서처럼 좁아지는 관이 공기를 빠르게 합니다. 초음속 흐름에서는 반대입니다. 공기가 너무 빨리 팽창하므로 넓어지는 관이 공기를 빠르게 합니다.</p>
+      <p class="lede">아음속 흐름에서는 <a href="/atlas/ko/physics/fluids/">유체</a>에서처럼 좁아지는 관이 공기를 빠르게 합니다. 초음속 흐름에서는 반대입니다. 공기가 너무 빨리 팽창하므로 넓어지는 관이 공기를 빠르게 합니다.</p>
       <div class="eq">${tex(String.raw`\frac{dA}{A} = \left(M^2 - 1\right)\frac{du}{u}`)}</div>
       <p>그래서 초음속이 되려면 공기가 가장 좁은 곳, 곧 <b>목</b> <i>A</i>*를 정확히 마하 1로 지난 뒤 넓어져야 합니다. 각 위치의 마하수는 그곳의 면적만으로 정해집니다.</p>
       <div class="eq">${tex(String.raw`\frac{A}{A^*} = \frac{1}{M}\left[\frac{2}{\gamma+1}\left(1 + \frac{\gamma-1}{2}M^2\right)\right]^{\frac{\gamma+1}{2(\gamma-1)}}`)}</div>

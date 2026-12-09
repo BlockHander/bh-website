@@ -51,7 +51,7 @@ export const PAGES = [
   {
     kicker: '5.3', title: "Ống phun hội tụ–phân kì", sub: "tên lửa đạt tốc độ siêu âm như thế nào",
     body: `
-      <p class="lede">Trong dòng dưới âm, một ống dẫn thu hẹp làm không khí tăng tốc, như trong <a href="/atlas/atlas/vi/physics/fluids/">Chất lưu</a>. Trong dòng siêu âm thì ngược lại: không khí giờ giãn nở nhanh đến mức một ống dẫn mở rộng làm nó tăng tốc.</p>
+      <p class="lede">Trong dòng dưới âm, một ống dẫn thu hẹp làm không khí tăng tốc, như trong <a href="/atlas/vi/physics/fluids/">Chất lưu</a>. Trong dòng siêu âm thì ngược lại: không khí giờ giãn nở nhanh đến mức một ống dẫn mở rộng làm nó tăng tốc.</p>
       <div class="eq">${tex(String.raw`\frac{dA}{A} = \left(M^2 - 1\right)\frac{du}{u}`)}</div>
       <p>Vì vậy để đạt siêu âm, không khí phải chui qua một điểm hẹp nhất, <b>họng</b> <i>A</i>*, đúng ở Mach 1, rồi mở rộng. Số Mach tại mỗi nơi chỉ phụ thuộc vào diện tích tại đó:</p>
       <div class="eq">${tex(String.raw`\frac{A}{A^*} = \frac{1}{M}\left[\frac{2}{\gamma+1}\left(1 + \frac{\gamma-1}{2}M^2\right)\right]^{\frac{\gamma+1}{2(\gamma-1)}}`)}</div>

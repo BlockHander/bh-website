@@ -51,7 +51,7 @@ export const PAGES = [
   {
     kicker: '5.3', title: "La tobera convergente-divergente", sub: "cómo se vuelve supersónico un cohete",
     body: `
-      <p class="lede">En flujo subsónico un ducto que se estrecha acelera el aire, como en <a href="/atlas/atlas/es/physics/fluids/">Fluidos</a>. En flujo supersónico es al revés: el aire se expande tan rápido que un ducto que se ensancha lo acelera.</p>
+      <p class="lede">En flujo subsónico un ducto que se estrecha acelera el aire, como en <a href="/atlas/es/physics/fluids/">Fluidos</a>. En flujo supersónico es al revés: el aire se expande tan rápido que un ducto que se ensancha lo acelera.</p>
       <div class="eq">${tex(String.raw`\frac{dA}{A} = \left(M^2 - 1\right)\frac{du}{u}`)}</div>
       <p>Así que, para volverse supersónico, el aire debe pasar por un punto más estrecho, la <b>garganta</b> <i>A</i>*, justo a Mach 1, y luego ensancharse. El número de Mach en cada lugar depende solo del área ahí:</p>
       <div class="eq">${tex(String.raw`\frac{A}{A^*} = \frac{1}{M}\left[\frac{2}{\gamma+1}\left(1 + \frac{\gamma-1}{2}M^2\right)\right]^{\frac{\gamma+1}{2(\gamma-1)}}`)}</div>

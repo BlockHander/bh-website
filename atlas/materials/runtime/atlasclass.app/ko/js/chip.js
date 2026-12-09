@@ -29,7 +29,7 @@ function menu() {
     <span class="ln"><span>오늘</span><span class="v">${Math.min(P.today, GOAL)} / ${GOAL}</span></span>
     <span class="goal">${Array.from({ length: GOAL }, (_, i) => `<i class="${i < P.today ? 'on' : ''}"></i>`).join('')}</span>
     <span class="ln"><span>연속 학습</span><span class="v">${P.streak ? FLAME : ''}${P.streak} ${P.streak === 1 ? 'day' : 'days'}</span></span><hr>
-    <span class="lk"><a href="/atlas/atlas/ko/notes/">내 노트</a><a href="/atlas/atlas/ko/account/subscription/">구독</a><button type="button" data-feedback="menu">피드백</button><button type="button" data-out>로그아웃</button></span>`;
+    <span class="lk"><a href="/atlas/ko/notes/">내 노트</a><a href="/atlas/ko/account/subscription/">구독</a><button type="button" data-feedback="menu">피드백</button><button type="button" data-out>로그아웃</button></span>`;
   d.querySelector('[data-out]').onclick = async () => { await sb.auth.signOut(); (await import('./notes-store.js')).forget(); try { localStorage.removeItem('lvl'); localStorage.removeItem('premium'); } catch {} location.assign('/'); };
 }
 // after an answer: +N XP under the pill; across a level the ring fills, glows and flares, then turns over

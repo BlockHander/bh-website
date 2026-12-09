@@ -119,7 +119,7 @@ export function startBook(chapter) {
   document.querySelector('.sitelinks .theme').setAttribute('aria-pressed', String(document.documentElement.dataset.theme ? document.documentElement.dataset.theme === 'dark' : matchMedia("(prefers-color-scheme: dark)").matches));
   { const a = $('nav-auth'); let on = false;
     try { on = Object.keys(localStorage).some(k => /^sb-.+-auth-token$/.test(k)); } catch {}
-    if (on) { a.textContent = "Perfil"; a.href = '/atlas/atlas/es/account/'; import('/es/js/chip.js'); } else a.href = '/atlas/atlas/es/login/?next=' + encodeURIComponent(location.pathname);   // js/chip.js: the level pill
+    if (on) { a.textContent = "Perfil"; a.href = '/atlas/es/account/'; import('/es/js/chip.js'); } else a.href = '/atlas/es/login/?next=' + encodeURIComponent(location.pathname);   // js/chip.js: the level pill
     // narrower windows hide some of the links; the menu (a native popover) has the hidden ones (drawer.css, by the same classes)
     const m = document.createElement('nav');
     m.id = 'sitemenu'; m.popover = 'auto'; m.setAttribute('aria-label', "Sitio");

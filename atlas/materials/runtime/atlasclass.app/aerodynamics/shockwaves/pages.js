@@ -51,7 +51,7 @@ export const PAGES = [
   {
     kicker: '5.3', title: 'The converging–diverging nozzle', sub: 'how a rocket goes supersonic',
     body: `
-      <p class="lede">In subsonic flow a narrowing duct speeds the air up, as in <a href="/atlas/atlas/physics/fluids/">Fluids</a>. In supersonic flow it is the other way round: the air is now expanding so fast that a widening duct speeds it up.</p>
+      <p class="lede">In subsonic flow a narrowing duct speeds the air up, as in <a href="/atlas/physics/fluids/">Fluids</a>. In supersonic flow it is the other way round: the air is now expanding so fast that a widening duct speeds it up.</p>
       <div class="eq">${tex(String.raw`\frac{dA}{A} = \left(M^2 - 1\right)\frac{du}{u}`)}</div>
       <p>So to go supersonic, air must squeeze through a narrowest point, the <b>throat</b> <i>A</i>*, at exactly Mach 1, then widen. The Mach number at each place depends only on the area there:</p>
       <div class="eq">${tex(String.raw`\frac{A}{A^*} = \frac{1}{M}\left[\frac{2}{\gamma+1}\left(1 + \frac{\gamma-1}{2}M^2\right)\right]^{\frac{\gamma+1}{2(\gamma-1)}}`)}</div>

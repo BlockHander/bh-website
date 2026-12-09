@@ -54,7 +54,7 @@ export const PAGES = [
   {
     kicker: '5.3', title: "先細末広ノズル", sub: "ロケットが超音速になるしくみ",
     body: `
-      <p class="lede">亜音速の流れでは、<a href="/atlas/atlas/ja/physics/fluids/">流体</a>で学んだように、せまくなるダクトで空気は加速します。超音速の流れでは逆で、空気はとても速く膨張するので、広がるダクトで加速します。</p>
+      <p class="lede">亜音速の流れでは、<a href="/atlas/ja/physics/fluids/">流体</a>で学んだように、せまくなるダクトで空気は加速します。超音速の流れでは逆で、空気はとても速く膨張するので、広がるダクトで加速します。</p>
       <div class="eq">${tex(String.raw`\frac{dA}{A} = \left(M^2 - 1\right)\frac{du}{u}`)}</div>
       <p>そこで、超音速にするには、空気を最もせまい点、つまり<b>のど</b> <i>A</i>* で、ちょうどマッハ 1 にして通し、そのあと広げます。各場所でのマッハ数は、そこの断面積だけで決まります。</p>
       <div class="eq">${tex(String.raw`\frac{A}{A^*} = \frac{1}{M}\left[\frac{2}{\gamma+1}\left(1 + \frac{\gamma-1}{2}M^2\right)\right]^{\frac{\gamma+1}{2(\gamma-1)}}`)}</div>

@@ -51,7 +51,7 @@ export const PAGES = [
   {
     kicker: '5.3', title: "Nosel konvergen–divergen", sub: "bagaimana roket menjadi supersonik",
     body: `
-      <p class="lede">Dalam aliran subsonik, saluran yang menyempit mempercepat udara, seperti di <a href="/atlas/atlas/id/physics/fluids/">Fluida</a>. Dalam aliran supersonik, sebaliknya: udara kini mengembang begitu cepat sehingga saluran yang melebar mempercepatnya.</p>
+      <p class="lede">Dalam aliran subsonik, saluran yang menyempit mempercepat udara, seperti di <a href="/atlas/id/physics/fluids/">Fluida</a>. Dalam aliran supersonik, sebaliknya: udara kini mengembang begitu cepat sehingga saluran yang melebar mempercepatnya.</p>
       <div class="eq">${tex(String.raw`\frac{dA}{A} = \left(M^2 - 1\right)\frac{du}{u}`)}</div>
       <p>Jadi untuk menjadi supersonik, udara harus melewati titik tersempit, yaitu <b>leher</b> <i>A</i>*, tepat pada Mach 1, lalu melebar. Bilangan Mach di setiap tempat hanya bergantung pada luas di sana:</p>
       <div class="eq">${tex(String.raw`\frac{A}{A^*} = \frac{1}{M}\left[\frac{2}{\gamma+1}\left(1 + \frac{\gamma-1}{2}M^2\right)\right]^{\frac{\gamma+1}{2(\gamma-1)}}`)}</div>

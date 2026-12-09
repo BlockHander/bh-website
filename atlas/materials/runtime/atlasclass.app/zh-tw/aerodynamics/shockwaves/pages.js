@@ -51,7 +51,7 @@ export const PAGES = [
   {
     kicker: '5.3', title: "漸縮漸擴噴嘴", sub: "火箭如何達到超音速",
     body: `
-      <p class="lede">在亞音速流中，變窄的管道使空氣加速，就像<a href="/atlas/atlas/zh-tw/physics/fluids/">流體</a>一章那樣。在超音速流中情況相反：空氣膨脹得太快，變寬的管道反而使它加速。</p>
+      <p class="lede">在亞音速流中，變窄的管道使空氣加速，就像<a href="/atlas/zh-tw/physics/fluids/">流體</a>一章那樣。在超音速流中情況相反：空氣膨脹得太快，變寬的管道反而使它加速。</p>
       <div class="eq">${tex(String.raw`\frac{dA}{A} = \left(M^2 - 1\right)\frac{du}{u}`)}</div>
       <p>所以要達到超音速，空氣必須擠過最窄的一點，也就是<b>喉部</b> <i>A</i>*，剛好是馬赫 1，然後再變寬。每個位置的馬赫數只取決於那裡的面積：</p>
       <div class="eq">${tex(String.raw`\frac{A}{A^*} = \frac{1}{M}\left[\frac{2}{\gamma+1}\left(1 + \frac{\gamma-1}{2}M^2\right)\right]^{\frac{\gamma+1}{2(\gamma-1)}}`)}</div>

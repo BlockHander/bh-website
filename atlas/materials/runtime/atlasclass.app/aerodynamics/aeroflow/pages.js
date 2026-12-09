@@ -16,7 +16,7 @@ export const PAGES = [
     body: `
       <p class="lede"><b>Aerodynamics</b> is the study of the forces air makes on a body moving through it: the lift that holds an airplane up, the drag that holds it back.</p>
       <p>Only the <i>relative</i> motion matters. A wing flying at ${M.AIRSPEED} m/s through still air feels exactly the forces of a still wing with air blowing past it at ${M.AIRSPEED} m/s. So aerodynamicists sit on the wing and watch the air come by: the oncoming air is the <b>relative wind</b>, or <b>freestream</b>, at speed <i>V</i><sub>∞</sub>. A wind tunnel is this idea built in steel.</p>
-      <p>The tools are the ones from <a href="/atlas/atlas/physics/fluids/">Fluids</a>: pressure, continuity and Bernoulli’s equation along a streamline. This book applies them to wings, and adds what air does that water hardly does: its density changes with altitude, and near the speed of sound it squeezes.</p>
+      <p>The tools are the ones from <a href="/atlas/physics/fluids/">Fluids</a>: pressure, continuity and Bernoulli’s equation along a streamline. This book applies them to wings, and adds what air does that water hardly does: its density changes with altitude, and near the speed of sound it squeezes.</p>
       <p>A wing section is drawn with its <b>chord line</b>, nose to tail; the angle between the chord and the relative wind is the <b>angle of attack</b> α, here ${f(M.WIND.alpha * 180 / Math.PI, 0)}°.</p>
       <p class="hintline">Each blue dot is a parcel of air, moving along an exact streamline of the flow. Click the section to see what it is.</p>`,
     cam: { target: at('wind', 0, 1.6), az: 0, el: 6, dist: 21 }, lit: 'wing', scene: 'wind', look: {},
