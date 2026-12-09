@@ -142,10 +142,23 @@ function updateChrome() {
     readerBtn.textContent = appState.readerMode ? "Teljes nézet" : "Olvasó mód";
   }
   const readerCrumb = document.getElementById("reader-crumb");
+  const rm = MODULES.find((m) => m.id === appState.moduleId);
+  const rl = rm?.lessons.find((l) => l.id === appState.lessonId);
   if (readerCrumb) {
-    const rm = MODULES.find((m) => m.id === appState.moduleId);
-    const rl = rm?.lessons.find((l) => l.id === appState.lessonId);
     readerCrumb.textContent = appState.view === "tananyag" && rm && rl ? `${rm.code}. ${rm.title} · ${rl.title}` : "Csak a tartalom";
+  }
+  if (appState.readerMode) {
+    if (appState.view === "tananyag" && rm && rl) {
+      document.title = `${rl.title} — ${rm.title} · Fizika II. ZH`;
+    } else if (appState.view === "kepletek") {
+      document.title = "Hivatalos képletlap (képletek2) · Fizika II. ZH";
+    } else if (appState.view === "kerdesek") {
+      document.title = "Igaz / Hamis és elméleti kérdések · Fizika II. ZH";
+    } else if (appState.view === "feladatok") {
+      document.title = "Kidolgozott II. ZH számítási feladatok · Fizika II. ZH";
+    }
+  } else {
+    document.title = "Fizikai alapismeretek II. ZH · Elektrotechnika, Optika, Félvezetők";
   }
   const hero = document.getElementById("initial-hero");
   if (hero) hero.hidden = appState.readerMode || appState.view !== "tananyag" || appState.emptyFlag || Boolean(appState.q.trim());
@@ -264,54 +277,62 @@ function renderTananyagView(root) {
     labMount
   ]);
 
+  const isReader = Boolean(appState.readerMode);
   const article = el("article", { className: "lesson-article" }, [
     el("div", { className: "lesson-head" }, [
-      el("h3", { textContent: activeLesson.title }),
-      el("span", { className: "slide-ref", textContent: activeLesson.slideRef })
+      el(isReader ? "h1" : "h3", { textContent: activeLesson.title }),
+      el("span", { className: "slide-ref", textContent: isReader ? `${activeMod.code}. ${activeMod.title} · ${activeLesson.slideRef}` : activeLesson.slideRef })
     ]),
     el("div", { className: "beat" }, [
-      el("div", { className: "beat-label" }, [el("span", { className: "beat-num", textContent: "1" }), el("span", { textContent: "Intuíció" })]),
+      el("h2", { className: "beat-label" }, [el("span", { className: "beat-num", textContent: "1" }), el("span", { textContent: "Intuíció" })]),
       el("div", { className: "beat-intuition" }, el("p", {}, renderRichText(activeLesson.intuition)))
     ]),
     el("div", { className: "beat" }, [
-      el("div", { className: "beat-label" }, [el("span", { className: "beat-num", textContent: "2" }), el("span", { textContent: "Fizikai mechanizmus és képletlap-összefüggések" })]),
+      el("h2", { className: "beat-label" }, [el("span", { className: "beat-num", textContent: "2" }), el("span", { textContent: "Fizikai mechanizmus és képletlap-összefüggések" })]),
       el("div", { className: "beat-mechanism" }, el("p", {}, renderRichText(activeLesson.mechanism)))
     ]),
     el("div", { className: "beat" }, [
-      el("div", { className: "beat-label" }, [el("span", { className: "beat-num", textContent: "3" }), el("span", { textContent: "Kidolgozott példák és szimulátor" })]),
+      el("h2", { className: "beat-label" }, [el("span", { className: "beat-num", textContent: "3" }), el("span", { textContent: isReader ? "Kidolgozott példák" : "Kidolgozott példák és szimulátor" })]),
       el("div", { className: "beat-lab-grid" }, [
-        labBox,
+        isReader ? null : labBox,
         el("div", { className: "examples-column" }, activeLesson.workedExamples.map((ex) =>
           el("div", { className: "worked-example" }, [
-            el("h4", { textContent: ex.title }),
+            el(isReader ? "h3" : "h4", { textContent: ex.title }),
             el("ol", {}, ex.steps.map((s) => el("li", {}, renderRichText(s))))
           ])
         ))
       ])
     ]),
     el("div", { className: "beat" }, [
-      el("div", { className: "beat-label" }, [el("span", { className: "beat-num", textContent: "4" }), el("span", { textContent: "ZH-csapdák és ellenőrző" })]),
+      el("h2", { className: "beat-label" }, [el("span", { className: "beat-num", textContent: "4" }), el("span", { textContent: isReader ? "ZH-csapdák" : "ZH-csapdák és ellenőrző" })]),
       el("div", { className: "traps-box" }, activeLesson.examTraps.map((t) => el("p", { className: "trap-item" }, renderRichText(t)))),
-      quizBox
+      isReader ? null : quizBox
     ])
   ]);
 
-  reader.append(banner, el("div", { className: "lesson-bar reader-hide" }, [lessonTabs]), article);
-  root.append(syllabus, reader);
-  mountLab(labMount, activeMod.labId);
+  if (isReader) {
+    reader.append(article);
+    root.append(reader);
+  } else {
+    reader.append(banner, el("div", { className: "lesson-bar reader-hide" }, [lessonTabs]), article);
+    root.append(syllabus, reader);
+    mountLab(labMount, activeMod.labId);
+  }
 }
 
 function renderFormulasView(root) {
-  root.append(el("div", { className: "section-header" }, [
-    el("h2", { textContent: "Hivatalos képletlap (képletek2) részletes magyarázattal" }),
+  const isReader = Boolean(appState.readerMode);
+  const host = isReader ? el("article", { className: "lesson-article reader-article" }) : root;
+  host.append(el("div", { className: "section-header" }, [
+    el(isReader ? "h1" : "h2", { textContent: "Hivatalos képletlap (képletek2) részletes magyarázattal" }),
     el("p", { className: "section-sub", textContent: "Minden egyes egyenlet fizikai jelentése, mértékegysége és tipikus ZH-használata." })
   ]));
   for (const grp of FORMULA_GROUPS) {
     const sec = el("section", { style: "margin-top:26px" }, [
-      el("h3", { style: "margin-bottom:12px", textContent: grp.title }),
+      el(isReader ? "h2" : "h3", { style: "margin-bottom:12px", textContent: grp.title }),
       el("div", { className: "qa-list" }, grp.items.map((it) =>
-        el("article", { className: "qa-item" }, [
-          el("h4", { style: "margin:0 0 6px;font-size:1.05rem", textContent: it.name }),
+        el(isReader ? "div" : "article", { className: "qa-item" }, [
+          el(isReader ? "h3" : "h4", { style: "margin:0 0 6px;font-size:1.05rem", textContent: it.name }),
           el("div", { className: "tex-formula-block", textContent: `$$${it.formula}$$` }),
           el("p", { className: "qa-text" }, [el("strong", { textContent: "Fizikai jelentés: " }), renderRichText(it.meaning)]),
           el("p", { className: "qa-example" }, [el("strong", { textContent: "Hogyan használd a ZH-n: " }), renderRichText(it.formulaSheetUse)]),
@@ -319,27 +340,30 @@ function renderFormulasView(root) {
         ])
       ))
     ]);
-    root.append(sec);
+    host.append(sec);
   }
+  if (isReader) root.append(host);
 }
 
 function renderQuestionsView(root) {
+  const isReader = Boolean(appState.readerMode);
   const filtered = EXAM_QUESTIONS.filter((q) => appState.qModule === "all" || q.moduleId === appState.qModule);
-  root.append(
+  const host = isReader ? el("article", { className: "lesson-article reader-article" }) : root;
+  host.append(
     el("div", { className: "section-header" }, [
-      el("h2", { textContent: "Igaz / Hamis és elméleti kérdések (25 tétel)" }),
+      el(isReader ? "h1" : "h2", { textContent: "Igaz / Hamis és elméleti kérdések (25 tétel)" }),
       el("p", { className: "section-sub", textContent: "A 2. ZH gyakorlás és a 2024.12.05-ös ZH kérdései a képletlap alapján levezetve." })
     ]),
-    el("div", { className: "filter-bar reader-hide" }, [
+    isReader ? null : el("div", { className: "filter-bar reader-hide" }, [
       el("button", { type: "button", className: `lab-pill${appState.qModule === "all" ? " is-active" : ""}`, textContent: "Mind (25)", onClick: () => { appState.qModule = "all"; syncUrl(); renderApp(); } }),
       ...MODULES.map((m) => el("button", { type: "button", className: `lab-pill${appState.qModule === m.id ? " is-active" : ""}`, textContent: `${m.code}. ${m.title.split(" ")[0]}`, onClick: () => { appState.qModule = m.id; syncUrl(); renderApp(); } }))
     ]),
     el("div", { className: "qa-list" }, filtered.map((q) => {
       const open = expandedAnswers.has(q.id);
-      return el("article", { className: "qa-item" }, [
+      return el(isReader ? "section" : "article", { className: "qa-item" }, [
         el("div", { className: "qa-top" }, [
           el("div", { className: "qa-meta" }, [el("span", { textContent: `#${q.index} · ${q.subtopic}` })]),
-          el("button", {
+          isReader ? null : el("button", {
             type: "button",
             className: "btn-secondary btn-sm reader-hide",
             textContent: open ? "Elrejtés" : "Magyarázat",
@@ -350,8 +374,8 @@ function renderQuestionsView(root) {
             }
           })
         ]),
-        el("h3", { className: "qa-question", textContent: q.question }),
-        (open || appState.readerMode) ? el("div", { className: "qa-answer" }, [
+        el(isReader ? "h2" : "h3", { className: "qa-question", textContent: q.question }),
+        (open || isReader) ? el("div", { className: "qa-answer" }, [
           el("p", { className: "qa-core" }, renderRichText(q.coreIdea)),
           el("p", { className: "qa-text" }, renderRichText(q.explanation)),
           el("p", { className: "qa-example" }, [el("strong", { textContent: "Példa: " }), renderRichText(q.example)]),
@@ -360,36 +384,39 @@ function renderQuestionsView(root) {
       ]);
     }))
   );
+  if (isReader) root.append(host);
 }
 
 function renderTasksView(root) {
+  const isReader = Boolean(appState.readerMode);
   const filtered = PHY_TASKS.filter((t) => appState.tModule === "all" || t.moduleId === appState.tModule);
-  root.append(
+  const host = isReader ? el("article", { className: "lesson-article reader-article" }) : root;
+  host.append(
     el("div", { className: "section-header" }, [
-      el("h2", { textContent: "Kidolgozott II. ZH számítási feladatok (12 típussorozat)" }),
+      el(isReader ? "h1" : "h2", { textContent: "Kidolgozott II. ZH számítási feladatok (12 típussorozat)" }),
       el("p", { className: "section-sub", textContent: "Minden feladat lépésről lépésre a képletek2 képletlappal." })
     ]),
-    el("div", { className: "filter-bar reader-hide" }, [
+    isReader ? null : el("div", { className: "filter-bar reader-hide" }, [
       el("button", { type: "button", className: `lab-pill${appState.tModule === "all" ? " is-active" : ""}`, textContent: "Összes", onClick: () => { appState.tModule = "all"; syncUrl(); renderApp(); } }),
       ...MODULES.map((m) => el("button", { type: "button", className: `lab-pill${appState.tModule === m.id ? " is-active" : ""}`, textContent: `${m.code}. ${m.title.split(" ")[0]}`, onClick: () => { appState.tModule = m.id; syncUrl(); renderApp(); } }))
     ]),
     el("div", { className: "qa-list" }, filtered.map((task) => {
       const done = Boolean(progress.completedTasks[task.id]);
-      return el("article", { className: "qa-item" }, [
+      return el(isReader ? "section" : "article", { className: "qa-item" }, [
         el("div", { className: "qa-top" }, [
           el("div", { className: "qa-meta" }, [el("span", { textContent: `#${task.order} · ${task.source}` }), el("span", { textContent: task.category })]),
-          el("button", {
+          isReader ? null : el("button", {
             type: "button",
             className: `${done ? "btn-primary" : "btn-secondary"} btn-sm reader-hide`,
             textContent: done ? "Begyakoroltam" : "Jelölés késznek",
             onClick: () => { progress.completedTasks[task.id] = !done; saveProgress(); renderApp(); }
           })
         ]),
-        el("h3", { className: "qa-question", textContent: task.prompt }),
+        el(isReader ? "h2" : "h3", { className: "qa-question", textContent: task.prompt }),
         el("p", { className: "mono-tag", style: "margin:8px 0" }, `Képletlap: ${task.formulaUsed}`),
         el("ol", { style: "margin:8px 0 12px;padding-left:20px" }, task.blueprintSteps.map((s) => el("li", {}, renderRichText(s)))),
         ...task.workedDrills.map((d) => el("div", { className: "worked-example" }, [
-          el("h4", { textContent: d.prompt }),
+          el(isReader ? "h3" : "h4", { textContent: d.prompt }),
           el("ol", {}, d.solutionSteps.map((s) => el("li", {}, renderRichText(s)))),
           el("p", { className: "detail-example-answer" }, [el("strong", { textContent: "Végeredmény: " }), d.finalAnswer]),
           d.trapNote ? el("p", { className: "qa-tip" }, renderRichText(d.trapNote)) : null
@@ -397,6 +424,7 @@ function renderTasksView(root) {
       ]);
     }))
   );
+  if (isReader) root.append(host);
 }
 
 function renderLabsView(root) {

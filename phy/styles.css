@@ -859,6 +859,7 @@ button, a, input, select, textarea, summary, [tabindex] {
   margin-bottom: 24px;
 }
 
+.lesson-head h1,
 .lesson-head h3 {
   margin: 0;
   font-family: var(--serif);
@@ -883,7 +884,7 @@ button, a, input, select, textarea, summary, [tabindex] {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 10px;
+  margin: 0 0 10px;
   font-size: var(--fs-sm);
   font-weight: 600;
   color: var(--teal-ink);
