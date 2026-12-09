@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Igaz / Hamis és elméleti kérdések (25 tétel) · Fizika II. ZH Olvasó</title>
+  <meta name="description" content="A 2. ZH gyakorlás és a 2024.12.05-ös ZH összes igaz/hamis és elméleti kérdése levezetéssel.">
+  <link rel="canonical" href="https://blockhander.hu/phy/reader/kerdesek.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&subset=latin-ext&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #0E141F;
+      --surface: #141D2B;
+      --ink: #F1F5F9;
+      --ink-2: #CBD5E1;
+      --accent: #F59E0B;
+      --accent-ink: #FCD34D;
+      --line: rgba(148, 163, 184, 0.2);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 18px;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+    header.reader-nav {
+      border-bottom: 1px solid var(--line);
+      background: #0B1018;
+      padding: 12px 20px;
+    }
+    nav.reader-links {
+      max-width: 72ch;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      font-size: 14px;
+    }
+    nav.reader-links a {
+      color: var(--accent-ink);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav.reader-links a:hover { text-decoration: underline; }
+    main {
+      max-width: 72ch;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    article {
+      display: block;
+      width: 100%;
+    }
+    h1 {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: clamp(28px, 3.6vw, 40px);
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      margin: 0 0 12px;
+      color: #F8FAFC;
+    }
+    h2 {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: 1.35rem;
+      line-height: 1.25;
+      margin: 32px 0 12px;
+      color: var(--accent-ink);
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 6px;
+    }
+    h3 {
+      font-size: 1.08rem;
+      margin: 20px 0 8px;
+      color: #7DD3FC;
+    }
+    p {
+      margin: 0 0 16px;
+      color: var(--ink);
+    }
+    p.meta-line {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 13px;
+      color: var(--ink-2);
+      margin-bottom: 22px;
+    }
+    .formula-block {
+      margin: 14px 0 18px;
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+    .trap-p {
+      padding: 12px 16px;
+      background: rgba(249, 115, 22, 0.12);
+      border-left: 3px solid #F97316;
+      border-radius: 6px;
+    }
+    .pager {
+      max-width: 72ch;
+      margin: 36px auto 0;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 15px;
+    }
+    .pager a { color: var(--accent-ink); text-decoration: none; font-weight: 600; }
+    .pager a:hover { text-decoration: underline; }
+    .katex-display { margin: 0 !important; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <header class="reader-nav">
+    <nav class="reader-links" aria-label="Olvasó navigáció">
+        <a href="../?view=kerdesek">← Vissza az interaktív portálra</a>
+        <a href="./index.html">Teljes olvasókönyv</a>
+        <a href="./kepletek.html">Képletlap</a>
+        <a href="./kerdesek.html">25 I/H kérdés</a>
+        <a href="./feladatok.html">12 ZH feladat</a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <h1>Igaz / Hamis és elméleti kérdések (25 tétel)</h1>
+      <p class="meta-line">25 kidolgozott vizsgakérdés a képletlap alapján</p>
+      <p>Ebben a gyűjteményben a 2. ZH gyakorlófeladatsor és a 2024.12.05-ös ZH mind a huszonöt elméleti és igaz/hamis állításának teljes magyarázata szerepel nyitott formában, azonnali olvasáshoz.</p>
+      <h2>#1 · Igaz vagy hamis? (a) Párhuzamos kapcsolás esetén a vezetőképességek összeadódnak.</h2>
+      <p class="meta-line">2. ZH gyakorlás · Igaz / Hamis</p>
+      <p><strong>Lényeg:</strong> IGAZ — párhuzamos kapcsolásban a feszültség közös, az áramok összeadódnak, így Ge = G₁ + G₂.</p>
+      <p>Párhuzamosan kapcsolt ellenállásokon ugyanaz az U feszültség esik, miközben a főág árama eloszlik: I = I₁ + I₂. Mivel G = I/U = 1/R (képletek2), osztva U-val kapjuk: Ge = G₁ + G₂.</p>
+      <p><strong>Példa:</strong> Ha R₁ = 10 Ω (G₁ = 0,1 S) és R₂ = 20 Ω (G₂ = 0,05 S) párhuzamos, akkor Ge = 0,15 S → Re = 1/0,15 = 6,67 Ω.</p>
+      <p class="trap-p"><strong>ZH-tipp:</strong> Soros kapcsolásnál az ellenállások (Re = R₁+R₂), párhuzamosnál a vezetőképességek (1/Re = 1/R₁+1/R₂) adódnak össze.</p>
+      <h2>#2 · Igaz vagy hamis? (b) Ha egy ellenálláson nem folyik áram, akkor a feszültség a két kivezetése között bármekkora lehet.</h2>
+      <p class="meta-line">2. ZH gyakorlás · Igaz / Hamis</p>
+      <p><strong>Lényeg:</strong> HAMIS — Ohm törvénye (R = U/I → U = I·R) szerint ha I = 0 és R véges, akkor U kötelezően 0 V.</p>
+      <p>Egy valós, véges R értékű ellenállásra mindig érvényes Ohm törvénye: U = I·R. Ha az áram I = 0, akkor U = 0·R = 0 V. Bármekkora feszültség csak szakadáson (R = ∞) vagy ideális kondenzátoron eshet nulla áram mellett.</p>
+      <p><strong>Példa:</strong> Feszültségosztóban vagy Thévenin-feladatnál (6. feladatsor 9. feladat) a terheletlen ág ellenállásán (R₂, ahol I = 0) a feszültségesés mindig pontosan 0 V.</p>
+      <p class="trap-p"><strong>ZH-tipp:</strong> Ne keverd össze az ellenállást a szakadással vagy az egyenáramon feltöltött kondenzátorral!</p>
+      <h2>#3 · Igaz vagy hamis? (c) Adott ellenálláson az elektromos teljesítmény egyenesen arányos az ellenálláson átfolyó árammal.</h2>
+      <p class="meta-line">2. ZH gyakorlás · Igaz / Hamis</p>
+      <p><strong>Lényeg:</strong> HAMIS — a képletlapon P = I²·R szerepel, tehát adott R mellett a teljesítmény az áram NÉGYZETÉVEL arányos.</p>
+      <p>Adott R állandó mellett P = U·I és U = I·R összevonásából P = I²·R adódik. Ha az áram kétszeresére nő, az ellenálláson disszipált hőteljesítmény négyszeresére emelkedik.</p>
+      <p><strong>Példa:</strong> 10 Ω-on 1 A áramnál P = 10 W; 2 A áramnál P = 2²·10 = 40 W (és ezért csökkentjük az áramot nagyfeszültségű átvitellel!).</p>
+      <p class="trap-p"><strong>ZH-tipp:</strong> Akkor lenne egyenesen arányos I-vel, ha U lenne állandó (P = U·I), de adott R-en U maga is nő I-vel.</p>
+      <h2>#4 · Igaz vagy hamis? (d) Ideális áramgenerátor belső ellenállása végtelen.</h2>
+      <p class="meta-line">2. ZH gyakorlás · Igaz / Hamis</p>
+      <p><strong>Lényeg:</strong> IGAZ — az ideális áramforrás árama független a terheléstől, tehát párhuzamos belső ellenállása R_b = ∞.</p>
+      <p>Egy valós áramgenerátor egy ideális I₀ áramforrásból és vele párhuzamos R_b belső ellenállásból áll. Ha R_b → ∞, akkor semmi áram nem szivárog el házon belül, a kimenetre mindig pontosan I₀ jut. (Ezzel szemben az ideális feszültségforrás soros belső ellenállása 0 Ω!)</p>
+      <p><strong>Példa:</strong> Szuperpozíciónál ezért helyettesítjük a kikapcsolt áramforrást szakadással (∞ ellenállás), a feszültségforrást pedig rövidzárral (0 Ω).</p>
+      <p class="trap-p"><strong>ZH-tipp:</strong> 2024 ZH 1a pontosan az inverzét kérdezte: 'Ideális feszültségforrás belső ellenállása végtelen' → HAMIS (0 Ω)!</p>
+      <h2>#5 · Igaz vagy hamis? (e) Akkor érhető el legnagyobb hatásfok, ha a terhelő ellenállás megegyezik a generátor belső ellenállásával.</h2>
+      <p class="meta-line">2. ZH gyakorlás · Igaz / Hamis</p>
+      <p><strong>Lényeg:</strong> HAMIS — R_t = R_b esetén a leadott TELJESÍTMÉNY maximális (η = 50%), a HATÁSFOK viszont R_t ≫ R_b esetén tart 100%-hoz.</p>
+      <p>Soros belső ellenállás mellett a hatásfok η = P_t / P_össz = (I²R_t) / (I²(R_t + R_b)) = R_t / (R_t + R_b). Ez szigorúan növekszik R_t növelésével! R_t = R_b-nél (teljesítményillesztés) a hatásfok pontosan 50%.</p>
+      <p><strong>Példa:</strong> Ha R_b = 1 Ω és R_t = 1 Ω, η = 50%. Ha R_t = 99 Ω, η = 99%!</p>
+      <p class="trap-p"><strong>ZH-tipp:</strong> Klasszikus ZH beugratós kérdés: teljesítményillesztés ≠ maximális hatásfok!</p>
+      <h2>#6 · Igaz vagy hamis? (f) A kondenzátor impedanciája a frekvenciával egyenesen arányos.</h2>
+      <p class="meta-line">2. ZH gyakorlás · Igaz / Hamis</p>
+      <p><strong>Lényeg:</strong> HAMIS — X_C = 1/(ωC) = 1/(2πfC), tehát a frekvenciával FORDÍTOTTAN arányos.</p>
+      <p>A képletlapon X_C = −1/(ωC) szerepel. Alacsony frekvencián (ω → 0) a kondenzátor impedanciája végtelenhez tart (szakadás egyenáramnak), míg nagy frekvencián nullához tart (átengedi a jelet). A tekercs (X_L = ωL) arányos egyenesen a frekvenciával.</p>
+      <p><strong>Példa:</strong> Ha a frekvenciát megduplázzuk, a kondenzátor |X_C| reaktanciája a felére csökken.</p>
+      <p class="trap-p"><strong>ZH-tipp:</strong> Figyelj a feszültség- és áramfüggésre: i = C·du/dt → gyorsabb változás (nagyobb f) nagyobb áramot ad, azaz KISEBB impedanciát.</p>
+      <h2>#7 · Igaz vagy hamis? (g) A rezonanciafrekvencián a soros RLC kapcsolás impedanciája minimális.</h2>
+      <p class="meta-line">2. ZH gyakorlás · Igaz / Hamis</p>
+      <p><strong>Lényeg:</strong> IGAZ — ω₀ = 1/√(LC) mellett X_L = X_C, így |Z| = √(R² + 0²) = R, ami a lehetséges minimum.</p>
+      <p>Soros RLC impedancia nagysága |Z| = √(R² + (ωL − 1/(ωC))²). Mivel a négyzet tag ≥ 0, a minimum ott van, ahol ωL = 1/(ωC) (Thomson-képlet). Ekkor |Z| = R.</p>
+      <p><strong>Példa:</strong> Ha R = 80 Ω, rezonancián |Z| = 80 Ω (és az áram maximális!).</p>
+      <p class="trap-p"><strong>ZH-tipp:</strong> Vigyázz a 2024 ZH 1b csapdájára: 'a rezonanciafrekvencián az impedancia NULLA' → HAMIS, mert R megmarad!</p>
+      <h2>#8 · Igaz vagy hamis? (h) Csak a változó áram hoz létre mágneses teret, az egyenáram nem.</h2>
+      <p class="meta-line">2. ZH gyakorlás · Igaz / Hamis</p>
+      <p><strong>Lényeg:</strong> HAMIS — az állandó egyenáram is kelt állandó mágneses teret (B = μ₀I/(2πr)).</p>
+      <p>Mind a Biot–Savart-, mind az Ampère-törvény megmutatja, hogy minden I áramerősség (ha állandó is!) mágneses teret hoz létre maga körül. Időben változó mágneses tér csak az INDUKÁLT feszültséghez (Faraday-törvény) kell.</p>
+      <p><strong>Példa:</strong> Egy 1 A egyenárammal táplált szolenoid vagy körhurok állandó mágnesként viselkedik.</p>
+      <p class="trap-p"><strong>ZH-tipp:</strong> Ne keverd össze a mágneses tér létrehozását (elég az I ≠ 0) az elektromágneses indukcióval (kell a dΦ/dt ≠ 0)!</p>
+      <h2>#9 · Igaz vagy hamis? (i) Áramjárta vezetők között az áramokkal egyenesen arányos erő hat.</h2>
+      <p class="meta-line">2. ZH gyakorlás · Igaz / Hamis</p>
+      <p><strong>Lényeg:</strong> IGAZ — két párhuzamos vezető között F/l = μ₀·I₁·I₂ / (2πd), ami mindkét árammal egyenesen arányos.</p>
+      <p>Az I₁ áram keltette B₁ = μ₀I₁/(2πd) mágneses tér az I₂ áramú második vezetőre F = B₁·I₂·l = (μ₀·I₁·I₂·l)/(2πd) Lorentz-erőt fejt ki. Tehát az erő mind I₁-gyel, mind I₂-vel egyenesen arányos.</p>
+      <p><strong>Példa:</strong> Ha megduplázzuk I₁-et, az erő kétszeres lesz; ha mindkettőt megduplázzuk, négyszeres.</p>
+      <p class="trap-p"><strong>ZH-tipp:</strong> Ez a kérdés a 2024 ZH 1c-ben szóról szóra visszaköszönt!</p>
+      <h2>#10 · Igaz vagy hamis? (j) Az indukált feszültség mindig segíti az őt létrehozó folyamatot.</h2>
+      <p class="meta-line">2. ZH gyakorlás · Igaz / Hamis</p>
+      <p><strong>Lényeg:</strong> HAMIS — Lenz törvénye (ε = −dΦ/dt) miatt az indukált feszültség mindig AKADÁLYOZZA az őt létrehozó fluxusváltozást.</p>
+      <p>Ha segítené a változást, önmagát erősítő folyamatként végtelen energiát hozna létre a semmiből, ami sértené az energiamegmaradást. A Faraday-törvény negatív előjele fejezi ki az akadályozó (Lenz-) jelleget.</p>
+      <p><strong>Példa:</strong> Ha egy mágnest közelítünk egy tekercshez, az indukált áram olyan mágneses pólust kelt, amely taszítja (fékezi) a közelítő mágnest.</p>
+      <p class="trap-p"><strong>ZH-tipp:</strong> Mindig keresd a 'segíti' vs 'akadályozza / gátolja' szópárt!</p>
+      <h2>#11 · Igaz vagy hamis? (k) Az optikailag sűrűbb közegben a fény frekvenciája nagyobb lesz.</h2>
+      <p class="meta-line">2. ZH gyakorlás · Igaz / Hamis</p>
+      <p><strong>Lényeg:</strong> HAMIS — közegváltáskor a frekvencia (f) VÁLTOZATLAN marad; a terjedési sebesség és a hullámhossz csökken.</p>
+      <p>A képletlapon n = c/v = λ₀/λ₁ és λ = c/f. Egy foton energiája E_f = h·f csak a forrástól függ, nem a közegtől. Sűrűbb közegben (n &gt; 1) v = c/n kisebb, ezért λ₁ = λ₀/n rövidebb, hogy v/λ₁ = f állandó maradjon.</p>
+      <p><strong>Példa:</strong> Az 532 nm-es zöld lézer vízben (n=1,33) 400 nm hullámhosszúvá rövidül, de frekvenciája továbbra is 5,64·10¹⁴ Hz!</p>
+      <p class="trap-p"><strong>ZH-tipp:</strong> Ez a kérdés szintén szó szerint szerepelt a 2024 ZH 1d-ben!</p>
+      <h2>#12 · Igaz vagy hamis? (l) Optikailag sűrűbb közegbe érve a fénysugár a beesési merőlegeshez törik.</h2>
+      <p class="meta-line">2. ZH gyakorlás · Igaz / Hamis</p>
+      <p><strong>Lényeg:</strong> IGAZ — Snellius–Descartes-törvényből (n₁·sin α = n₂·sin β): ha n₂ &gt; n₁, akkor sin β &lt; sin α, tehát β &lt; α.</p>
+      <p>Levegőből (n₁ ≈ 1) vízbe vagy üvegbe (n₂ &gt; 1) lépve a hullámfront lelassul, ezért a beesési merőlegeshez közelebb hajlik (kisebb törési szög). Ritkább közegbe lépve távolodik tőle (teljes visszaverődés lehetősége!).</p>
+      <p><strong>Példa:</strong> Levegőből 30°-kal vízbe (n=1,33) érkező fény β = 22,08°-kal halad tovább.</p>
+      <p class="trap-p"><strong>ZH-tipp:</strong> Mindig emlékezz: sűrűbb → merőlegesHEZ; ritkább → merőlegesTŐL.</p>
+      <h2>#13 · Igaz vagy hamis? (m) A törésmutató általában függ a fény frekvenciájától.</h2>
+      <p class="meta-line">2. ZH gyakorlás · Igaz / Hamis</p>
+      <p><strong>Lényeg:</strong> IGAZ — ez a diszperzió jelensége, emiatt bontja a prizma fehér fényt szivárványra és okoz kromatikus aberrációt.</p>
+      <p>Üvegben és vízben a rövidebb hullámhosszú (nagyobb frekvenciájú) kék fény törésmutatója kissé nagyobb, mint a vörösé (pl. N-BK7 üveg: n₄₀₀ = 1,53 vs n₆₅₀ = 1,515).</p>
+      <p><strong>Példa:</strong> Ezért lesz egy domború lencse fókusztávolsága rövidebb kék fényre, mint vörösre (2024 ZH 3c!).</p>
+      <p class="trap-p"><strong>ZH-tipp:</strong> A 'vákuumtól' eltérő közegek diszperzívek — csak vákuumban c állandó minden frekvencián.</p>
+      <h2>#14 · Igaz vagy hamis? (n) A virtuális kép egy ernyőre leképeződik, a szemünkkel azonban közvetlenül nem láthatjuk, csak egy lencsén keresztül.</h2>
+      <p class="meta-line">2. ZH gyakorlás · Igaz / Hamis</p>
+      <p><strong>Lényeg:</strong> HAMIS — pont fordítva: a virtuális kép ernyőre NEM képezhető le (nem metszik egymást a sugarak), de szemünkkel láthatjuk!</p>
+      <p>A 9. előadás 10. diája explicit hangsúlyozza: a virtuális képet a szemünkkel (vagy más képalkotó eszközzel, amely tartalmaz gyűjtőlencsét a retinára vetítéshez) tudjuk érzékelni, de egy ernyőt odatéve nem jön létre rajta kép.</p>
+      <p><strong>Példa:</strong> A síktükörben vagy a nagyító alatt látott egyenes állású kép virtuális: látjuk, de papírlapra nem vetíthető ki.</p>
+      <p class="trap-p"><strong>ZH-tipp:</strong> 2024 ZH 1e-ben is megjelent! Jegyezd meg: ernyőn = VALÓDI (k &gt; 0); csak szemmel/lencsével = VIRTUÁLIS (k &lt; 0).</p>
+      <h2>#15 · Igaz vagy hamis? (o) Minél kisebb résen halad át a fény, annál keskenyebb fénynyalábot kapunk a rés másik oldalán távol elhelyezett ernyőn.</h2>
+      <p class="meta-line">2. ZH gyakorlás · Igaz / Hamis</p>
+      <p><strong>Lényeg:</strong> HAMIS — diffrakció miatt (a·sin θ = λ) minél KISEBB a rés, annál SZÉLESEBB lesz a fényfolt az ernyőn!</p>
+      <p>A Huygens–Fresnel-elv szerint az a szélességű résen áthaladó hullám első sötét minimuma sin θ = λ/a szögben van. Ha csökkentjük a-t, növekszik θ, vagyis a nyaláb annál jobban kiszélesedik (elhajlik).</p>
+      <p><strong>Példa:</strong> Ezért nem látjuk éles pontnak a lézert egy hajszálvékony rés mögött, hanem széles csíkot kapunk.</p>
+      <p class="trap-p"><strong>ZH-tipp:</strong> Fordított arányosság: keskeny rés → széles elhajlás.</p>
+      <h2>#16 · Igaz vagy hamis? (p) Polarizált fény a természetben nem fordul elő, csak mesterségesen állíthatjuk elő.</h2>
+      <p class="meta-line">2. ZH gyakorlás · Igaz / Hamis</p>
+      <p><strong>Lényeg:</strong> HAMIS — a természetben is gyakori (pl. vízfelszínről visszavert fény Brewster-szög környékén, és az égbolt szórt fénye).</p>
+      <p>Amikor a Nap természetes (polarizálatlan) fénye levegőmolekulákon szóródik vagy vízről/üvegről verődik vissza, részben vagy (Brewster-szögnél, tan α_B = n) teljesen síkpolarizálttá válik.</p>
+      <p><strong>Példa:</strong> A polarizált horgász-napszemüveg pontosan a vízfelületről visszaverődő vízszintesen polarizált csillogást szűri ki.</p>
+      <p class="trap-p"><strong>ZH-tipp:</strong> A természetben előforduló polarizált fényre több állatfaj (pl. méhek) tájékozódása is épül.</p>
+      <h2>#17 · Igaz vagy hamis? (q) Tiszta félvezetőkben a tiltott sáv mérete akkora, hogy szobahőmérsékleten rossz vezetők.</h2>
+      <p class="meta-line">2. ZH gyakorlás · Igaz / Hamis</p>
+      <p><strong>Lényeg:</strong> IGAZ — a tiltott sáv ~1 eV (pl. Si ~1,1 eV), míg szobahőn k_B·T ≈ 0,026 eV, így kevés elektron jut át a vezetési sávba.</p>
+      <p>Abszolút nulla fokon a tiszta félvezető teljesen szigetelő. Szobahőmérsékleten ugyan néhány elektron termikus gerjesztéssel átugrik a tiltott sávon, de koncentrációjuk sok nagyságrenddel kisebb, mint a fémekben, ezért adalékolás nélkül rossz vezető.</p>
+      <p><strong>Példa:</strong> Tiszta Si szobahőn alig vezet; melegítve vagy ppm adalékkal drasztikusan javul a vezetőképessége.</p>
+      <p class="trap-p"><strong>ZH-tipp:</strong> Félvezetők ellenállása hőmérsékletre CSÖKKEN, fémeké NŐ!</p>
+      <h2>#18 · Igaz vagy hamis? (r) Az n-típusú félvezetőket olyan anyaggal adalékolták, aminek eggyel több vegyértékelektronja van, mint az adalékolt félvezető kristály atomjainak.</h2>
+      <p class="meta-line">2. ZH gyakorlás · Igaz / Hamis</p>
+      <p><strong>Lényeg:</strong> IGAZ — pl. a 4 vegyértékű Si-kristályba 5 vegyértékű As⁵⁺ vagy P donor atomot tesznek → felesleges elektron (negatív töltéshordozó = n).</p>
+      <p>A 10. előadás 5. diája szerint az n-típusú adalékolásnál (As⁵⁺) 4 elektron kötést képez a szomszédos Si⁴⁺ atomokkal, az 5. elektron pedig lazán kötött, könnyen a vezetési sávba lép.</p>
+      <p><strong>Példa:</strong> p-típusnál (B³⁺) eggyel KEVESEBB vegyértékelektron van → pozitív lyuk jön létre.</p>
+      <p class="trap-p"><strong>ZH-tipp:</strong> n = negatív (donor, +1 elektron); p = pozitív (akceptor, −1 elektron → lyuk).</p>
+      <h2>#19 · Igaz vagy hamis? (s) Dióda csak olyan félvezetőből készíthető, amiben az atomok legalább kb. 1%-át teszi ki az adalékolt atomok száma.</h2>
+      <p class="meta-line">2. ZH gyakorlás · Igaz / Hamis</p>
+      <p><strong>Lényeg:</strong> HAMIS — az adalékolás jellemzően ppm–tízmilliómod (10⁻⁶ – 10⁻⁴) arányú, 1% már tönkretenné a kristályrácsot és fémes vezetést adna.</p>
+      <p>Már egymillió szilíciumatomra jutó 1–100 idegen atom is sokszorosára növeli a töltéshordozó-koncentrációt és tökéletes PN-átmenetet képez. 1% már túl sok.</p>
+      <p><strong>Példa:</strong> Tipikus adalékkoncentráció ~10¹⁵–10¹⁸ cm⁻³, míg a Si kristály atomi sűrűsége ~5·10²² cm⁻³.</p>
+      <p class="trap-p"><strong>ZH-tipp:</strong> Ha százalékos (1%+) adalékolást állít egy kérdés a félvezetőknél, szinte biztosan HAMIS.</p>
+      <h2>#20 · Igaz vagy hamis? (t) A lézerdiódában a spontán emisszió helyett a stimulált emisszió az elsődleges fénykibocsátási mechanizmus.</h2>
+      <p class="meta-line">2. ZH gyakorlás · Igaz / Hamis</p>
+      <p><strong>Lényeg:</strong> IGAZ — a LASER (Light Amplification by Stimulated Emission of Radiation) lényege a stimulált emisszió és az optikai rezonátor.</p>
+      <p>Míg a hagyományos LED-ben a rekombináció véletlenszerű (spontán emisszió → inkoherens fény), a lézerdiódában a polírozott felületek alkotta rezonátorban egy beérkező foton kényszeríti ki az azonos fázisú, irányú és hullámhosszú második foton kibocsátását.</p>
+      <p><strong>Példa:</strong> Ezért koherens, éles spektrumú és jól fókuszálható a lézerdióda fénye (10. előadás 12. dia).</p>
+      <p class="trap-p"><strong>ZH-tipp:</strong> LED = spontán emisszió; Lézerdióda = stimulált emisszió!</p>
+      <h2>#21 · Igaz vagy hamis? (2024 ZH 1a) Ideális feszültségforrás belső ellenállása végtelen.</h2>
+      <p class="meta-line">2024.12.05 ZH (B csoport) · Igaz / Hamis</p>
+      <p><strong>Lényeg:</strong> HAMIS — az ideális feszültségforrás belső ellenállása 0 Ω; az ideális áramforrásé végtelen.</p>
+      <p>Ha a feszültségforrásnak soros R_b belső ellenállása van, akkor U_ki = U₀ − I·R_b. Ahhoz, hogy terheléstől függetlenül mindig U₀-t adjon, R_b = 0 Ω kell legyen.</p>
+      <p><strong>Példa:</strong> Szuperpozícióban ezért rövidzárral (0 Ω) helyettesítjük a kikapcsolt feszültségforrást.</p>
+      <p class="trap-p"><strong>ZH-tipp:</strong> Feszültségforrás: R_b = 0; Áramforrás: R_b = ∞; Feszültségmérő: R_b = ∞; Árammérő: R_b = 0.</p>
+      <h2>#22 · Igaz vagy hamis? (2024 ZH 1b) A rezonanciafrekvencián a soros RLC kapcsolás impedanciája nulla.</h2>
+      <p class="meta-line">2024.12.05 ZH (B csoport) · Igaz / Hamis</p>
+      <p><strong>Lényeg:</strong> HAMIS — rezonancián X_L és X_C ejti ki egymást, így |Z| = R (minimális, de nem nulla!).</p>
+      <p>A komplex impedancia Z = R + j(ωL − 1/(ωC)). Thomson-rezonancián (ω₀ = 1/√(LC)) a képzetes rész nulla, de a valós R ellenállás megmarad!</p>
+      <p><strong>Példa:</strong> Csak ideális (R = 0 Ω) LC rezgőkörben lenne Z = 0, valós RLC-ben Z = R.</p>
+      <p class="trap-p"><strong>ZH-tipp:</strong> Figyelj a szóhasználatra: 'minimális' = IGAZ, 'nulla' = HAMIS!</p>
+      <h2>#23 · Hogyan működik a Kirchhoff I. és II. törvénye, és mire épül fizikailag?</h2>
+      <p class="meta-line">Elméleti összefüggések · Képletlap</p>
+      <p><strong>Lényeg:</strong> Kirchhoff I. a töltésmegmaradás (csomópontban ∑I = 0), Kirchhoff II. az energiamegmaradás (zárt hurokban ∑U = 0).</p>
+      <p>Egy csomópontban nem halmozódhat fel és nem tűnhet el töltés, ezért a befolyó áramok összege egyenlő a kifolyó áramok összegével. Egy zárt hurok mentén körbeérve a potenciálváltozások összege nulla.</p>
+      <p><strong>Példa:</strong> Kéttelepes 3-ágú hálózatban (pl. 6. feladatsor 8. vagy 2. ZH 5/C) 1 csomóponti és 2 független hurokegyenlettel mindhárom ágáram egyértelműen kiszámítható.</p>
+      <p class="trap-p"><strong>ZH-tipp:</strong> Először mindig rajzolj áramirányokat és hurok-körüljárási irányokat, csak utána írd fel az egyenleteket!</p>
+      <h2>#24 · Mit jelent a vektorábra (fázisdiagram) egy soros RL vagy RC körben, és hogyan számítjuk a fáziseltolódást?</h2>
+      <p class="meta-line">Elméleti összefüggések · Képletlap</p>
+      <p><strong>Lényeg:</strong> Az áramot vesszük referencia-iránynak (0°); az R feszültsége fázisban van vele, L feszültsége +90°-kal siet, C feszültsége −90°-kal késik.</p>
+      <p>Mivel i = C·du/dt és u = L·di/dt, szinuszos gerjesztésre U_R = I·R (valós tengely), U_L = j·I·X_L (+j irány), U_C = −j·I·X_C (−j irány). A teljes feszültség a Pitagorasz-tételből U = √(U_R² + (U_L − U_C)²), így |Z| = √(R² + (X_L − X_C)²).</p>
+      <p><strong>Példa:</strong> 80 Ω-os ellenállás és 60 Ω-os X_C esetén |Z| = √(80² + 60²) = 100 Ω, és tan(φ) = −60/80 → φ = −36,87°.</p>
+      <p class="trap-p"><strong>ZH-tipp:</strong> 3–4–5 (60–80–100) és 5–12–13 (50–120–130) Pitagoraszi számhármasok szinte minden ZH-ban előfordulnak!</p>
+      <h2>#25 · Milyen vastag antireflexiós bevonat szükséges egy lencsére a visszaverődés kioltásához, és miért működik?</h2>
+      <p class="meta-line">Elméleti összefüggések · Képletlap</p>
+      <p><strong>Lényeg:</strong> A két határfelületről visszaverődő hullámok destruktív interferenciájához d = λ₀ / (4·n_bevonat) vastagság kell.</p>
+      <p>Ha a levegő–bevonat (n₂) és a bevonat–üveg (n₁ &gt; n₂ &gt; 1) felületén is ugyanakkora (λ/2) fázisugrás van, akkor az oda-vissza megtett 2·n₂·d optikai útkülönbségnek pontosan λ₀/2-nek kell lennie a kioltáshoz.</p>
+      <p><strong>Példa:</strong> n₂ = 1,38 (MgF₂) és λ₀ = 550 nm esetén d = 550 / (4·1,38) ≈ 99,6 nm (9. feladatsor 4. feladat).</p>
+      <p class="trap-p"><strong>ZH-tipp:</strong> Figyelj arra, hogy a közegben mért hullámhossz λ₂ = λ₀/n₂, ezért d = λ₂/4 = λ₀/(4n₂)!</p>
+    </article>
+    <nav class="pager" aria-label="Fejezetlapozó">
+        <a href="./kepletek.html">← Képletlap</a>
+        <a href="./feladatok.html">12 ZH feladat →</a>
+    </nav>
+  </main>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (typeof window.renderMathInElement === "function") {
+        window.renderMathInElement(document.querySelector("article"), {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>

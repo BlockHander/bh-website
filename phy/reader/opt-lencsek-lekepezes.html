@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vékony és vastag lencsék, leképezési törvény, valódi és virtuális kép — Geometriai és hullámoptika · Fizika II. ZH Olvasó</title>
+  <meta name="description" content="Geometriai és hullámoptika: Vékony és vastag lencsék, leképezési törvény, valódi és virtuális kép. Ha a fénysugarak ténylegesen metszik egymást a lencse mögött, az képernyőre vetíthető (valódi kép); ha csak a meghosszabbításuk metszik egymást, azt csak szemmel/optikával látjuk (virtuális kép).">
+  <link rel="canonical" href="https://blockhander.hu/phy/reader/opt-lencsek-lekepezes.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&subset=latin-ext&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #0E141F;
+      --surface: #141D2B;
+      --ink: #F1F5F9;
+      --ink-2: #CBD5E1;
+      --accent: #F59E0B;
+      --accent-ink: #FCD34D;
+      --line: rgba(148, 163, 184, 0.2);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 18px;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+    header.reader-nav {
+      border-bottom: 1px solid var(--line);
+      background: #0B1018;
+      padding: 12px 20px;
+    }
+    nav.reader-links {
+      max-width: 72ch;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      font-size: 14px;
+    }
+    nav.reader-links a {
+      color: var(--accent-ink);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav.reader-links a:hover { text-decoration: underline; }
+    main {
+      max-width: 72ch;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    article {
+      display: block;
+      width: 100%;
+    }
+    h1 {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: clamp(28px, 3.6vw, 40px);
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      margin: 0 0 12px;
+      color: #F8FAFC;
+    }
+    h2 {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: 1.35rem;
+      line-height: 1.25;
+      margin: 32px 0 12px;
+      color: var(--accent-ink);
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 6px;
+    }
+    h3 {
+      font-size: 1.08rem;
+      margin: 20px 0 8px;
+      color: #7DD3FC;
+    }
+    p {
+      margin: 0 0 16px;
+      color: var(--ink);
+    }
+    p.meta-line {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 13px;
+      color: var(--ink-2);
+      margin-bottom: 22px;
+    }
+    .formula-block {
+      margin: 14px 0 18px;
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+    .trap-p {
+      padding: 12px 16px;
+      background: rgba(249, 115, 22, 0.12);
+      border-left: 3px solid #F97316;
+      border-radius: 6px;
+    }
+    .pager {
+      max-width: 72ch;
+      margin: 36px auto 0;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 15px;
+    }
+    .pager a { color: var(--accent-ink); text-decoration: none; font-weight: 600; }
+    .pager a:hover { text-decoration: underline; }
+    .katex-display { margin: 0 !important; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <header class="reader-nav">
+    <nav class="reader-links" aria-label="Olvasó navigáció">
+        <a href="../?view=tananyag&module=optika&lesson=opt-lencsek-lekepezes">← Vissza az interaktív portálra</a>
+        <a href="./index.html">Teljes olvasókönyv</a>
+        <a href="./kepletek.html">Képletlap</a>
+        <a href="./kerdesek.html">25 I/H kérdés</a>
+        <a href="./feladatok.html">12 ZH feladat</a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <h1>Vékony és vastag lencsék, leképezési törvény, valódi és virtuális kép</h1>
+      <p class="meta-line">10. Geometriai és hullámoptika · Fizika ea. 09 · 9–13. dia</p>
+      <p><strong>Témakör kontextus:</strong> Hogyan változik meg a fény iránya és hullámhossza közeghatáron és lencséken áthaladva, és mikor mutatkozik meg a hullámtermészete? A fény frekvenciája közegváltáskor állandó marad, de sebessége n-szeresére csökken; ez okozza a törést, a lencsék leképezését, míg a résen áthaladó hullámok fáziskülönbsége adja a diffrakciót és interferenciát.</p>
+      <h2>1. Intuíció és fizikai kép</h2>
+      <p>Ha a fénysugarak ténylegesen metszik egymást a lencse mögött, az képernyőre vetíthető (valódi kép); ha csak a meghosszabbításuk metszik egymást, azt csak szemmel/optikával látjuk (virtuális kép).</p>
+      <h2>2. Fizikai mechanizmus és képletlap-összefüggések</h2>
+      <p>Vékony lencsék lencsekészítők képlete: 1/f = (n − 1)·(1/R₁ + 1/R₂) (domború felület R &gt; 0, sík R = ∞, homorú R &lt; 0). Leképezési törvény: 1/f = 1/t + 1/k, nagyítás N = −k/t (nagysága |k/t|). Ha k &gt; 0: valódi, fordított kép (ernyőn felfogható!). Ha t &lt; f (tárgy a fókuszon belül van gyűjtőlencsénél): k &lt; 0 → látszólagos (virtuális), egyenes állású, nagyított kép (nagyító!). Két d távolságra lévő lencse eredő fókusza: 1/f = 1/f₁ + 1/f₂ − d/(f₁f₂). Vastag lencse: 1/f = 1/f₁ + 1/f₂ − d/(n·f₁f₂).</p>
+      <h2>3. Kidolgozott példák</h2>
+      <h3>Háromszoros valódi vs virtuális kép (9. feladatsor 3. feladat)</h3>
+      <p><strong>1. lépés:</strong> Adatok: f = 12 cm, |N| = 3.</p>
+      <p><strong>2. lépés:</strong> Valódi kép (k &gt; 0): k = 3t → 1/12 = 1/t + 1/(3t) = 4/(3t) → t = 16 cm (ekkor k = 48 cm).</p>
+      <p><strong>3. lépés:</strong> Virtuális kép (k &lt; 0): k = −3t → 1/12 = 1/t − 1/(3t) = 2/(3t) → t = 8 cm (ekkor k = −24 cm).</p>
+      <h2>4. ZH-csapdák és ellenőrzés</h2>
+      <p class="trap-p">ZH-csapda (2024 ZH 1e &amp; Gyakorlás 1n): 'A virtuális kép ernyőre leképeződik, de szemünkkel nem láthatjuk' → HAMIS! Pont fordítva: ernyőn NEM fogható fel, de a szemünkkel (szemlencsével) láthatjuk!</p>
+      <p class="trap-p">Síkonvex lencsénél (R₁ = ∞, R₂ = 20 cm): 1/∞ = 0, így 1/f = (n−1)/R₂ → n = 1,5 esetén f = 20/(0,5) = 40 cm!</p>
+      <h3>Önellenőrző kérdés</h3>
+      <p><strong>Kérdés:</strong> Egy gyűjtőlencse fókusztávolsága f = 40 cm (n = 1,5, sík-domború, R = 20 cm). Hol keletkezik a kép, ha a gyertya t = 50 cm-re áll? <strong>Helyes válasz:</strong> k = 200 cm-re a lencse túloldalán (valódi, fordított, 4× nagyított kép).</p>
+      <p><strong>Magyarázat:</strong> 1/k = 1/40 − 1/50 = (5 − 4)/200 = 1/200 → k = +200 cm (t &gt; f, tehát valódi kép).</p>
+    </article>
+    <nav class="pager" aria-label="Fejezetlapozó">
+        <a href="./opt-tores-teljes.html">← Elektromágneses hullám, törésmutató, Snellius–Descartes és teljes visszaverődés</a>
+        <a href="./opt-hullamoptika.html">Diffrakció, interferencia (antireflexiós bevonat) és polarizáció →</a>
+    </nav>
+  </main>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (typeof window.renderMathInElement === "function") {
+        window.renderMathInElement(document.querySelector("article"), {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>

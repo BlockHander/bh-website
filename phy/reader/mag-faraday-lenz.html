@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mágneses fluxus, Faraday indukciós törvény és Lenz-szabály — Mágneses tér és elektromágneses indukció · Fizika II. ZH Olvasó</title>
+  <meta name="description" content="Mágneses tér és elektromágneses indukció: Mágneses fluxus, Faraday indukciós törvény és Lenz-szabály. A természet 'ellenáll' a mágneses fluxus hirtelen megváltozásának: az indukált áram mindig olyan saját mágneses teret kelt, ami akadályozza a változást.">
+  <link rel="canonical" href="https://blockhander.hu/phy/reader/mag-faraday-lenz.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&subset=latin-ext&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #0E141F;
+      --surface: #141D2B;
+      --ink: #F1F5F9;
+      --ink-2: #CBD5E1;
+      --accent: #F59E0B;
+      --accent-ink: #FCD34D;
+      --line: rgba(148, 163, 184, 0.2);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 18px;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+    header.reader-nav {
+      border-bottom: 1px solid var(--line);
+      background: #0B1018;
+      padding: 12px 20px;
+    }
+    nav.reader-links {
+      max-width: 72ch;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      font-size: 14px;
+    }
+    nav.reader-links a {
+      color: var(--accent-ink);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav.reader-links a:hover { text-decoration: underline; }
+    main {
+      max-width: 72ch;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    article {
+      display: block;
+      width: 100%;
+    }
+    h1 {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: clamp(28px, 3.6vw, 40px);
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      margin: 0 0 12px;
+      color: #F8FAFC;
+    }
+    h2 {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: 1.35rem;
+      line-height: 1.25;
+      margin: 32px 0 12px;
+      color: var(--accent-ink);
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 6px;
+    }
+    h3 {
+      font-size: 1.08rem;
+      margin: 20px 0 8px;
+      color: #7DD3FC;
+    }
+    p {
+      margin: 0 0 16px;
+      color: var(--ink);
+    }
+    p.meta-line {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 13px;
+      color: var(--ink-2);
+      margin-bottom: 22px;
+    }
+    .formula-block {
+      margin: 14px 0 18px;
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+    .trap-p {
+      padding: 12px 16px;
+      background: rgba(249, 115, 22, 0.12);
+      border-left: 3px solid #F97316;
+      border-radius: 6px;
+    }
+    .pager {
+      max-width: 72ch;
+      margin: 36px auto 0;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 15px;
+    }
+    .pager a { color: var(--accent-ink); text-decoration: none; font-weight: 600; }
+    .pager a:hover { text-decoration: underline; }
+    .katex-display { margin: 0 !important; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <header class="reader-nav">
+    <nav class="reader-links" aria-label="Olvasó navigáció">
+        <a href="../?view=tananyag&module=magnesseg&lesson=mag-faraday-lenz">← Vissza az interaktív portálra</a>
+        <a href="./index.html">Teljes olvasókönyv</a>
+        <a href="./kepletek.html">Képletlap</a>
+        <a href="./kerdesek.html">25 I/H kérdés</a>
+        <a href="./feladatok.html">12 ZH feladat</a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <h1>Mágneses fluxus, Faraday indukciós törvény és Lenz-szabály</h1>
+      <p class="meta-line">07. Mágneses tér és elektromágneses indukció · Fizika ea. 07 · 11–13. dia</p>
+      <p><strong>Témakör kontextus:</strong> Hogyan kelt az áram mágneses teret, milyen erő hat a mozgó töltésekre, és hogyan hoz létre a változó fluxus feszültséget? Minden mozgó töltés (egyenáram is!) mágneses teret kelt (Biot–Savart / Ampère); a tér erővel hat más mozgó töltésekre (Lorentz); a mágneses fluxus időbeli változása pedig elektromos mezőt indukál (Faraday/Lenz).</p>
+      <h2>1. Intuíció és fizikai kép</h2>
+      <p>A természet 'ellenáll' a mágneses fluxus hirtelen megváltozásának: az indukált áram mindig olyan saját mágneses teret kelt, ami akadályozza a változást.</p>
+      <h2>2. Fizikai mechanizmus és képletlap-összefüggések</h2>
+      <p>A mágneses fluxus: Φ = B · A · cos(θ), ahol θ a B vektor és a felület normálisa (merőlegese) közti szög. Faraday törvénye: az indukált feszültség (EMF) ε = −dΦ/dt (N menetes tekercsnél −N·dΦ/dt). A mínusz előjel a Lenz-törvényt jelenti: az indukált feszültség és áram MINDIG akadályozza (kompenzálni próbálja) az őt létrehozó fluxusváltozást (energiamegmaradás!). Állandó területű, időben lineárisan változó B(t) esetén (háromszögjel) dB/dt szakaszonként állandó, ezért az indukált áram négyszögjel! Forgó keretnél Φ(t) = B·A·cos(ωt) → ε(t) = B·A·ω·sin(ωt).</p>
+      <h2>3. Kidolgozott példák</h2>
+      <h3>Háromszögjel B(t) indukált árama (7. feladatsor 5. feladat)</h3>
+      <p><strong>1. lépés:</strong> Adatok: A = 2 cm × 3 cm = 6·10⁻⁴ m², R = 200 μΩ = 2·10⁻⁴ Ω, ΔB = 0,01 T Δt = 0,01 s alatt.</p>
+      <p><strong>2. lépés:</strong> Felfutó ág (0–0,01 s): |ε| = A · (ΔB/Δt) = 6·10⁻⁴ · (0,01 / 0,01) = 6·10⁻⁴ V = 0,6 mV.</p>
+      <p><strong>3. lépés:</strong> Indukált áram nagysága: |I| = ε / R = 6·10⁻⁴ / 2·10⁻⁴ = 3 A (konstans +3 A felfutáskor, −3 A lefutáskor → négyszögjel!).</p>
+      <h2>4. ZH-csapdák és ellenőrzés</h2>
+      <p class="trap-p">ZH-csapda: 'Az indukált feszültség mindig SEGÍTI az őt létrehozó folyamatot' → HAMIS! Mindig AKADÁLYOZZA (Lenz-törvény).</p>
+      <p class="trap-p">Forgó keretnél (7. feladatsor 6. feladat) ellenőrizd, hogy a megadott szög a B és a keret SÍKJA, vagy B és a felület NORMÁLISA közti szög-e (ha ω=2πf, ε_max = B·A·2πf).</p>
+      <h3>Önellenőrző kérdés</h3>
+      <p><strong>Kérdés:</strong> Ha egy kereten átmenő mágneses indukció lineárisan nő, majd lineárisan csökken (háromszögjel), milyen alakú az indukált áram I(t) függvénye? <strong>Helyes válasz:</strong> Szakaszonként állandó előjelváltó négyszögjel.</p>
+      <p><strong>Magyarázat:</strong> ε = −A·(dB/dt). Lineáris növekedésnél dB/dt állandó pozitív → állandó negatív áram; lineáris csökkenésnél dB/dt állandó negatív → állandó pozitív áram.</p>
+    </article>
+    <nav class="pager" aria-label="Fejezetlapozó">
+        <a href="./mag-lorentz-vezeto.html">← Lorentz-erő, áramjárta vezetőre ható erő és párhuzamos vezetők</a>
+        <a href="./ac-effektiv-teljesitmeny.html">Szinuszos váltakozó áram, effektív érték és teljesítmény →</a>
+    </nav>
+  </main>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (typeof window.renderMathInElement === "function") {
+        window.renderMathInElement(document.querySelector("article"), {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>

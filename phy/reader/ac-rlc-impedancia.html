@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>R, L, C komplex impedanciája, fáziseltolódás és vektorábra — Váltakozó áram, impedancia és rezonancia · Fizika II. ZH Olvasó</title>
+  <meta name="description" content="Váltakozó áram, impedancia és rezonancia: R, L, C komplex impedanciája, fáziseltolódás és vektorábra. A kondenzátor alacsony frekvencián 'szakadás', magas frekvencián 'rövidzár'; a tekercs pont fordítva: egyenáramnak drót, nagy frekvencián blokkolja az áramot.">
+  <link rel="canonical" href="https://blockhander.hu/phy/reader/ac-rlc-impedancia.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&subset=latin-ext&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #0E141F;
+      --surface: #141D2B;
+      --ink: #F1F5F9;
+      --ink-2: #CBD5E1;
+      --accent: #F59E0B;
+      --accent-ink: #FCD34D;
+      --line: rgba(148, 163, 184, 0.2);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 18px;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+    header.reader-nav {
+      border-bottom: 1px solid var(--line);
+      background: #0B1018;
+      padding: 12px 20px;
+    }
+    nav.reader-links {
+      max-width: 72ch;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      font-size: 14px;
+    }
+    nav.reader-links a {
+      color: var(--accent-ink);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav.reader-links a:hover { text-decoration: underline; }
+    main {
+      max-width: 72ch;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    article {
+      display: block;
+      width: 100%;
+    }
+    h1 {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: clamp(28px, 3.6vw, 40px);
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      margin: 0 0 12px;
+      color: #F8FAFC;
+    }
+    h2 {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: 1.35rem;
+      line-height: 1.25;
+      margin: 32px 0 12px;
+      color: var(--accent-ink);
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 6px;
+    }
+    h3 {
+      font-size: 1.08rem;
+      margin: 20px 0 8px;
+      color: #7DD3FC;
+    }
+    p {
+      margin: 0 0 16px;
+      color: var(--ink);
+    }
+    p.meta-line {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 13px;
+      color: var(--ink-2);
+      margin-bottom: 22px;
+    }
+    .formula-block {
+      margin: 14px 0 18px;
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+    .trap-p {
+      padding: 12px 16px;
+      background: rgba(249, 115, 22, 0.12);
+      border-left: 3px solid #F97316;
+      border-radius: 6px;
+    }
+    .pager {
+      max-width: 72ch;
+      margin: 36px auto 0;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 15px;
+    }
+    .pager a { color: var(--accent-ink); text-decoration: none; font-weight: 600; }
+    .pager a:hover { text-decoration: underline; }
+    .katex-display { margin: 0 !important; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <header class="reader-nav">
+    <nav class="reader-links" aria-label="Olvasó navigáció">
+        <a href="../?view=tananyag&module=valtakozaram&lesson=ac-rlc-impedancia">← Vissza az interaktív portálra</a>
+        <a href="./index.html">Teljes olvasókönyv</a>
+        <a href="./kepletek.html">Képletlap</a>
+        <a href="./kerdesek.html">25 I/H kérdés</a>
+        <a href="./feladatok.html">12 ZH feladat</a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <h1>R, L, C komplex impedanciája, fáziseltolódás és vektorábra</h1>
+      <p class="meta-line">09. Váltakozó áram, impedancia és rezonancia · Fizika ea. 08 · 7–9. dia</p>
+      <p><strong>Témakör kontextus:</strong> Miért okoz fáziseltolódást a tekercs és a kondenzátor, és hogyan alakul az impedancia a frekvencia függvényében? A kapacitás az feszültség változására (i = C·du/dt), az induktivitás az áram változására (u = L·di/dt) reagál; szinuszos jelre ez ±90° fáziseltolást és frekvenciafüggő reaktanciát ad, amelyből soros RLC-ben rezonancia születik.</p>
+      <h2>1. Intuíció és fizikai kép</h2>
+      <p>A kondenzátor alacsony frekvencián 'szakadás', magas frekvencián 'rövidzár'; a tekercs pont fordítva: egyenáramnak drót, nagy frekvencián blokkolja az áramot.</p>
+      <h2>2. Fizikai mechanizmus és képletlap-összefüggések</h2>
+      <p>Az időtartománybeli alapegyenletek: R-re u = R·i (0° fázis); C-re i = C·du/dt → X_C = 1/(ωC), Z_C = −j/(ωC) (áram siet 90°-kal, vagyis feszültség késik); L-re u = L·di/dt → X_L = ωL, Z_L = +jωL (feszültség siet 90°-kal). Soros RLC kapcsolás teljes impedanciája: Z = R + j(ωL − 1/(ωC)), nagysága |Z| = √(R² + (X_L − X_C)²), fázisszöge tan(φ) = (X_L − X_C) / R. Rezonanciafrekvencián (Thomson-képlet): ω₀ = 1/√(LC), amikor X_L = X_C → az impedancia minimális és tisztán ohmos: |Z_min| = R!</p>
+      <h2>3. Kidolgozott példák</h2>
+      <h3>Soros RC vagy RL hálózat (2024 ZH 5B &amp; Gyakorló 3.)</h3>
+      <p><strong>1. lépés:</strong> Adatok: R = 80 Ω, |Z| = 100 Ω, U = 230 V, f = 50 Hz (ω = 2π·50 = 100π ≈ 314,16 rad/s).</p>
+      <p><strong>2. lépés:</strong> Reaktancia Pitagorasszal: X = √(Z² − R²) = √(100² − 80²) = 60 Ω.</p>
+      <p><strong>3. lépés:</strong> Kapacitás (ZH 5B): C = 1/(ω·X_C) = 1/(314,16 · 60) ≈ 53,05 μF. Induktivitás (Gyak 3): L = X_L/ω = 60/314,16 ≈ 0,191 H.</p>
+      <p><strong>4. lépés:</strong> Áram: I_eff = U/Z = 230/100 = 2,3 A. Fázisszög: cos(φ) = R/Z = 0,8 → φ = ±36,87°.</p>
+      <h2>4. ZH-csapdák és ellenőrzés</h2>
+      <p class="trap-p">ZH-csapda (2024 ZH 1b!): 'A rezonanciafrekvencián a soros RLC kapcsolás impedanciája NULLA' → HAMIS! X_L és X_C ejti ki egymást, így Z = R (minimális, nem nulla!).</p>
+      <p class="trap-p">ZH-csapda (Gyakorlás 1f!): 'A kondenzátor impedanciája a frekvenciával egyenesen arányos' → HAMIS! X_C = 1/(ωC) FORDÍTOTTAN arányos a frekvenciával!</p>
+      <h3>Önellenőrző kérdés</h3>
+      <p><strong>Kérdés:</strong> Soros RLC körben ha növeljük a frekvenciát jóval a rezonanciafrekvencia fölé, melyik tag dominálja az impedanciát? <strong>Helyes válasz:</strong> Az induktív reaktancia (X_L = ωL → ∞, tekercs viselkedés).</p>
+      <p><strong>Magyarázat:</strong> Magas frekvencián ωL nő, míg 1/(ωC) nullához tart, tehát a tekercs dominál és a kör induktívvá válik.</p>
+    </article>
+    <nav class="pager" aria-label="Fejezetlapozó">
+        <a href="./ac-effektiv-teljesitmeny.html">← Szinuszos váltakozó áram, effektív érték és teljesítmény</a>
+        <a href="./ac-szurok-energia.html">RC feszültségosztó szűrők, határfrekvencia és nagyfeszültségű átvitel →</a>
+    </nav>
+  </main>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (typeof window.renderMathInElement === "function") {
+        window.renderMathInElement(document.querySelector("article"), {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>

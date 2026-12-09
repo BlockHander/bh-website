@@ -548,7 +548,24 @@ function initEvents() {
   document.getElementById("mobile-menu-btn")?.addEventListener("click", () => mobMenu?.showModal());
   document.getElementById("mobile-menu-close")?.addEventListener("click", () => mobMenu?.close());
 
-  const setReader = (on) => { appState.readerMode = Boolean(on); syncUrl(); renderApp(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  function getReaderSubsiteUrl() {
+    if (appState.view === "kepletek") return "./reader/kepletek.html";
+    if (appState.view === "kerdesek") return "./reader/kerdesek.html";
+    if (appState.view === "feladatok") return "./reader/feladatok.html";
+    if (appState.view === "tananyag" && appState.lessonId) return `./reader/${encodeURIComponent(appState.lessonId)}.html`;
+    return "./reader/index.html";
+  }
+
+  const setReader = (on) => {
+    if (on) {
+      window.location.href = getReaderSubsiteUrl();
+      return;
+    }
+    appState.readerMode = false;
+    syncUrl();
+    renderApp();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
   document.getElementById("reader-mode-btn")?.addEventListener("click", () => setReader(!appState.readerMode));
   document.getElementById("reader-exit-btn")?.addEventListener("click", () => setReader(false));
   document.getElementById("sheet-reader-btn")?.addEventListener("click", () => { mobMenu?.close(); setReader(!appState.readerMode); });
@@ -585,8 +602,21 @@ function initEvents() {
   });
 }
 
-initEvents();
-renderApp();
-document.getElementById("katex-auto-render")?.addEventListener("load", () => {
-  renderMathIn(document.getElementById("view-root"));
-});
+if (appState.readerMode) {
+  const target = appState.view === "kepletek"
+    ? "./reader/kepletek.html"
+    : appState.view === "kerdesek"
+      ? "./reader/kerdesek.html"
+      : appState.view === "feladatok"
+        ? "./reader/feladatok.html"
+        : (appState.view === "tananyag" && appState.lessonId)
+          ? `./reader/${encodeURIComponent(appState.lessonId)}.html`
+          : "./reader/index.html";
+  window.location.replace(target);
+} else {
+  initEvents();
+  renderApp();
+  document.getElementById("katex-auto-render")?.addEventListener("load", () => {
+    renderMathIn(document.getElementById("view-root"));
+  });
+}

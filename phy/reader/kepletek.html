@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hivatalos képletlap (képletek2) részletes magyarázattal · Fizika II. ZH Olvasó</title>
+  <meta name="description" content="A Fizikai alapismeretek II. ZH hivatalos képletlapjának minden összefüggése fizikai jelentéssel és mértékegység-ellenőrzéssel.">
+  <link rel="canonical" href="https://blockhander.hu/phy/reader/kepletek.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&subset=latin-ext&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #0E141F;
+      --surface: #141D2B;
+      --ink: #F1F5F9;
+      --ink-2: #CBD5E1;
+      --accent: #F59E0B;
+      --accent-ink: #FCD34D;
+      --line: rgba(148, 163, 184, 0.2);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 18px;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+    header.reader-nav {
+      border-bottom: 1px solid var(--line);
+      background: #0B1018;
+      padding: 12px 20px;
+    }
+    nav.reader-links {
+      max-width: 72ch;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      font-size: 14px;
+    }
+    nav.reader-links a {
+      color: var(--accent-ink);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav.reader-links a:hover { text-decoration: underline; }
+    main {
+      max-width: 72ch;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    article {
+      display: block;
+      width: 100%;
+    }
+    h1 {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: clamp(28px, 3.6vw, 40px);
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      margin: 0 0 12px;
+      color: #F8FAFC;
+    }
+    h2 {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: 1.35rem;
+      line-height: 1.25;
+      margin: 32px 0 12px;
+      color: var(--accent-ink);
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 6px;
+    }
+    h3 {
+      font-size: 1.08rem;
+      margin: 20px 0 8px;
+      color: #7DD3FC;
+    }
+    p {
+      margin: 0 0 16px;
+      color: var(--ink);
+    }
+    p.meta-line {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 13px;
+      color: var(--ink-2);
+      margin-bottom: 22px;
+    }
+    .formula-block {
+      margin: 14px 0 18px;
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+    .trap-p {
+      padding: 12px 16px;
+      background: rgba(249, 115, 22, 0.12);
+      border-left: 3px solid #F97316;
+      border-radius: 6px;
+    }
+    .pager {
+      max-width: 72ch;
+      margin: 36px auto 0;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 15px;
+    }
+    .pager a { color: var(--accent-ink); text-decoration: none; font-weight: 600; }
+    .pager a:hover { text-decoration: underline; }
+    .katex-display { margin: 0 !important; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <header class="reader-nav">
+    <nav class="reader-links" aria-label="Olvasó navigáció">
+        <a href="../?view=kepletek">← Vissza az interaktív portálra</a>
+        <a href="./index.html">Teljes olvasókönyv</a>
+        <a href="./kepletek.html">Képletlap</a>
+        <a href="./kerdesek.html">25 I/H kérdés</a>
+        <a href="./feladatok.html">12 ZH feladat</a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <h1>Hivatalos képletlap (képletek2) részletes magyarázattal</h1>
+      <p class="meta-line">7 témakör · Minden képlet fizikai jelentése, ZH-használata és mértékegysége</p>
+      <p>Az alábbi összefoglaló a hivatalos képletek2 képletlap összes egyenletét végigveszi. Minden képlet alatt megtalálod, mit jelent fizikailag, mire kell figyelni a helyettesítésnél, és hogyan ellenőrizhető a mértékegysége.</p>
+      <h2>Egyenáramú hálózatok (képletek2)</h2>
+      <h3>Áram, Ohm törvénye és vezetőképesség</h3>
+      <div class="formula-block">$$I = \frac{Q}{t}, \quad R = \frac{U}{I}, \quad G = \frac{I}{U} = \frac{1}{R}$$</div>
+      <p><strong>Fizikai jelentés:</strong> Az $I$ áramerősség az egységnyi idő alatt átfolyó töltés ($\text{C/s} = \text{A}$). Az $R = U/I$ arány megmutatja, mekkora feszültség kell $1\text{ A}$ áram átpréseléséhez.</p>
+      <p><strong>Hogyan használd a ZH-n:</strong> Ha az áram $I = 0$ egy ellenálláson, a képlet szerint $U = I\cdot R = 0\text{ V}$! Párhuzamos ágaknál $R$ helyett $G = 1/R$ adódik össze ($G_e = G_1 + G_2$).</p>
+      <p><strong>Mértékegységek:</strong> $[I]=\text{A},\; [U]=\text{V},\; [R]=\Omega=\text{V/A},\; [G]=\text{S}=1/\Omega$</p>
+      <h3>Eredő ellenállás (soros és párhuzamos)</h3>
+      <div class="formula-block">$$\text{Soros: } R_e = R_1 + R_2 \qquad \text{Párhuzamos: } R_e = \frac{R_1 \cdot R_2}{R_1 + R_2}$$</div>
+      <p><strong>Fizikai jelentés:</strong> Soros ágban ugyanaz az $I$ áram megy végig mindkét elemen, ezért a feszültségek (és így az $R$-ek) adódnak össze. Párhuzamosan az $U$ közös, az áramok (így az $1/R$ vezetőképességek) adódnak össze.</p>
+      <p><strong>Hogyan használd a ZH-n:</strong> Mindig bontsd a hálózatot belülről kifelé! Két egyforma $R$ párhuzamosan pont $R/2$; ha két különböző $R$ párhuzamos, $R_e$ MINDIG kisebb a kisebbik ellenállásnál is.</p>
+      <p><strong>Mértékegységek:</strong> Csak azonos egységben (mind $\Omega$ vagy mind $\text{k}\Omega$) helyettesíts!</p>
+      <h3>Elektromos teljesítmény és hatásfok</h3>
+      <div class="formula-block">$$P = \frac{W}{t} = U \cdot I = I^2 R = \frac{U^2}{R}, \qquad \eta = \frac{P_{\text{hasznos}}}{P_{\text{összes}}}$$</div>
+      <p><strong>Fizikai jelentés:</strong> A $W = U\cdot Q$ munkából és $Q = I\cdot t$-ből adódik $P = U\cdot I$. Ohm törvényét ($U = I\cdot R$) behelyettesítve kapjuk az áramos $I^2 R$ és feszültséges $U^2/R$ alakokat.</p>
+      <p><strong>Hogyan használd a ZH-n:</strong> Adott ellenálláson a disszipált teljesítmény $I^2$-tel arányos! Soros LED előtét-ellenállásnál $P_R = I^2 R$, hasznos teljesítmény $P_{\text{LED}} = U_{\text{LED}} I$, így $\eta = U_{\text{LED}}/U_{\text{összes}}$.</p>
+      <p><strong>Mértékegységek:</strong> $[P] = \text{W} = \text{V}\cdot\text{A} = \text{J/s}$; $\eta$ dimenziótlan ($0\text{–}100\%$)</p>
+      <h2>Váltakozó áram és RLC körök (képletek2)</h2>
+      <h3>Ellenállás, kapacitás és induktivitás differenciális kapcsolata</h3>
+      <div class="formula-block">$$u(t) = R\,i(t), \qquad i(t) = C\,\frac{du(t)}{dt}, \qquad u(t) = L\,\frac{di(t)}{dt}$$</div>
+      <p><strong>Fizikai jelentés:</strong> Az ellenállás azonnali arányosságot ad; a kondenzátor árama a feszültség változási sebességével arányos; a tekercs feszültsége az áram változását akadályozza.</p>
+      <p><strong>Hogyan használd a ZH-n:</strong> Szinuszos $u(t) = U_0 \sin(\omega t)$ behelyettesítésével a deriválás behozza az $\omega = 2\pi f$ szorzót és a $90^\circ$-os fáziseltolódást!</p>
+      <p><strong>Mértékegységek:</strong> $[C] = \text{F} = \text{C/V},\; [L] = \text{H} = \text{V}\cdot\text{s/A}$</p>
+      <h3>Kapacitív és induktív reaktancia</h3>
+      <div class="formula-block">$$X_C = -\frac{1}{\omega C}, \qquad X_L = \omega L, \qquad |Z| = \sqrt{R^2 + (X_L - |X_C|)^2}$$</div>
+      <p><strong>Fizikai jelentés:</strong> A kondenzátor reaktanciája fordítottan arányos a frekvenciával (DC-n $\omega=0 \to$ szakadás, nagy $f$-en rövidzár). A tekercs reaktanciája egyenesen arányos $\omega$-val. A mínusz jel a $-90^\circ$-os fázistolást jelzi.</p>
+      <p><strong>Hogyan használd a ZH-n:</strong> Fázisszög: $\tan(\varphi) = \frac{X_L - |X_C|}{R}$, vagy $\cos(\varphi) = \frac{R}{|Z|}$.</p>
+      <p><strong>Mértékegységek:</strong> $[X_C] = [X_L] = [Z] = \Omega$</p>
+      <h3>Thomson-képlet (rezonancia)</h3>
+      <div class="formula-block">$$\omega_0 = \frac{1}{\sqrt{LC}}, \qquad f_0 = \frac{1}{2\pi\sqrt{LC}}$$</div>
+      <p><strong>Fizikai jelentés:</strong> Rezonancián a tekercs és a kondenzátor reaktanciája pont kiegyenlíti egymást ($\omega_0 L = \frac{1}{\omega_0 C}$), így az imaginárius tag kiesik.</p>
+      <p><strong>Hogyan használd a ZH-n:</strong> Rezonancián soros RLC körben az eredő impedancia NEM nulla, hanem minimális: $|Z|_{\min} = R$!</p>
+      <p><strong>Mértékegységek:</strong> $\omega_0$ egysége $\text{rad/s}$; $f_0 = \omega_0/(2\pi)$ egysége $\text{Hz}$</p>
+      <h2>Mágneses tér és Lorentz-erő (képletek2)</h2>
+      <h3>Egyenes vezető és áramhurok mágneses tere</h3>
+      <div class="formula-block">$$\text{Egyenes vezető: } B = \frac{\mu_0 I}{2\pi r} \qquad \text{Áramhurok közepén: } B = \frac{\mu_0 I}{2R}$$</div>
+      <p><strong>Fizikai jelentés:</strong> Az Ampère-törvényből ($\oint \vec{B}\cdot d\vec{l} = \mu_0 I$) szimmetria miatt a $2\pi r$ kerület adja a $2\pi r$ nevezőt. Körhurok középpontjában a $\pi$ kiesik, csak $2R$ marad.</p>
+      <p><strong>Hogyan használd a ZH-n:</strong> Ha egy $l$ hosszúságú drótból hajlítanak körhurkot, először $2\pi R = l$-ből számold ki $R$-et, majd helyettesítsd be a $\frac{\mu_0 I}{2R}$ képletbe!</p>
+      <p><strong>Mértékegységek:</strong> $\mu_0 = 4\pi\cdot 10^{-7}\;\text{N/A}^2$; $[B] = \text{T}$</p>
+      <h3>Lorentz-erő töltésre és áramjárta vezetőre</h3>
+      <div class="formula-block">$$\vec{F} = q(\vec{v} \times \vec{B}), \quad F = q v B \sin(\alpha), \qquad F_{\text{vezető}} = B I l \sin(\alpha)$$</div>
+      <p><strong>Fizikai jelentés:</strong> A vektoriális szorzat miatt az erő merőleges a sebességre és a mágneses térre is; párhuzamos állásnál ($\alpha = 0^\circ$) az erő nulla.</p>
+      <p><strong>Hogyan használd a ZH-n:</strong> Körpálya: $qvB = \frac{mv^2}{r} \implies r = \frac{mv}{qB}$. Párhuzamos vezetők: $\frac{F}{l} = \frac{\mu_0 I_1 I_2}{2\pi d}$.</p>
+      <p><strong>Mértékegységek:</strong> $[F] = \text{N}$; $\alpha$ mindig a $\vec{v}$ (vagy $l$) és $\vec{B}$ közti szög!</p>
+      <h2>Optika és fénytan (képletek2)</h2>
+      <h3>Hullámhossz, törésmutató és Snellius–Descartes-törvény</h3>
+      <div class="formula-block">$$\lambda = \frac{c}{f}, \quad n = \frac{c}{v} = \frac{\lambda_0}{\lambda_1}, \qquad \frac{n_2}{n_1} = \frac{\lambda_1}{\lambda_2} = \frac{v_1}{v_2} = \frac{\sin\alpha}{\sin\beta}$$</div>
+      <p><strong>Fizikai jelentés:</strong> Közegváltáskor a fény $f$ frekvenciája VÁLTOZATLAN! Sűrűbb közegben ($n&gt;1$) $v = c/n$ és $\lambda_1 = \lambda_0/n$ csökken, a sugár a merőlegeshez törik.</p>
+      <p><strong>Hogyan használd a ZH-n:</strong> Teljes visszaverődéshez ($n_1 &gt; n_2$): $\sin\alpha_h = n_2/n_1$. Kék fényre $n$ nagyobb, ezért $f$ rövidebb.</p>
+      <p><strong>Mértékegységek:</strong> $c \approx 3\cdot 10^8\;\text{m/s}$</p>
+      <h3>Lencsekészítők képlete és leképezési törvény</h3>
+      <div class="formula-block">$$\frac{1}{f} = (n - 1)\left(\frac{1}{R_1} + \frac{1}{R_2}\right), \qquad \frac{1}{f} = \frac{1}{t} + \frac{1}{k}, \qquad N = -\frac{k}{t}$$</div>
+      <p><strong>Fizikai jelentés:</strong> A lencsekészítők képlete a lencse anyagából és görbületéből adja $f$-et (sík $R=\infty \implies 1/R=0$). A leképezési törvény összeköti $t$-t és $k$-t.</p>
+      <p><strong>Hogyan használd a ZH-n:</strong> $k &gt; 0$: valódi, fordított kép (ernyőn felfogható); $k &lt; 0$: virtuális, egyenes kép (ernyőre NEM vetíthető, de szemmel látható!).</p>
+      <p><strong>Mértékegységek:</strong> Ha $t, k, R$ cm-ben van, $f$ is cm-ben adódik</p>
+      <h3>Két lencse, vastag lencse és fotonenergia</h3>
+      <div class="formula-block">$$\frac{1}{f} = \frac{1}{f_1} + \frac{1}{f_2} - \frac{d}{f_1 f_2}, \quad \text{Vastag: } -\frac{d}{n f_1 f_2}, \qquad E_f = h f = \frac{hc}{\lambda}$$</div>
+      <p><strong>Fizikai jelentés:</strong> Két $d$ távolságra lévő vékony lencse vagy egy $d$ vastagságú lencse eredő fókusztávolsága. A fotonenergia közvetlenül kapcsolja az optikát a LED nyitófeszültségéhez.</p>
+      <p><strong>Hogyan használd a ZH-n:</strong> Mivel $h = 4{,}1357\cdot 10^{-15}\;\text{eV}\cdot\text{s}$ van a képletlapon, $E_f$ rögtön $\text{eV}$-ban jön ki ($E_f\,[\text{eV}] \approx 1240 / \lambda\,[\text{nm}]$)!</p>
+      <p><strong>Mértékegységek:</strong> $1\;\text{eV} = 1{,}602\cdot 10^{-19}\;\text{J}$</p>
+      <h2>Félvezetők (képletek2)</h2>
+      <h3>Ideális dióda egyenlete (Shockley)</h3>
+      <div class="formula-block">$$I_d = I_0 \left(e^{\frac{q U_d}{k_B T}} - 1\right)$$</div>
+      <p><strong>Fizikai jelentés:</strong> PN-átmeneten a nyitóirányú $U_d$ csökkenti a potenciálgátat, így $I_d$ exponenciálisan nő. Záróirányban ($U_d &lt; 0$) marad $I_d \approx -I_0$.</p>
+      <p><strong>Hogyan használd a ZH-n:</strong> $U_d$ meghatározása: $U_d = \frac{k_B T}{q} \ln\left(\frac{I_d}{I_0} + 1\right)$. Szobahőn ($300\text{ K}$): $\frac{k_B T}{q} \approx 25{,}85\text{ mV}$.</p>
+      <p><strong>Mértékegységek:</strong> $T$ mindig Kelvinben! $q = 1{,}602\cdot 10^{-19}\;\text{C}$, $k_B = 1{,}380649\cdot 10^{-23}\;\text{J/K}$</p>
+      <h2>Alapozó képletek a képletlapról (Mechanika &amp; Elektrosztatika)</h2>
+      <h3>Kinematika, dinamika, körmozgás és energia</h3>
+      <div class="formula-block">$$F = m a, \quad a_{cp} = \frac{v^2}{r} = \omega^2 r, \quad \omega = 2\pi f, \quad W = F\Delta s, \quad E_{\text{kin}} = \frac{1}{2}mv^2$$</div>
+      <p><strong>Fizikai jelentés:</strong> A 2. ZH-n a körmozgás $a_{cp} = v^2/r$ tagja adja az elektron ciklotronpályáját ($q v B = m v^2 / r$), $\omega = 2\pi f$ pedig a váltakozó áram és forgó keret alapja.</p>
+      <p><strong>Hogyan használd a ZH-n:</strong> Használd közvetlenül a körpálya sugaránál és a szinuszos körfrekvencia átszámításánál.</p>
+      <p><strong>Mértékegységek:</strong> $[F] = \text{N},\; [W] = \text{J},\; [\omega] = \text{rad/s}$</p>
+      <h3>Elektrosztatika és kondenzátor</h3>
+      <div class="formula-block">$$F = k\frac{Q_1 Q_2}{r^2}, \quad C = \frac{Q}{U} = \varepsilon_r \varepsilon_0 \frac{A}{d}, \quad E_C = \frac{1}{2}QU = \frac{1}{2}CU^2$$</div>
+      <p><strong>Fizikai jelentés:</strong> A síkkondenzátor kapacitása és tárolt energiája. Állandósult egyenáramon $C$ szakadásként viselkedik, soros $C_1, C_2$ esetén $Q$ közös, tehát $U_1/U_2 = C_2/C_1$.</p>
+      <p><strong>Hogyan használd a ZH-n:</strong> DC hálózatban két soros kondenzátor osztójánál a kisebb kapacitásra jut a nagyobb feszültség.</p>
+      <p><strong>Mértékegységek:</strong> $\varepsilon_0 = 8{,}854\cdot 10^{-12}\;\text{F/m},\; k = 8{,}988\cdot 10^9\;\text{Nm}^2/\text{C}^2$</p>
+      <h2>Fizikai állandók (képletek2 pontos értékei)</h2>
+      <h3>Elemi töltés &amp; Elektron tömeg</h3>
+      <div class="formula-block">$$e = 1{,}602 \cdot 10^{-19}\;\text{C}, \qquad m_e = 9{,}109 \cdot 10^{-31}\;\text{kg}$$</div>
+      <p><strong>Fizikai jelentés:</strong> Alaprészecske töltés és tömeg.</p>
+      <p><strong>Hogyan használd a ZH-n:</strong> Shockley-egyenlet, ciklotron sugár</p>
+      <p><strong>Mértékegységek:</strong> C és kg</p>
+      <h3>Fénysebesség, Planck &amp; Boltzmann állandó</h3>
+      <div class="formula-block">$$c = 2{,}99792458 \cdot 10^8\;\text{m/s}, \quad h = 4{,}1357 \cdot 10^{-15}\;\text{eV}\cdot\text{s}, \quad k_B = 1{,}380649 \cdot 10^{-23}\;\text{J/K}$$</div>
+      <p><strong>Fizikai jelentés:</strong> Optika, LED és termikus energia állandói.</p>
+      <p><strong>Hogyan használd a ZH-n:</strong> $E_f = hc/\lambda$ azonnal eV-ban</p>
+      <p><strong>Mértékegységek:</strong> m/s, eV·s, J/K</p>
+      <h3>Vákuum permittivitás, permeabilitás, Coulomb &amp; Gravitációs állandó</h3>
+      <div class="formula-block">$$\varepsilon_0 = 8{,}854\cdot 10^{-12}\;\frac{\text{F}}{\text{m}}, \quad \mu_0 = 4\pi\cdot 10^{-7}\;\frac{\text{N}}{\text{A}^2}, \quad k = 8{,}988\cdot 10^9\;\frac{\text{Nm}^2}{\text{C}^2}, \quad \gamma = 6{,}674\cdot 10^{-11}\;\frac{\text{m}^3}{\text{kg}\,\text{s}^2}$$</div>
+      <p><strong>Fizikai jelentés:</strong> Elektromos, mágneses és gravitációs alapállandók.</p>
+      <p><strong>Hogyan használd a ZH-n:</strong> $c = 1/\sqrt{\mu_0\varepsilon_0}$</p>
+      <p><strong>Mértékegységek:</strong> SI egységek</p>
+    </article>
+    <nav class="pager" aria-label="Fejezetlapozó">
+        <a href="./index.html">← Teljes olvasókönyv</a>
+        <a href="./kerdesek.html">25 I/H kérdés →</a>
+    </nav>
+  </main>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (typeof window.renderMathInElement === "function") {
+        window.renderMathInElement(document.querySelector("article"), {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>

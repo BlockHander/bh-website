@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diffrakció, interferencia (antireflexiós bevonat) és polarizáció — Geometriai és hullámoptika · Fizika II. ZH Olvasó</title>
+  <meta name="description" content="Geometriai és hullámoptika: Diffrakció, interferencia (antireflexiós bevonat) és polarizáció. A fény hullámtermészete két dologban árulja el magát: szűk résen áthaladva annál jobban SZÉTSZÓRÓDIK, minél szűkebb a rés; a vízről vagy üvegről visszaverődő fény pedig egy kitüntetett szögben teljesen polarizálódik.">
+  <link rel="canonical" href="https://blockhander.hu/phy/reader/opt-hullamoptika.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&subset=latin-ext&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #0E141F;
+      --surface: #141D2B;
+      --ink: #F1F5F9;
+      --ink-2: #CBD5E1;
+      --accent: #F59E0B;
+      --accent-ink: #FCD34D;
+      --line: rgba(148, 163, 184, 0.2);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 18px;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+    header.reader-nav {
+      border-bottom: 1px solid var(--line);
+      background: #0B1018;
+      padding: 12px 20px;
+    }
+    nav.reader-links {
+      max-width: 72ch;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      font-size: 14px;
+    }
+    nav.reader-links a {
+      color: var(--accent-ink);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav.reader-links a:hover { text-decoration: underline; }
+    main {
+      max-width: 72ch;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    article {
+      display: block;
+      width: 100%;
+    }
+    h1 {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: clamp(28px, 3.6vw, 40px);
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      margin: 0 0 12px;
+      color: #F8FAFC;
+    }
+    h2 {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: 1.35rem;
+      line-height: 1.25;
+      margin: 32px 0 12px;
+      color: var(--accent-ink);
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 6px;
+    }
+    h3 {
+      font-size: 1.08rem;
+      margin: 20px 0 8px;
+      color: #7DD3FC;
+    }
+    p {
+      margin: 0 0 16px;
+      color: var(--ink);
+    }
+    p.meta-line {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 13px;
+      color: var(--ink-2);
+      margin-bottom: 22px;
+    }
+    .formula-block {
+      margin: 14px 0 18px;
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+    .trap-p {
+      padding: 12px 16px;
+      background: rgba(249, 115, 22, 0.12);
+      border-left: 3px solid #F97316;
+      border-radius: 6px;
+    }
+    .pager {
+      max-width: 72ch;
+      margin: 36px auto 0;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 15px;
+    }
+    .pager a { color: var(--accent-ink); text-decoration: none; font-weight: 600; }
+    .pager a:hover { text-decoration: underline; }
+    .katex-display { margin: 0 !important; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <header class="reader-nav">
+    <nav class="reader-links" aria-label="Olvasó navigáció">
+        <a href="../?view=tananyag&module=optika&lesson=opt-hullamoptika">← Vissza az interaktív portálra</a>
+        <a href="./index.html">Teljes olvasókönyv</a>
+        <a href="./kepletek.html">Képletlap</a>
+        <a href="./kerdesek.html">25 I/H kérdés</a>
+        <a href="./feladatok.html">12 ZH feladat</a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <h1>Diffrakció, interferencia (antireflexiós bevonat) és polarizáció</h1>
+      <p class="meta-line">10. Geometriai és hullámoptika · Fizika ea. 09 · 14–18. dia &amp; 9. feladatsor 4–5.</p>
+      <p><strong>Témakör kontextus:</strong> Hogyan változik meg a fény iránya és hullámhossza közeghatáron és lencséken áthaladva, és mikor mutatkozik meg a hullámtermészete? A fény frekvenciája közegváltáskor állandó marad, de sebessége n-szeresére csökken; ez okozza a törést, a lencsék leképezését, míg a résen áthaladó hullámok fáziskülönbsége adja a diffrakciót és interferenciát.</p>
+      <h2>1. Intuíció és fizikai kép</h2>
+      <p>A fény hullámtermészete két dologban árulja el magát: szűk résen áthaladva annál jobban SZÉTSZÓRÓDIK, minél szűkebb a rés; a vízről vagy üvegről visszaverődő fény pedig egy kitüntetett szögben teljesen polarizálódik.</p>
+      <h2>2. Fizikai mechanizmus és képletlap-összefüggések</h2>
+      <p>Huygens–Fresnel-elv: a hullámfront minden pontja elemi gömbhullámok forrása. Egyréses diffrakció: első minimum szögfeltétele a·sin(θ) = λ → minél KISEBB az a résméret, annál SZÉLESEBB a diffrakciós nyaláb az ernyőn! Vékonyréteg-interferencia (antireflexiós bevonat): a két határfelületről visszaverődő hullámok akkor oltják ki egymást, ha az oda-vissza útkülönbség fél hullámhossz: 2·n_bevonat·d = λ/2 → d = λ / (4·n_bevonat). Polarizáció: a fény transzverzális EM hullám; visszaverődéssel a természetben is keletkezik polarizált fény (vízfelszín, égbolt!). Brewster-szög esetén a visszavert és megtört sugár merőleges egymásra (teljesen síkpolarizált visszavert fény): tan(α_B) = n₂/n₁.</p>
+      <h2>3. Kidolgozott példák</h2>
+      <h3>Antireflexiós MgF₂ bevonat &amp; Brewster-szög (9. feladatsor 4–5.)</h3>
+      <p><strong>1. lépés:</strong> Antireflexiós réteg: λ₀ = 550 nm, n₂ (MgF₂) = 1,38, üveg n₁ = 1,8 (mindkét határfelületen sűrűbb közegről verődik vissza, így azonos fázisugrás van).</p>
+      <p><strong>2. lépés:</strong> Minimális vastagság a kioltáshoz: d = λ₀ / (4·n₂) = 550 / (4 · 1,38) ≈ 99,6 nm.</p>
+      <p><strong>3. lépés:</strong> Brewster-szög vízfelszínre (n = 1,33): tan(α_B) = 1,33 → α_B = 53,06° (a Nap látószöge a horizont felett 90° − 53,06° = 36,94°).</p>
+      <h2>4. ZH-csapdák és ellenőrzés</h2>
+      <p class="trap-p">ZH-csapda (Gyakorlás 1o!): 'Minél kisebb résen halad át a fény, annál KESKENYEBB fénynyalábot kapunk' → HAMIS! Pont fordítva: minél kisebb a rés, annál SZÉLESEBB az elhajlási kép!</p>
+      <p class="trap-p">ZH-csapda (Gyakorlás 1p!): 'Polarizált fény a természetben nem fordul elő' → HAMIS! A vízfelszínről visszavert vagy a légkörben szóródott fény természetesen polarizált (ezért működik a polárszűrős napszemüveg).</p>
+      <h3>Önellenőrző kérdés</h3>
+      <p><strong>Kérdés:</strong> Ha egy lézersugarat egyre keskenyebb résen bocsátunk át, hogyan változik a távoli ernyőn látható folt szélessége? <strong>Helyes válasz:</strong> Kiszélesedik (sin θ ≈ λ/a fordítottan arányos a rés szélességével).</p>
+      <p><strong>Magyarázat:</strong> A hullámtermészet (Huygens–Fresnel) miatt θ ~ λ/a: minél szűkebb az a rés, annál nagyobb szögben terül szét a fény.</p>
+    </article>
+    <nav class="pager" aria-label="Fejezetlapozó">
+        <a href="./opt-lencsek-lekepezes.html">← Vékony és vastag lencsék, leképezési törvény, valódi és virtuális kép</a>
+        <a href="./semi-sav-adalekolas.html">Sávszerkezet, tiszta félvezető és n/p típusú adalékolás →</a>
+    </nav>
+  </main>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (typeof window.renderMathInElement === "function") {
+        window.renderMathInElement(document.querySelector("article"), {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PN-átmenet, nyitó/záróirány, Shockley-egyenlet és egyenirányítás — Félvezetők, diódák, LED és lézer · Fizika II. ZH Olvasó</title>
+  <meta name="description" content="Félvezetők, diódák, LED és lézer: PN-átmenet, nyitó/záróirány, Shockley-egyenlet és egyenirányítás. A p és n réteg határán a szabad töltéshordozók átdiffundálnak és kiejtik egymást, egy töltéshordozó-szegény 'vámpír-zónát' (kiürített határréteget) hagyva, amely csak egy irányból nyitható át.">
+  <link rel="canonical" href="https://blockhander.hu/phy/reader/semi-pn-dioda.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&subset=latin-ext&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #0E141F;
+      --surface: #141D2B;
+      --ink: #F1F5F9;
+      --ink-2: #CBD5E1;
+      --accent: #F59E0B;
+      --accent-ink: #FCD34D;
+      --line: rgba(148, 163, 184, 0.2);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 18px;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+    header.reader-nav {
+      border-bottom: 1px solid var(--line);
+      background: #0B1018;
+      padding: 12px 20px;
+    }
+    nav.reader-links {
+      max-width: 72ch;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      font-size: 14px;
+    }
+    nav.reader-links a {
+      color: var(--accent-ink);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav.reader-links a:hover { text-decoration: underline; }
+    main {
+      max-width: 72ch;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    article {
+      display: block;
+      width: 100%;
+    }
+    h1 {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: clamp(28px, 3.6vw, 40px);
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      margin: 0 0 12px;
+      color: #F8FAFC;
+    }
+    h2 {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: 1.35rem;
+      line-height: 1.25;
+      margin: 32px 0 12px;
+      color: var(--accent-ink);
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 6px;
+    }
+    h3 {
+      font-size: 1.08rem;
+      margin: 20px 0 8px;
+      color: #7DD3FC;
+    }
+    p {
+      margin: 0 0 16px;
+      color: var(--ink);
+    }
+    p.meta-line {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 13px;
+      color: var(--ink-2);
+      margin-bottom: 22px;
+    }
+    .formula-block {
+      margin: 14px 0 18px;
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+    .trap-p {
+      padding: 12px 16px;
+      background: rgba(249, 115, 22, 0.12);
+      border-left: 3px solid #F97316;
+      border-radius: 6px;
+    }
+    .pager {
+      max-width: 72ch;
+      margin: 36px auto 0;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 15px;
+    }
+    .pager a { color: var(--accent-ink); text-decoration: none; font-weight: 600; }
+    .pager a:hover { text-decoration: underline; }
+    .katex-display { margin: 0 !important; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <header class="reader-nav">
+    <nav class="reader-links" aria-label="Olvasó navigáció">
+        <a href="../?view=tananyag&module=felvezetok&lesson=semi-pn-dioda">← Vissza az interaktív portálra</a>
+        <a href="./index.html">Teljes olvasókönyv</a>
+        <a href="./kepletek.html">Képletlap</a>
+        <a href="./kerdesek.html">25 I/H kérdés</a>
+        <a href="./feladatok.html">12 ZH feladat</a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <h1>PN-átmenet, nyitó/záróirány, Shockley-egyenlet és egyenirányítás</h1>
+      <p class="meta-line">11. Félvezetők, diódák, LED és lézer · Fizika ea. 10 · 7–10. dia &amp; 10. feladatsor 1–5.</p>
+      <p><strong>Témakör kontextus:</strong> Miért vezet a félvezető hőre vagy feszültségre egy irányban, és hogyan határozza meg a tiltott sáv szélessége a LED színét? A vegyérték- és vezetési sáv közötti tiltott sáv szélessége adja az alapvető hőmérsékleti és adalékolási tulajdonságokat; a p- és n-rétegek találkozása létrehozza a PN-átmenet egyenirányító gátját, a sávközi rekombináció pedig pontos fotonenergiájú (színű) fényt bocsát ki.</p>
+      <h2>1. Intuíció és fizikai kép</h2>
+      <p>A p és n réteg határán a szabad töltéshordozók átdiffundálnak és kiejtik egymást, egy töltéshordozó-szegény 'vámpír-zónát' (kiürített határréteget) hagyva, amely csak egy irányból nyitható át.</p>
+      <h2>2. Fizikai mechanizmus és képletlap-összefüggések</h2>
+      <p>PN-átmenetben a határrétegben rögzített pozitív (n-oldal) és negatív (p-oldal) rácsionok belső elektromos teret hoznak létre. Záróirány (− a p-re, + az n-re): a szegény zóna kiszélesedik, csak elhanyagolható I₀ záróáram folyik a letörési feszültségig (Zener-tartomány!). Nyitóirány (+ az anód/p-re, − a katód/n-re): a gát csökken, küszöbfeszültség felett (~0,7 V Si) az áram exponenciálisan nő: I_d = I₀·(e^(q·U_d / (k_B·T)) − 1). Alkalmazások: egyutas (csak félhullám) és kétutas hídegyenirányító (mindkét félhullám, két dióda esése ~1,4 V) pufferkondenzátorral, valamint Zener-diódás feszültséglimitálás (záróirányban U_Z = 5,1 V-on rögzít).</p>
+      <h2>3. Kidolgozott példák</h2>
+      <h3>Soros dióda Shockley-egyenlettel (10. feladatsor 1. feladat)</h3>
+      <p><strong>1. lépés:</strong> Adatok: I = 100 mA = 0,1 A, I₀ = 1 pA = 10⁻¹² A, R = 10 Ω, szobahőmérséklet T = 300 K (k_B·T/q ≈ 0,02585 V).</p>
+      <p><strong>2. lépés:</strong> Diódán eső nyitófeszültség: U_d = (k_B·T/q) · ln(I/I₀ + 1) ≈ 0,02585 · ln(10¹¹) ≈ 0,655 V.</p>
+      <p><strong>3. lépés:</strong> Telep EMF-je: ε = U_d + I·R = 0,655 + 0,1·10 = 1,655 V.</p>
+      <p><strong>4. lépés:</strong> Dióda egyenáramú ellenállása: R_d = U_d / I = 6,55 Ω; disszipált teljesítménye: P_d = U_d · I ≈ 65,5 mW.</p>
+      <h2>4. ZH-csapdák és ellenőrzés</h2>
+      <p class="trap-p">Zener-diódát feszültségstabilizálónak ZÁRÓIRÁNYBAN kötünk be (nyitóirányban csak ~0,7 V-on vág, záróirányban pontosan a letörési feszültségén, pl. 5,1 V-on!).</p>
+      <p class="trap-p">Pufferkondenzátor nélküli egyenirányító szaggatott félhullámokat ad; a kondenzátor feltöltődik a csúcsra és kisülve kisimítja a kimenetet.</p>
+      <h3>Önellenőrző kérdés</h3>
+      <p><strong>Kérdés:</strong> Mi történik a PN-dióda kiürített határrétegével záróirányú feszültség rákapcsolásakor? <strong>Helyes válasz:</strong> A töltéshordozó-szegény zóna kiszélesedik, és a letörésig csak parányi I₀ szivárgási áram folyik.</p>
+      <p><strong>Magyarázat:</strong> Záróirányban a külső tér elhúzza a többségi hordozókat a határtól, tovább növelve a potenciálgátat.</p>
+    </article>
+    <nav class="pager" aria-label="Fejezetlapozó">
+        <a href="./semi-sav-adalekolas.html">← Sávszerkezet, tiszta félvezető és n/p típusú adalékolás</a>
+        <a href="./semi-led-lezer-napelem.html">LED méretezése és színe, lézerdióda és fotodióda/napelem →</a>
+    </nav>
+  </main>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (typeof window.renderMathInElement === "function") {
+        window.renderMathInElement(document.querySelector("article"), {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>

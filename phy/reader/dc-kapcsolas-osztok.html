@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Soros/párhuzamos redukció, feszültségosztó és méréshatár-bővítés — Egyenáramú hálózatok és elektrotechnika · Fizika II. ZH Olvasó</title>
+  <meta name="description" content="Egyenáramú hálózatok és elektrotechnika: Soros/párhuzamos redukció, feszültségosztó és méréshatár-bővítés. Soros ágban ugyanaz az áram halad át minden elemen (mint egy csőben), ezért a feszültség oszlik meg; párhuzamos ágakon ugyanaz a feszültség esik, ezért az áram ágazik szét a nagyobb vezetőképességű út felé.">
+  <link rel="canonical" href="https://blockhander.hu/phy/reader/dc-kapcsolas-osztok.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&subset=latin-ext&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #0E141F;
+      --surface: #141D2B;
+      --ink: #F1F5F9;
+      --ink-2: #CBD5E1;
+      --accent: #F59E0B;
+      --accent-ink: #FCD34D;
+      --line: rgba(148, 163, 184, 0.2);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 18px;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+    header.reader-nav {
+      border-bottom: 1px solid var(--line);
+      background: #0B1018;
+      padding: 12px 20px;
+    }
+    nav.reader-links {
+      max-width: 72ch;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      font-size: 14px;
+    }
+    nav.reader-links a {
+      color: var(--accent-ink);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav.reader-links a:hover { text-decoration: underline; }
+    main {
+      max-width: 72ch;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    article {
+      display: block;
+      width: 100%;
+    }
+    h1 {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: clamp(28px, 3.6vw, 40px);
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      margin: 0 0 12px;
+      color: #F8FAFC;
+    }
+    h2 {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: 1.35rem;
+      line-height: 1.25;
+      margin: 32px 0 12px;
+      color: var(--accent-ink);
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 6px;
+    }
+    h3 {
+      font-size: 1.08rem;
+      margin: 20px 0 8px;
+      color: #7DD3FC;
+    }
+    p {
+      margin: 0 0 16px;
+      color: var(--ink);
+    }
+    p.meta-line {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 13px;
+      color: var(--ink-2);
+      margin-bottom: 22px;
+    }
+    .formula-block {
+      margin: 14px 0 18px;
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+    .trap-p {
+      padding: 12px 16px;
+      background: rgba(249, 115, 22, 0.12);
+      border-left: 3px solid #F97316;
+      border-radius: 6px;
+    }
+    .pager {
+      max-width: 72ch;
+      margin: 36px auto 0;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 15px;
+    }
+    .pager a { color: var(--accent-ink); text-decoration: none; font-weight: 600; }
+    .pager a:hover { text-decoration: underline; }
+    .katex-display { margin: 0 !important; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <header class="reader-nav">
+    <nav class="reader-links" aria-label="Olvasó navigáció">
+        <a href="../?view=tananyag&module=egyenaram&lesson=dc-kapcsolas-osztok">← Vissza az interaktív portálra</a>
+        <a href="./index.html">Teljes olvasókönyv</a>
+        <a href="./kepletek.html">Képletlap</a>
+        <a href="./kerdesek.html">25 I/H kérdés</a>
+        <a href="./feladatok.html">12 ZH feladat</a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <h1>Soros/párhuzamos redukció, feszültségosztó és méréshatár-bővítés</h1>
+      <p class="meta-line">06. Egyenáramú hálózatok és elektrotechnika · Fizika ea. 06 · 5. dia &amp; 6. feladatsor 1–7.</p>
+      <p><strong>Témakör kontextus:</strong> Hogyan oszlik el az áram és a feszültség bármilyen egyenáramú hálózatban az energia- és töltésmegmaradás alapján? Az Ohm-törvény a lokális anyagjellemzőt (R = U/I) adja meg, erre épül a soros/párhuzamos redukció, majd az általános hálózatokat a Kirchhoff-törvények, a szuperpozíció és a Thévenin-helyettesítés oldja meg.</p>
+      <h2>1. Intuíció és fizikai kép</h2>
+      <p>Soros ágban ugyanaz az áram halad át minden elemen (mint egy csőben), ezért a feszültség oszlik meg; párhuzamos ágakon ugyanaz a feszültség esik, ezért az áram ágazik szét a nagyobb vezetőképességű út felé.</p>
+      <h2>2. Fizikai mechanizmus és képletlap-összefüggések</h2>
+      <p>Soros kapcsolás: Re = R₁ + R₂ + ... (feszültségosztó: U_ki = U_be · R₂ / (R₁ + R₂)). Párhuzamos kapcsolás: Ge = G₁ + G₂ + ..., azaz 1/Re = 1/R₁ + 1/R₂, két ellenállásra Re = (R₁·R₂)/(R₁ + R₂). Feszültségmérő méréshatár-bővítése: a műszerrel sorba kötünk egy Re előtét-ellenállást; a megnövelt méréshatár U_max' = U_max · (Rm + Re)/Rm. Árammérőnél párhuzamos söntellenállást kötünk be. Egyenfeszültségen állandósult állapotban a kondenzátor szakadásként viselkedik (árama 0, de feszültséget tárol!).</p>
+      <h2>3. Kidolgozott példák</h2>
+      <h3>Feszültségmérő méréshatár-bővítése (6. feladatsor 6. feladat)</h3>
+      <p><strong>1. lépés:</strong> Adatok: Rm = 500 Ω, U_méréshatár = 5 V, sorba kötött Re = 10 kΩ = 10 000 Ω.</p>
+      <p><strong>2. lépés:</strong> A műszer maximális árama: I_max = 5 V / 500 Ω = 10 mA.</p>
+      <p><strong>3. lépés:</strong> Az új teljes ellenállás: R_össz = 500 + 10 000 = 10 500 Ω.</p>
+      <p><strong>4. lépés:</strong> Az új méréshatár: U_új = I_max · R_össz = 0,01 A · 10 500 Ω = 105 V (21-szeresére nő!).</p>
+      <h2>4. ZH-csapdák és ellenőrzés</h2>
+      <p class="trap-p">Ha egy ellenálláson nem folyik áram (I = 0), akkor Ohm törvénye szerint U = I·R = 0 V — a két kivezetése közötti feszültség NEM lehet bármekkora (ellentétben a szakadással / ideális kondenzátorral!).</p>
+      <p class="trap-p">Egyenáramú kondenzátor-ellenállás vegyes kapcsolásban (6. feladatsor 7. feladat) a kondenzátoron át nem folyik stacionárius áram, de az A–B pontok közötti feszültséget a kapacitásosztó és az ellenállásosztó különbsége adja!</p>
+      <h3>Önellenőrző kérdés</h3>
+      <p><strong>Kérdés:</strong> Párhuzamosan kapcsolunk két ellenállást (R₁ = 10 Ω, R₂ = 20 Ω). Mi adódik össze pontosan? <strong>Helyes válasz:</strong> A vezetőképességek (Ge = G₁ + G₂ = 0,1 S + 0,05 S = 0,15 S → Re = 6,67 Ω).</p>
+      <p><strong>Magyarázat:</strong> Párhuzamos kapcsolásnál a feszültség azonos, az áramok összeadódnak (I = I₁ + I₂), tehát I/U = G₁ + G₂ = Ge.</p>
+    </article>
+    <nav class="pager" aria-label="Fejezetlapozó">
+        <a href="./dc-ohm-teljesitmeny.html">← Áramerősség, Ohm-törvény, vezetőképesség és teljesítmény</a>
+        <a href="./dc-kirchhoff-szuperpozicio.html">Kirchhoff-törvények, szuperpozíció elve és Thévenin-helyettesítés →</a>
+    </nav>
+  </main>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (typeof window.renderMathInElement === "function") {
+        window.renderMathInElement(document.querySelector("article"), {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>

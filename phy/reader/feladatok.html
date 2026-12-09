@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kidolgozott II. ZH számítási feladatok (12 típussorozat) · Fizika II. ZH Olvasó</title>
+  <meta name="description" content="Mind a 12 típussorozat lépésről lépésre kidolgozva a képletek2 képletlappal.">
+  <link rel="canonical" href="https://blockhander.hu/phy/reader/feladatok.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&subset=latin-ext&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #0E141F;
+      --surface: #141D2B;
+      --ink: #F1F5F9;
+      --ink-2: #CBD5E1;
+      --accent: #F59E0B;
+      --accent-ink: #FCD34D;
+      --line: rgba(148, 163, 184, 0.2);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 18px;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+    header.reader-nav {
+      border-bottom: 1px solid var(--line);
+      background: #0B1018;
+      padding: 12px 20px;
+    }
+    nav.reader-links {
+      max-width: 72ch;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      font-size: 14px;
+    }
+    nav.reader-links a {
+      color: var(--accent-ink);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav.reader-links a:hover { text-decoration: underline; }
+    main {
+      max-width: 72ch;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    article {
+      display: block;
+      width: 100%;
+    }
+    h1 {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: clamp(28px, 3.6vw, 40px);
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      margin: 0 0 12px;
+      color: #F8FAFC;
+    }
+    h2 {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: 1.35rem;
+      line-height: 1.25;
+      margin: 32px 0 12px;
+      color: var(--accent-ink);
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 6px;
+    }
+    h3 {
+      font-size: 1.08rem;
+      margin: 20px 0 8px;
+      color: #7DD3FC;
+    }
+    p {
+      margin: 0 0 16px;
+      color: var(--ink);
+    }
+    p.meta-line {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 13px;
+      color: var(--ink-2);
+      margin-bottom: 22px;
+    }
+    .formula-block {
+      margin: 14px 0 18px;
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+    .trap-p {
+      padding: 12px 16px;
+      background: rgba(249, 115, 22, 0.12);
+      border-left: 3px solid #F97316;
+      border-radius: 6px;
+    }
+    .pager {
+      max-width: 72ch;
+      margin: 36px auto 0;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 15px;
+    }
+    .pager a { color: var(--accent-ink); text-decoration: none; font-weight: 600; }
+    .pager a:hover { text-decoration: underline; }
+    .katex-display { margin: 0 !important; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <header class="reader-nav">
+    <nav class="reader-links" aria-label="Olvasó navigáció">
+        <a href="../?view=feladatok">← Vissza az interaktív portálra</a>
+        <a href="./index.html">Teljes olvasókönyv</a>
+        <a href="./kepletek.html">Képletlap</a>
+        <a href="./kerdesek.html">25 I/H kérdés</a>
+        <a href="./feladatok.html">12 ZH feladat</a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <h1>Kidolgozott II. ZH számítási feladatok (12 típussorozat)</h1>
+      <p class="meta-line">12 típussorozat lépésről lépésre</p>
+      <p>Az alábbi tizenkét feladatsor a II. ZH legfontosabb számítási mintáit mutatja be az általános megoldási protokolltól a konkrét numerikus végeredményig.</p>
+      <h2>#1 · Számolja ki az ellenálláshálózat eredő ellenállását! R₁ = 5 Ω, R₂ = 45 Ω (párhuzamosan), velük sorban R₃ = 5,5 Ω, és az egész felső ággal párhuzamosan R₄ = 10 Ω.</h2>
+      <p class="meta-line">2024.12.05 ZH (B csoport) · 2. feladat · Vegyes ellenálláshálózat · Képletlap: Soros: R_e = R_a + R_b · Párhuzamos: R_e = (R_a·R_b)/(R_a + R_b)</p>
+      <p><strong>Általános lépés 1:</strong> Azonnal keresd a belső párhuzamos blokkot: R₁ ∥ R₂.</p>
+      <p><strong>Általános lépés 2:</strong> Add hozzá sorosan R₃-at (R_felső = R₁₂ + R₃).</p>
+      <p><strong>Általános lépés 3:</strong> Végül számold ki R_felső ∥ R₄ eredőjét.</p>
+      <h3>R₁ = 5 Ω, R₂ = 45 Ω, R₃ = 5,5 Ω, R₄ = 10 Ω</h3>
+      <p><strong>1. számítási lépés:</strong> R₁₂ = (5 · 45) / (5 + 45) = 225 / 50 = 4,5 Ω.</p>
+      <p><strong>2. számítási lépés:</strong> Felső ág: R_felső = R₁₂ + R₃ = 4,5 + 5,5 = 10 Ω.</p>
+      <p><strong>3. számítási lépés:</strong> Teljes eredő: R_e = R_felső ∥ R₄ = (10 · 10) / (10 + 10) = 5 Ω.</p>
+      <p><strong>Végeredmény:</strong> R_e = 5 Ω</p>
+      <p class="trap-p">Két egyforma 10 Ω-os ág párhuzamosan pontosan a fele: 5 Ω.</p>
+      <h2>#2 · Számolja ki az A–B kapcsok közötti eredő ellenállást: (10 Ω ∥ 40 Ω) sorban 22 Ω-mal, és ezzel párhuzamosan 20 Ω.</h2>
+      <p class="meta-line">Fizika 2. ZH gyakorlás · 2. feladat · Vegyes ellenálláshálózat · Képletlap: R_p = (R₁·R₂)/(R₁+R₂),  R_s = R_p + R₃</p>
+      <p><strong>Általános lépés 1:</strong> Redukáld a 10 Ω ∥ 40 Ω párhuzamos párt.</p>
+      <p><strong>Általános lépés 2:</strong> Add hozzá a soros 22 Ω-ot.</p>
+      <p><strong>Általános lépés 3:</strong> Végezd el az utolsó párhuzamosítást a 20 Ω-mal.</p>
+      <h3>10 Ω ∥ 40 Ω + 22 Ω, mindez ∥ 20 Ω</h3>
+      <p><strong>1. számítási lépés:</strong> R₁₂ = (10 · 40) / (10 + 40) = 400 / 50 = 8 Ω.</p>
+      <p><strong>2. számítási lépés:</strong> Felső ág: R_felső = 8 + 22 = 30 Ω.</p>
+      <p><strong>3. számítási lépés:</strong> Eredő: R_AB = (30 · 20) / (30 + 20) = 600 / 50 = 12 Ω.</p>
+      <p><strong>Végeredmény:</strong> R_AB = 12 Ω</p>
+      <p class="trap-p">A 20 Ω alul párhuzamosan van az egész felső 30 Ω-os ággal, ne add hozzá sorosan!</p>
+      <h2>#3 · Vegyes kapcsolás: (12 Ω ∥ 4 Ω) sorban 5 Ω-mal, U = 24 V-on (Gyak 1.); ill. (6 Ω ∥ 4 Ω) sorban 20 Ω-mal, U = 14 V-on (11. Gyak 1.). Számold ki R_e-t és a párhuzamos blokk feszültségét!</h2>
+      <p class="meta-line">Gyakorló feladatsor · 1. &amp; 11. Gyakorlás · 1. · Vegyes kapcsolás feszültségosztással · Képletlap: R_e = R_p + R_s · I = U / R_e · U_p = I · R_p</p>
+      <p><strong>Általános lépés 1:</strong> Számold ki a párhuzamos tag eredőjét (R_p).</p>
+      <p><strong>Általános lépés 2:</strong> Add hozzá a soros tagot → R_e.</p>
+      <p><strong>Általános lépés 3:</strong> Főáram I = U / R_e, majd feszültségesés U_p = I · R_p.</p>
+      <h3>12 Ω ∥ 4 Ω sorban 5 Ω-mal, U = 24 V</h3>
+      <p><strong>1. számítási lépés:</strong> R_p = (12 · 4)/(12 + 4) = 48/16 = 3 Ω.</p>
+      <p><strong>2. számítási lépés:</strong> R_e = 3 + 5 = 8 Ω.</p>
+      <p><strong>3. számítási lépés:</strong> I = 24 V / 8 Ω = 3 A → U₁₂ = I · R_p = 3 A · 3 Ω = 9 V.</p>
+      <p><strong>Végeredmény:</strong> R_e = 8 Ω, U₁₂ = 9 V</p>
+      <p class="trap-p">Párhuzamos ágakban a feszültség azonos, ezért a 12 Ω-os és a 4 Ω-os ellenálláson is 9 V esik.</p>
+      <h3>11. Gyakorlás 1.: 6 Ω ∥ 4 Ω sorban 20 Ω-mal, U = 14 V</h3>
+      <p><strong>1. számítási lépés:</strong> R_p = (6 · 4)/(6 + 4) = 2,4 Ω → R_e = 2,4 + 20 = 22,4 Ω.</p>
+      <p><strong>2. számítási lépés:</strong> I = 14 / 22,4 = 0,625 A → U₆ = 0,625 · 2,4 = 1,5 V.</p>
+      <p><strong>Végeredmény:</strong> R_e = 22,4 Ω, U₆ = 1,5 V</p>
+      <p class="trap-p">Ellenőrzés: 20 Ω-on 0,625 · 20 = 12,5 V esik; 1,5 + 12,5 = 14 V!</p>
+      <h2>#4 · Többforrásos hálózatok megoldása Kirchhoff I–II törvénnyel és a szuperpozíció elvével (2024 gyak 5/C: 16 V, 1 Ω bal; 10 V, 2 Ω jobb; 4 Ω középen · ill. Gyakorló 7. szuperpozíció).</h2>
+      <p class="meta-line">6. Egyenáram feladatok · 8–10. &amp; 2. ZH gyak 5/C · Kirchhoff-törvények és szuperpozíció · Képletlap: Kirchhoff I: ∑I = 0 · Kirchhoff II: ∑U = 0 · Ohm: U = I·R</p>
+      <p><strong>Általános lépés 1:</strong> Vedd fel a csomóponti irányokat: pl. I₁ és I₂ befelé, I₃ = I₁ + I₂ középen lefelé.</p>
+      <p><strong>Általános lépés 2:</strong> Írj 2 hurokegyenletet: bal hurok és jobb hurok.</p>
+      <p><strong>Általános lépés 3:</strong> Szuperpozíciónál külön kapcsold be U₀-t (I₀ szakadás) és külön I₀-t (U₀ rövidzár), majd add össze I₃ = I₃' + I₃''!</p>
+      <h3>Fizika 2. ZH gyak 5/C: U₁ = 16 V (1 Ω), U₂ = 10 V (2 Ω), középen R₃ = 4 Ω</h3>
+      <p><strong>1. számítási lépés:</strong> Csomópont: I₃ = I₁ + I₂.</p>
+      <p><strong>2. számítási lépés:</strong> Bal hurok: 16 − 1·I₁ − 4·I₃ = 0 → 16 − I₁ − 4(I₁ + I₂) = 0 → 5I₁ + 4I₂ = 16.</p>
+      <p><strong>3. számítási lépés:</strong> Jobb hurok: 10 − 2·I₂ − 4·I₃ = 0 → 10 − 2I₂ − 4(I₁ + I₂) = 0 → 4I₁ + 6I₂ = 10 → 2I₁ + 3I₂ = 5.</p>
+      <p><strong>4. számítási lépés:</strong> Megoldás: 15I₁ + 12I₂ = 48 és 8I₁ + 12I₂ = 20 → 7I₁ = 28 → I₁ = 4 A; I₂ = (5 − 8)/3 = −1 A; I₃ = 4 − 1 = 3 A.</p>
+      <p><strong>Végeredmény:</strong> I₁ = 4 A, I₂ = −1 A (töltődik!), I₃ = 3 A</p>
+      <p class="trap-p">A negatív I₂ előjel azt jelzi, hogy a 10 V-os forráson az áram a választott iránnyal ellentétesen (visszafelé) folyik!</p>
+      <h3>Gyakorló 7. (Szuperpozíció): U₀ = 12 V, I₀ = 6 A, R₁ = 3 Ω, R₂ = 2 Ω, R₃ = 6 Ω, R₄ = 6 Ω</h3>
+      <p><strong>1. számítási lépés:</strong> 1. lépés (csak U₀ aktív, I₀ szakadás): R₂ + R₄ = 2 + 6 = 8 Ω van párhuzamosan R₃ = 6 Ω-mal → R_p = (6·8)/14 = 24/7 Ω. Főáram I₁' = 12 / (3 + 24/7) = 84/45 = 1,867 A → U₃' = 1,867 · 24/7 = 6,4 V → I₃' = 6,4/6 = 1,067 A (lefelé).</p>
+      <p><strong>2. számítási lépés:</strong> 2. lépés (csak I₀ = 6 A aktív, U₀ rövidzár): R₁ ∥ R₃ = 3 ∥ 6 = 2 Ω; ezzel sorban R₂ = 2 Ω → felső ág 4 Ω, párhuzamosan R₄ = 6 Ω-mal. Áramosztással az ágba jutó áram: I_ág = 6 · 6/(4+6) = 3,6 A (balra). R₁ és R₃ között megoszlik: I₃'' = 3,6 · 3/(3+6) = 1,2 A (lefelé).</p>
+      <p><strong>3. számítási lépés:</strong> Összegzés: I₃ = 1,067 + 1,2 = 2,267 A (U₃ = I₃·R₃ = 13,6 V).</p>
+      <p><strong>Végeredmény:</strong> I₃ ≈ 2,27 A, U₃ = 13,6 V</p>
+      <p class="trap-p">Mindkét részáram lefelé mutat R₃-on, ezért összeadódnak!</p>
+      <h2>#5 · Homogén mágneses térben lévő áramjárta vezetőre ható erő (F = B·I·l·sin α) és adott hosszúságú vezetőből hajlított körhurok középpontjában mérhető mágneses indukció (B = μ₀I/(2R)).</h2>
+      <p class="meta-line">2024.12.05 ZH · 5. &amp; Gyak 4. &amp; 2. ZH gyak 5/A · Lorentz-erő vezetőre és körhurok mágneses tere · Képletlap: F = B·I·l·sin(α) · 2πR = l · B = μ₀·I / (2R)</p>
+      <p><strong>Általános lépés 1:</strong> Ellenőrizd a mértékegységeket: l méterben (30 cm = 0,30 m, 1 cm = 0,01 m), α fokban.</p>
+      <p><strong>Általános lépés 2:</strong> Vezetőre ható erő: F = B · I · l · sin(α).</p>
+      <p><strong>Általános lépés 3:</strong> Körhuroknál előbb 2πR = l → R = l/(2π), majd B = μ₀·I / (2R).</p>
+      <h3>2024 ZH 5.: l = 30 cm, I = 1 A, B = 0,5 T, α = 60° (a); majd körhurok középpontja (b)</h3>
+      <p><strong>1. számítási lépés:</strong> a) F = 0,5 T · 1 A · 0,30 m · sin(60°) = 0,15 · 0,866 = 0,130 N.</p>
+      <p><strong>2. számítási lépés:</strong> b) Körhurok sugara: R = 0,30 / (2π) ≈ 0,04775 m.</p>
+      <p><strong>3. számítási lépés:</strong> B_közép = (4π·10⁻⁷ · 1) / (2 · 0,04775) = 1,316·10⁻⁵ T ≈ 13,2 μT.</p>
+      <p><strong>Végeredmény:</strong> a) F = 0,130 N; b) B = 13,2 μT</p>
+      <p class="trap-p">Ne felejtsd el l-ből kiszámolni R-et (sok hallgató tévesen 0,30 m-t ír a sugár helyére)!</p>
+      <h3>2. ZH gyak 5/A: B = 1 T, I = 1 A, l = 1 cm = 0,01 m, α = 30°</h3>
+      <p><strong>1. számítási lépés:</strong> F = 1 · 1 · 0,01 · sin(30°) = 0,01 · 0,5 = 0,005 N = 5 mN.</p>
+      <p><strong>Végeredmény:</strong> F = 5 mN</p>
+      <p class="trap-p">sin(30°) = 0,5.</p>
+      <h2>#6 · Időben változó háromszögjel B(t) indukálta áram egy téglalap keretben (2×3 cm, R = 200 μΩ, B_max = 0,01 T, T/2 = 0,01 s) és elektron körpálya sugara.</h2>
+      <p class="meta-line">7. Mágnességtan feladatok · 5–7. · Faraday indukció (változó B(t)) és ciklotron sugár · Képletlap: ε = −dΦ/dt = −A·(dB/dt) · r = m_e·v / (e·B)</p>
+      <p><strong>Általános lépés 1:</strong> Számold ki a meredekséget dB/dt = ΔB/Δt.</p>
+      <p><strong>Általános lépés 2:</strong> Szorozd meg A területtel (m²-ben!) → |ε|, majd I = |ε|/R.</p>
+      <p><strong>Általános lépés 3:</strong> Elektron körpálya: q·v·B = m_e·v²/r → r = m_e·v / (e·B).</p>
+      <h3>Téglalap keret A = 6·10⁻⁴ m², R = 2·10⁻⁴ Ω, ΔB = 0,01 T / 0,01 s</h3>
+      <p><strong>1. számítási lépés:</strong> dB/dt = +1 T/s (0–0,01 s), −1 T/s (0,01–0,02 s).</p>
+      <p><strong>2. számítási lépés:</strong> |ε| = 6·10⁻⁴ · 1 = 6·10⁻⁴ V.</p>
+      <p><strong>3. számítási lépés:</strong> |I| = 6·10⁻⁴ / (2·10⁻⁴) = 3 A → ±3 A-es négyszögjel!</p>
+      <p><strong>Végeredmény:</strong> I(t) = ∓3 A szakaszonként konstans négyszögjel</p>
+      <p class="trap-p">cm² → m² átváltásnál a szorzó 10⁻⁴, nem 10⁻²!</p>
+      <h2>#7 · 230 V, 50 Hz hálózatra kötött soros RC (R = 80 Ω, |Z| = 100 Ω) vagy soros RL (R = 120 Ω, |Z| = 130 Ω) körök számítása.</h2>
+      <p class="meta-line">2. ZH gyak 5/B &amp; Gyakorló 3. &amp; 11. Gyak 3. · Soros RC és RL váltakozó áramú hálózat · Képletlap: |Z| = √(R² + X²) · X_C = 1/(ωC) · X_L = ωL · I = U/|Z| · cos φ = R/|Z|</p>
+      <p><strong>Általános lépés 1:</strong> Számold ki a reaktanciát: X = √(|Z|² − R²).</p>
+      <p><strong>Általános lépés 2:</strong> ω = 2πf = 100π ≈ 314,16 rad/s segítségével számold ki C-t vagy L-et.</p>
+      <p><strong>Általános lépés 3:</strong> I_eff = U_eff / |Z|, majd φ = arccos(R/|Z|).</p>
+      <h3>2. ZH gyak 5/B: Soros RC, R = 80 Ω, |Z| = 100 Ω, 230 V, 50 Hz</h3>
+      <p><strong>1. számítási lépés:</strong> X_C = √(100² − 80²) = 60 Ω.</p>
+      <p><strong>2. számítási lépés:</strong> C = 1 / (2π·50 · 60) ≈ 53,05 μF.</p>
+      <p><strong>3. számítási lépés:</strong> I_eff = 230 / 100 = 2,3 A.</p>
+      <p><strong>4. számítási lépés:</strong> Fáziseltolódás: cos φ = 80/100 = 0,8 → φ = −36,87° (az áram siet a feszültséghez képest).</p>
+      <p><strong>Végeredmény:</strong> X_C = 60 Ω, C ≈ 53,1 μF, I_eff = 2,3 A, φ = −36,9°</p>
+      <p class="trap-p">RC-nél az áram siet (φ &lt; 0 az impedanciában), RL-nél a feszültség siet (φ &gt; 0)!</p>
+      <h3>11. Gyakorlás 3.: Soros RL, R = 120 Ω, |Z| = 130 Ω, 230 V, 50 Hz</h3>
+      <p><strong>1. számítási lépés:</strong> X_L = √(130² − 120²) = √2500 = 50 Ω.</p>
+      <p><strong>2. számítási lépés:</strong> L = 50 / (2π·50) = 1 / (2π) ≈ 0,159 H.</p>
+      <p><strong>3. számítási lépés:</strong> I_eff = 230 / 130 ≈ 1,77 A; φ = +arccos(120/130) ≈ +22,62°.</p>
+      <p><strong>Végeredmény:</strong> X_L = 50 Ω, L ≈ 0,159 H, I_eff ≈ 1,77 A, φ ≈ +22,6°</p>
+      <p class="trap-p">50² + 120² = 130² (5–12–13 háromszög).</p>
+      <h2>#8 · C = 4,7 μF kondenzátor U₀ = 10 V, f = 1 kHz generátoron (4.); ill. RC alul- és felüláteresztő szűrő határfrekvenciája és fázistolása (7–8.).</h2>
+      <p class="meta-line">8. Váltóáram feladatok · 4., 7., 8. · Kondenzátor csúcsárama és RC alul-/felüláteresztő szűrő · Képletlap: I₀ = U₀ / X_C = ω·C·U₀ · f_h = 1 / (2π·R·C)</p>
+      <p><strong>Általános lépés 1:</strong> 4. feladat: ω = 2π·1000 rad/s, I₀ = ω · C · U₀.</p>
+      <p><strong>Általános lépés 2:</strong> Szűrőknél R = X_C adja f_h = 1/(2πRC)-t, ahol |U_ki/U_be| = 1/√2 ≈ 0,707.</p>
+      <h3>C = 4,7 μF, f = 1 kHz, U₀ = 10 V</h3>
+      <p><strong>1. számítási lépés:</strong> ω = 2π·1000 ≈ 6283,2 rad/s.</p>
+      <p><strong>2. számítási lépés:</strong> I₀ = 6283,2 · 4,7·10⁻⁶ · 10 ≈ 0,295 A = 295 mA.</p>
+      <p><strong>Végeredmény:</strong> I₀ ≈ 0,295 A (295 mA)</p>
+      <p class="trap-p">Ha a kérdés csúcsértéket kér és U₀ csúcsérték van megadva, nem kell √2-vel szorozni/osztani!</p>
+      <h2>#9 · Síkonvex (egyik oldal sík, másik R görbületű) gyűjtőlencse fókusztávolsága, képtávolság (1/f = 1/t + 1/k) és diszperziós eltérés számítása kék/vörös fényre.</h2>
+      <p class="meta-line">2024.12.05 ZH · 3. &amp; Gyakorló 6. &amp; 11. Gyak 6. · Lencsekészítők képlete, leképezés és kromatikus aberráció · Képletlap: 1/f = (n − 1)·(1/R₁ + 1/R₂) · 1/f = 1/t + 1/k</p>
+      <p><strong>Általános lépés 1:</strong> Síkonvexnél R₁ = ∞ (1/R₁ = 0), tehát f = R / (n − 1).</p>
+      <p><strong>Általános lépés 2:</strong> Leképezésnél 1/k = 1/f − 1/t.</p>
+      <p><strong>Általános lépés 3:</strong> Más színre új f' → n' = 1 + R / f'.</p>
+      <h3>2024 ZH 3.: n = 1,5, R = 20 cm, t = 50 cm; majd kék fénnyel Δf = −3 cm</h3>
+      <p><strong>1. számítási lépés:</strong> a) 1/f = (1,5 − 1)·(0 + 1/20) = 0,5/20 = 1/40 → f = 40 cm.</p>
+      <p><strong>2. számítási lépés:</strong> b) 1/k = 1/40 − 1/50 = 1/200 → k = 200 cm (valódi kép).</p>
+      <p><strong>3. számítási lépés:</strong> c) f_kék = 40 − 3 = 37 cm → n_kék = 1 + R/f_kék = 1 + 20/37 ≈ 1,541.</p>
+      <p><strong>Végeredmény:</strong> a) f = 40 cm, b) k = 200 cm, c) n_kék ≈ 1,54</p>
+      <p class="trap-p">Kék fénnyel a lencse erősebben tör, ezért f rövidebb és n nagyobb!</p>
+      <h3>Gyakorló 6.: n = 1,6, R = 15 cm, k = 40 cm; n_kék = 1,64</h3>
+      <p><strong>1. számítási lépés:</strong> a) f = 15 / (1,6 − 1) = 25 cm.</p>
+      <p><strong>2. számítási lépés:</strong> b) 1/t = 1/25 − 1/40 = (8 − 5)/200 = 3/200 → t = 66,67 cm.</p>
+      <p><strong>3. számítási lépés:</strong> c) f_kék = 15 / (1,64 − 1) = 23,44 cm → Δf = −1,56 cm.</p>
+      <p><strong>Végeredmény:</strong> a) f = 25 cm, b) t = 66,7 cm, c) Δf = −1,56 cm</p>
+      <p class="trap-p">Mindig ellenőrizd, hogy egy vagy két görbült felületű-e a lencse (bikonvexnél R₁ = R₂ = R, tehát kétszeres 2/R)!</p>
+      <h2>#10 · Vízfelszín fénytörése (n=1,33), 4 mm ablaküveg eltolása (45°), MgF₂ réteg vastagsága, Brewster-szög és lézernyaláb-bővítő lencsepár.</h2>
+      <p class="meta-line">9. Optika feladatok · 1., 2., 4., 5., 7., 8. · Snellius–Descartes, párhuzamos eltolás, antireflexió és távcső-bővítő · Képletlap: n₂/n₁ = sin α / sin β · d_min = λ₀/(4n) · tan α_B = n</p>
+      <p><strong>Általános lépés 1:</strong> Törésnél β = arcsin(sin α / n).</p>
+      <p><strong>Általános lépés 2:</strong> Ablaküveg párhuzamos eltolás: Δx = d · sin(α − β) / cos(β).</p>
+      <p><strong>Általános lépés 3:</strong> Nyalábbővítő: két konfokális lencse távolsága d = f₁ + f₂, nagyítás D₂/D₁ = f₂/f₁.</p>
+      <h3>4 mm ablaküveg (n = 1,5), α = 45°; ill. 2 mm → 5 mm lézerbővítő</h3>
+      <p><strong>1. számítási lépés:</strong> Üveg eltolás: sin β = sin(45°)/1,5 = 0,4714 → β = 28,13°. Δx = 4 mm · sin(45° − 28,13°)/cos(28,13°) ≈ 1,32 mm.</p>
+      <p><strong>2. számítási lépés:</strong> Lézernyaláb-bővítő: M = 5/2 = 2,5× → f₂ = 2,5·f₁ (pl. f₁ = 40 mm, f₂ = 100 mm), távolságuk d = f₁ + f₂ = 140 mm (Kepler-rendszer).</p>
+      <p><strong>Végeredmény:</strong> Δx ≈ 1,32 mm; konfokális lencsepár f₂/f₁ = 2,5, d = f₁+f₂</p>
+      <p class="trap-p">Nyalábbővítőnél a két lencse fókusza egybeesik (köztes valós fókuszpontban keresztezik egymást a sugarak)!</p>
+      <h2>#11 · Soros vagy párhuzamos LED-ek méretezése előtét-ellenállással: R, P_R, hatásfok η, és a LED színe a nyitófeszültségből.</h2>
+      <p class="meta-line">2024.12.05 ZH · 4. &amp; 2. ZH gyak 4. &amp; Gyakorló 5. · LED szalag és áramkorlátozó előtét-ellenállás méretezése · Képletlap: R = (U_táp − U_LED) / I_össz · P_R = I²·R · η = U_LED / U_táp · E_f [eV] ≈ 1240 / λ [nm]</p>
+      <p><strong>Általános lépés 1:</strong> SOROS LED-ek: feszültség összeadódik (U_LED = N·U_f), áram változatlan (I_össz = I_LED).</p>
+      <p><strong>Általános lépés 2:</strong> PÁRHUZAMOS LED-ek: feszültség marad U_f, áramok összeadódnak (I_össz = N·I_LED).</p>
+      <p><strong>Általános lépés 3:</strong> R = (U_táp − U_LED) / I_össz; hatásfok η = (U_LED·I) / (U_táp·I) = U_LED / U_táp.</p>
+      <h3>2. ZH gyak 4.: U = 24 V, 3 soros LED (U_f = 2,4 V, I = 240 mA)</h3>
+      <p><strong>1. számítási lépés:</strong> a) U_LED = 3 · 2,4 = 7,2 V → U_R = 24 − 7,2 = 16,8 V → R = 16,8 / 0,240 = 70 Ω.</p>
+      <p><strong>2. számítási lépés:</strong> b) P_R = 0,24² · 70 = 4,032 W.</p>
+      <p><strong>3. számítási lépés:</strong> c) η = 7,2 / 24 = 30%.</p>
+      <p><strong>4. számítási lépés:</strong> d) U_f = 2,4 V → λ ≈ 1240 / 2,4 ≈ 517 nm (zöld színű fény).</p>
+      <p><strong>Végeredmény:</strong> a) 70 Ω, b) 4,03 W, c) 30%, d) ~517 nm (zöld)</p>
+      <p class="trap-p">Párhuzamos LED-eknél (Gyakorló 5: 4 párhuzamos LED, U = 9 V, U_f = 2 V, I = 20 mA) I_össz = 4·20 = 80 mA, R = (9−2)/0,08 = 87,5 Ω, η = 2/9 = 22,2%!</p>
+      <h2>#12 · Ideális dióda nyitófeszültségének számolása (I = 100 mA, I₀ = 1 pA), Zener-limiter teljesítménye (U_be = 6 V, U_Z = 5,1 V, R = 1 Ω) és LED nyitófeszültség vs hullámhossz.</h2>
+      <p class="meta-line">10. Félvezető feladatok · 1., 5., 7. · Shockley-egyenlet, Zener-limitálás és LED hullámhossz · Képletlap: I_d = I₀·(exp(qU_d/(k_B·T)) − 1) · E_f = h·c / λ</p>
+      <p><strong>Általános lépés 1:</strong> Shockley átrendezése: U_d = (k_B·T/q) · ln(I/I₀ + 1), ahol T = 300 K-re k_B·T/q = 0,02585 V.</p>
+      <p><strong>Általános lépés 2:</strong> Zenernél ha U_be &gt; U_Z, a Zeneren max U_Z = 5,1 V esik, az áram I_max = (U₀ − U_Z)/R, P_max = U_Z·I_max.</p>
+      <p><strong>Általános lépés 3:</strong> LED: λ = hc / E_f, ahol h = 4,1357·10⁻¹⁵ eVs a képletlapon!</p>
+      <h3>10. feladatsor 5. &amp; 7.: Zener 6 V csúcs, U_Z = 5,1 V, R = 1 Ω; ill. 1,9 V és 450 nm LED</h3>
+      <p><strong>1. számítási lépés:</strong> Zener csúcsban: U_R = 6,0 − 5,1 = 0,9 V → I_max = 0,9 V / 1 Ω = 0,9 A → P_Z,max = 5,1 V · 0,9 A = 4,59 W.</p>
+      <p><strong>2. számítási lépés:</strong> 1,9 V LED: λ ≈ (4,1357·10⁻¹⁵ · 3·10⁸) / 1,9 ≈ 653 nm (vörös). 450 nm kék LED: E_f ≈ 2,76 eV → U_nyitó ≈ 2,75–3,0 V.</p>
+      <p><strong>Végeredmény:</strong> P_Z,max = 4,59 W; 1,9 V → ~653 nm (vörös); 450 nm → ~2,76 V</p>
+      <p class="trap-p">A Zener-dióda teljesítménye az aktuális rajta eső feszültség (5,1 V) és áram (0,9 A) szorzata!</p>
+    </article>
+    <nav class="pager" aria-label="Fejezetlapozó">
+        <a href="./kerdesek.html">← 25 I/H kérdés</a>
+        <a href="./index.html">Teljes olvasókönyv →</a>
+    </nav>
+  </main>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (typeof window.renderMathInElement === "function") {
+        window.renderMathInElement(document.querySelector("article"), {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>
