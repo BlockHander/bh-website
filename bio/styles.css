@@ -2357,6 +2357,24 @@ dialog::backdrop {
 .reader-toggle-btn {
   white-space: nowrap;
 }
+@media (max-width: 820px) {
+  .reader-toggle-btn {
+    display: none;
+  }
+}
+@media (max-width: 1380px) {
+  .search-shell {
+    width: 136px;
+    min-width: 96px;
+  }
+  .main-nav {
+    gap: 2px;
+  }
+  .nav-btn {
+    padding: 6px 8px;
+    font-size: 0.85rem;
+  }
+}
 .reader-bar {
   display: flex;
   flex-wrap: wrap;
