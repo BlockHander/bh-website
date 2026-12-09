@@ -2352,3 +2352,92 @@ dialog::backdrop {
     color: #0F172A;
   }
 }
+
+/* ========================================================= Reader Mode (content-only) */
+.reader-toggle-btn {
+  white-space: nowrap;
+}
+.reader-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 16px;
+  padding: 12px 0 16px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+.reader-bar[hidden] {
+  display: none;
+}
+.reader-bar-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.reader-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--teal-deep);
+  background: var(--teal-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+.reader-crumb {
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+}
+.reader-bar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+body.is-reader-mode {
+  background: #FFFFFF;
+}
+body.is-reader-mode .topbar,
+body.is-reader-mode .site-footer,
+body.is-reader-mode #initial-hero,
+body.is-reader-mode .reader-hide,
+body.is-reader-mode .module-q-block,
+body.is-reader-mode .detail-jump-strip {
+  display: none !important;
+}
+body.is-reader-mode .app-shell {
+  max-width: 74ch;
+  margin: 0 auto;
+  padding: 20px 20px 80px;
+}
+body.is-reader-mode .beat-lab-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+body.is-reader-mode .lesson-article {
+  font-size: 1.0625rem;
+  line-height: 1.72;
+}
+body.is-reader-mode .detail-flow,
+body.is-reader-mode .beat-mechanism,
+body.is-reader-mode .beat-intuition {
+  max-width: 68ch;
+}
+
+@media print {
+  .topbar,
+  .site-footer,
+  #initial-hero,
+  .reader-bar,
+  .reader-hide,
+  .module-q-block,
+  .detail-jump-strip {
+    display: none !important;
+  }
+  .app-shell {
+    max-width: 100%;
+    padding: 0;
+  }
+}

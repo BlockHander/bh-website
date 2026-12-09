@@ -338,7 +338,8 @@ function readUrlState() {
     qConf: sp.get("conf") || "all",
     tModule: sp.get("tmod") || "all",
     fTopic: sp.get("ftopic") || "all",
-    fOverlapOnly: sp.get("overlap") === "1"
+    fOverlapOnly: sp.get("overlap") === "1",
+    readerMode: sp.get("reader") === "1"
   };
 }
 
@@ -371,6 +372,7 @@ function syncUrl() {
   }
   if (appState.q.trim()) sp.set("q", appState.q.trim());
   if (appState.emptyFlag) sp.set("state", "empty");
+  if (appState.readerMode) sp.set("reader", "1");
   const qs = sp.toString();
   const nextUrl = qs ? `?${qs}` : window.location.pathname;
   history.replaceState(null, "", nextUrl);
@@ -402,8 +404,27 @@ function showToast(msg, undoLabel, onUndo) {
 
 /* ========================================================= Topbar, Header Mastery & Modals */
 function updateChrome() {
+  document.body.classList.toggle("is-reader-mode", Boolean(appState.readerMode));
+  const readerBar = document.getElementById("reader-bar");
+  if (readerBar) readerBar.hidden = !appState.readerMode;
+  const readerBtn = document.getElementById("reader-mode-btn");
+  if (readerBtn) {
+    readerBtn.setAttribute("aria-pressed", appState.readerMode ? "true" : "false");
+    readerBtn.textContent = appState.readerMode ? "Teljes nézet" : "Olvasó mód";
+  }
+  const sheetReaderBtn = document.getElementById("sheet-reader-btn");
+  if (sheetReaderBtn) {
+    sheetReaderBtn.textContent = appState.readerMode ? "Kilépés az olvasó módból" : "Olvasó mód (csak a tananyag)";
+  }
+  const readerCrumb = document.getElementById("reader-crumb");
+  if (readerCrumb) {
+    const rm = MODULES.find((m) => m.id === appState.moduleId);
+    const rl = rm?.lessons.find((l) => l.id === appState.lessonId);
+    readerCrumb.textContent = appState.view === "tananyag" && rm && rl ? `${rm.code}. ${rm.title} · ${rl.title}` : "Csak a tananyag tartalma";
+  }
+
   const hero = document.getElementById("initial-hero");
-  if (hero) hero.hidden = appState.view !== "tananyag" || appState.emptyFlag || Boolean(appState.q.trim());
+  if (hero) hero.hidden = appState.readerMode || appState.view !== "tananyag" || appState.emptyFlag || Boolean(appState.q.trim());
 
   document.querySelectorAll("[data-nav-view]").forEach((btn) => {
     const active = btn.dataset.navView === appState.view && !appState.emptyFlag && !appState.q.trim();
@@ -691,7 +712,7 @@ function renderTananyagView(root) {
   const modIdx = MODULES.findIndex((m) => m.id === activeMod.id);
 
   // 1. 8-Module Syllabus Index
-  const syllabusSec = el("section", { className: "syllabus-section", "aria-label": "Nyolc szerves kémiai modul" }, [
+  const syllabusSec = el("section", { className: "syllabus-section reader-hide", "aria-label": "Nyolc szerves kémiai modul" }, [
     el("div", { className: "section-header" }, [
       el("div", {}, [
         el("h2", { textContent: "A nyolc modul felépítése" }),
@@ -745,7 +766,7 @@ function renderTananyagView(root) {
   const reader = el("section", { className: "module-reader", id: "lesson-reader", "aria-label": `${activeMod.title} leckék` });
 
   // Module Banner
-  const banner = el("div", { className: "module-banner" }, [
+  const banner = el("div", { className: "module-banner reader-hide" }, [
     el("div", { className: "module-banner-top" }, [
       el("span", { className: "module-kicker", textContent: `${activeMod.code}. modul · ${activeMod.sourceSlides}` }),
       el("button", {
@@ -855,7 +876,7 @@ function renderTananyagView(root) {
       el("span", { textContent: "Interaktív labor és kidolgozott példák" })
     ]),
     el("div", { className: "beat-lab-grid" }, [
-      el("div", { className: "lab-stage" }, [
+      el("div", { className: "lab-stage reader-hide" }, [
         el("div", { className: "lab-stage-head" }, [
           el("h4", { className: "lab-stage-title", textContent: matchedLabMeta.title }),
           el("button", {
@@ -889,7 +910,7 @@ function renderTananyagView(root) {
   const savedChoice = progress.socraticAnswers[activeLesson.id];
   const sc = activeLesson.socraticCheck;
 
-  const quizBox = el("div", { className: "socratic-box" }, [
+  const quizBox = el("div", { className: "socratic-box reader-hide" }, [
     el("h4", { textContent: "Szókratészi ellenőrző" }),
     el("p", { className: "socratic-prompt" }, renderRichText(sc.prompt)),
     el(
@@ -1057,13 +1078,13 @@ function renderTananyagView(root) {
     detailBeat,
     beat3,
     beat4,
-    el("div", { className: "lesson-nav-footer" }, [prevBtn, nextBtn])
+    el("div", { className: "lesson-nav-footer reader-hide" }, [prevBtn, nextBtn])
   ]);
 
-  reader.append(banner, el("div", { className: "lesson-bar" }, [lessonTabs]), article);
+  reader.append(banner, el("div", { className: "lesson-bar reader-hide" }, [lessonTabs]), article);
 
   // 3. Complete 15 Lecture Videos Directory
-  const videoSec = el("section", { "aria-label": "Mind a 15 előadásvideó" }, [
+  const videoSec = el("section", { className: "reader-hide", "aria-label": "Mind a 15 előadásvideó" }, [
     el("hr", { className: "section-rule" }),
     el("div", { className: "section-header" }, [
       el("div", {}, [
@@ -1794,9 +1815,51 @@ function initEvents() {
   });
   document.getElementById("progress-close")?.addEventListener("click", () => progDlg?.close());
 
-  // Keyboard shortcuts (Ctrl+K / Cmd+K or / outside inputs)
+  // Reader mode controls
+  function setReaderMode(on) {
+    appState.readerMode = Boolean(on);
+    syncUrl();
+    renderApp();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  document.getElementById("reader-mode-btn")?.addEventListener("click", () => setReaderMode(!appState.readerMode));
+  document.getElementById("reader-exit-btn")?.addEventListener("click", () => setReaderMode(false));
+  document.getElementById("sheet-reader-btn")?.addEventListener("click", () => {
+    mobMenu?.close();
+    setReaderMode(!appState.readerMode);
+  });
+  function stepLessonInReader(delta) {
+    const mod = MODULES.find((m) => m.id === appState.moduleId) || MODULES[0];
+    const idx = mod.lessons.findIndex((l) => l.id === appState.lessonId);
+    const modIdx = MODULES.findIndex((m) => m.id === mod.id);
+    if (delta < 0) {
+      if (idx > 0) appState.lessonId = mod.lessons[idx - 1].id;
+      else if (modIdx > 0) {
+        const pm = MODULES[modIdx - 1];
+        appState.moduleId = pm.id;
+        appState.lessonId = pm.lessons[pm.lessons.length - 1].id;
+      }
+    } else {
+      if (idx < mod.lessons.length - 1) appState.lessonId = mod.lessons[idx + 1].id;
+      else if (modIdx < MODULES.length - 1) {
+        const nm = MODULES[modIdx + 1];
+        appState.moduleId = nm.id;
+        appState.lessonId = nm.lessons[0].id;
+      }
+    }
+    appState.view = "tananyag";
+    syncUrl();
+    renderApp();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  document.getElementById("reader-prev-btn")?.addEventListener("click", () => stepLessonInReader(-1));
+  document.getElementById("reader-next-btn")?.addEventListener("click", () => stepLessonInReader(1));
+
+  // Keyboard shortcuts (Ctrl+K / Cmd+K or / outside inputs, Esc exits reader mode)
   window.addEventListener("keydown", (e) => {
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+    if (e.key === "Escape" && appState.readerMode && !document.querySelector("dialog[open]")) {
+      setReaderMode(false);
+    } else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
       e.preventDefault();
       const desk = document.getElementById("global-search");
       if (desk && desk.offsetParent !== null) {

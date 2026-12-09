@@ -69,6 +69,10 @@
           </svg>
         </button>
 
+        <button type="button" id="reader-mode-btn" class="btn-secondary btn-sm reader-toggle-btn" aria-pressed="false" title="Zavartalan olvasó mód (csak a tananyag)">
+          Olvasó mód
+        </button>
+
         <button type="button" id="mastery-btn" class="mastery-btn" aria-haspopup="dialog" aria-controls="progress-dialog">
           <span class="mastery-dot" aria-hidden="true"></span>
           <span id="mastery-summary">0% kész</span>
@@ -90,6 +94,18 @@
   </header>
 
   <main id="main-content" class="app-shell">
+    <div id="reader-bar" class="reader-bar" hidden>
+      <div class="reader-bar-meta">
+        <span class="reader-badge">Olvasó mód</span>
+        <span id="reader-crumb" class="reader-crumb"></span>
+      </div>
+      <div class="reader-bar-actions">
+        <button type="button" id="reader-prev-btn" class="btn-secondary btn-sm">Előző lecke</button>
+        <button type="button" id="reader-next-btn" class="btn-secondary btn-sm">Következő lecke</button>
+        <button type="button" id="reader-exit-btn" class="btn-primary btn-sm">Kilépés (Esc)</button>
+      </div>
+    </div>
+
     <section class="hero-band" id="initial-hero" aria-label="Bevezető áttekintés">
       <div class="hero-inner">
         <div class="hero-copy">
@@ -185,6 +201,7 @@
       <button type="button" class="sheet-nav-btn" data-nav-view="feladatok">22 NagyZH Feladat</button>
       <button type="button" class="sheet-nav-btn" data-nav-view="laborok">7 Interaktív Labor</button>
       <button type="button" class="sheet-nav-btn" data-nav-view="alapok">Alapok (52 db 1. ZH)</button>
+      <button type="button" id="sheet-reader-btn" class="sheet-nav-btn">Olvasó mód (csak a tananyag)</button>
       <button type="button" id="sheet-progress-btn" class="sheet-nav-btn">Haladásom (0% kész)</button>
     </nav>
     <div class="sheet-modules" id="sheet-modules"></div>
