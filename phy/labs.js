@@ -17,46 +17,46 @@ export function mountHeroSpecimen(container, onOpenLab) {
     });
     if (mode === "dc") {
       stage.innerHTML = `<svg class="specimen-svg" viewBox="0 0 320 148" width="320" height="148" role="img" aria-label="2024 ZH ellenálláshálózat">
-        <line x1="24" y1="74" x2="68" y2="74" stroke="#0F172A" stroke-width="2"/>
-        <circle cx="24" cy="74" r="3.5" fill="#0D6E6E"/>
-        <path d="M68 74 L68 38 L92 38 M152 38 L178 38 L178 74" fill="none" stroke="#0F172A" stroke-width="1.8"/>
-        <path d="M68 74 L92 74 M152 74 L178 74" fill="none" stroke="#0F172A" stroke-width="1.8"/>
-        <rect x="92" y="28" width="60" height="20" rx="3" fill="#E6F4F4" stroke="#0D6E6E" stroke-width="1.6"/>
-        <text x="122" y="42" text-anchor="middle" font-size="11" font-family="ui-monospace, monospace" fill="#084C4C">R1=5Ω</text>
-        <rect x="92" y="64" width="60" height="20" rx="3" fill="#E6F4F4" stroke="#0D6E6E" stroke-width="1.6"/>
-        <text x="122" y="78" text-anchor="middle" font-size="11" font-family="ui-monospace, monospace" fill="#084C4C">R2=45Ω</text>
-        <line x1="178" y1="56" x2="198" y2="56" stroke="#0F172A" stroke-width="1.8"/>
-        <rect x="198" y="46" width="62" height="20" rx="3" fill="#EAF0FF" stroke="#1D4ED8" stroke-width="1.6"/>
-        <text x="229" y="60" text-anchor="middle" font-size="11" font-family="ui-monospace, monospace" fill="#1E3A8A">R3=5.5Ω</text>
-        <path d="M260 56 L282 56 L282 114 L204 114 M136 114 L46 114 L46 74" fill="none" stroke="#0F172A" stroke-width="1.8"/>
-        <rect x="136" y="104" width="68" height="20" rx="3" fill="#FFF4ED" stroke="#9A3412" stroke-width="1.6"/>
-        <text x="170" y="118" text-anchor="middle" font-size="11" font-family="ui-monospace, monospace" fill="#9A3412">R4=10Ω</text>
-        <line x1="282" y1="74" x2="300" y2="74" stroke="#0F172A" stroke-width="2"/>
-        <circle cx="300" cy="74" r="3.5" fill="#0D6E6E"/>
+        <line x1="24" y1="74" x2="68" y2="74" stroke="#E2E8F0" stroke-width="2"/>
+        <circle cx="24" cy="74" r="3.5" fill="#F59E0B"/>
+        <path d="M68 74 L68 38 L92 38 M152 38 L178 38 L178 74" fill="none" stroke="#E2E8F0" stroke-width="1.8"/>
+        <path d="M68 74 L92 74 M152 74 L178 74" fill="none" stroke="#E2E8F0" stroke-width="1.8"/>
+        <rect x="92" y="28" width="60" height="20" rx="3" fill="#172436" stroke="#F59E0B" stroke-width="1.6"/>
+        <text x="122" y="42" text-anchor="middle" font-size="11" font-family="ui-monospace, monospace" fill="#FCD34D">R1=5Ω</text>
+        <rect x="92" y="64" width="60" height="20" rx="3" fill="#172436" stroke="#F59E0B" stroke-width="1.6"/>
+        <text x="122" y="78" text-anchor="middle" font-size="11" font-family="ui-monospace, monospace" fill="#FCD34D">R2=45Ω</text>
+        <line x1="178" y1="56" x2="198" y2="56" stroke="#E2E8F0" stroke-width="1.8"/>
+        <rect x="198" y="46" width="62" height="20" rx="3" fill="#13263A" stroke="#38BDF8" stroke-width="1.6"/>
+        <text x="229" y="60" text-anchor="middle" font-size="11" font-family="ui-monospace, monospace" fill="#7DD3FC">R3=5.5Ω</text>
+        <path d="M260 56 L282 56 L282 114 L204 114 M136 114 L46 114 L46 74" fill="none" stroke="#E2E8F0" stroke-width="1.8"/>
+        <rect x="136" y="104" width="68" height="20" rx="3" fill="#2A1B14" stroke="#FB923C" stroke-width="1.6"/>
+        <text x="170" y="118" text-anchor="middle" font-size="11" font-family="ui-monospace, monospace" fill="#FDBA74">R4=10Ω</text>
+        <line x1="282" y1="74" x2="300" y2="74" stroke="#E2E8F0" stroke-width="2"/>
+        <circle cx="300" cy="74" r="3.5" fill="#F59E0B"/>
       </svg>`;
       caption.textContent = "R_e = 5 Ω · (5 ∥ 45 + 5,5) ∥ 10";
     } else if (mode === "rlc") {
       stage.innerHTML = `<svg class="specimen-svg" viewBox="0 0 320 148" width="320" height="148" role="img" aria-label="Soros RLC fázisdiagram">
-        <line x1="60" y1="126" x2="290" y2="126" stroke="#94A3B8" stroke-width="1.2"/>
-        <line x1="60" y1="14" x2="60" y2="134" stroke="#94A3B8" stroke-width="1.2"/>
-        <line x1="60" y1="126" x2="220" y2="126" stroke="#0D6E6E" stroke-width="3"/>
-        <line x1="220" y1="126" x2="220" y2="36" stroke="#1D4ED8" stroke-width="2.5"/>
-        <line x1="60" y1="126" x2="220" y2="36" stroke="#9A3412" stroke-width="2.5" stroke-dasharray="5 3"/>
-        <text x="140" y="141" text-anchor="middle" font-size="11" font-family="ui-monospace, monospace" fill="#084C4C">R = 80 Ω</text>
-        <text x="228" y="84" font-size="11" font-family="ui-monospace, monospace" fill="#1E3A8A">X = 60 Ω</text>
-        <text x="132" y="68" font-size="11" font-family="ui-monospace, monospace" fill="#9A3412">|Z| = 100 Ω</text>
+        <line x1="60" y1="126" x2="290" y2="126" stroke="#64748B" stroke-width="1.2"/>
+        <line x1="60" y1="14" x2="60" y2="134" stroke="#64748B" stroke-width="1.2"/>
+        <line x1="60" y1="126" x2="220" y2="126" stroke="#F59E0B" stroke-width="3"/>
+        <line x1="220" y1="126" x2="220" y2="36" stroke="#38BDF8" stroke-width="2.5"/>
+        <line x1="60" y1="126" x2="220" y2="36" stroke="#FDBA74" stroke-width="2.5" stroke-dasharray="5 3"/>
+        <text x="140" y="141" text-anchor="middle" font-size="11" font-family="ui-monospace, monospace" fill="#FCD34D">R = 80 Ω</text>
+        <text x="228" y="84" font-size="11" font-family="ui-monospace, monospace" fill="#7DD3FC">X = 60 Ω</text>
+        <text x="132" y="68" font-size="11" font-family="ui-monospace, monospace" fill="#FDBA74">|Z| = 100 Ω</text>
       </svg>`;
       caption.textContent = "|Z| = √(R² + (X_L − X_C)²) = 100 Ω · φ = 36,9°";
     } else {
       stage.innerHTML = `<svg class="specimen-svg" viewBox="0 0 320 148" width="320" height="148" role="img" aria-label="Gyűjtőlencse sugármenet">
-        <line x1="16" y1="74" x2="304" y2="74" stroke="#94A3B8" stroke-width="1.2"/>
-        <ellipse cx="160" cy="74" rx="8" ry="52" fill="#E6F4F4" stroke="#0D6E6E" stroke-width="2"/>
-        <circle cx="110" cy="74" r="3" fill="#1D4ED8"/><text x="110" y="90" text-anchor="middle" font-size="10" fill="#1E3A8A">F</text>
-        <circle cx="210" cy="74" r="3" fill="#1D4ED8"/><text x="210" y="90" text-anchor="middle" font-size="10" fill="#1E3A8A">F'</text>
-        <line x1="56" y1="74" x2="56" y2="36" stroke="#0F172A" stroke-width="2.5"/>
-        <polyline points="56,36 160,36 264,112" fill="none" stroke="#9A3412" stroke-width="1.8"/>
-        <line x1="56" y1="36" x2="264" y2="112" stroke="#1D4ED8" stroke-width="1.6"/>
-        <line x1="264" y1="74" x2="264" y2="112" stroke="#0D6E6E" stroke-width="2.5"/>
+        <line x1="16" y1="74" x2="304" y2="74" stroke="#64748B" stroke-width="1.2"/>
+        <ellipse cx="160" cy="74" rx="8" ry="52" fill="rgba(56, 189, 248, 0.18)" stroke="#38BDF8" stroke-width="2"/>
+        <circle cx="110" cy="74" r="3" fill="#38BDF8"/><text x="110" y="90" text-anchor="middle" font-size="10" fill="#7DD3FC">F</text>
+        <circle cx="210" cy="74" r="3" fill="#38BDF8"/><text x="210" y="90" text-anchor="middle" font-size="10" fill="#7DD3FC">F'</text>
+        <line x1="56" y1="74" x2="56" y2="36" stroke="#F1F5F9" stroke-width="2.5"/>
+        <polyline points="56,36 160,36 264,112" fill="none" stroke="#F59E0B" stroke-width="1.8"/>
+        <line x1="56" y1="36" x2="264" y2="112" stroke="#38BDF8" stroke-width="1.6"/>
+        <line x1="264" y1="74" x2="264" y2="112" stroke="#F59E0B" stroke-width="2.5"/>
       </svg>`;
       caption.textContent = "1/f = 1/t + 1/k · t > f → valódi, fordított kép";
     }
@@ -157,10 +157,10 @@ export function mountLab(container, labId) {
       const x2 = 160 + Math.cos(rad) * 80;
       const y2 = 70 - Math.sin(rad) * 55;
       svgBox.innerHTML = `<svg viewBox="0 0 320 110" width="320" height="110" class="lab-svg" role="img" aria-label="Mágneses tér és vezető">
-        <line x1="30" y1="70" x2="290" y2="70" stroke="#1D4ED8" stroke-width="1.6" stroke-dasharray="4 3"/>
-        <text x="275" y="84" font-size="11" fill="#1E3A8A">B</text>
-        <line x1="160" y1="70" x2="${x2}" y2="${y2}" stroke="#0D6E6E" stroke-width="3.5" stroke-linecap="round"/>
-        <text x="${x2 + 8}" y="${y2}" font-size="11" fill="#084C4C">I (${alpha}°)</text>
+        <line x1="30" y1="70" x2="290" y2="70" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="4 3"/>
+        <text x="275" y="84" font-size="11" fill="#7DD3FC">B</text>
+        <line x1="160" y1="70" x2="${x2}" y2="${y2}" stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round"/>
+        <text x="${x2 + 8}" y="${y2}" font-size="11" fill="#FCD34D">I (${alpha}°)</text>
       </svg>`;
       out.innerHTML = `<p class="mono-tag">Lorentz-erő F = B·I·l·sin(α) = <strong>${num(F, 4)} N</strong></p>
         <p class="lab-note">Ha ebből a l = ${lCm} cm-es drótból körhurkot hajlítunk: sugár R = l/(2π) = ${num(R * 100, 2)} cm → körhurok középpontján B = μ₀I/(2R) = <strong>${(B_loop * 1e6).toFixed(2)} μT</strong>.</p>`;
@@ -282,7 +282,7 @@ export function mountLab(container, labId) {
     const lamNm = Math.round(1240 / uf);
     const color = lamNm > 620 ? "vörös" : lamNm > 585 ? "narancs/sárga" : lamNm > 500 ? "zöld" : "kék/ibolya";
     if (uRes <= 0) {
-      out.innerHTML = `<p class="mono-tag" style="color:#9A3412">A tápfeszültség (${uSup} V) kisebb vagy egyenlő a LED nyitófeszültségével (${num(uLed)} V) — a LED-ek nem nyitnak ki!</p>`;
+      out.innerHTML = `<p class="mono-tag" style="color:#FDBA74">A tápfeszültség (${uSup} V) kisebb vagy egyenlő a LED nyitófeszültségével (${num(uLed)} V) — a LED-ek nem nyitnak ki!</p>`;
       return;
     }
     const R = uRes / iTotA;
