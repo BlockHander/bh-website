@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fizikai alapismeretek II. ZH · Elektrotechnika, Optika, Félvezetők</title>
+  <meta name="description" content="Első elvekből és a hivatalos képletlapból (képletek2) felépített magyar Fizika II. ZH felkészítő: 5 modul, 15 mély lecke, 5 élő szimulátor, 25 igaz/hamis és kidolgozott ZH-feladatok.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="hu_HU">
+  <meta property="og:title" content="Fizikai alapismeretek · II. ZH felkészítő">
+  <meta property="og:description" content="Egyenáram, Mágnesség, Váltakozó áram, Optika, Félvezetők · Képletlap-magyarázó és élő laborok.">
+  <meta property="og:image" content="./og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=Source+Serif+4:wght@700&subset=latin-ext&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" id="katex-auto-render"></script>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Ugrás a tananyaghoz</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="?view=tananyag" data-nav-view="tananyag" aria-label="Fizika II. ZH kezdőlap">
+        <svg class="brand-svg" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+          <path d="M3 16 L7.5 16 L10 10 L13.5 22 L17 10 L20.5 22 L23 16 L29 16" fill="none" stroke="#0D6E6E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="26" cy="8" r="2.6" fill="#1D4ED8"/>
+        </svg>
+        <span class="brand-text">Fizika II.</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Fő navigáció">
+        <button type="button" class="nav-btn is-active" data-nav-view="tananyag" aria-current="page">
+          <span>Tananyag</span><span class="nav-count">5</span>
+        </button>
+        <button type="button" class="nav-btn" data-nav-view="kepletek">
+          <span>Képletlap</span><span class="nav-count">7</span>
+        </button>
+        <button type="button" class="nav-btn" data-nav-view="kerdesek">
+          <span>Igaz / Hamis</span><span class="nav-count">25</span>
+        </button>
+        <button type="button" class="nav-btn" data-nav-view="feladatok">
+          <span>ZH Feladatok</span><span class="nav-count">12</span>
+        </button>
+        <button type="button" class="nav-btn" data-nav-view="laborok">
+          <span>Laborok</span><span class="nav-count">5</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="search-shell">
+          <label class="sr-only" for="global-search">Keresés a tananyagban</label>
+          <input id="global-search" class="search-input" type="search" placeholder="Keresés (pl. RLC, Snellius, LED)..." autocomplete="off" spellcheck="false">
+          <span class="kbd-hint" aria-hidden="true">Ctrl+K</span>
+        </div>
+
+        <button type="button" id="mobile-search-btn" class="icon-btn mobile-only" aria-label="Keresés megnyitása" aria-expanded="false">
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <circle cx="8.5" cy="8.5" r="5.5"/>
+            <path d="M13 13l4.5 4.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <button type="button" id="reader-mode-btn" class="btn-secondary btn-sm reader-toggle-btn" aria-pressed="false" title="Zavartalan olvasó mód (csak a tananyag)">
+          Olvasó mód
+        </button>
+
+        <button type="button" id="mastery-btn" class="mastery-btn" aria-haspopup="dialog" aria-controls="progress-dialog">
+          <span class="mastery-dot" aria-hidden="true"></span>
+          <span id="mastery-summary">0% kész</span>
+        </button>
+
+        <button type="button" id="mobile-menu-btn" class="menu-btn mobile-only" aria-haspopup="dialog" aria-controls="mobile-menu">
+          Menü
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-search-drawer" class="mobile-search-drawer" hidden>
+      <div class="mobile-search-inner">
+        <label class="sr-only" for="mobile-search-input">Keresés</label>
+        <input id="mobile-search-input" class="search-input-mobile" type="search" placeholder="Keresés modulokra, képletekre, feladatokra..." autocomplete="off" spellcheck="false">
+        <button type="button" id="mobile-search-close" class="btn-ghost">Bezárás</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="app-shell">
+    <div id="reader-bar" class="reader-bar" hidden>
+      <div class="reader-bar-meta">
+        <span class="reader-badge">Olvasó mód</span>
+        <span id="reader-crumb" class="reader-crumb"></span>
+      </div>
+      <div class="reader-bar-actions">
+        <button type="button" id="reader-prev-btn" class="btn-secondary btn-sm">Előző lecke</button>
+        <button type="button" id="reader-next-btn" class="btn-secondary btn-sm">Következő lecke</button>
+        <button type="button" id="reader-exit-btn" class="btn-primary btn-sm">Kilépés (Esc)</button>
+      </div>
+    </div>
+
+    <section class="hero-band" id="initial-hero" aria-label="Bevezető áttekintés">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="hero-course">Fizikai alapismeretek · II. ZH felkészítő (PPKE)</p>
+          <h1>Értsd a képletlap mögötti fizikát</h1>
+          <p class="hero-lede">Öt egymásra épülő témakör a 6–12. heti előadásokból, a hivatalos képletlap (képletek2) minden összefüggésével, élő szimulátorokkal, 25 igaz/hamis csapdával és kidolgozott ZH-feladatokkal.</p>
+          <div class="hero-actions">
+            <button type="button" class="btn-primary" id="hero-start-btn">Egyenáram indítása</button>
+            <button type="button" class="btn-secondary" id="hero-formula-btn">Képletlap magyarázó</button>
+            <span class="hero-stat-line" id="hero-stat-line">0/15 lecke kész · 5 élő labor · 2024 ZH feladatok</span>
+          </div>
+        </div>
+
+        <aside class="specimen-float" id="hero-specimen" data-wd-float aria-label="Interaktív fizikai mintakártya">
+          <div class="specimen-head">
+            <span class="specimen-title">Élő fizikai vizsgáló</span>
+            <div class="specimen-tabs" role="tablist" aria-label="Minta váltása">
+              <button type="button" class="spec-tab is-active" role="tab" aria-selected="true" data-spec="dc">Hálózat</button>
+              <button type="button" class="spec-tab" role="tab" aria-selected="false" data-spec="rlc">RLC</button>
+              <button type="button" class="spec-tab" role="tab" aria-selected="false" data-spec="lens">Lencse</button>
+            </div>
+          </div>
+          <div class="specimen-stage svg-stage" id="specimen-stage"></div>
+          <div class="specimen-foot">
+            <span class="mono-tag" id="specimen-caption">R_e = 5 Ω · (5 ∥ 45 + 5,5) ∥ 10</span>
+            <button type="button" class="specimen-launch" id="specimen-open-lab">Teljes labor</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <div id="view-root" class="view-root"></div>
+
+    <noscript>
+      <div class="noscript-box">
+        <h2>JavaScript szükséges az interaktív fizikai laborokhoz és a keresőhöz</h2>
+        <p>Engedélyezd a JavaScriptet a böngésződben az 5 modul, a képletlap-magyarázó, a 25 igaz/hamis kérdés és az élő számoló laborok használatához.</p>
+      </div>
+    </noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-meta">
+        <strong>Fizikai alapismeretek · II. ZH tanulóportál</strong>
+        <p>6–12. hét: Egyenáram, Mágnesség, Váltakozó áram, Optika, Félvezetők + teljes `képletek2` képletmagyarázó.</p>
+      </div>
+      <div class="footer-links">
+        <button type="button" class="footer-link" data-nav-view="tananyag">Tananyag</button>
+        <button type="button" class="footer-link" data-nav-view="kepletek">Képletlap</button>
+        <button type="button" class="footer-link" data-nav-view="kerdesek">Igaz / Hamis</button>
+        <button type="button" class="footer-link" data-nav-view="feladatok">ZH Feladatok</button>
+        <button type="button" class="footer-link" data-nav-view="laborok">Laborok</button>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="mobile-menu" class="mobile-sheet" aria-label="Navigációs menü">
+    <div class="sheet-head">
+      <span class="sheet-title">Navigáció</span>
+      <button type="button" id="mobile-menu-close" class="btn-ghost">Bezárás</button>
+    </div>
+    <nav class="sheet-nav" aria-label="Mobil nézetváltó">
+      <button type="button" class="sheet-nav-btn" data-nav-view="tananyag">Tananyag (5 modul)</button>
+      <button type="button" class="sheet-nav-btn" data-nav-view="kepletek">Képletlap magyarázó</button>
+      <button type="button" class="sheet-nav-btn" data-nav-view="kerdesek">25 Igaz / Hamis kérdés</button>
+      <button type="button" class="sheet-nav-btn" data-nav-view="feladatok">Kidolgozott ZH feladatok</button>
+      <button type="button" class="sheet-nav-btn" data-nav-view="laborok">5 Interaktív Labor</button>
+      <button type="button" id="sheet-reader-btn" class="sheet-nav-btn">Olvasó mód (csak a tananyag)</button>
+      <button type="button" id="sheet-progress-btn" class="sheet-nav-btn">Haladásom (0% kész)</button>
+    </nav>
+    <div class="sheet-modules" id="sheet-modules"></div>
+  </dialog>
+
+  <dialog id="progress-dialog" class="modal-sheet" aria-label="Tanulási haladás áttekintése">
+    <div class="sheet-head">
+      <h2 class="sheet-title">Tanulási haladásod</h2>
+      <button type="button" id="progress-close" class="btn-ghost">Bezárás</button>
+    </div>
+    <div id="progress-body" class="progress-body"></div>
+  </dialog>
+
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
