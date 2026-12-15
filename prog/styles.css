@@ -20,3 +20,4 @@
 .specimen-foot span:last-child{padding-right:150px}
 @media(max-width:900px){.sum-stamp{position:relative;right:auto;bottom:auto;width:154px;margin:6px 0 0 auto}}
 @media(max-width:900px){.specimen-foot span:last-child{padding-right:0}}
+@media(max-width:760px){.search:focus-within{position:absolute;top:12px;left:12px;z-index:40;width:min(250px,calc(100vw - 135px));justify-content:flex-start;padding:0 8px;background:var(--paper);box-shadow:0 2px 6px #0002}.search:focus-within input{display:block;width:100%;padding:0 4px;border:0}}
