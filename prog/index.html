@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Programozás · C++ beugró és autóadatok</title>
+  <meta name="description" content="Lépésről lépésre C++ vizsgafelkészítő: hatpontos beugró, CSV-feldolgozás és a két autóadatbázis-feladat teljes megoldása.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="hu_HU">
+  <meta property="og:title" content="Programozás · C++ beugró és autóadatok">
+  <meta property="og:description" content="Vezesd végig a hatpontos C++ beugrót, majd oldd meg az autóadatbázis feladatait lépésről lépésre.">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#anyag">Ugrás a tananyaghoz</a>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Programozás tananyag – kezdőlap"><span class="brand-mark" aria-hidden="true">{ }</span><span>prog<span class="brand-dot">.</span></span></a>
+    <nav class="main-nav" aria-label="Tananyag részei">
+      <a href="#beugro">Beugró</a><a href="#adatok">Adatok</a><a href="#a-csoport">A csoport</a><a href="#b-csoport">B csoport</a>
+    </nav>
+    <div class="tools">
+      <label class="search"><span class="sr-only">Keresés a tananyagban</span><input id="search" type="search" placeholder="Keresés…" autocomplete="off"><kbd>/</kbd></label>
+      <button id="reader-toggle" class="quiet-button" type="button" aria-pressed="false">Olvasó mód</button>
+      <button id="progress-open" class="progress-button" type="button"><span class="progress-ring" aria-hidden="true"></span><span id="progress-label">0 kész</span></button>
+    </div>
+    <button class="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">Menü</button>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobil navigáció" hidden><a href="#beugro">Beugró</a><a href="#adatok">Adatok</a><a href="#a-csoport">A csoport</a><a href="#b-csoport">B csoport</a></nav>
+  </header>
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="live-dot"></span> BEVPROG · GÉPTERMI ZH · 2024. 12. 19.</p>
+          <h1 id="hero-title">A kód mögött<br><span>ott a válasz.</span></h1>
+          <p class="hero-lede">Előbb szerezd meg mind a hat beugrópontot. Utána alakítsd az autóhirdetések sorait ellenőrizhető, lépésenként épülő megoldássá.</p>
+          <div class="hero-actions"><a class="primary-link" href="#beugro">Kezdjük a beugróval <span aria-hidden="true">↓</span></a><span class="hero-meta">2 feladattípus <i>·</i> 6 beugrópont <i>·</i> 15 388 adatsor</span></div>
+        </div>
+        <div class="code-specimen" aria-label="A minta CSV-sor mezőkre bontva">
+          <div class="specimen-top"><span>adatok.csv</span><span class="specimen-status"><i></i> 11 mező</span></div>
+          <div class="specimen-row"><span class="line-number">01</span><code>2003,1677,190000,2,FORD,Transit,<br>Diesel,No,Manual,Microbus,8154</code></div>
+          <div class="field-map"><span><b>2003</b> év</span><span><b>1677</b> adó</span><span><b>190000</b> mérföld</span><span><b>8154</b> alapár</span></div>
+          <div class="sum-stamp" data-wd-float><span>Teljes ár</span><strong>9 831 <small>$</small></strong><code>8154 + 1677</code></div>
+          <div class="specimen-foot"><span>Ford Transit</span><span>Dízel · kézi · kisbusz</span></div>
+        </div>
+      </div>
+      <div class="hero-bottom"><span>01 — TANULJ MEG OLVASNI A FELADATBAN</span><span>Görgess a megoldásért <span aria-hidden="true">⌄</span></span></div>
+    </section>
+
+    <section class="overview" aria-label="A tananyag áttekintése">
+      <p class="section-kicker">A vizsga térképe</p>
+      <div class="overview-line"><span class="overview-number">06</span><p>pont a beugróban</p><span class="overview-rule"></span><span class="overview-number">02</span><p>adatfeladat-csoport</p><span class="overview-rule"></span><span class="overview-number">11</span><p>CSV-mező</p></div>
+    </section>
+
+    <div id="anyag" class="content-shell">
+      <aside class="side-index" aria-label="Tartalomjegyzék">
+        <span class="index-label">Tartalom</span>
+        <a href="#beugro">01 <span>A 6 pontos beugró</span></a>
+        <a href="#adatok">02 <span>Adatok és feldolgozás</span></a>
+        <a href="#a-csoport">03 <span>A csoport – teljes menet</span></a>
+        <a href="#b-csoport">04 <span>B csoport – teljes menet</span></a>
+        <a href="#ellenorzes">05 <span>Vizsga előtti ellenőrzőlista</span></a>
+        <div class="index-progress"><span>Haladás</span><strong id="side-progress">0%</strong><div class="progress-track"><i id="progress-fill"></i></div></div>
+        <button id="reset-progress" class="reset-button" type="button">Haladás törlése</button>
+      </aside>
+
+      <div class="articles">
+        <section class="article-section" id="beugro" data-searchable>
+          <div class="section-heading"><span class="section-no">01</span><div><p class="section-kicker">Előfeltétel · 6 ellenőrzés</p><h2>A beugró hat pontja</h2></div></div>
+          <p class="intro">Az A és B fájl sorrendje eltér, a követelmények azonosak. A <code>main()</code>-ben szereplő ellenőrzéseket egyenként tedd aktívvá, és mindegyikhez a <code>// Innentől</code> és <code>// Idaig</code> közötti részt egészítsd ki. A main kódját nem szabad átírni.</p>
+          <div class="rule-callout"><strong>Vizsgaszabály</strong><p>A megadott szöveg változatlan marad. Csak a <code>main()</code> tesztjeit körülvevő kommentjelölést távolítsd el. Ne használj további <code>#define</code>-t vagy <code>#undef</code>-et; minden nem-void függvény térjen vissza értékkel.</p></div>
+
+          <article class="lesson" data-task="b1"><div class="lesson-title"><span class="task-check"><input type="checkbox" id="check-b1"><label for="check-b1">Kész</label></span><span class="point">1 pont</span><h3>Egyszerű rekord és mezőelérés</h3></div><p>A <code>B</code> típusnak legyen egy nyilvános, egész típusú <code>c</code> mezője. A teszt létrehozza az objektumot, majd 5-öt ír bele.</p><pre><code>struct B {
+    int c;
+};</code></pre><p>A <code>struct</code> tagjai alapértelmezésben publikusak, ezért a <code>b.c = 5</code> sor működik.</p></article>
+
+          <article class="lesson" data-task="b2"><div class="lesson-title"><span class="task-check"><input type="checkbox" id="check-b2"><label for="check-b2">Kész</label></span><span class="point">1 pont</span><h3>Beágyazott rekord</h3></div><p>Az <code>A</code> rekord egy <code>B</code> típusú <code>b</code> mezőt tartalmaz. Mivel <code>B</code>-t előbb definiáljuk, az érték szerinti mező teljes mérete ismert.</p><pre><code>struct A {
+    B b;
+};</code></pre><p>Így az <code>a.b.c</code> útvonal az <code>A</code>-n belüli <code>B</code> rekord <code>c</code> mezőjét éri el. A másolás érték szerinti; itt nincs szükség referencia használatára.</p></article>
+
+          <article class="lesson" data-task="b3"><div class="lesson-title"><span class="task-check"><input type="checkbox" id="check-b3"><label for="check-b3">Kész</label></span><span class="point">1 pont</span><h3>Szöveg felezése</h3></div><p>A teszt azt várja, hogy az első felét kapja vissza. Páratlan hossz esetén az egész osztás lefelé kerekít: a <code>substr(0, hossz / 2)</code> ezért adja a bal oldali részt.</p><pre><code>string fele(const string&amp; s) {
+    return s.substr(0, s.size() / 2);
+}</code></pre><p>A <code>const string&amp;</code> elkerüli a bemeneti szöveg másolását, a <code>const</code> pedig jelzi, hogy a függvény nem módosítja.</p></article>
+
+          <article class="lesson" data-task="b4"><div class="lesson-title"><span class="task-check"><input type="checkbox" id="check-b4"><label for="check-b4">Kész</label></span><span class="point">1 pont</span><h3>Vektor értékeinek felezése</h3></div><p>A vektort módosítani kell, ezért nem elég érték szerint átadni. A nem-const referencia (<code>&amp;</code>) az eredeti vektort teszi írhatóvá.</p><pre><code>void ertek_felez(vector&lt;int&gt;&amp; v) {
+    for (int&amp; elem : v) {
+        elem /= 2;
+    }
+}</code></pre><p>Ha a ciklusváltozó <code>int elem</code> lenne, az elemek másolatát feleznénk meg. Az <code>int&amp; elem</code> közvetlenül a vektor elemére hivatkozik.</p></article>
+
+          <article class="lesson" data-task="b5"><div class="lesson-title"><span class="task-check"><input type="checkbox" id="check-b5"><label for="check-b5">Kész</label></span><span class="point">1 pont</span><h3>Globális állapot</h3></div><p>A globális változó kezdetben 42. A teszt 43-at vár, még a saját kódodban végrehajtott függvényhívás előtt. Egy globális objektum konstruktora a <code>main()</code> előtt fut le, így szabályos helyen növelhetjük az értéket anélkül, hogy módosítanánk a tesztet.</p><pre><code>int ezmegmi = 42;
+struct GlobalisNovelo {
+    GlobalisNovelo() { ++ezmegmi; }
+};
+GlobalisNovelo globalisNovelo;</code></pre><p>A globális objektum statikus élettartamú. Az inicializálás a <code>main()</code> indulása előtt megtörténik; a teszt ezért 43-at olvas ki. A hozzáadott definíció kerüljön az <code>ezmegmi</code> sor után, a <code>main()</code> elé.</p><aside class="hint-callout"><strong>Mit tanít ez?</strong><p>Az ellenőrzés olvasása nemcsak a kért értéket árulja el: a végrehajtás időzítésére is következtetni kell. Itt egy globális objektum konstruktorának mellékhatása teljesíti a feltételt a <code>main()</code> változtatása nélkül. Nagyobb programban ezt a megoldást kerülnénk; a beugró a globális állapot és az élettartam megértését teszteli.</p></aside></article>
+
+          <article class="lesson" data-task="b6"><div class="lesson-title"><span class="task-check"><input type="checkbox" id="check-b6"><label for="check-b6">Kész</label></span><span class="point">1 pont</span><h3>Visszatérési érték és „linker” nevű függvény</h3></div><p>A <code>linker</code> itt egyszerűen a feladatban megadott függvénynév. A teszt az érték első előfordulásának indexét várja; ha nincs ilyen elem, az eredmény <code>-1</code>. A vektor indexelése nullától indul.</p><pre><code>int linker(const vector&lt;int&gt;&amp; v, int keresett) {
+    for (int i = 0; i &lt; static_cast&lt;int&gt;(v.size()); ++i) {
+        if (v[i] == keresett) return i;
+    }
+    return -1;
+}</code></pre><p>A megadott vektorban egy darab 1 található az <code>r</code> indexen. A nullák első indexe <code>r == 0</code> esetén 1, egyébként 0; ez éppen <code>!r</code> a 0–9 tartományban. A 2 nincs jelen, ezért arra <code>-1</code> jár.</p></article>
+
+          <div class="solution-block"><div class="solution-head"><span>EGYBEN LÁSD</span><button class="copy-button" type="button" data-copy="beugro-code">Másolás</button></div><pre id="beugro-code"><code>#include &lt;string&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+struct B { int c; };
+struct A { B b; };
+
+string fele(const string&amp; s) {
+    return s.substr(0, s.size() / 2);
+}
+
+void ertek_felez(vector&lt;int&gt;&amp; v) {
+    for (int&amp; elem : v) elem /= 2;
+}
+
+int linker(const vector&lt;int&gt;&amp; v, int keresett) {
+    for (int i = 0; i &lt; static_cast&lt;int&gt;(v.size()); ++i)
+        if (v[i] == keresett) return i;
+    return -1;
+}
+
+struct GlobalisNovelo { GlobalisNovelo() { ++ezmegmi; } };
+GlobalisNovelo globalisNovelo;</code></pre><p class="solution-note">A globális objektum konstruktorának mellékhatása a <code>main()</code> indulása előtt növeli a változót. Így az eredeti globális sor és a tesztkód változatlan marad, az ellenőrzés mégis 43-at kap.</p></div>
+
+          <div class="checklist" data-task="b-ready"><h3>Beugró – gyors ellenőrzés</h3><label><input type="checkbox" id="check-b-ready"> Mind a hat teszt aktív, és mind a hat pontot megkapom.</label><label><input type="checkbox" data-progress="reader"> Nem módosítottam a <code>main()</code>-t vagy az adott szöveget.</label><label><input type="checkbox" data-progress="reader"> A nem-void függvényeim minden ágon visszatérnek.</label></div>
+        </section>
+
+        <section class="article-section data-section" id="adatok" data-searchable>
+          <div class="section-heading"><span class="section-no">02</span><div><p class="section-kicker">Második feladat · 15 388 rekord</p><h2>Az adat az első sorban kezdődik</h2></div></div>
+          <p class="intro">A CSV egy takarított, autóhirdetésekből származó tanítóadatbázis. Vizsgán az adatok „valószerűségét” nem kell javítani: az elvárt eredmény a fájl tényleges tartalmából számolható ki.</p>
+          <div class="schema-wrap"><table class="schema"><caption>Az adatok.csv fejlécének 11 oszlopa</caption><thead><tr><th>#</th><th>Oszlop</th><th>Jelentés</th><th>Példa</th></tr></thead><tbody>
+            <tr><td>1</td><td><code>Prod. year</code></td><td>Gyártási év</td><td>2003</td></tr><tr><td>2</td><td><code>Levy</code></td><td>Adó, dollár</td><td>1677</td></tr><tr><td>3</td><td><code>Mileage</code></td><td>Futásteljesítmény, mérföld</td><td>190000</td></tr><tr><td>4</td><td><code>Engine volume</code></td><td>Motor térfogata, liter</td><td>2</td></tr><tr><td>5</td><td><code>Manufacturer</code></td><td>Gyártó</td><td>FORD</td></tr><tr><td>6</td><td><code>Model</code></td><td>Modell</td><td>Transit</td></tr><tr><td>7</td><td><code>Fuel type</code></td><td>Üzemanyag</td><td>Diesel</td></tr><tr><td>8</td><td><code>Leather interior</code></td><td>Belső tér bőr-e</td><td>No</td></tr><tr><td>9</td><td><code>Gear box type</code></td><td>Váltó</td><td>Manual</td></tr><tr><td>10</td><td><code>Category</code></td><td>Járműkategória</td><td>Microbus</td></tr><tr><td>11</td><td><code>Price</code></td><td>Alapár, dollár</td><td>8154</td></tr>
+          </tbody></table></div>
+          <div class="data-insight"><div class="data-insight-big">8 154 <span>+ 1 677</span><b>= 9 831 $</b></div><p>A példasor egy 2003-as, 190 000 mérföldet futott Ford Transitot ír le. A kérdések többségénél a teljes ár az <code>ár + adó</code>; a „melyik gyártó/modell/ár” összehasonlítás viszont kifejezetten adó nélküli árat kér.</p></div>
+          <h3 class="subhead">A feldolgozás hét lépése</h3>
+          <ol class="process-list">
+            <li><b>Olvasd be a fejlécet.</b> Utána dolgozz a sorokkal, ne keverd össze az oszlopok sorrendjét.</li><li><b>Válassz rekordot.</b> Egy <code>Auto</code> struktúra tegye névessé a 11 mezőt.</li><li><b>Konvertáld a számokat.</b> Az év, adó, futás, ár egész; a motortérfogat lehet tizedes.</li><li><b>Képezz teljes árat.</b> Használj függvényt az <code>ár + adó</code> képletre, így a kérdések olvashatók maradnak.</li><li><b>Szűrj.</b> A kérdés feltételét minden rekordra alkalmazd.</li><li><b>Csoportosíts és számolj.</b> A kategória vagy gyártó legyen a map kulcsa.</li><li><b>Rendezz, majd olvass ki.</b> A top háromhoz csökkenő sorrend kell; példát kereső feladatnál állj meg az első találatnál.</li>
+          </ol>
+          <div class="solution-block"><div class="solution-head"><span>REKORD ÉS ALAPFÜGGVÉNYEK</span><button class="copy-button" type="button" data-copy="record-code">Másolás</button></div><pre id="record-code"><code>struct Auto {
+    int ev;
+    int ado;
+    int merfold;
+    double motor;
+    string gyarto;
+    string modell;
+    string uzemanyag;
+    bool bor;
+    string valto;
+    string kategoria;
+    int ar;
+};
+
+int teljesAr(const Auto&amp; autoAdat) {
+    return autoAdat.ar + autoAdat.ado;
+}</code></pre><p class="solution-note">A rekord mezőinek sorrendje nem kötelezően egyezik a CSV oszlopsorrendjével, de a beolvasáskor minden érték a megfelelő mezőbe kerüljön. A <code>const Auto&amp;</code> felesleges másolást spórol.</p></div>
+          <details class="accordion"><summary>CSV beolvasás: egyszerű változat és mire figyelj</summary><div><p>A kapott fájl vesszővel elválasztott, egyszerű sorokat tartalmaz. A vizsgán ellenőrizd az oszlopok számát, és a fejlécsort hagyd ki. Ha a mezők idézőjelben vesszőt is tartalmazhatnak, a sima <code>getline</code>-os vessződarabolás helyett idézőjel-érzékeny CSV olvasó kell.</p><pre><code>string sor;
+getline(fajl, sor); // fejléc eldobása
+while (getline(fajl, sor)) {
+    stringstream ss(sor);
+    string mezo;
+    vector&lt;string&gt; oszlop;
+    while (getline(ss, mezo, ',')) oszlop.push_back(mezo);
+    if (oszlop.size() != 11) continue;
+    Auto a{stoi(oszlop[0]), stoi(oszlop[1]), stoi(oszlop[2]),
+           stod(oszlop[3]), oszlop[4], oszlop[5], oszlop[6],
+           oszlop[7] == "Yes", oszlop[8], oszlop[9], stoi(oszlop[10])};
+    autok.push_back(a);
+}</code></pre><p>Ehhez a <code>&lt;fstream&gt;</code>, <code>&lt;sstream&gt;</code> és <code>&lt;string&gt;</code> fejlécek szükségesek.</p></div></details>
+        </section>
+
+        <section class="article-section group-section" id="a-csoport" data-searchable>
+          <div class="section-heading"><span class="section-no">03</span><div><p class="section-kicker">A csoport · szűrés, egyezés, top 3</p><h2>Az A csoport teljes megoldása</h2></div></div>
+          <p class="intro">A közös beolvasás után mindhárom alfeladat külön algoritmus. Először fordítsd le a kérdést egy pontos feltételre, csak azután írj ciklust.</p>
+          <article class="lesson" data-task="a1"><div class="lesson-title"><span class="task-check"><input type="checkbox" id="check-a1"><label for="check-a1">Kész</label></span><span class="point">A / a</span><h3>Olcsó Opel-hirdetések megszámlálása</h3></div><p>Feltétel: a gyártó Opel, és az adóval növelt ár szigorúan 10 000 dollár alatt van. A „hány” darabszámot jelent, ezért egész számláló kell.</p><pre><code>int db = 0;
+for (const Auto&amp; a : autok) {
+    if (a.gyarto == "OPEL" &amp;&amp; teljesAr(a) &lt; 10000)
+        ++db;
+}
+cout &lt;&lt; db; // 211</code></pre><p>Az adatban a gyártó nagybetűs. Ha a fájl variálhatná a kis- és nagybetűket, egységesítsd az összehasonlítás előtt. A határ szigorú: <code>&lt;</code>, nem <code>&lt;=</code>.</p></article>
+          <article class="lesson" data-task="a2"><div class="lesson-title"><span class="task-check"><input type="checkbox" id="check-a2"><label for="check-a2">Kész</label></span><span class="point">A / b</span><h3>Azonos gyártó, modell és alapár, más év</h3></div><p>Az adó nem része az összehasonlító kulcsnak. Két sort csak akkor tekintünk párnak, ha a gyártó, modell és <em>alapár</em> megegyezik, de a gyártási év eltér. A legegyszerűbb áttekinthető algoritmus az összes pár vizsgálata, <code>O(n²)</code>; adatsor mérete mellett hash-alapú megoldás is írható.</p><pre><code>bool talalt = false;
+for (size_t i = 0; i &lt; autok.size() &amp;&amp; !talalt; ++i) {
+    for (size_t j = i + 1; j &lt; autok.size(); ++j) {
+        const Auto&amp; x = autok[i];
+        const Auto&amp; y = autok[j];
+        if (x.gyarto == y.gyarto &amp;&amp; x.modell == y.modell &amp;&amp;
+            x.ar == y.ar &amp;&amp; x.ev != y.ev) {
+            cout &lt;&lt; x.gyarto &lt;&lt; ' ' &lt;&lt; x.modell &lt;&lt; ": "
+                 &lt;&lt; x.ev &lt;&lt; " / " &lt;&lt; y.ev &lt;&lt; ", alapár " &lt;&lt; x.ar;
+            talalt = true; // pontosan egy példát írunk ki
+            break;
+        }
+    }
+}</code></pre><p class="answer"><span>ADATBÓL ELLENŐRIZHETŐ PÉLDA</span><strong>TOYOTA Camry · 2011 és 2013 · 314 $ alapár</strong><small>A 2011-es sor adója 862 $, a 2013-asé 779 $. Az alapár azonos, az év eltér. A fájlban sok teljesen ismétlődő Camry-sor is van; azok nem felelnének meg, mert az évük is azonos.</small></p></article>
+          <article class="lesson" data-task="a3"><div class="lesson-title"><span class="task-check"><input type="checkbox" id="check-a3"><label for="check-a3">Kész</label></span><span class="point">A / c</span><h3>A három leggyakoribb kategória nullkilométeresen</h3></div><p>A nullkilométeres azt jelenti, hogy a <code>Mileage</code> mező numerikus értéke 0. Minden ilyen autót a kategóriája szerint számoljunk, utána a gyakoriságokat rendezzük.</p><pre><code>map&lt;string, int&gt; dbKategoriankent;
+for (const Auto&amp; a : autok)
+    if (a.merfold == 0) ++dbKategoriankent[a.kategoria];
+
+vector&lt;pair&lt;string, int&gt;&gt; rangsor(dbKategoriankent.begin(),
+                                    dbKategoriankent.end());
+sort(rangsor.begin(), rangsor.end(),
+     [](const auto&amp; x, const auto&amp; y) { return x.second &gt; y.second; });
+for (int i = 0; i &lt; 3 &amp;&amp; i &lt; static_cast&lt;int&gt;(rangsor.size()); ++i)
+    cout &lt;&lt; rangsor[i].first &lt;&lt; ' ' &lt;&lt; rangsor[i].second &lt;&lt; '\n';</code></pre><p class="answer"><span>HELYES RANGSOR</span><strong>Sedan 262 · Jeep 124 · Hatchback 111</strong><small>A kategórianév és darabszám az adatokból jön; nincs rögzített lista a programban.</small></p></article>
+          <div class="checklist"><h3>A csoport kész?</h3><label><input type="checkbox" id="check-a-ready"> Az Opel-feltételben az adót is hozzáadtam, és 211-et kapok.</label><label><input type="checkbox" data-progress="reader"> Az A/b párnál az adót kihagytam az egyező kulcsból.</label><label><input type="checkbox" data-progress="reader"> A nullkilométeres top 3-at az adatsorból rangsorolom.</label></div>
+        </section>
+
+        <section class="article-section group-section b-group" id="b-csoport" data-searchable>
+          <div class="section-heading"><span class="section-no">04</span><div><p class="section-kicker">B csoport · minimum, kulcsütközés, top 3</p><h2>A B csoport teljes megoldása</h2></div></div>
+          <p class="intro">Ugyanazt a rekordot és <code>teljesAr</code> segédfüggvényt használjuk. Az első feladat minimumkeresés, a második azonos összegű, de eltérő összetevőket keres, a harmadik gyártó szerint csoportosít.</p>
+          <article class="lesson" data-task="bq1"><div class="lesson-title"><span class="task-check"><input type="checkbox" id="check-bq1"><label for="check-bq1">Kész</label></span><span class="point">B / a</span><h3>A legolcsóbb Volvo futása</h3></div><p>Csak a Volvo-sorok között keressük a minimális teljes árat. Az eredményként kért mező nem az ár, hanem a kiválasztott rekord futásteljesítménye.</p><pre><code>const Auto* legolcsobb = nullptr;
+for (const Auto&amp; a : autok) {
+    if (a.gyarto != "VOLVO") continue;
+    if (legolcsobb == nullptr || teljesAr(a) &lt; teljesAr(*legolcsobb))
+        legolcsobb = &amp;a;
+}
+if (legolcsobb != nullptr)
+    cout &lt;&lt; legolcsobb-&gt;merfold; // 306786</code></pre><p class="answer"><span>ADATBÓL ELLENŐRIZHETŐ EREDMÉNY</span><strong>306 786 mérföld</strong><small>A rekord alapára 470 $, adója 2 000 $, teljes ára 2 470 $. Más Volvo sem olcsóbb adóval együtt.</small></p></article>
+          <article class="lesson" data-task="bq2"><div class="lesson-title"><span class="task-check"><input type="checkbox" id="check-bq2"><label for="check-bq2">Kész</label></span><span class="point">B / b</span><h3>Azonos teljes ár, más ár + adó pár</h3></div><p>Kulcsként a teljes árat használjuk. Ha ugyanahhoz az összeghez már tartozik másik <code>(alapár, adó)</code> pár, megvan a példa. Használhatunk mapet, amely az összeghez eltárolja az első párt.</p><pre><code>map&lt;int, pair&lt;int, int&gt;&gt; elsoPar;
+bool talalt = false;
+for (const Auto&amp; a : autok) {
+    int osszeg = teljesAr(a);
+    auto it = elsoPar.find(osszeg);
+    if (it != elsoPar.end() &amp;&amp;
+        it-&gt;second != make_pair(a.ar, a.ado)) {
+        cout &lt;&lt; osszeg &lt;&lt; " = " &lt;&lt; it-&gt;second.first &lt;&lt; "+"
+             &lt;&lt; it-&gt;second.second &lt;&lt; " és " &lt;&lt; a.ar &lt;&lt; "+" &lt;&lt; a.ado;
+        talalt = true;
+        break;
+    }
+    if (it == elsoPar.end()) elsoPar[osszeg] = {a.ar, a.ado};
+}</code></pre><p class="answer"><span>EGY HELYES PÉLDA</span><strong>6 185 $ = 4 704 + 1 481 = 4 861 + 1 324</strong><small>Az első pár például egy 1996-os BMW 525 Vanos, a második egy Toyota Highlander rekordjában fordul elő. A feladat csak egy eltérő párt kér, ezért az első találat után megállunk.</small></p></article>
+          <article class="lesson" data-task="bq3"><div class="lesson-title"><span class="task-check"><input type="checkbox" id="check-bq3"><label for="check-bq3">Kész</label></span><span class="point">B / c</span><h3>A legtöbbet forgalmazott három gyártó</h3></div><p>Minden rekord egy eladott autót jelöl, ezért gyártónként a sorok számát számoljuk. Nem kell külön feltétel az eladottságra, és a top lista nincs a kódba beégetve.</p><pre><code>map&lt;string, int&gt; dbGyartonkent;
+for (const Auto&amp; a : autok) ++dbGyartonkent[a.gyarto];
+vector&lt;pair&lt;string, int&gt;&gt; rangsor(dbGyartonkent.begin(),
+                                    dbGyartonkent.end());
+sort(rangsor.begin(), rangsor.end(),
+     [](const auto&amp; x, const auto&amp; y) { return x.second &gt; y.second; });
+for (int i = 0; i &lt; 3 &amp;&amp; i &lt; static_cast&lt;int&gt;(rangsor.size()); ++i)
+    cout &lt;&lt; rangsor[i].first &lt;&lt; ' ' &lt;&lt; rangsor[i].second &lt;&lt; '\n';</code></pre><p class="answer"><span>HELYES RANGSOR</span><strong>HYUNDAI 3 026 · TOYOTA 2 934 · MERCEDES-BENZ 1 688</strong><small>A „Mercedes” rövid válasz a kiírásban szerepel, a CSV pontos gyártóértéke <code>MERCEDES-BENZ</code>.</small></p></article>
+          <div class="checklist"><h3>B csoport kész?</h3><label><input type="checkbox" id="check-b-minimum-ready"> A minimumot teljes ár alapján választom, de a futást írom ki.</label><label><input type="checkbox" data-progress="reader"> Az azonos összegnél ellenőrzöm, hogy az ár-adó pár eltér.</label><label><input type="checkbox" data-progress="reader"> A gyártók darabszámát mapből rendezem, nem fix válaszként írom ki.</label></div>
+        </section>
+
+        <section class="article-section final-section" id="ellenorzes" data-searchable>
+          <div class="section-heading"><span class="section-no">05</span><div><p class="section-kicker">Utolsó kör · mielőtt beadod</p><h2>Az ötperces ellenőrzőlista</h2></div></div>
+          <div class="final-checks"><label><input type="checkbox" id="check-final-1"> A beugróban minden függvény aláírása pontos, a referenciák a szükséges helyen vannak.</label><label><input type="checkbox" id="check-final-2"> A fájlmegnyitást és a fejléc átugrását ellenőriztem.</label><label><input type="checkbox" id="check-final-3"> A teljes ár minden olyan kérdésnél adót is tartalmaz, ahol ezt a szöveg kéri.</label><label><input type="checkbox" id="check-final-4"> A duplikátumot csak egyszer írom ki, a top 3 nincs bedrótozva.</label><label><input type="checkbox" id="check-final-5"> Az üres találati eseteknek is van biztonságos kezelése.</label></div>
+          <p class="final-note">A mintaválaszok az átadott 15 388 soros <code>adatok.csv</code> alapján készültek. Vizsgán ugyanazt a logikát használd a fájl tényleges tartalmán.</p>
+          <a class="back-top" href="#top">Vissza az elejére ↑</a>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="footer"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">{ }</span><span>prog<span class="brand-dot">.</span></span></a><p>Statikus tananyag · a haladás ezen az eszközön mentődik</p><a href="#beugro">Tanulás újrakezdése ↑</a></footer>
+  <dialog id="progress-dialog" aria-labelledby="dialog-title"><div class="dialog-head"><h2 id="dialog-title">Tanulási haladás</h2><button type="button" id="dialog-close" aria-label="Bezárás">×</button></div><p id="dialog-summary">0 / 10 feladat kész</p><div class="progress-track"><i id="dialog-fill"></i></div><p class="dialog-hint">A jelölések helyben, ebben a böngészőben maradnak.</p></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <noscript><p class="noscript">A cikkek JavaScript nélkül is olvashatók. Kereséshez, haladásmentéshez és olvasó módhoz engedélyezd a JavaScriptet.</p></noscript>
+</body>
+</html>
