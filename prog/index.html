@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>Programozás · C++ beugró és autóadatok</title>
-  <meta name="description" content="Lépésről lépésre C++ vizsgafelkészítő: hatpontos beugró, CSV-feldolgozás és a két autóadatbázis-feladat teljes megoldása.">
+  <title>Programozás · C++ vizsgakalauz és autóadatok</title>
+  <meta name="description" content="C++ géptermi vizsgakalauz beugróhoz, adatfájlok feldolgozásához, idősorokhoz, koordinátákhoz és beadás előtti ellenőrzéshez.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="hu_HU">
-  <meta property="og:title" content="Programozás · C++ beugró és autóadatok">
-  <meta property="og:description" content="Vezesd végig a hatpontos C++ beugrót, majd oldd meg az autóadatbázis feladatait lépésről lépésre.">
+  <meta property="og:title" content="Programozás · C++ vizsgakalauz és autóadatok">
+  <meta property="og:description" content="C++ géptermi vizsgakalauz beugróhoz, adatfájlok feldolgozásához, idősorokhoz, koordinátákhoz és beadás előtti ellenőrzéshez.">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css">
   <script src="./app.js" defer></script>
@@ -19,7 +19,7 @@
   <header class="topbar">
     <a class="brand" href="#top" aria-label="Programozás tananyag – kezdőlap"><span class="brand-mark" aria-hidden="true">{ }</span><span>prog<span class="brand-dot">.</span></span></a>
     <nav class="main-nav" aria-label="Tananyag részei">
-      <a href="#elofeltetelek">C++ alapok</a><a href="#beugro">Beugró</a><a href="#adatok">Adatok</a><a href="#a-csoport">A csoport</a><a href="#b-csoport">B csoport</a>
+      <a href="#elofeltetelek">C++ alapok</a><a href="#beugro">Beugró</a><a href="#adatok">Adatok</a><a href="#a-csoport">A csoport</a><a href="#b-csoport">B csoport</a><a href="#vizsgakalauz">Vizsgakalauz</a>
     </nav>
     <div class="tools">
       <label class="search"><span class="sr-only">Keresés a tananyagban</span><input id="search" type="search" placeholder="Keresés…" autocomplete="off"><kbd>/</kbd></label>
@@ -27,7 +27,7 @@
       <button id="progress-open" class="progress-button" type="button"><span class="progress-ring" aria-hidden="true"></span><span id="progress-label">0 kész</span></button>
     </div>
     <button class="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">Menü</button>
-    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobil navigáció" hidden><a href="#elofeltetelek">C++ alapok</a><a href="#beugro">Beugró</a><a href="#adatok">Adatok</a><a href="#a-csoport">A csoport</a><a href="#b-csoport">B csoport</a></nav>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobil navigáció" hidden><a href="#elofeltetelek">C++ alapok</a><a href="#beugro">Beugró</a><a href="#adatok">Adatok</a><a href="#a-csoport">A csoport</a><a href="#b-csoport">B csoport</a><a href="#vizsgakalauz">Vizsgakalauz</a></nav>
   </header>
   <main id="top">
     <section class="hero" aria-labelledby="hero-title">
@@ -62,7 +62,8 @@
         <a href="#adatok">02 <span>Adatok és feldolgozás</span></a>
         <a href="#a-csoport">03 <span>A csoport – teljes menet</span></a>
         <a href="#b-csoport">04 <span>B csoport – teljes menet</span></a>
-        <a href="#ellenorzes">05 <span>Vizsga előtti ellenőrzőlista</span></a>
+        <a href="#vizsgakalauz">05 <span>Teljes vizsgakalauz</span></a>
+        <a href="#ellenorzes">06 <span>Vizsga előtti ellenőrzőlista</span></a>
         <div class="index-progress"><span>Haladás</span><strong id="side-progress">0%</strong><div class="progress-track"><i id="progress-fill"></i></div></div>
         <button id="reset-progress" class="reset-button" type="button">Haladás törlése</button>
       </aside>
@@ -332,9 +333,57 @@ for (int i = 0; i &lt; 3 &amp;&amp; i &lt; static_cast&lt;int&gt;(rangsor.size()
           <div class="checklist"><h3>B csoport kész?</h3><label><input type="checkbox" id="check-b-minimum-ready"> A minimumot teljes ár alapján választom, de a futást írom ki.</label><label><input type="checkbox" data-progress="reader"> Az azonos összegnél ellenőrzöm, hogy az ár-adó pár eltér.</label><label><input type="checkbox" data-progress="reader"> A gyártók darabszámát mapből rendezem, nem fix válaszként írom ki.</label></div>
         </section>
 
+        <section class="article-section" id="vizsgakalauz" data-searchable>
+          <div class="section-heading"><span class="section-no">05</span><div><p class="section-kicker">A korábbi feladatsorok tanulságai · általános módszertan</p><h2>Teljes vizsgakalauz</h2></div></div>
+          <p class="intro">Ez a kalauz a megadott, 2013–2022 közötti géptermi feladatsorok és mellékelt adatfájlok visszatérő mintáit foglalja össze. A megfigyelések kizárólag ezekre a fájlokra vonatkoznak; a tanácsok felkészülési módszerek, nem ígéretek egy jövőbeli dolgozat tartalmáról.</p>
+          <div class="rule-callout"><strong>Megfigyelés és tanács</strong><p>A korábbi tesztekben a beugró feltételei szó szerint rögzítettek voltak, a második feladat pedig mellékelt adatfájl feldolgozására épült. Az alábbi témák ismétlődő családokat és konkrét archív példákat írnak le, nem előrejelzést.</p></div>
+          <article class="lesson"><div class="lesson-title"><span class="task-check"><input type="checkbox" id="guide-prompt"><label for="guide-prompt">Kész</label></span><span class="point">Alapmenet</span><h3>Így olvasd el a feladatlapot</h3></div>
+            <p><b>Felismerés:</b> különítsd el a beugrót és az adatfeladatot; azonosítsd a csoportot, bemeneti fájlokat, rekordformátumot, egységeket és a kért kimenetet. Jelöld a kizáró feltételeket: „csak raktáron”, „ha hiányzik”, „legalább”, „pontosan”, „mindet sorold fel”.</p>
+            <p><b>Megoldás:</b> írd le saját szavaiddal, hogy a részfeladat darabszámot, átlagot, minimumot, rangsort, párokat vagy idősor-elemzést kér-e. Vázold fel a rekordot és a szűrőt. Kézzel játssz végig 2–3 sort, majd válassz egy vagy több bejárást és kódolj. <b>Nehézség:</b> egyetlen szó módosíthatja a képletet vagy a rekordok körét; a „legnagyobb” nem azonos a „legnagyobb nevét írd ki” kéréssel. <b>Ellenőrizd:</b> a nevező, holtverseny, üres találat és kimenet alakja is tisztázott-e. <b>Példa:</b> „CA repterek átlagos magassága” → csak CA rekordok összege osztva a CA rekordok darabszámával.</p>
+          </article>
+          <article class="lesson"><div class="lesson-title"><span class="task-check"><input type="checkbox" id="guide-beugro"><label for="guide-beugro">Kész</label></span><span class="point">Beugró</span><h3>Beugró: rövid függvények és ellenőrző tesztek</h3></div>
+            <p><b>Felismerés, megfigyelés az archívumban:</b> a tesztek kis függvényeket, rekordokat/vektorokat, dátumléptetést, szövegkezelést, anagrammát, zárójelezést, fájlba írást/olvasást, rendezést, osztókat és véletlen tesztadatokkal ellenőrzött tulajdonságokat is vizsgáltak. A tesztkód pontos függvényneveket, mezőket és kimeneti állapotokat árul el.</p>
+            <p><b>Megoldás:</b> olvasd végig a tesztet, húzd alá a neveket, adattagokat és típusokat; bontsd fel az ellenőrzéseket egyenkénti követelményre; a tesztből vezesd le a függvényt; aktiváld és futtasd fokozatosan. A „rejtett” elvárás gyakran a tesztből olvasható ki: pontos függvényaláírás, mutálás vagy csak visszatérés, kezdőállapot, illetve tiltott módosítás. Az archívum több feladatlapja külön jutalmazta a bedrótozott nyelv-/kategórialisták elkerülését vagy az egyszeri beolvasást; mindig a konkrét szöveg dönti el, ilyen feltétel van-e. <b>Nehézség:</b> aláírás apró eltérése, érték helyett referencia, üres vektor, nullától induló index, hónapváltás/szökőév vagy nem minden ágon visszatérő függvény. <b>Ellenőrizd:</b> minden pont megvan, sem a tiltott <code>main()</code>, sem a makró nem változott, nincs kommentben maradt teszt, minden nem-<code>void</code> függvény visszatér. <b>Példa:</b> ha a hívó vektorát kell módosítani, <code>void nullaz(vector&lt;int&gt;&amp; v)</code> kell, nem érték szerinti másolat.</p>
+          </article>
+          <article class="lesson"><div class="lesson-title"><span class="task-check"><input type="checkbox" id="guide-filter"><label for="guide-filter">Kész</label></span><span class="point">Adatfeldolgozás</span><h3>Szűrés, darabszám, összeg és átlag</h3></div>
+            <p><b>Felismerés:</b> „hány”, „összesen mennyi”, „átlagos”, feltételhez kötött arány vagy csoportok összehasonlítása. Az archívum különböző adatfájljai között repterek, országmutatók, járványesetek, légszennyezési mérések és termékek szerepeltek.</p>
+            <p><b>Megoldás:</b> először szűrj (régió, idő, kategória), majd számolj; csoportosításhoz használj kulcs szerinti tárolót; átlaghoz tarts összeget és darabot; populációval súlyozottnál az érték×népesség összegét oszd az érvényes népességek összegével. <b>Nehézség:</b> a hiányzó adat (<code>-1</code>, nulla vagy üres mező) különböző jelölést kaphat; súlyozott átlag nem az átlagok átlaga; egész osztás eldobja a tizedest. <b>Ellenőrizd:</b> kézi részösszeg, mértékegység, nevező, üres csoport. <b>Példa:</b> 10 és 20 átlagához a darab 2, az eredmény 15, tizedes osztással számolva.</p>
+          </article>
+          <article class="lesson"><div class="lesson-title"><span class="task-check"><input type="checkbox" id="guide-ranking"><label for="guide-ranking">Kész</label></span><span class="point">Rangsor</span><h3>Minimum, maximum, top lista, egyediség</h3></div>
+            <p><b>Felismerés:</b> „legolcsóbb/legmagasabb”, „top három”, „mindet sorold fel”, „csak egyszer”, „egyedi érték” vagy „legtöbb előfordulás”.</p>
+            <p><b>Megoldás:</b> minimum/maximumhoz tárold az eddigi legjobb rekordot és kezeld külön az első találatot; toplistát rendezz vagy tarts fenn korlátos listát; gyakorisághoz előbb számolj; egyedi csomagmérethez csak az egyszer előforduló értéket írd ki. <b>Nehézség:</b> holtverseny, ismétlődő név, üres bemenet és rendezési irány. A greedy sorrend („fajlagos ár szerint”) a feladatban megadott szabály, nem feltétlen globális optimum. <b>Ellenőrizd:</b> minden rekord megfelel a szűrőnek, nincs ismétlés, kiválasztás után frissülnek a költség- és súlykeretek. <b>Példa:</b> 10 000 Ft és 3 kg esetén egy terméket csak akkor választasz, ha az új összeg mindkét korlát alatt marad.</p>
+          </article>
+          <article class="lesson"><div class="lesson-title"><span class="task-check"><input type="checkbox" id="guide-parse"><label for="guide-parse">Kész</label></span><span class="point">Fájl és formátum</span><h3>Fájlbeolvasás, elválasztók, mezők</h3></div>
+            <p><b>Felismerés, megfigyelés az archívumban:</b> azonosítsd a soronkénti rekordot, CSV-t, pontosvesszős/pipe táblát vagy részleges XML-t. A fájlok között volt fejléc, több elválasztó, idézőjel, listamező, CRLF, régi magyar kódolás, üres mező és többféle hiányjelölés.</p>
+            <p><b>Megoldás:</b> ellenőrizd az <code>ifstream</code> megnyitását; a fejlécet olvasd külön; vizsgáld meg az első pár nyers sort; a tényleges határoló mentén bonts; ellenőrizd a mezőszámot; utána alakítsd számmá, és tárold egy rekordban. Idézőjeles vesszőnél a naiv darabolás hibás lehet; több platformot tartalmazó cellát külön kell bontani. <b>Nehézség:</b> nagy vonalkód nem fér <code>int</code>-be, azonosító szöveg maradjon <code>string</code>, a szóköz/idézőjel/kódolás eltérhet. <b>Ellenőrizd:</b> első és utolsó sor, mezőszám, rekordok száma, fejléc egyszeri kihagyása; ne módosítsd táblázatkezelővel az eredetit. <b>Példa:</b> 4 mezős sor csak fejléc elhagyása után kerül feldolgozásra.</p>
+          </article>
+          <article class="lesson"><div class="lesson-title"><span class="task-check"><input type="checkbox" id="guide-time"><label for="guide-time">Kész</label></span><span class="point">Idő és sorozatok</span><h3>Dátumok, idősorok és mozgóablakok</h3></div>
+            <p><b>Felismerés:</b> havi statisztika, egymást követő események, hiányzó nap, leghosszabb sorozat, szezonosság vagy mozgóátlag. A fájlokban szerepelt havi nyelvnépszerűség, óránkénti szenzormérés, játszmaidő és napi járványadat.</p>
+            <p><b>Megoldás:</b> tedd egyértelművé a dátumformátumot és sorrendet; ha nincs rendezve, rendezz időbélyeg szerint; rögzítsd a tartomány végpontjait és mozgóablak szélességét; sorozatnál tarts aktuális és leghosszabb hosszt. <b>Nehézség:</b> szökőév, hónapváltás, hiányzó nap, nyári időszámítás, dátum nélküli eredeti rekord és ablakszélek. <b>Ellenőrizd:</b> kézi rövid idősor, első/utolsó dátum, hiányzó nap, hónapváltás, ablakonként tényleges elemszám. <b>Példa:</b> a ±7 napos ablak középen 15 napi adatot fed, de a sorozat elején/végén kevesebbet.</p>
+          </article>
+          <article class="lesson"><div class="lesson-title"><span class="task-check"><input type="checkbox" id="guide-geo"><label for="guide-geo">Kész</label></span><span class="point">Koordináták</span><h3>Földrajzi adatok és útvonalak</h3></div>
+            <p><b>Felismerés:</b> északi/déli pont, távolság, irányváltás, szintemelkedés vagy földrajzi tartomány. Az archívumban szerepelt fok–perc–másodperc repülőtér-koordináta, GPX és tizedes fokú GPS-útvonal.</p>
+            <p><b>Megoldás:</b> olvasd le a mértékegységet és irányjelet; alakíts közös egységre; kezeld az N/S és E/W előjelet; használd a feladatban előírt közelítést. Útvonalnál egymás melletti pontokat vizsgálj; emelkedőnél tartsd a folyamatos növekedő szakasz kezdetét. <b>Nehézség:</b> szélességi és hosszúsági fok eltérő távolsága, 60-as perc/másodperc váltás, előjel, azonos koordináta. <b>Ellenőrizd:</b> legészakibb = legnagyobb szélesség, valamint egy könnyen kézzel ellenőrizhető pontpár távolsága. <b>Példa:</b> ha a szöveg síkbeli közelítést kér, a távolság <code>sqrt(dx*dx + dy*dy)</code>.</p>
+          </article>
+          <article class="lesson"><div class="lesson-title"><span class="task-check"><input type="checkbox" id="guide-text"><label for="guide-text">Kész</label></span><span class="point">Szöveges mezők</span><h3>Kategóriák, szavak és összetett rekordok</h3></div>
+            <p><b>Felismerés:</b> névben keresett részszöveg, több kategória egy mezőben, sorozatnév kettőspont előtt, lista egyediség vagy megnevezés szerinti duplikátum. A mintákban voltak inkonzisztens kategóriák, elírások, vegyes platformlisták és megjegyzéses nevek.</p>
+            <p><b>Megoldás:</b> őrizd meg az eredeti mezőt; csak a szövegben rögzített szabály szerint bonts/normalizálj; vágd le a listatagok szélső szóközeit; gyakorisághoz minden listatagot külön számolj. <b>Nehézség:</b> véletlen részszöveg-találat, eltérő írásmód, kivételek, idézőjeles vessző. <b>Ellenőrizd:</b> kézzel nézz meg kivételes sort; a rekord- és részösszegek egyezzenek; ne javítsd önkényesen a forrást. <b>Példa:</b> az „Xbox360” platformot teljes mezőként hasonlítsd, ne tetszőleges részszövegként.</p>
+          </article>
+          <article class="lesson"><div class="lesson-title"><span class="task-check"><input type="checkbox" id="guide-cpp"><label for="guide-cpp">Kész</label></span><span class="point">C++</span><h3>C++ nyelv és könyvtárak</h3></div>
+            <p><b>Felismerés, megfigyelés az archívumban:</b> a beugró tesztje megadja, kell-e függvény, <code>struct</code>, vektor, szöveg, referencia, ciklus, elágazás, véletlen teszt vagy <code>ifstream/ofstream</code>. Adatfájlhoz hasznos: <code>iostream</code>, <code>fstream</code>, <code>sstream</code>, <code>string</code>, <code>vector</code>, <code>map</code>/<code>unordered_map</code>, <code>set</code>, <code>algorithm</code>, <code>cmath</code>, <code>iomanip</code>.</p>
+            <p><b>Megoldás:</b> olvasáshoz <code>const T&amp;</code>, módosításhoz <code>T&amp;</code>; nagy azonosító szöveg, tizedes mérés <code>double</code>; gyakorisághoz kulcs-érték tároló; rendezéshez tiszta összehasonlító. <b>Nehézség:</b> egész osztás, hiányzó visszatérés, határindex, másolat, túl kicsi típus. A vizsgagépen elérhető nyelvi szabványhoz igazodj. <b>Ellenőrizd:</b> fordíts fokozatosan figyelmeztetésekkel, kézzel vizsgálj határértéket és konverziót. <b>Példa:</b> <code>5 / 2</code> egész osztás; átlaghoz alakítsd az összeget <code>double</code>-re.</p>
+          </article>
+          <article class="lesson"><div class="lesson-title"><span class="task-check"><input type="checkbox" id="guide-output"><label for="guide-output">Kész</label></span><span class="point">Kimenet és idő</span><h3>Formázás, tesztelés, hibakeresés, időbeosztás</h3></div>
+            <p><b>Felismerés:</b> a felszólításból derül ki, hogy egy szám, több sor, rendezett lista, mértékegység vagy kötött idő/pénzformátum a kimenet. Pontosan a kért értékeket írd ki; diagnosztika menjen <code>cerr</code>-re. Pénznél, tizedesnél és időtartamnál tartsd a feladat formátumát.</p>
+            <p><b>Időbeosztás:</b> olvasd át az egész lapot; tervezz időt beugróra, beolvasásra, részfeladatokra és ellenőrzésre. A mintákban a sikeres beugró a második feladat értékelési feltétele volt. Előbb készíts működő beolvasást, oldd meg a legegyszerűbb részt, aztán a rangsort/idősort; hagyj időt újrafordításra és beadásra.</p>
+            <p><b>Hibakeresés és ellenőrzés:</b> vizsgáld sorban a fájlmegnyitást, fejlécet, mezőszámot/típusokat, szűrőt, darabszámot, nevezőt, rendezést és kimenetet. Nézd meg az első, középső és utolsó sort; távolítsd el az ideiglenes kiírásokat. <b>Példa:</b> három rekordból kettő felel meg, értékük 10 és 20; az átlag 15. Ettől eltérő eredménynél vizsgáld a szűrőt, nevezőt és típust.</p>
+          </article>
+          <div class="checklist" data-task="guide-ready"><h3>Gyors vizsgastratégia</h3><label><input type="checkbox" id="guide-time-plan"> Áttekintettem a teljes feladatlapot és beosztottam az időt.</label><label><input type="checkbox" id="guide-parse-plan"> Felírtam a fájlformátumot, mezőket, egységeket és hiányjelölést.</label><label><input type="checkbox" id="guide-test-plan"> A beugró és az adatfeldolgozó is lefordul és lefut.</label></div>
+        </section>
+
         <section class="article-section final-section" id="ellenorzes" data-searchable>
-          <div class="section-heading"><span class="section-no">05</span><div><p class="section-kicker">Utolsó kör · mielőtt beadod</p><h2>Az ötperces ellenőrzőlista</h2></div></div>
-          <div class="final-checks"><label><input type="checkbox" id="check-final-1"> A beugróban minden függvény aláírása pontos, a referenciák a szükséges helyen vannak.</label><label><input type="checkbox" id="check-final-2"> A fájlmegnyitást és a fejléc átugrását ellenőriztem.</label><label><input type="checkbox" id="check-final-3"> A teljes ár minden olyan kérdésnél adót is tartalmaz, ahol ezt a szöveg kéri.</label><label><input type="checkbox" id="check-final-4"> A duplikátumot csak egyszer írom ki, a top 3 nincs bedrótozva.</label><label><input type="checkbox" id="check-final-5"> Az üres találati eseteknek is van biztonságos kezelése.</label></div>
+          <div class="section-heading"><span class="section-no">06</span><div><p class="section-kicker">Utolsó kör · mielőtt beadod</p><h2>Beadás előtti ellenőrzőlista</h2></div></div>
+          <div class="final-checks"><label><input type="checkbox" id="check-final-1"> A beugróban minden függvény aláírása pontos, a referenciák a szükséges helyen vannak, és minden pont teljesül.</label><label><input type="checkbox" id="check-final-2"> A fájl megnyílik, a fejlécet kihagytam, a mezők és elválasztók helyesek.</label><label><input type="checkbox" id="check-final-3"> A hiányzó adatot, a szűrőt, az egységet és az átlag nevezőjét a feladat szerint kezeltem.</label><label><input type="checkbox" id="check-final-4"> A duplikátumok/holtversenyek és a top lista a feladat szabályai szerint szerepelnek.</label><label><input type="checkbox" id="check-final-5"> Üres találat, első/utolsó rekord, szélső dátum, határérték és nulla esetén is biztonságos a program.</label><label><input type="checkbox" id="check-final-6"> Újrafordítottam és lefuttattam a beugrót és az összes elkészült részfeladatot.</label><label><input type="checkbox" id="check-final-7"> A kimenet sorrendje, pontossága, mértékegysége és sortörése megfelel a kérésnek.</label><label><input type="checkbox" id="check-final-8"> Eltávolítottam a próba-kiírásokat, mentettem a helyes fájlt, és a megfelelő helyre adom be.</label></div>
           <aside class="exam-guidance" aria-label="Kimenet és végső tesztelés">
             <div><h4>Mire figyelj</h4><p>Csak a kért adatokat írd ki, az elvárt sorrendben és formában.</p></div>
             <div><h4>Mi szokott nehéz lenni</h4><p>Plusz magyarázó szöveg, eltérő kisbetűzés vagy rossz sortörés miatt a helyes érték is hibás kimenetnek számíthat.</p></div>
