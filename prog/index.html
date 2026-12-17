@@ -377,6 +377,78 @@ with open("adatok.csv", encoding="utf-8", newline="") as f:
 </div></details>
 <aside class="exam-guidance" aria-label="Vizsga előtti útmutató"><div><h4>Mire figyelj</h4><p>Ellenőrizd a fájl megnyitását, a fejléc kihagyását és a mezők sorrendjét.</p></div><div><h4>Mi szokott nehéz lenni</h4><p>Üres vagy hiányzó adat, hibás szám és rossz oszlopszám ne csússzon tovább csendben.</p></div><div><h4>Vizsga előtti ellenőrzés</h4><p>Próbálj hibás sort, hiányzó értéket és utolsó sort; jelezd vagy kezeld a hibát következetesen.</p></div></aside>
 </div></details>
+
+          <div class="solution-block"><div class="solution-head"><span>ÁLTALÁNOS FÁJLBEOLVASÁS ÉS ADATMENTÉS (VIZSGASABLON)</span><button class="copy-button" type="button" data-copy="file-io-code">Másolás</button></div><pre id="file-io-code"><code>#include &lt;fstream&gt;
+#include &lt;iomanip&gt;
+#include &lt;iostream&gt;
+#include &lt;sstream&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+bool beolvasFajl(const string&amp; fajlnev, vector&lt;vector&lt;string&gt;&gt;&amp; sorok,
+                 char elvalaszto = ',', bool vanFejlec = true) {
+    ifstream be(fajlnev);
+    if (!be.is_open()) {
+        cerr &lt;&lt; "Hiba: nem nyithato meg a fajl: " &lt;&lt; fajlnev &lt;&lt; '\n';
+        return false;
+    }
+    string sor;
+    if (vanFejlec &amp;&amp; !getline(be, sor)) return false;
+    while (getline(be, sor)) {
+        if (!sor.empty() &amp;&amp; sor.back() == '\r') sor.pop_back(); // CRLF javitas
+        if (sor.empty()) continue;
+        stringstream ss(sor);
+        string mezo;
+        vector&lt;string&gt; oszlopok;
+        while (getline(ss, mezo, elvalaszto)) oszlopok.push_back(mezo);
+        sorok.push_back(oszlopok);
+    }
+    return true;
+}
+
+bool mentFajl(const string&amp; fajlnev, const vector&lt;Auto&gt;&amp; autok) {
+    ofstream ki(fajlnev);
+    if (!ki.is_open()) {
+        cerr &lt;&lt; "Hiba: nem irhato a fajl: " &lt;&lt; fajlnev &lt;&lt; '\n';
+        return false;
+    }
+    ki &lt;&lt; "Gyarto,Modell,Ev,TeljesAr,Motor\n";
+    ki &lt;&lt; fixed &lt;&lt; setprecision(1);
+    for (const Auto&amp; a : autok) {
+        ki &lt;&lt; a.gyarto &lt;&lt; ',' &lt;&lt; a.modell &lt;&lt; ',' &lt;&lt; a.ev &lt;&lt; ','
+           &lt;&lt; teljesAr(a) &lt;&lt; ',' &lt;&lt; a.motor &lt;&lt; '\n';
+    }
+    return static_cast&lt;bool&gt;(ki);
+}</code></pre><p class="solution-note">Ez a két függvény tetszőleges vizsgafájlnál használható: az <code>elvalaszto</code> paraméterrel válthatsz vessző (<code>','</code>), pontosvessző (<code>';'</code>) vagy tab (<code>'\t'</code>) között, a <code>mentFajl</code> pedig a kért formátumban írja ki az eredményeket.</p></div>
+<details class="accordion code-walkthrough"><summary>Soronkénti magyarázat és Python-megfelelő</summary><div class="walkthrough-body">
+  <ul class="line-explain">
+    <li><code>ifstream be(fajlnev); if (!be.is_open()) { cerr &lt;&lt; ...; return false; }</code><span><b>Mit és miért:</b> Megnyitjuk a bemeneti fájlt, és azonnal ellenőrizzük, hogy sikerült-e. Ha rossz a munkakönyvtár vagy fájlnév, nem csendben 0 sorral futunk tovább, hanem látható hibát kapunk.</span></li>
+    <li><code>if (vanFejlec &amp;&amp; !getline(be, sor)) return false;</code><span><b>Mit és miért:</b> Ha a fájlban van fejlécsor, beolvassuk és eldobjuk; ha a fájl teljesen üres, <code>false</code>-szal jelezzük.</span></li>
+    <li><code>if (!sor.empty() &amp;&amp; sor.back() == '\r') sor.pop_back();</code><span><b>Mit és miért:</b> Windowsos (<code>CRLF</code>) fájloknál Linuxon a sor végén ott marad a <code>'\r'</code> karakter, ami elronthatja az utolsó sztring-összehasonlítást (pl. <code>"Yes\r" != "Yes"</code>). Így biztonságosan levágjuk.</span></li>
+    <li><code>if (sor.empty()) continue;</code><span><b>Mit és miért:</b> A fájl végi üres sort átugorjuk, hogy ne keletkezzen 0 oszlopos hibás rekord.</span></li>
+    <li><code>while (getline(ss, mezo, elvalaszto)) oszlopok.push_back(mezo);</code><span><b>Mit és miért:</b> Tetszőleges elválasztóval (<code>','</code>, <code>';'</code>, <code>'\t'</code>) mezőkre bontjuk a sort; szóközökkel tagolt fájlnál egyszerűen <code>while (ss &gt;&gt; mezo)</code> használható.</span></li>
+    <li><code>ofstream ki(fajlnev); if (!ki.is_open()) ...</code><span><b>Mit és miért:</b> Megnyitjuk a kimeneti fájlt írásra (létrehozza vagy felülírja), és itt is ellenőrizzük a megnyitás sikerét.</span></li>
+    <li><code>ki &lt;&lt; fixed &lt;&lt; setprecision(1);</code><span><b>Mit és miért:</b> Beállítja, hogy a lebegőpontos számok ne tudományos alakban, hanem pontosan a feladatban kért tizedesjegyszámmal íródjanak ki.</span></li>
+    <li><code>return static_cast&lt;bool&gt;(ki);</code><span><b>Mit és miért:</b> Visszaadja, hogy minden kiírás hiba nélkül megtörtént-e (a stream destruktora a függvény végén automatikusan lezárja a fájlt).</span></li>
+  </ul>
+  <div class="py-equiv"><div class="py-equiv-head"><span>PYTHON-MEGFELELŐ</span></div><pre><code>import csv
+
+def beolvas_fajl(fajlnev: str, elvalaszto: str = ",", van_fejlec: bool = True) -> list[list[str]]:
+    with open(fajlnev, "r", encoding="utf-8", newline="") as f:
+        reader = csv.reader(f, delimiter=elvalaszto)
+        if van_fejlec:
+            next(reader, None)
+        return [row for row in reader if row]
+
+def ment_fajl(fajlnev: str, autok: list[Auto]) -> None:
+    with open(fajlnev, "w", encoding="utf-8", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(["Gyarto", "Modell", "Ev", "TeljesAr", "Motor"])
+        for a in autok:
+            writer.writerow([a.gyarto, a.modell, a.ev, teljes_ar(a), f"{a.motor:.1f}"])</code></pre><p>Pythonban a <code>with open(..., newline="")</code> és a <code>csv</code> modul automatikusan kezeli a <code>\r\n</code> sorvégeket és a fájl lezárását, a <code>f"{a.motor:.1f}"</code> pedig megfelel a C++ <code>fixed &lt;&lt; setprecision(1)</code> formázásának.</p></div>
+</div></details>
+<aside class="exam-guidance" aria-label="Vizsga előtti útmutató"><div><h4>Mire figyelj</h4><p>Mindig ellenőrizd az <code>is_open()</code> eredményét beolvasásnál és mentésnél is, és egyeztesd a kimeneti elválasztót meg a fejlécet a feladatlappal.</p></div><div><h4>Mi szokott nehéz lenni</h4><p>A Windows-os <code>\r\n</code> sorvég, a fájl végi üres sor, és a kimenetben elmaradó <code>fixed &lt;&lt; setprecision(...)</code> tizedesformázás.</p></div><div><h4>Vizsga előtti ellenőrzés</h4><p>Nyisd meg a létrehozott kimeneti fájlt szövegszerkesztőben vagy <code>head</code> paranccsal, és ellenőrizd az első és utolsó sort.</p></div></aside>
         </section>
 
         <section class="article-section group-section" id="a-csoport" data-searchable>
