@@ -137,18 +137,53 @@
           <article class="lesson" data-task="b1"><div class="lesson-title"><span class="task-check"><input type="checkbox" id="check-b1"><label for="check-b1">Kész</label></span><span class="point">1 pont</span><h3>Egyszerű rekord és mezőelérés</h3></div><p>A <code>B</code> típusnak legyen egy nyilvános, egész típusú <code>c</code> mezője. A teszt létrehozza az objektumot, majd 5-öt ír bele.</p><pre><code>struct B {
     int c;
 };</code></pre><p>A <code>struct</code> tagjai alapértelmezésben publikusak, ezért a <code>b.c = 5</code> sor működik.</p>
+<details class="accordion code-walkthrough"><summary>Soronkénti magyarázat és Python-megfelelő</summary><div class="walkthrough-body">
+  <ul class="line-explain">
+    <li><code>struct B {</code><span><b>Mit és miért:</b> Új összetett típust (rekordot) hozunk létre <code>B</code> néven, mert a <code>main()</code>-ben <code>B b;</code> példányt készít a teszt. A <code>struct</code> tagjai alapértelmezésben publikusak, így kívülről is írhatók.</span></li>
+    <li><code>int c;</code><span><b>Mit és miért:</b> Egész típusú adattagot adunk a rekordhoz <code>c</code> néven, hogy a teszt <code>b.c = 5</code> sora tárolni tudja a számot.</span></li>
+    <li><code>};</code><span><b>Mit és miért:</b> Lezárja a típusdefiníciót; C++-ban a <code>struct</code> után kötelező a pontosvessző.</span></li>
+  </ul>
+  <div class="py-equiv"><div class="py-equiv-head"><span>PYTHON-MEGFELELŐ</span></div><pre><code>class B:
+    def __init__(self, c: int = 0):
+        self.c = c
+
+b = B()
+b.c = 5</code></pre><p>Pythonban nincs külön <code>struct</code> kulcsszó: egy egyszerű osztály vagy <code>@dataclass</code> tölti be ugyanezt a szerepet, és az attribútumok alapból elérhetők.</p></div>
+</div></details>
 <aside class="exam-guidance" aria-label="Vizsga előtti útmutató"><div><h4>Mire figyelj</h4><p>A mező neve és típusa egyezzen a teszttel.</p></div><div><h4>Mi szokott nehéz lenni</h4><p>A struct alapértelmezett nyilvánosságát könnyű class-szal összekeverni.</p></div><div><h4>Vizsga előtti ellenőrzés</h4><p>Próbáld létrehozni a B objektumot, majd írj és olvass c-t.</p></div></aside>
 </article>
 
           <article class="lesson" data-task="b2"><div class="lesson-title"><span class="task-check"><input type="checkbox" id="check-b2"><label for="check-b2">Kész</label></span><span class="point">1 pont</span><h3>Beágyazott rekord</h3></div><p>Az <code>A</code> rekord egy <code>B</code> típusú <code>b</code> mezőt tartalmaz. Mivel <code>B</code>-t előbb definiáljuk, az érték szerinti mező teljes mérete ismert.</p><pre><code>struct A {
     B b;
 };</code></pre><p>Így az <code>a.b.c</code> útvonal az <code>A</code>-n belüli <code>B</code> rekord <code>c</code> mezőjét éri el. A másolás érték szerinti; itt nincs szükség referencia használatára.</p>
+<details class="accordion code-walkthrough"><summary>Soronkénti magyarázat és Python-megfelelő</summary><div class="walkthrough-body">
+  <ul class="line-explain">
+    <li><code>struct A {</code><span><b>Mit és miért:</b> Létrehozzuk az <code>A</code> rekordot, amelybe a teszt egy <code>B</code> típusú mezőt fog csomagolni.</span></li>
+    <li><code>B b;</code><span><b>Mit és miért:</b> Érték szerint beágyazzuk a már korábban definiált <code>B</code> típust <code>b</code> néven; azért kell <code>B</code>-nek előbb szerepelnie, hogy a fordító ismerje a méretét.</span></li>
+    <li><code>};</code><span><b>Mit és miért:</b> Lezárja az <code>A</code> típusdefiníciót, ezután az <code>a.b = b;</code> értékadáskor <code>B</code> minden mezője lemásolódik.</span></li>
+  </ul>
+  <div class="py-equiv"><div class="py-equiv-head"><span>PYTHON-MEGFELELŐ</span></div><pre><code>class A:
+    def __init__(self, b: B | None = None):
+        self.b = b if b is not None else B()
+
+a = A()
+a.b = b</code></pre><p>Pythonban minden objektum referencia szerint adódik át: az <code>a.b = b</code> után mindkettő ugyanarra a <code>B</code> példányra mutat, míg C++-ban a <code>B b;</code> mező érték szerinti másolatot tárol.</p></div>
+</div></details>
 <aside class="exam-guidance" aria-label="Vizsga előtti útmutató"><div><h4>Mire figyelj</h4><p>A beágyazott mező típusa és neve is pontos legyen.</p></div><div><h4>Mi szokott nehéz lenni</h4><p>A B definíciójának az A előtt kell állnia.</p></div><div><h4>Vizsga előtti ellenőrzés</h4><p>Ellenőrizd az a.b.c útvonalat egy fordítással.</p></div></aside>
 </article>
 
           <article class="lesson" data-task="b3"><div class="lesson-title"><span class="task-check"><input type="checkbox" id="check-b3"><label for="check-b3">Kész</label></span><span class="point">1 pont</span><h3>Szöveg felezése</h3></div><p>A teszt azt várja, hogy az első felét kapja vissza. Páratlan hossz esetén az egész osztás lefelé kerekít: a <code>substr(0, hossz / 2)</code> ezért adja a bal oldali részt.</p><pre><code>string fele(const string&amp; s) {
     return s.substr(0, s.size() / 2);
 }</code></pre><p>A <code>const string&amp;</code> elkerüli a bemeneti szöveg másolását, a <code>const</code> pedig jelzi, hogy a függvény nem módosítja.</p>
+<details class="accordion code-walkthrough"><summary>Soronkénti magyarázat és Python-megfelelő</summary><div class="walkthrough-body">
+  <ul class="line-explain">
+    <li><code>string fele(const string&amp; s) {</code><span><b>Mit és miért:</b> Új <code>string</code>-gel tér vissza (a teszt <code>fele("abcdef")</code> és <code>fele(s+s)</code> hívása is működjön), miközben a <code>const string&amp;</code> megspórolja a szöveg felesleges másolását és ideiglenes sztringet is elfogad.</span></li>
+    <li><code>return s.substr(0, s.size() / 2);</code><span><b>Mit és miért:</b> A 0. indextől pontosan <code>hossz / 2</code> karaktert vág ki. Az egész osztás páratlan hossz esetén automatikusan lefelé kerekít.</span></li>
+    <li><code>}</code><span><b>Mit és miért:</b> Lezárja a függvényt; minden ágon van <code>return</code>, ahogy a beugró szabálya előírja.</span></li>
+  </ul>
+  <div class="py-equiv"><div class="py-equiv-head"><span>PYTHON-MEGFELELŐ</span></div><pre><code>def fele(s: str) -> str:
+    return s[:len(s) // 2]</code></pre><p>Pythonban a <code>//</code> az egész osztás (a sima <code>/</code> lebegőpontos számot adna, amivel a szeletelés hibát dobna).</p></div>
+</div></details>
 <aside class="exam-guidance" aria-label="Vizsga előtti útmutató"><div><h4>Mire figyelj</h4><p>A specifikáció szerinti felét add vissza, ne módosítsd a bemenetet.</p></div><div><h4>Mi szokott nehéz lenni</h4><p>Páratlan hossz esetén az egész osztás lefelé kerekít.</p></div><div><h4>Vizsga előtti ellenőrzés</h4><p>Próbálj üres, páros és páratlan hosszú szöveget.</p></div></aside>
 </article>
 
@@ -157,6 +192,17 @@
         elem /= 2;
     }
 }</code></pre><p>Ha a ciklusváltozó <code>int elem</code> lenne, az elemek másolatát feleznénk meg. Az <code>int&amp; elem</code> közvetlenül a vektor elemére hivatkozik.</p>
+<details class="accordion code-walkthrough"><summary>Soronkénti magyarázat és Python-megfelelő</summary><div class="walkthrough-body">
+  <ul class="line-explain">
+    <li><code>void ertek_felez(vector&lt;int&gt;&amp; v) {</code><span><b>Mit és miért:</b> A <code>void</code> azért kell, mert a teszt nem visszatérési értéket vár, hanem a helyben módosított <code>v</code> vektort. A nem-<code>const</code> <code>&amp;</code> referencia engedi átírni a hívó eredeti vektorát.</span></li>
+    <li><code>for (int&amp; elem : v) {</code><span><b>Mit és miért:</b> Tartományalapú ciklus referenciával (<code>int&amp;</code>), hogy minden iterációban közvetlenül a vektorban tárolt számra mutasson az <code>elem</code>, ne egy másolatra.</span></li>
+    <li><code>elem /= 2;</code><span><b>Mit és miért:</b> Egész osztással helyben elosztja kettővel az elemet, így a <code>2 * r</code> értékből pontosan <code>r</code> lesz.</span></li>
+    <li><code>} }</code><span><b>Mit és miért:</b> Lezárja a ciklust és a függvényt.</span></li>
+  </ul>
+  <div class="py-equiv"><div class="py-equiv-head"><span>PYTHON-MEGFELELŐ</span></div><pre><code>def ertek_felez(v: list[int]) -> None:
+    for i in range(len(v)):
+        v[i] //= 2</code></pre><p>Pythonban a <code>for elem in v:</code> csak a ciklusváltozót kötné újra, ezért a lista helyben történő átírásához indexelésre (<code>v[i]</code>) van szükség.</p></div>
+</div></details>
 <aside class="exam-guidance" aria-label="Vizsga előtti útmutató"><div><h4>Mire figyelj</h4><p>Nem-const referenciával módosítsd a kapott vektort.</p></div><div><h4>Mi szokott nehéz lenni</h4><p>A másolatot módosító ciklus nem változtatja meg a hívó vektorát.</p></div><div><h4>Vizsga előtti ellenőrzés</h4><p>Próbálj üres vektort és negatív vagy páratlan elemet is.</p></div></aside>
 </article>
 
@@ -164,7 +210,25 @@
 struct GlobalisNovelo {
     GlobalisNovelo() { ++ezmegmi; }
 };
-GlobalisNovelo globalisNovelo;</code></pre><p>A globális objektum statikus élettartamú. Az inicializálás a <code>main()</code> indulása előtt megtörténik; a teszt ezért 43-at olvas ki. A hozzáadott definíció kerüljön az <code>ezmegmi</code> sor után, a <code>main()</code> elé.</p><aside class="hint-callout"><strong>Mit tanít ez?</strong><p>Az ellenőrzés olvasása nemcsak a kért értéket árulja el: a végrehajtás időzítésére is következtetni kell. Itt egy globális objektum konstruktorának mellékhatása teljesíti a feltételt a <code>main()</code> változtatása nélkül. Nagyobb programban ezt a megoldást kerülnénk; a beugró a globális állapot és az élettartam megértését teszteli.</p></aside>
+GlobalisNovelo globalisNovelo;</code></pre><p>A globális objektum statikus élettartamú. Az inicializálás a <code>main()</code> indulása előtt megtörténik; a teszt ezért 43-at olvas ki. A hozzáadott definíció kerüljön az <code>ezmegmi</code> sor után, a <code>main()</code> elé.</p>
+<details class="accordion code-walkthrough"><summary>Soronkénti magyarázat és Python-megfelelő</summary><div class="walkthrough-body">
+  <ul class="line-explain">
+    <li><code>int ezmegmi = 42;</code><span><b>Mit és miért:</b> Ez a megadott fájl eredeti sora (nem módosítjuk); statikus tárolású globális változó, amely 42-vel indul.</span></li>
+    <li><code>struct GlobalisNovelo {</code><span><b>Mit és miért:</b> Saját segédtípust definiálunk, mert egy globális objektum létrehozásakor a konstruktor automatikusan lefut még a <code>main()</code> előtt.</span></li>
+    <li><code>GlobalisNovelo() { ++ezmegmi; }</code><span><b>Mit és miért:</b> A konstruktor eggyel megnöveli <code>ezmegmi</code>-t (42 → 43), így a <code>main()</code> módosítása nélkül teljesül az <code>ezmegmi == 43</code> ellenőrzés.</span></li>
+    <li><code>}; GlobalisNovelo globalisNovelo;</code><span><b>Mit és miért:</b> Példányosítunk egy globális objektumot az <code>ezmegmi</code> definíciója után, hogy az inicializálási sorrend garantáltan 42 beállítása után fusson le.</span></li>
+  </ul>
+  <div class="py-equiv"><div class="py-equiv-head"><span>PYTHON-MEGFELELŐ</span></div><pre><code>ezmegmi = 42
+
+class GlobalisNovelo:
+    def __init__(self):
+        global ezmegmi
+        ezmegmi += 1
+
+globalis_novelo = GlobalisNovelo()
+# Itt már ezmegmi == 43 a főprogram indulása előtt</code></pre><p>Pythonban a modul szintű utasítások felülről lefelé futnak le a <code>main()</code> előtt, ami ugyanazt a globális inicializálási időzítést mutatja, mint C++-ban a globális konstruktor.</p></div>
+</div></details>
+<aside class="hint-callout"><strong>Mit tanít ez?</strong><p>Az ellenőrzés olvasása nemcsak a kért értéket árulja el: a végrehajtás időzítésére is következtetni kell. Itt egy globális objektum konstruktorának mellékhatása teljesíti a feltételt a <code>main()</code> változtatása nélkül. Nagyobb programban ezt a megoldást kerülnénk; a beugró a globális állapot és az élettartam megértését teszteli.</p></aside>
 <aside class="exam-guidance" aria-label="Vizsga előtti útmutató"><div><h4>Mire figyelj</h4><p>A teszt végrehajtási sorrendjéből olvasd ki, mikor kell értéket módosítani.</p></div><div><h4>Mi szokott nehéz lenni</h4><p>A globális inicializálás a main előtt történik; ne írj át tesztkódot.</p></div><div><h4>Vizsga előtti ellenőrzés</h4><p>Ellenőrizd a kezdőértéket, a művelet időzítését és a végső értéket.</p></div></aside>
 </article>
 
@@ -174,6 +238,19 @@ GlobalisNovelo globalisNovelo;</code></pre><p>A globális objektum statikus éle
     }
     return -1;
 }</code></pre><p>A megadott vektorban egy darab 1 található az <code>r</code> indexen. A nullák első indexe <code>r == 0</code> esetén 1, egyébként 0; ez éppen <code>!r</code> a 0–9 tartományban. A 2 nincs jelen, ezért arra <code>-1</code> jár.</p>
+<details class="accordion code-walkthrough"><summary>Soronkénti magyarázat és Python-megfelelő</summary><div class="walkthrough-body">
+  <ul class="line-explain">
+    <li><code>int linker(const vector&lt;int&gt;&amp; v, int keresett) {</code><span><b>Mit és miért:</b> Nem módosítjuk a vektort, ezért <code>const vector&lt;int&gt;&amp;</code>-t használunk a másolás elkerülésére; visszatérési értéke a talált index vagy <code>-1</code>.</span></li>
+    <li><code>for (int i = 0; i &lt; static_cast&lt;int&gt;(v.size()); ++i) {</code><span><b>Mit és miért:</b> Végigmegyünk 0-tól a vektor végéig. A <code>static_cast&lt;int&gt;</code> megszünteti az előjeles/előjel nélküli összehasonlítási fordítói figyelmeztetést.</span></li>
+    <li><code>if (v[i] == keresett) return i;</code><span><b>Mit és miért:</b> Az első egyezésnél azonnal visszatérünk az aktuális indexszel, mert a teszt az első előfordulást kéri.</span></li>
+    <li><code>return -1;</code><span><b>Mit és miért:</b> Ha a ciklus végigért találat nélkül, az előírt <code>-1</code> hibajelző értékkel térünk vissza.</span></li>
+  </ul>
+  <div class="py-equiv"><div class="py-equiv-head"><span>PYTHON-MEGFELELŐ</span></div><pre><code>def linker(v: list[int], keresett: int) -> int:
+    for i, ertek in enumerate(v):
+        if ertek == keresett:
+            return i
+    return -1</code></pre><p>A Python beépített <code>v.index(keresett)</code> hívása hiányzó elemnél kivételt dobna, ezért egy egyszerű <code>enumerate</code> ciklus pontosan ugyanazt a <code>-1</code> visszatérést adja.</p></div>
+</div></details>
 <aside class="exam-guidance" aria-label="Vizsga előtti útmutató"><div><h4>Mire figyelj</h4><p>Keresd az első egyezést, és használd a hiányzó érték előírt jelét.</p></div><div><h4>Mi szokott nehéz lenni</h4><p>Az index nullától indul, a megtalálás nélküli eset gyakran kimarad.</p></div><div><h4>Vizsga előtti ellenőrzés</h4><p>Teszteld az első, utolsó, ismétlődő és hiányzó értéket.</p></div></aside>
 </article>
 
@@ -231,7 +308,32 @@ GlobalisNovelo globalisNovelo;</code></pre><p class="solution-note">A globális 
 
 int teljesAr(const Auto&amp; autoAdat) {
     return autoAdat.ar + autoAdat.ado;
-}</code></pre><p class="solution-note">A rekord mezőinek sorrendje nem kötelezően egyezik a CSV oszlopsorrendjével, de a beolvasáskor minden érték a megfelelő mezőbe kerüljön. A <code>const Auto&amp;</code> felesleges másolást spórol.</p></div>
+}</code></pre><p class="solution-note">A rekord mezőinek sorrendje nem kötelezően egyezik a CSV oszlopsorrendjével, de a beolvasáskor minden érték a megfelelő mezőbe kerüljön. A <code>const Auto&amp;</code> felesleges másolást spórol.</p>
+<details class="accordion code-walkthrough"><summary>Soronkénti magyarázat és Python-megfelelő</summary><div class="walkthrough-body">
+  <ul class="line-explain">
+    <li><code>struct Auto { ... };</code><span><b>Mit és miért:</b> Mind a 11 CSV-oszlopot névvel ellátott mezőkbe rendezzük. A darabszámokhoz/árakhoz <code>int</code>, a lökettérfogathoz <code>double</code> (pl. <code>2.5</code>), a bőr belsőhöz <code>bool</code>, a szövegekhez <code>string</code> kerül.</span></li>
+    <li><code>int teljesAr(const Auto&amp; autoAdat) {</code><span><b>Mit és miért:</b> Segédfüggvény, hogy a szűréseknél és minimumkeresésnél ne ismételjük az <code>ar + ado</code> képletet. A <code>const Auto&amp;</code> gyors, mert nem másol 11 mezőt hívásonként.</span></li>
+    <li><code>return autoAdat.ar + autoAdat.ado;</code><span><b>Mit és miért:</b> A vizsgafeladat szerint a teljes ár az alapár és az adó összege; egy helyen tartva kizárja a félregépelést.</span></li>
+  </ul>
+  <div class="py-equiv"><div class="py-equiv-head"><span>PYTHON-MEGFELELŐ</span></div><pre><code>from dataclasses import dataclass
+
+@dataclass
+class Auto:
+    ev: int
+    ado: int
+    merfold: int
+    motor: float
+    gyarto: str
+    modell: str
+    uzemanyag: str
+    bor: bool
+    valto: str
+    kategoria: str
+    ar: int
+
+def teljes_ar(a: Auto) -> int:
+    return a.ar + a.ado</code></pre><p>A <code>@dataclass</code> Pythonban ugyanazt a tiszta mezőalapú rekordot adja, mint C++-ban a <code>struct</code>.</p></div>
+</div></details></div>
           <details class="accordion"><summary>CSV beolvasás: egyszerű változat és mire figyelj</summary><div><p>A kapott fájl vesszővel elválasztott, egyszerű sorokat tartalmaz. A vizsgán ellenőrizd az oszlopok számát, és a fejlécsort hagyd ki. Ha a mezők idézőjelben vesszőt is tartalmazhatnak, a sima <code>getline</code>-os vessződarabolás helyett idézőjel-érzékeny CSV olvasó kell.</p><pre><code>string sor;
 getline(fajl, sor); // fejléc eldobása
 while (getline(fajl, sor)) {
@@ -245,6 +347,34 @@ while (getline(fajl, sor)) {
            oszlop[7] == "Yes", oszlop[8], oszlop[9], stoi(oszlop[10])};
     autok.push_back(a);
 }</code></pre><p>Ehhez a <code>&lt;fstream&gt;</code>, <code>&lt;sstream&gt;</code> és <code>&lt;string&gt;</code> fejlécek szükségesek.</p>
+<details class="accordion code-walkthrough"><summary>Soronkénti magyarázat és Python-megfelelő</summary><div class="walkthrough-body">
+  <ul class="line-explain">
+    <li><code>getline(fajl, sor);</code><span><b>Mit és miért:</b> Beolvassa és eldobja az első (fejléc) sort, mert különben a <code>stoi("Prod. year")</code> kivételt dobna.</span></li>
+    <li><code>while (getline(fajl, sor)) {</code><span><b>Mit és miért:</b> Soronként olvassa a fájlt az EOF-ig, így a 15 388 sor mindegyikét pontosan egyszer dolgozzuk fel.</span></li>
+    <li><code>stringstream ss(sor); ... while (getline(ss, mezo, ','))</code><span><b>Mit és miért:</b> A teljes sort szövegfolyamba tesszük, és vesszőnként feldaraboljuk egy <code>oszlop</code> vektorba.</span></li>
+    <li><code>if (oszlop.size() != 11) continue;</code><span><b>Mit és miért:</b> Védekezés üres vagy sérült utolsó sor ellen: ha nem 11 oszlop van, átugorjuk az indexelési hiba elkerülésére.</span></li>
+    <li><code>Auto a{stoi(oszlop[0]), ..., stod(oszlop[3]), ..., oszlop[7] == "Yes", ...};</code><span><b>Mit és miért:</b> A nyers sztringeket a megfelelő típusra alakítjuk (<code>stoi</code> egészhez, <code>stod</code> tizedeshez, logikai egyenlőség a bőr mezőhöz), majd eltároljuk az <code>autok</code> vektorban.</span></li>
+  </ul>
+  <div class="py-equiv"><div class="py-equiv-head"><span>PYTHON-MEGFELELŐ</span></div><pre><code>import csv
+
+autok: list[Auto] = []
+with open("adatok.csv", encoding="utf-8", newline="") as f:
+    reader = csv.DictReader(f)
+    for row in reader:
+        autok.append(Auto(
+            ev=int(row["Prod. year"]),
+            ado=int(row["Levy"]),
+            merfold=int(row["Mileage"]),
+            motor=float(row["Engine volume"]),
+            gyarto=row["Manufacturer"],
+            modell=row["Model"],
+            uzemanyag=row["Fuel type"],
+            bor=(row["Leather interior"] == "Yes"),
+            valto=row["Gear box type"],
+            kategoria=row["Category"],
+            ar=int(row["Price"]),
+        ))</code></pre><p>Pythonban a <code>csv.DictReader</code> automatikusan eldobja/felhasználja a fejlécsort és kezeli az idézőjeles mezőket is.</p></div>
+</div></details>
 <aside class="exam-guidance" aria-label="Vizsga előtti útmutató"><div><h4>Mire figyelj</h4><p>Ellenőrizd a fájl megnyitását, a fejléc kihagyását és a mezők sorrendjét.</p></div><div><h4>Mi szokott nehéz lenni</h4><p>Üres vagy hiányzó adat, hibás szám és rossz oszlopszám ne csússzon tovább csendben.</p></div><div><h4>Vizsga előtti ellenőrzés</h4><p>Próbálj hibás sort, hiányzó értéket és utolsó sort; jelezd vagy kezeld a hibát következetesen.</p></div></aside>
 </div></details>
         </section>
@@ -258,6 +388,16 @@ for (const Auto&amp; a : autok) {
         ++db;
 }
 cout &lt;&lt; db; // 211</code></pre><p>Az adatban a gyártó nagybetűs. Ha a fájl variálhatná a kis- és nagybetűket, egységesítsd az összehasonlítás előtt. A határ szigorú: <code>&lt;</code>, nem <code>&lt;=</code>.</p>
+<details class="accordion code-walkthrough"><summary>Soronkénti magyarázat és Python-megfelelő</summary><div class="walkthrough-body">
+  <ul class="line-explain">
+    <li><code>int db = 0;</code><span><b>Mit és miért:</b> Nulláról indítjuk a számlálót; ha egyetlen találat sincs, így is érvényes <code>0</code> eredményt kapunk.</span></li>
+    <li><code>for (const Auto&amp; a : autok) {</code><span><b>Mit és miért:</b> Minden rekordot megvizsgálunk; a <code>const Auto&amp;</code> elkerüli az elemek másolását.</span></li>
+    <li><code>if (a.gyarto == "OPEL" &amp;&amp; teljesAr(a) &lt; 10000)</code><span><b>Mit és miért:</b> Mindkét feltételnek ugyanarra az autóra kell teljesülnie: a CSV-ben nagybetűs <code>"OPEL"</code>, a teljes ár pedig adóval együtt (<code>teljesAr</code>) szigorúan 10 000 alatti.</span></li>
+    <li><code>++db; cout &lt;&lt; db;</code><span><b>Mit és miért:</b> Találatnál növeljük a darabszámot, majd a ciklus után kiírjuk az összeget (<code>211</code>).</span></li>
+  </ul>
+  <div class="py-equiv"><div class="py-equiv-head"><span>PYTHON-MEGFELELŐ</span></div><pre><code>db = sum(1 for a in autok if a.gyarto == "OPEL" and teljes_ar(a) &lt; 10000)
+print(db)  # 211</code></pre><p>Pythonban egy generátorkifejezés + <code>sum(1 for ...)</code> pontosan ugyanazt a számláló ciklust írja le egy sorban.</p></div>
+</div></details>
 <aside class="exam-guidance" aria-label="Vizsga előtti útmutató"><div><h4>Mire figyelj</h4><p>Ugyanannak a sornak kell megfelelnie mindkét feltételnek: gyártó és teljes ár.</p></div><div><h4>Mi szokott nehéz lenni</h4><p>A szigorú árhatárnál a 10 000 nem számít bele; az adó se maradjon ki.</p></div><div><h4>Vizsga előtti ellenőrzés</h4><p>Ellenőrizd a határon lévő sort és hasonlítsd a számlálót: 211.</p></div></aside>
 </article>
           <article class="lesson" data-task="a2"><div class="lesson-title"><span class="task-check"><input type="checkbox" id="check-a2"><label for="check-a2">Kész</label></span><span class="point">A / b</span><h3>Azonos gyártó, modell és alapár, más év</h3></div><p>Az adó nem része az összehasonlító kulcsnak. Két sort csak akkor tekintünk párnak, ha a gyártó, modell és <em>alapár</em> megegyezik, de a gyártási év eltér. A legegyszerűbb áttekinthető algoritmus az összes pár vizsgálata, <code>O(n²)</code>; adatsor mérete mellett hash-alapú megoldás is írható.</p><pre><code>bool talalt = false;
@@ -274,6 +414,22 @@ for (size_t i = 0; i &lt; autok.size() &amp;&amp; !talalt; ++i) {
         }
     }
 }</code></pre><p class="answer"><span>ADATBÓL ELLENŐRIZHETŐ PÉLDA</span><strong>TOYOTA Camry · 2011 és 2013 · 314 $ alapár</strong><small>A 2011-es sor adója 862 $, a 2013-asé 779 $. Az alapár azonos, az év eltér. A fájlban sok teljesen ismétlődő Camry-sor is van; azok nem felelnének meg, mert az évük is azonos.</small></p>
+<details class="accordion code-walkthrough"><summary>Soronkénti magyarázat és Python-megfelelő</summary><div class="walkthrough-body">
+  <ul class="line-explain">
+    <li><code>bool talalt = false;</code><span><b>Mit és miért:</b> Jelzőváltozó, mert a feladat csak egyetlen példát kér; az első jó pár után a külső ciklust is leállítjuk.</span></li>
+    <li><code>for (size_t i = 0; i &lt; autok.size() &amp;&amp; !talalt; ++i)</code><span><b>Mit és miért:</b> Kiválasztjuk az első rekordot (<code>x</code>). A <code>&amp;&amp; !talalt</code> megállítja a külső ciklust, amint megvan az első pár.</span></li>
+    <li><code>for (size_t j = i + 1; j &lt; autok.size(); ++j)</code><span><b>Mit és miért:</b> Csak az <code>i</code> utáni elemekkel hasonlítjuk össze, így nem vizsgáljuk ugyanazt a párt kétszer, és önmagával sem hasonlítjuk a rekordot.</span></li>
+    <li><code>if (x.gyarto == y.gyarto &amp;&amp; x.modell == y.modell &amp;&amp; x.ar == y.ar &amp;&amp; x.ev != y.ev)</code><span><b>Mit és miért:</b> A kulcs pontosan gyártó + modell + alapár (adó nélkül!), az év pedig kifejezetten különböző legyen (<code>x.ev != y.ev</code>).</span></li>
+    <li><code>talalt = true; break;</code><span><b>Mit és miért:</b> Kiírás után kilépünk a belső ciklusból, a <code>talalt = true</code> pedig a külsőt is leállítja.</span></li>
+  </ul>
+  <div class="py-equiv"><div class="py-equiv-head"><span>PYTHON-MEGFELELŐ (O(n) SZÓTÁRRAL)</span></div><pre><code>elso_ev: dict[tuple[str, str, int], int] = {}
+for a in autok:
+    kulcs = (a.gyarto, a.modell, a.ar)
+    if kulcs in elso_ev and elso_ev[kulcs] != a.ev:
+        print(f"{a.gyarto} {a.modell}: {elso_ev[kulcs]} / {a.ev}, alapár {a.ar}")
+        break
+    elso_ev.setdefault(kulcs, a.ev)</code></pre><p>Pythonban (és C++-ban <code>map&lt;tuple&lt;...&gt;, int&gt;</code>-tel is) a <code>(gyarto, modell, ar)</code> kulcs első évét eltárolva egyetlen végigjárással megvan az eltérő évű pár.</p></div>
+</div></details>
 <aside class="exam-guidance" aria-label="Vizsga előtti útmutató"><div><h4>Mire figyelj</h4><p>Csak a kérdésben megnevezett kulcsmezőket hasonlítsd össze.</p></div><div><h4>Mi szokott nehéz lenni</h4><p>Azonos rekordpároknál az évnek is eltérőnek kell lennie; ne számold ugyanazt kétszer.</p></div><div><h4>Vizsga előtti ellenőrzés</h4><p>Próbálj azonos sort, megfelelő eltérő évet és eltérő alapárat.</p></div></aside>
 </article>
           <article class="lesson" data-task="a3"><div class="lesson-title"><span class="task-check"><input type="checkbox" id="check-a3"><label for="check-a3">Kész</label></span><span class="point">A / c</span><h3>A három leggyakoribb kategória nullkilométeresen</h3></div><p>A nullkilométeres azt jelenti, hogy a <code>Mileage</code> mező numerikus értéke 0. Minden ilyen autót a kategóriája szerint számoljunk, utána a gyakoriságokat rendezzük.</p><pre><code>map&lt;string, int&gt; dbKategoriankent;
@@ -286,6 +442,20 @@ sort(rangsor.begin(), rangsor.end(),
      [](const auto&amp; x, const auto&amp; y) { return x.second &gt; y.second; });
 for (int i = 0; i &lt; 3 &amp;&amp; i &lt; static_cast&lt;int&gt;(rangsor.size()); ++i)
     cout &lt;&lt; rangsor[i].first &lt;&lt; ' ' &lt;&lt; rangsor[i].second &lt;&lt; '\n';</code></pre><p class="answer"><span>HELYES RANGSOR</span><strong>Sedan 262 · Jeep 124 · Hatchback 111</strong><small>A kategórianév és darabszám az adatokból jön; nincs rögzített lista a programban.</small></p>
+<details class="accordion code-walkthrough"><summary>Soronkénti magyarázat és Python-megfelelő</summary><div class="walkthrough-body">
+  <ul class="line-explain">
+    <li><code>map&lt;string, int&gt; dbKategoriankent;</code><span><b>Mit és miért:</b> Szótár, amely minden kategórianévhez egy egész számlálót rendel (a hiányzó kulcs 0-ról indul).</span></li>
+    <li><code>if (a.merfold == 0) ++dbKategoriankent[a.kategoria];</code><span><b>Mit és miért:</b> Előbb szűrünk nullkilométeres autóra, majd csak ezeknél növeljük az adott kategória darabszámát.</span></li>
+    <li><code>vector&lt;pair&lt;string, int&gt;&gt; rangsor(dbKategoriankent.begin(), dbKategoriankent.end());</code><span><b>Mit és miért:</b> A <code>map</code> kulcs szerint van rendezve, nem darabszám szerint; ezért átmásoljuk egy vektorba, hogy tetszőleges szempont szerint rendezhessük.</span></li>
+    <li><code>sort(..., [](const auto&amp; x, const auto&amp; y) { return x.second &gt; y.second; });</code><span><b>Mit és miért:</b> Lambda-összehasonlítóval csökkenő sorrendbe rendezzük a párokat a darabszám (<code>second</code>) alapján.</span></li>
+    <li><code>for (int i = 0; i &lt; 3 &amp;&amp; i &lt; static_cast&lt;int&gt;(rangsor.size()); ++i)</code><span><b>Mit és miért:</b> Legfeljebb az első 3 elemet írjuk ki; a <code>i &lt; rangsor.size()</code> véd a túlindexeléstől, ha 3-nál kevesebb kategória lenne.</span></li>
+  </ul>
+  <div class="py-equiv"><div class="py-equiv-head"><span>PYTHON-MEGFELELŐ</span></div><pre><code>from collections import Counter
+
+db = Counter(a.kategoria for a in autok if a.merfold == 0)
+for kat, darab in db.most_common(3):
+    print(kat, darab)</code></pre><p>A <code>collections.Counter.most_common(3)</code> pontosan ugyanazt végzi el, mint C++-ban a <code>map</code> + <code>vector</code>-ba másolás + <code>sort</code> + első 3 kiírása.</p></div>
+</div></details>
 <aside class="exam-guidance" aria-label="Vizsga előtti útmutató"><div><h4>Mire figyelj</h4><p>Előbb szűrj nullkilométeresre, csak azután számolj kategóriánként.</p></div><div><h4>Mi szokott nehéz lenni</h4><p>A Mileage értékét számmá alakítsd; a top lista nem lehet beégetve.</p></div><div><h4>Vizsga előtti ellenőrzés</h4><p>Ellenőrizd a csoportszámokat, a csökkenő rendezést és legfeljebb három sort.</p></div></aside>
 </article>
           <div class="checklist"><h3>A csoport kész?</h3><label><input type="checkbox" id="check-a-ready"> Az Opel-feltételben az adót is hozzáadtam, és 211-et kapok.</label><label><input type="checkbox" data-progress="reader"> Az A/b párnál az adót kihagytam az egyező kulcsból.</label><label><input type="checkbox" data-progress="reader"> A nullkilométeres top 3-at az adatsorból rangsorolom.</label></div>
@@ -302,6 +472,19 @@ for (const Auto&amp; a : autok) {
 }
 if (legolcsobb != nullptr)
     cout &lt;&lt; legolcsobb-&gt;merfold; // 306786</code></pre><p class="answer"><span>ADATBÓL ELLENŐRIZHETŐ EREDMÉNY</span><strong>306 786 mérföld</strong><small>A rekord alapára 470 $, adója 2 000 $, teljes ára 2 470 $. Más Volvo sem olcsóbb adóval együtt.</small></p>
+<details class="accordion code-walkthrough"><summary>Soronkénti magyarázat és Python-megfelelő</summary><div class="walkthrough-body">
+  <ul class="line-explain">
+    <li><code>const Auto* legolcsobb = nullptr;</code><span><b>Mit és miért:</b> Mutatóval jelöljük az eddigi legjobb rekordot, mert a keresés előtt még nincs Volvo találat; a <code>nullptr</code> egyértelműen jelzi az üres állapotot.</span></li>
+    <li><code>if (a.gyarto != "VOLVO") continue;</code><span><b>Mit és miért:</b> Minden nem-Volvo sort azonnal átugrunk, így a minimumkeresés csak a releváns halmazon fut.</span></li>
+    <li><code>if (legolcsobb == nullptr || teljesAr(a) &lt; teljesAr(*legolcsobb))</code><span><b>Mit és miért:</b> Az első Volvo feltétel nélkül bekerül (<code>legolcsobb == nullptr</code>), utána csak szigorúan kisebb teljes árnál cserélünk (rövidzár kiértékelés miatt a <code>*legolcsobb</code> biztonságos).</span></li>
+    <li><code>legolcsobb = &amp;a;</code><span><b>Mit és miért:</b> Az egész <code>Auto</code> másolása helyett csak a memóriacímét jegyezzük meg; később így bármelyik mezője (pl. <code>merfold</code>) kiolvasható.</span></li>
+    <li><code>if (legolcsobb != nullptr) cout &lt;&lt; legolcsobb-&gt;merfold;</code><span><b>Mit és miért:</b> Csak akkor dereferáljuk a mutatót, ha tényleg találtunk Volvót, és a kért futásteljesítményt írjuk ki, nem az árat.</span></li>
+  </ul>
+  <div class="py-equiv"><div class="py-equiv-head"><span>PYTHON-MEGFELELŐ</span></div><pre><code>volvok = [a for a in autok if a.gyarto == "VOLVO"]
+if volvok:
+    legolcsobb = min(volvok, key=teljes_ar)
+    print(legolcsobb.merfold)  # 306786</code></pre><p>Pythonban a <code>min(..., key=teljes_ar)</code> visszaadja magát a legkisebb objektumot, amiről közvetlenül lekérhető a <code>.merfold</code> mező.</p></div>
+</div></details>
 <aside class="exam-guidance" aria-label="Vizsga előtti útmutató"><div><h4>Mire figyelj</h4><p>A minimumot teljes ár alapján válaszd, de a kért mezőt írd ki.</p></div><div><h4>Mi szokott nehéz lenni</h4><p>Üres Volvo-halmaznál a mutató null maradhat; ne dereferáld.</p></div><div><h4>Vizsga előtti ellenőrzés</h4><p>Tesztelj találat nélküli esetet és azonos árú holtversenyt is.</p></div></aside>
 </article>
           <article class="lesson" data-task="bq2"><div class="lesson-title"><span class="task-check"><input type="checkbox" id="check-bq2"><label for="check-bq2">Kész</label></span><span class="point">B / b</span><h3>Azonos teljes ár, más ár + adó pár</h3></div><p>Kulcsként a teljes árat használjuk. Ha ugyanahhoz az összeghez már tartozik másik <code>(alapár, adó)</code> pár, megvan a példa. Használhatunk mapet, amely az összeghez eltárolja az első párt.</p><pre><code>map&lt;int, pair&lt;int, int&gt;&gt; elsoPar;
@@ -318,6 +501,24 @@ for (const Auto&amp; a : autok) {
     }
     if (it == elsoPar.end()) elsoPar[osszeg] = {a.ar, a.ado};
 }</code></pre><p class="answer"><span>EGY HELYES PÉLDA</span><strong>6 185 $ = 4 704 + 1 481 = 4 861 + 1 324</strong><small>Az első pár például egy 1996-os BMW 525 Vanos, a második egy Toyota Highlander rekordjában fordul elő. A feladat csak egy eltérő párt kér, ezért az első találat után megállunk.</small></p>
+<details class="accordion code-walkthrough"><summary>Soronkénti magyarázat és Python-megfelelő</summary><div class="walkthrough-body">
+  <ul class="line-explain">
+    <li><code>map&lt;int, pair&lt;int, int&gt;&gt; elsoPar;</code><span><b>Mit és miért:</b> Minden előforduló teljes árhoz (<code>int</code>) elmentjük az első látott <code>(alapár, adó)</code> párt, hogy <code>O(n log n)</code> időben találjunk ütközést.</span></li>
+    <li><code>int osszeg = teljesAr(a); auto it = elsoPar.find(osszeg);</code><span><b>Mit és miért:</b> Megnézzük, szerepelt-e már pontosan ugyanez a teljes ár korábban.</span></li>
+    <li><code>if (it != elsoPar.end() &amp;&amp; it-&gt;second != make_pair(a.ar, a.ado))</code><span><b>Mit és miért:</b> Akkor jó a találat, ha az összeg már megvan a mapben, ÉS a két komponens (<code>alapár, adó</code>) nem azonos az elsővel.</span></li>
+    <li><code>talalt = true; break;</code><span><b>Mit és miért:</b> A feladat csak egy példát kér, így az első érvényes pár kiírása után leállítjuk a keresést.</span></li>
+    <li><code>if (it == elsoPar.end()) elsoPar[osszeg] = {a.ar, a.ado};</code><span><b>Mit és miért:</b> Ha ez az összeg még új, eltároljuk hozzá az első <code>(ar, ado)</code> párt későbbi összehasonlításra.</span></li>
+  </ul>
+  <div class="py-equiv"><div class="py-equiv-head"><span>PYTHON-MEGFELELŐ</span></div><pre><code>elso_par: dict[int, tuple[int, int]] = {}
+for a in autok:
+    osszeg = teljes_ar(a)
+    par = (a.ar, a.ado)
+    if osszeg in elso_par and elso_par[osszeg] != par:
+        p1, p2 = elso_par[osszeg]
+        print(f"{osszeg} = {p1}+{p2} és {a.ar}+{a.ado}")
+        break
+    elso_par.setdefault(osszeg, par)</code></pre><p>Pythonban a <code>dict</code> és a <code>tuple</code> egy az egyben megfelel a C++ <code>map&lt;int, pair&lt;int, int&gt;&gt;</code> szerkezetnek.</p></div>
+</div></details>
 <aside class="exam-guidance" aria-label="Vizsga előtti útmutató"><div><h4>Mire figyelj</h4><p>Azonos teljes ár mellett a két (ár, adó) összetevőnek különböznie kell.</p></div><div><h4>Mi szokott nehéz lenni</h4><p>Egyazon összeg többszöri azonos párja még nem megoldás.</p></div><div><h4>Vizsga előtti ellenőrzés</h4><p>Próbálj ugyanilyen párt és eltérő párt; állj meg egy érvényes találatnál.</p></div></aside>
 </article>
           <article class="lesson" data-task="bq3"><div class="lesson-title"><span class="task-check"><input type="checkbox" id="check-bq3"><label for="check-bq3">Kész</label></span><span class="point">B / c</span><h3>A legtöbbet forgalmazott három gyártó</h3></div><p>Minden rekord egy eladott autót jelöl, ezért gyártónként a sorok számát számoljuk. Nem kell külön feltétel az eladottságra, és a top lista nincs a kódba beégetve.</p><pre><code>map&lt;string, int&gt; dbGyartonkent;
@@ -328,6 +529,20 @@ sort(rangsor.begin(), rangsor.end(),
      [](const auto&amp; x, const auto&amp; y) { return x.second &gt; y.second; });
 for (int i = 0; i &lt; 3 &amp;&amp; i &lt; static_cast&lt;int&gt;(rangsor.size()); ++i)
     cout &lt;&lt; rangsor[i].first &lt;&lt; ' ' &lt;&lt; rangsor[i].second &lt;&lt; '\n';</code></pre><p class="answer"><span>HELYES RANGSOR</span><strong>HYUNDAI 3 026 · TOYOTA 2 934 · MERCEDES-BENZ 1 688</strong><small>A „Mercedes” rövid válasz a kiírásban szerepel, a CSV pontos gyártóértéke <code>MERCEDES-BENZ</code>.</small></p>
+<details class="accordion code-walkthrough"><summary>Soronkénti magyarázat és Python-megfelelő</summary><div class="walkthrough-body">
+  <ul class="line-explain">
+    <li><code>map&lt;string, int&gt; dbGyartonkent;</code><span><b>Mit és miért:</b> Gyártónévenként tartjuk nyilván a hirdetések számát.</span></li>
+    <li><code>for (const Auto&amp; a : autok) ++dbGyartonkent[a.gyarto];</code><span><b>Mit és miért:</b> Minden sor egy autóhirdetés, ezért külön szűrés nélkül minden rekordnál növeljük a gyártó számlálóját.</span></li>
+    <li><code>vector&lt;pair&lt;string, int&gt;&gt; rangsor(dbGyartonkent.begin(), dbGyartonkent.end());</code><span><b>Mit és miért:</b> Átmásoljuk a kulcs-érték párokat egy rendezhető vektorba, hogy gyakoriság szerint rendezhessük.</span></li>
+    <li><code>sort(..., [](const auto&amp; x, const auto&amp; y) { return x.second &gt; y.second; });</code><span><b>Mit és miért:</b> Csökkenő sorrendbe rendezzük a gyártókat a darabszám (<code>second</code>) alapján.</span></li>
+    <li><code>for (int i = 0; i &lt; 3 &amp;&amp; i &lt; static_cast&lt;int&gt;(rangsor.size()); ++i)</code><span><b>Mit és miért:</b> Kiírjuk az első három gyártót és darabszámát; így az eredmény dinamikusan az adatokból számolódik, nincs beégetve.</span></li>
+  </ul>
+  <div class="py-equiv"><div class="py-equiv-head"><span>PYTHON-MEGFELELŐ</span></div><pre><code>from collections import Counter
+
+db = Counter(a.gyarto for a in autok)
+for gyarto, darab in db.most_common(3):
+    print(gyarto, darab)</code></pre><p>Ugyanaz a minta, mint az A/c feladatban, csak szűrés nélkül minden sorra alkalmazva.</p></div>
+</div></details>
 <aside class="exam-guidance" aria-label="Vizsga előtti útmutató"><div><h4>Mire figyelj</h4><p>Minden rekordot egyszer számolj gyártónként, majd rendezz csökkenően.</p></div><div><h4>Mi szokott nehéz lenni</h4><p>A tie-break szabály hiánya vagy a fix válaszok használata hibát rejt.</p></div><div><h4>Vizsga előtti ellenőrzés</h4><p>Próbálj háromnál kevesebb csoportot, és egyező darabszámot.</p></div></aside>
 </article>
           <div class="checklist"><h3>B csoport kész?</h3><label><input type="checkbox" id="check-b-minimum-ready"> A minimumot teljes ár alapján választom, de a futást írom ki.</label><label><input type="checkbox" data-progress="reader"> Az azonos összegnél ellenőrzöm, hogy az ár-adó pár eltér.</label><label><input type="checkbox" data-progress="reader"> A gyártók darabszámát mapből rendezem, nem fix válaszként írom ki.</label></div>
