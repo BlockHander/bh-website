@@ -1180,3 +1180,48 @@ img { max-width: 100%; display: block; }
   height: 42px;
   font-size: 14px;
 }
+
+/* Legacy-key upgrade banner */
+.key-upgrade-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  padding: 12px 20px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--brand);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  position: relative;
+  z-index: 40;
+}
+.key-upgrade-banner[hidden] {
+  display: none;
+}
+.key-upgrade-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 240px;
+  flex: 1;
+}
+.key-upgrade-copy strong {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--brand-ink);
+}
+.key-upgrade-copy span {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.key-upgrade-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.btn-sm {
+  height: 32px;
+  padding: 0 12px;
+  font-size: 12px;
+}

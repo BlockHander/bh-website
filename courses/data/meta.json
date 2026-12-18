@@ -1,8 +1,15 @@
 {
-  "version": 1,
+  "version": 2,
   "cipher": "AES-256-GCM",
   "kdf": "PBKDF2-SHA256",
-  "iterations": 120000,
-  "salt": "NRsIuxJB1wwKyae3ZIleMA==",
-  "check": "pLFKeD1+wPDCvyWimKRWAJcMuWsnS8VQ8TCaoLU1eFM7e4XxzVleXX8="
+  "iterations": 250000,
+  "salt": "QvbHa3E7fOnN45IA5Dv8RA==",
+  "check": "l2TgaiFTowZdWLcSvEGyXA0hbVsenSZfG2A1TJf2bA0hTe3h+QR11/E=",
+  "legacyRedirects": [
+    {
+      "salt": "BRtoOQr8GPA6ob3tHsZVIA==",
+      "iterations": 120000,
+      "encryptedNewKey": "/1upGTsq6+ah/egCbqmM9MepDXJct1rxrsZwllDJW22mD4fXMD2hZW1pjP2TxWdBUvP+4ew3snxqduRA52leWOpqUGYN9XQ="
+    }
+  ]
 }

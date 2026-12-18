@@ -74,6 +74,18 @@
       </div>
     </header>
 
+    <div class="key-upgrade-banner" id="key-upgrade-banner" role="status" aria-live="polite" hidden>
+      <div class="key-upgrade-copy">
+        <strong>Régi kulcsot használtál — frissítettük a hozzáférésed</strong>
+        <span>Átirányítottunk az új, erősebb (256 bites) kulcsra. Érdemes ezt az új kulcsot vagy linket elmentened a régi helyett.</span>
+      </div>
+      <div class="key-upgrade-actions">
+        <button type="button" class="btn btn-sm" id="copy-new-key-btn" data-feel="press">Új kulcs másolása</button>
+        <button type="button" class="btn btn-sm btn-primary" id="copy-new-link-btn" data-feel="press">Új link másolása</button>
+        <button type="button" class="btn btn-sm" id="dismiss-upgrade-banner-btn" data-feel="press" aria-label="Értesítés bezárása">Rendben</button>
+      </div>
+    </div>
+
     <div class="app-shell" id="app-shell">
       <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
 

@@ -1097,8 +1097,68 @@ function initSearch() {
 /* Boot */
 let appStarted = false;
 
-async function startUnlockedApp() {
+function parseMagicHash() {
+  const raw = location.hash || "";
+  if (!raw.startsWith("#key=")) return null;
+  const params = new URLSearchParams(raw.slice(1));
+  const key = (params.get("key") || "").trim();
+  const route = (params.get("route") || "").trim();
+  return key ? { key, route: /^#\//.test(route) ? route : "" } : null;
+}
+
+function showKeyUpgradeBanner() {
+  const banner = $("#key-upgrade-banner");
+  if (!banner) return;
+  banner.hidden = false;
+
+  const copyKeyBtn = $("#copy-new-key-btn");
+  const copyLinkBtn = $("#copy-new-link-btn");
+  const dismissBtn = $("#dismiss-upgrade-banner-btn");
+
+  const flashLabel = (btn, text) => {
+    const orig = btn.dataset.origLabel || btn.textContent;
+    btn.dataset.origLabel = orig;
+    btn.textContent = text;
+    setTimeout(() => { btn.textContent = orig; }, 1800);
+  };
+
+  if (copyKeyBtn && !copyKeyBtn.dataset.bound) {
+    copyKeyBtn.dataset.bound = "1";
+    copyKeyBtn.addEventListener("click", async () => {
+      const k = window.FegyvertarCrypto.getActiveKey();
+      if (!k) return;
+      try {
+        await navigator.clipboard.writeText(k);
+        flashLabel(copyKeyBtn, "✓ Másolva");
+      } catch {
+        prompt("Másold ki az új kulcsot:", k);
+      }
+    });
+  }
+
+  if (copyLinkBtn && !copyLinkBtn.dataset.bound) {
+    copyLinkBtn.dataset.bound = "1";
+    copyLinkBtn.addEventListener("click", async () => {
+      const url = window.FegyvertarCrypto.getMagicLink(state.lastRoute || "#/courses");
+      try {
+        await navigator.clipboard.writeText(url);
+        flashLabel(copyLinkBtn, "✓ Link másolva");
+      } catch {
+        prompt("Másold ki az új linket:", url);
+      }
+    });
+  }
+
+  if (dismissBtn && !dismissBtn.dataset.bound) {
+    dismissBtn.dataset.bound = "1";
+    dismissBtn.addEventListener("click", () => { banner.hidden = true; });
+  }
+}
+
+async function startUnlockedApp(options = {}) {
+  const { upgraded = false, targetRoute = "" } = options;
   $("#lock-screen").hidden = true;
+  if (upgraded) showKeyUpgradeBanner();
   state.boot = await apiGet("/api/bootstrap");
   const { community } = state.boot;
   $("#brand-title").textContent = community.name || "Fegyvertár";
@@ -1110,8 +1170,15 @@ async function startUnlockedApp() {
     appStarted = true;
     window.addEventListener("hashchange", () => navigate(false));
   }
-  if (!location.hash) location.hash = state.lastRoute || "#/courses";
-  else await navigate(true);
+  const desired = targetRoute || (!location.hash || location.hash.startsWith("#key=") ? state.lastRoute || "#/courses" : location.hash);
+  if (location.hash.startsWith("#key=")) {
+    history.replaceState(null, "", desired);
+    await navigate(true);
+  } else if (!location.hash) {
+    location.hash = desired;
+  } else {
+    await navigate(true);
+  }
 }
 
 function initLockScreen() {
@@ -1130,6 +1197,8 @@ function initLockScreen() {
     state.courseCache.clear();
     input.value = "";
     err.hidden = true;
+    const banner = $("#key-upgrade-banner");
+    if (banner) banner.hidden = true;
     $("#lock-screen").hidden = false;
     input.focus();
   });
@@ -1138,16 +1207,16 @@ function initLockScreen() {
     err.hidden = true;
     submit.disabled = true;
     submit.textContent = "Ellenőrzés...";
-    const ok = await window.FegyvertarCrypto.verifyAndSetKey(input.value);
+    const res = await window.FegyvertarCrypto.unlockWithKey(input.value);
     submit.disabled = false;
     submit.textContent = "Feloldás →";
-    if (!ok) {
+    if (!res.ok) {
       err.textContent = "Hibás titkosítási kulcs. Ellenőrizd és próbáld újra.";
       err.hidden = false;
       input.focus();
       return;
     }
-    await startUnlockedApp();
+    await startUnlockedApp({ upgraded: res.upgraded });
   });
 }
 
@@ -1159,9 +1228,28 @@ async function boot() {
   initSearch();
   initLockScreen();
 
-  const unlocked = await window.FegyvertarCrypto.tryStoredKey();
-  if (unlocked) {
-    await startUnlockedApp();
+  // 1. Check magic #key=... link first
+  const magic = parseMagicHash();
+  if (magic) {
+    const res = await window.FegyvertarCrypto.unlockWithKey(magic.key);
+    if (res.ok) {
+      await startUnlockedApp({ upgraded: res.upgraded, targetRoute: magic.route });
+      return;
+    }
+    // Strip invalid key from URL bar and show error on lock screen
+    history.replaceState(null, "", magic.route || "#/courses");
+    $("#lock-screen").hidden = false;
+    const err = $("#lock-error");
+    err.textContent = "A linkben lévő titkosítási kulcs érvénytelen.";
+    err.hidden = false;
+    $("#lock-key-input").focus();
+    return;
+  }
+
+  // 2. Otherwise try stored key in localStorage
+  const res = await window.FegyvertarCrypto.tryStoredKey();
+  if (res.ok) {
+    await startUnlockedApp({ upgraded: res.upgraded });
   } else {
     $("#lock-screen").hidden = false;
     $("#lock-key-input").focus();

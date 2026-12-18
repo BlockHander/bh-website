@@ -22,15 +22,17 @@
     return meta;
   }
 
-  async function deriveKey(passphrase) {
+  let activePassphrase = "";
+
+  async function deriveKey(passphrase, saltB64, iterations) {
     const m = await loadMeta();
     const enc = new TextEncoder();
     const baseKey = await crypto.subtle.importKey("raw", enc.encode(passphrase), "PBKDF2", false, ["deriveKey"]);
     return crypto.subtle.deriveKey(
       {
         name: "PBKDF2",
-        salt: b64ToBytes(m.salt),
-        iterations: Number(m.iterations || 120000),
+        salt: b64ToBytes(saltB64 || m.salt),
+        iterations: Number(iterations || m.iterations || 120000),
         hash: "SHA-256",
       },
       baseKey,
@@ -48,20 +50,62 @@
     return new TextDecoder().decode(plain);
   }
 
-  async function verifyAndSetKey(passphrase) {
+  async function unlockWithKey(passphrase) {
     const trimmed = String(passphrase || "").trim();
-    if (!trimmed) return false;
+    if (!trimmed) return { ok: false, upgraded: false, newKey: null };
     const m = await loadMeta();
-    const candidate = await deriveKey(trimmed);
+
+    // 1. Try current key directly
     try {
+      const candidate = await deriveKey(trimmed, m.salt, m.iterations);
       const checkText = await decryptBytes(candidate, b64ToBytes(m.check).buffer);
-      if (checkText !== "FEGYVERTAR_OK") return false;
-      cryptoKey = candidate;
-      localStorage.setItem(STORAGE_KEY, trimmed);
-      return true;
-    } catch {
-      return false;
+      if (checkText === "FEGYVERTAR_OK") {
+        cryptoKey = candidate;
+        activePassphrase = trimmed;
+        localStorage.setItem(STORAGE_KEY, trimmed);
+        return { ok: true, upgraded: false, newKey: trimmed };
+      }
+    } catch {}
+
+    // 2. Try legacyRedirects (each wraps the current key with AES-256-GCM under an old key)
+    const redirects = Array.isArray(m.legacyRedirects) ? m.legacyRedirects : [];
+    for (const entry of redirects) {
+      if (!entry || !entry.salt || !entry.encryptedNewKey) continue;
+      try {
+        const legacyKey = await deriveKey(trimmed, entry.salt, entry.iterations || 120000);
+        const unwrapped = (await decryptBytes(legacyKey, b64ToBytes(entry.encryptedNewKey).buffer)).trim();
+        if (!unwrapped) continue;
+        const nextCandidate = await deriveKey(unwrapped, m.salt, m.iterations);
+        const checkText = await decryptBytes(nextCandidate, b64ToBytes(m.check).buffer);
+        if (checkText === "FEGYVERTAR_OK") {
+          cryptoKey = nextCandidate;
+          activePassphrase = unwrapped;
+          localStorage.setItem(STORAGE_KEY, unwrapped);
+          return { ok: true, upgraded: true, newKey: unwrapped };
+        }
+      } catch {}
     }
+
+    return { ok: false, upgraded: false, newKey: null };
+  }
+
+  async function verifyAndSetKey(passphrase) {
+    const res = await unlockWithKey(passphrase);
+    return res.ok;
+  }
+
+  function getActiveKey() {
+    return activePassphrase || localStorage.getItem(STORAGE_KEY) || "";
+  }
+
+  function getMagicLink(routeHash) {
+    const k = getActiveKey();
+    if (!k) return location.origin + location.pathname;
+    const base = `${location.origin}${location.pathname}#key=${encodeURIComponent(k)}`;
+    if (routeHash && /^#\//.test(routeHash)) {
+      return `${base}&route=${encodeURIComponent(routeHash)}`;
+    }
+    return base;
   }
 
   async function getJson(relPath) {
@@ -77,6 +121,7 @@
 
   function clearKey() {
     cryptoKey = null;
+    activePassphrase = "";
     bootstrapData = null;
     cache.clear();
     lessonToCourse.clear();
@@ -166,9 +211,12 @@
 
   window.FegyvertarCrypto = {
     STORAGE_KEY,
+    unlockWithKey,
     verifyAndSetKey,
+    getActiveKey,
+    getMagicLink,
     clearKey,
     apiGet,
-    tryStoredKey: () => verifyAndSetKey(localStorage.getItem(STORAGE_KEY) || ""),
+    tryStoredKey: () => unlockWithKey(localStorage.getItem(STORAGE_KEY) || ""),
   };
 })();
