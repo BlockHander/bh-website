@@ -114,6 +114,10 @@ function markLessonCompleteInPlace(lessonId, flatLessons) {
 
 let activeIframeLesson = null;
 
+function normalizeVideoUrl(url) {
+  return String(url || "").replace(/^https?:\/\/player\.mediadelivery\.net\/embed\//i, "https://iframe.mediadelivery.net/embed/");
+}
+
 function subscribeBunnyEvents(iframe) {
   if (!iframe || !iframe.contentWindow) return;
   for (const ev of ["timeupdate", "ended"]) {
@@ -655,7 +659,7 @@ async function renderLessonStage(course, flatLessons, lessonId) {
     theaterHtml = `
       <div class="lesson-theater">
         <div class="lesson-theater-inner" id="video-theater-inner">
-          <iframe referrerpolicy="no-referrer" src="${esc(data.video_url)}" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture" loading="lazy"></iframe>
+          <iframe referrerpolicy="no-referrer" src="${esc(normalizeVideoUrl(data.video_url))}" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture" loading="lazy"></iframe>
         </div>
       </div>`;
   }
@@ -1041,7 +1045,7 @@ async function renderFilesArchive() {
       const backdrop = $("#post-modal-backdrop");
       const body = $("#post-modal-body");
       $("#post-modal-space").textContent = item.subtitle || "Videó";
-      const player = `<iframe referrerpolicy="no-referrer" style="width:100%;aspect-ratio:16/9;border:0;border-radius:8px;background:#000;" src="${esc(item.url)}" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture"></iframe>`;
+      const player = `<iframe referrerpolicy="no-referrer" style="width:100%;aspect-ratio:16/9;border:0;border-radius:8px;background:#000;" src="${esc(normalizeVideoUrl(item.url))}" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture"></iframe>`;
       body.innerHTML = `<h1 id="post-modal-title" style="margin:0 0 14px;font-family:var(--display);font-size:28px;line-height:1.05;">${esc(item.title)}</h1>${player}`;
       openModalShell();
     });
