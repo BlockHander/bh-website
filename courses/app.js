@@ -13,6 +13,8 @@ const state = {
   collapsedGroups: new Set(JSON.parse(localStorage.getItem("fegyvertar_collapsed_groups") || "[]")),
   collapsedSections: new Set(),
   lastLesson: JSON.parse(localStorage.getItem("fegyvertar_last_lesson") || "null"),
+  lastRoute: localStorage.getItem("fegyvertar_last_route") || "",
+  videoProgress: JSON.parse(localStorage.getItem("fegyvertar_video_progress") || "{}"),
 };
 
 const $ = (sel) => document.querySelector(sel);
@@ -61,6 +63,127 @@ function toggleLessonComplete(lessonId) {
   if (state.completedLessons.has(id)) state.completedLessons.delete(id);
   else state.completedLessons.add(id);
   saveCompleted();
+}
+
+function saveVideoProgress(lessonId, currentTime, duration, watched = false) {
+  const id = String(lessonId);
+  const prev = state.videoProgress[id] || {};
+  state.videoProgress[id] = {
+    currentTime: Number(currentTime || prev.currentTime || 0),
+    duration: Number(duration || prev.duration || 0),
+    watched: Boolean(watched || prev.watched),
+    updatedAt: Date.now(),
+  };
+  try {
+    localStorage.setItem("fegyvertar_video_progress", JSON.stringify(state.videoProgress));
+  } catch {}
+}
+
+function markLessonCompleteInPlace(lessonId, flatLessons) {
+  const id = String(lessonId);
+  if (state.completedLessons.has(id)) return;
+  state.completedLessons.add(id);
+  saveCompleted();
+
+  const checkBtn = document.querySelector(`.lesson-check[data-toggle-lesson="${CSS.escape(id)}"]`);
+  if (checkBtn) checkBtn.classList.add("completed");
+
+  const doneCount = flatLessons.filter((l) => state.completedLessons.has(l.id)).length;
+  const totalCount = flatLessons.length;
+  const pct = totalCount ? Math.round((doneCount / totalCount) * 100) : 0;
+
+  const label = $("#course-progress-label");
+  if (label) {
+    label.textContent = `${doneCount} / ${totalCount} lecke kész`;
+    const pctSpan = label.nextElementSibling;
+    if (pctSpan) pctSpan.textContent = `${pct}%`;
+  }
+  const fill = $("#course-progress-fill");
+  if (fill) fill.style.width = `${pct}%`;
+
+  const mobBtn = $("#mobile-curriculum-toggle");
+  if (mobBtn) mobBtn.textContent = `Tananyag (${doneCount}/${totalCount})`;
+
+  const completeBtn = $("#mark-complete-btn");
+  if (completeBtn) {
+    completeBtn.classList.remove("btn-primary");
+    completeBtn.classList.add("btn-completed");
+    completeBtn.textContent = "✓ Teljesítve";
+  }
+}
+
+let activeIframeLesson = null;
+
+function subscribeBunnyEvents(iframe) {
+  if (!iframe || !iframe.contentWindow) return;
+  for (const ev of ["timeupdate", "ended"]) {
+    iframe.contentWindow.postMessage(
+      JSON.stringify({ context: "player.js", method: "addEventListener", value: ev }),
+      "*"
+    );
+  }
+}
+
+window.addEventListener("message", (event) => {
+  if (!activeIframeLesson) return;
+  if (!String(event.origin || "").includes("mediadelivery.net")) return;
+  let msg = event.data;
+  if (typeof msg === "string") {
+    try { msg = JSON.parse(msg); } catch { return; }
+  }
+  if (!msg || typeof msg !== "object") return;
+  const { lessonId, flatLessons } = activeIframeLesson;
+  if (msg.event === "ready") {
+    subscribeBunnyEvents($("#video-theater-inner iframe"));
+  } else if (msg.event === "timeupdate" && msg.value) {
+    const secs = Number(msg.value.seconds || 0);
+    const dur = Number(msg.value.duration || 0);
+    if (dur > 0) {
+      const watched = secs / dur >= 0.9;
+      saveVideoProgress(lessonId, secs, dur, watched);
+      if (watched) markLessonCompleteInPlace(lessonId, flatLessons);
+    }
+  } else if (msg.event === "ended") {
+    const prev = state.videoProgress[String(lessonId)] || {};
+    saveVideoProgress(lessonId, prev.duration || prev.currentTime || 0, prev.duration || 0, true);
+    markLessonCompleteInPlace(lessonId, flatLessons);
+  }
+});
+
+function attachVideoWatchTracker(lessonId, flatLessons) {
+  activeIframeLesson = null;
+  const video = $(".lesson-theater-inner video");
+  if (video) {
+    const saved = state.videoProgress[String(lessonId)];
+    video.addEventListener("loadedmetadata", () => {
+      if (saved && saved.currentTime > 2 && video.duration && saved.currentTime < video.duration - 5) {
+        try { video.currentTime = saved.currentTime; } catch {}
+      }
+    }, { once: true });
+    let lastSave = 0;
+    video.addEventListener("timeupdate", () => {
+      const now = Date.now();
+      const dur = video.duration || 0;
+      const cur = video.currentTime || 0;
+      const watched = dur > 0 && cur / dur >= 0.9;
+      if (watched || now - lastSave > 2000) {
+        lastSave = now;
+        saveVideoProgress(lessonId, cur, dur, watched);
+      }
+      if (watched) markLessonCompleteInPlace(lessonId, flatLessons);
+    });
+    video.addEventListener("ended", () => {
+      saveVideoProgress(lessonId, video.duration || video.currentTime || 0, video.duration || 0, true);
+      markLessonCompleteInPlace(lessonId, flatLessons);
+    });
+    return;
+  }
+  const iframe = $("#video-theater-inner iframe");
+  if (iframe) {
+    activeIframeLesson = { lessonId: String(lessonId), flatLessons };
+    iframe.addEventListener("load", () => subscribeBunnyEvents(iframe));
+    subscribeBunnyEvents(iframe);
+  }
 }
 
 async function apiGet(url) {
@@ -226,6 +349,10 @@ async function navigate(skipTransition = false) {
   const nextRoute = parseHash();
   const dir = routeDirection(prevRoute, nextRoute);
   state.route = nextRoute;
+  if (location.hash) {
+    state.lastRoute = location.hash;
+    localStorage.setItem("fegyvertar_last_route", location.hash);
+  }
 
   const isSame = prevRoute && prevRoute.name === nextRoute.name && prevRoute.params.courseId === nextRoute.params.courseId && prevRoute.params.lessonId === nextRoute.params.lessonId && prevRoute.params.spaceId === nextRoute.params.spaceId;
   if (!skipTransition && !isSame) {
@@ -588,6 +715,8 @@ async function renderLessonStage(course, flatLessons, lessonId) {
         ${attachmentsHtml}
       </div>
     </div>`;
+
+  attachVideoWatchTracker(lessonId, flatLessons);
 
   $("#mark-complete-btn").addEventListener("click", () => {
     toggleLessonComplete(lessonId);
@@ -981,7 +1110,7 @@ async function startUnlockedApp() {
     appStarted = true;
     window.addEventListener("hashchange", () => navigate(false));
   }
-  if (!location.hash) location.hash = "#/courses";
+  if (!location.hash) location.hash = state.lastRoute || "#/courses";
   else await navigate(true);
 }
 
