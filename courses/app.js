@@ -115,7 +115,19 @@ function markLessonCompleteInPlace(lessonId, flatLessons) {
 let activeIframeLesson = null;
 
 function normalizeVideoUrl(url) {
-  return String(url || "").replace(/^https?:\/\/player\.mediadelivery\.net\/embed\//i, "https://iframe.mediadelivery.net/embed/");
+  const raw = String(url || "").trim();
+  if (!raw) return "";
+  try {
+    const u = new URL(raw);
+    if (/^(iframe|player)\.mediadelivery\.net$/i.test(u.hostname) && u.pathname.startsWith("/embed/")) {
+      u.hostname = "player.mediadelivery.net";
+      u.protocol = "https:";
+      if (!u.searchParams.has("autoplay")) u.searchParams.set("autoplay", "false");
+      if (!u.searchParams.has("preload")) u.searchParams.set("preload", "true");
+      return u.toString();
+    }
+  } catch {}
+  return raw;
 }
 
 function subscribeBunnyEvents(iframe) {
@@ -659,7 +671,7 @@ async function renderLessonStage(course, flatLessons, lessonId) {
     theaterHtml = `
       <div class="lesson-theater">
         <div class="lesson-theater-inner" id="video-theater-inner">
-          <iframe referrerpolicy="no-referrer" src="${esc(normalizeVideoUrl(data.video_url))}" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture" loading="lazy"></iframe>
+          <iframe referrerpolicy="no-referrer" src="${esc(normalizeVideoUrl(data.video_url))}" allowfullscreen allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen"></iframe>
         </div>
       </div>`;
   }
@@ -1045,7 +1057,7 @@ async function renderFilesArchive() {
       const backdrop = $("#post-modal-backdrop");
       const body = $("#post-modal-body");
       $("#post-modal-space").textContent = item.subtitle || "Videó";
-      const player = `<iframe referrerpolicy="no-referrer" style="width:100%;aspect-ratio:16/9;border:0;border-radius:8px;background:#000;" src="${esc(normalizeVideoUrl(item.url))}" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture"></iframe>`;
+      const player = `<iframe referrerpolicy="no-referrer" style="width:100%;aspect-ratio:16/9;border:0;border-radius:8px;background:#000;" src="${esc(normalizeVideoUrl(item.url))}" allowfullscreen allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen"></iframe>`;
       body.innerHTML = `<h1 id="post-modal-title" style="margin:0 0 14px;font-family:var(--display);font-size:28px;line-height:1.05;">${esc(item.title)}</h1>${player}`;
       openModalShell();
     });
