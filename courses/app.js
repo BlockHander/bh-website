@@ -166,10 +166,152 @@ window.addEventListener("message", (event) => {
   }
 });
 
-function attachVideoWatchTracker(lessonId, flatLessons) {
+const ARCHIVE_PROXY_BASE = "https://fegyvertar-private-proxy.vercel.app/api/archive";
+const ARCHIVE_PREFIX = "downloads/fegyvertar-2026-12-13/";
+const signedStreamCache = new Map();
+let archiveProxyUnavailableUntil = 0;
+
+async function requestSignedArchiveUrl(relPath) {
+  if (!relPath) return null;
+  const now = Date.now();
+  if (now < archiveProxyUnavailableUntil) return null;
+  const cached = signedStreamCache.get(relPath);
+  if (cached && cached.expiresAt - now > 5 * 60 * 1000) return cached.url;
+  const accessKey = window.FegyvertarCrypto?.getActiveKey?.() || "";
+  if (!accessKey) return null;
+  try {
+    const url = `${ARCHIVE_PROXY_BASE}?action=sign&path=${encodeURIComponent(ARCHIVE_PREFIX + relPath.replace(/^\/+/, ""))}`;
+    const res = await fetch(url, { headers: { Authorization: `Bearer ${accessKey}` }, cache: "no-store" });
+    if (!res.ok) {
+      if (res.status === 401 || res.status === 403 || res.status === 503) {
+        archiveProxyUnavailableUntil = now + 5 * 60 * 1000;
+      }
+      return null;
+    }
+    const data = await res.json();
+    if (!data?.url) return null;
+    signedStreamCache.set(relPath, { url: data.url, expiresAt: Number(data.expiresAt || now + 3600_000) });
+    return data.url;
+  } catch {
+    archiveProxyUnavailableUntil = now + 60 * 1000;
+    return null;
+  }
+}
+
+function mediaErrorMessage(error) {
+  switch (error?.code) {
+    case 1: return "A videó betöltése megszakadt.";
+    case 2: return "Hálózati hiba történt a videó betöltése közben.";
+    case 3: return "A videófájl nem dekódolható ebben a böngészőben.";
+    case 4: return "A videófájl nem érhető el vagy a formátuma nem támogatott.";
+    default: return "Az archivált videó nem tölthető be.";
+  }
+}
+
+function renderArchiveVideoMarkup(signedUrl, fallbackUrl = "", { autoplay = false } = {}) {
+  const hasFallback = Boolean(fallbackUrl && /^https?:\/\//i.test(fallbackUrl));
+  const openUrl = hasFallback ? normalizeVideoUrl(fallbackUrl) : signedUrl;
+  return `
+    <div class="video-player-wrap" data-video-state="${autoplay ? "loading" : "idle"}">
+      <video controls ${autoplay ? "autoplay" : ""} playsinline preload="metadata" src="${esc(signedUrl)}"></video>
+      <div class="video-status-overlay video-loading-overlay" aria-live="polite">
+        <div class="spinner video-spinner" aria-hidden="true"></div>
+        <span>Videó betöltése...</span>
+      </div>
+      <div class="video-status-overlay video-error-overlay" role="alert">
+        <div class="video-error-icon" aria-hidden="true">!</div>
+        <h3>Nem sikerült elindítani az archivált videót</h3>
+        <p data-video-error-text>Az archivált videó jelenleg nem érhető el.</p>
+        <div class="video-placeholder-actions">
+          <button type="button" class="btn btn-primary" data-video-retry>Újrapróbálás</button>
+          ${hasFallback ? `<button type="button" class="btn" data-video-fallback>Online lejátszó</button>` : ""}
+          <a class="btn" href="${esc(openUrl)}" target="_blank" rel="noreferrer">Megnyitás új lapon ↗</a>
+        </div>
+      </div>
+    </div>`;
+}
+
+function bindArchiveVideoState(wrap, { fallbackUrl = "", autoplay = false, onIframeReady = null } = {}) {
+  if (!wrap) return;
+  const video = wrap.querySelector("video");
+  if (!video) return;
+  const errorText = wrap.querySelector("[data-video-error-text]");
+  const retryBtn = wrap.querySelector("[data-video-retry]");
+  const fallbackBtn = wrap.querySelector("[data-video-fallback]");
+  const originalSrc = video.getAttribute("src") || "";
+
+  let wantsPlay = Boolean(autoplay);
+  let stallTimer = 0;
+
+  const setState = (next) => { wrap.dataset.videoState = next; };
+  const clearStallTimer = () => { if (stallTimer) { window.clearTimeout(stallTimer); stallTimer = 0; } };
+  const showError = (msg) => {
+    clearStallTimer();
+    if (errorText) errorText.textContent = msg || mediaErrorMessage(video.error);
+    setState("error");
+  };
+  const scheduleLoading = () => {
+    clearStallTimer();
+    if (wrap.dataset.videoState === "error") return;
+    if (video.readyState < 3) setState("loading");
+  };
+
+  video.addEventListener("play", () => { wantsPlay = true; if (video.readyState < 3) scheduleLoading(); });
+  video.addEventListener("loadstart", () => { if (wantsPlay) scheduleLoading(); });
+  video.addEventListener("waiting", () => { if (wantsPlay) scheduleLoading(); });
+  video.addEventListener("seeking", () => { if (wantsPlay || video.currentTime > 0) scheduleLoading(); });
+  video.addEventListener("stalled", () => {
+    if (!wantsPlay) return;
+    scheduleLoading();
+    stallTimer = window.setTimeout(() => {
+      if (video.readyState < 2 && wrap.dataset.videoState === "loading") {
+        showError("A videó betöltése túllépte az időkorlátot.");
+      }
+    }, 15000);
+  });
+  for (const ev of ["canplay", "playing", "loadeddata", "seeked", "ended"]) {
+    video.addEventListener(ev, () => { clearStallTimer(); if (wrap.dataset.videoState !== "error") setState("ready"); });
+  }
+  video.addEventListener("pause", () => { clearStallTimer(); if (wrap.dataset.videoState === "loading") setState("idle"); });
+  video.addEventListener("error", () => showError(mediaErrorMessage(video.error)));
+  if (video.error) showError(mediaErrorMessage(video.error));
+
+  retryBtn?.addEventListener("click", () => {
+    clearStallTimer();
+    wantsPlay = true;
+    setState("loading");
+    video.setAttribute("src", originalSrc);
+    video.load();
+    const p = video.play();
+    if (p && typeof p.catch === "function") p.catch(() => {});
+  });
+
+  fallbackBtn?.addEventListener("click", () => {
+    clearStallTimer();
+    const host = wrap.parentElement;
+    if (!host || !fallbackUrl) return;
+    try { video.pause(); video.removeAttribute("src"); video.load(); } catch {}
+    host.innerHTML = `<iframe referrerpolicy="no-referrer" style="width:100%;height:100%;border:0;display:block;background:#000;" src="${esc(normalizeVideoUrl(fallbackUrl))}" allowfullscreen allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen"></iframe>`;
+    const iframe = host.querySelector("iframe");
+    if (iframe && typeof onIframeReady === "function") onIframeReady(iframe);
+  });
+}
+
+function attachVideoWatchTracker(lessonId, flatLessons, fallbackUrl = "") {
   activeIframeLesson = null;
+  const wrap = $("#video-theater-inner .video-player-wrap");
   const video = $(".lesson-theater-inner video");
   if (video) {
+    if (wrap) {
+      bindArchiveVideoState(wrap, {
+        fallbackUrl,
+        onIframeReady: (iframe) => {
+          activeIframeLesson = { lessonId: String(lessonId), flatLessons };
+          iframe.addEventListener("load", () => subscribeBunnyEvents(iframe));
+          subscribeBunnyEvents(iframe);
+        },
+      });
+    }
     const saved = state.videoProgress[String(lessonId)];
     video.addEventListener("loadedmetadata", () => {
       if (saved && saved.currentTime > 2 && video.duration && saved.currentTime < video.duration - 5) {
@@ -667,11 +809,27 @@ async function renderLessonStage(course, flatLessons, lessonId) {
   const isDone = state.completedLessons.has(lessonId);
 
   let theaterHtml = "";
-  if (data.video_url) {
+  const normalizedUrl = data.video_url ? normalizeVideoUrl(data.video_url) : "";
+  if (data.video_url || data.video_path) {
+    const lessonLink = les.url && /^https?:\/\//i.test(les.url)
+      ? `<a class="btn btn-sm" href="${esc(les.url)}" target="_blank" rel="noreferrer">Eredeti lecke ↗</a>`
+      : "";
+    const directVideoLink = normalizedUrl
+      ? `<a class="btn btn-sm btn-primary" href="${esc(normalizedUrl)}" target="_blank" rel="noreferrer">Videó megnyitása új lapon ↗</a>`
+      : "";
     theaterHtml = `
       <div class="lesson-theater">
         <div class="lesson-theater-inner" id="video-theater-inner">
-          <iframe referrerpolicy="no-referrer" src="${esc(normalizeVideoUrl(data.video_url))}" allowfullscreen allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen"></iframe>
+          ${normalizedUrl
+            ? `<iframe referrerpolicy="no-referrer" src="${esc(normalizedUrl)}" allowfullscreen allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen"></iframe>`
+            : `<div class="video-placeholder"><h3>Archivált videó</h3><p>Betöltés a privát archívumból...</p></div>`}
+        </div>
+        <div class="video-theater-bar">
+          <span class="video-theater-hint" id="video-source-hint">Ha mobilon nem indul el beágyazva, nyisd meg új lapon.</span>
+          <div class="video-theater-actions">
+            ${directVideoLink}
+            ${lessonLink}
+          </div>
         </div>
       </div>`;
   }
@@ -732,7 +890,20 @@ async function renderLessonStage(course, flatLessons, lessonId) {
       </div>
     </div>`;
 
-  attachVideoWatchTracker(lessonId, flatLessons);
+  attachVideoWatchTracker(lessonId, flatLessons, data.video_url || "");
+
+  if (data.video_path) {
+    const activeLessonId = String(lessonId);
+    requestSignedArchiveUrl(data.video_path).then((signedUrl) => {
+      if (!signedUrl || String(state.route.params.lessonId || activeLessonId) !== activeLessonId) return;
+      const host = $("#video-theater-inner");
+      if (!host) return;
+      host.innerHTML = renderArchiveVideoMarkup(signedUrl, data.video_url || "");
+      const hint = $("#video-source-hint");
+      if (hint) hint.textContent = "Archivált MP4 lejátszása a privát tárból.";
+      attachVideoWatchTracker(lessonId, flatLessons, data.video_url || "");
+    });
+  }
 
   $("#mark-complete-btn").addEventListener("click", () => {
     toggleLessonComplete(lessonId);
@@ -935,8 +1106,12 @@ function closeModalShell() {
   modal.dataset.feelState = "closed";
   const finish = () => {
     if (seq !== modalCloseSeq) return;
+    const body = $("#post-modal-body");
+    body.querySelectorAll("video").forEach((v) => {
+      try { v.pause(); v.removeAttribute("src"); v.load(); } catch {}
+    });
     backdrop.hidden = true;
-    $("#post-modal-body").innerHTML = "";
+    body.innerHTML = "";
     if (modalLastTrigger && modalLastTrigger.isConnected) modalLastTrigger.focus();
   };
   if (window.Feel?.settled) {
@@ -1057,9 +1232,25 @@ async function renderFilesArchive() {
       const backdrop = $("#post-modal-backdrop");
       const body = $("#post-modal-body");
       $("#post-modal-space").textContent = item.subtitle || "Videó";
-      const player = `<iframe referrerpolicy="no-referrer" style="width:100%;aspect-ratio:16/9;border:0;border-radius:8px;background:#000;" src="${esc(normalizeVideoUrl(item.url))}" allowfullscreen allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen"></iframe>`;
-      body.innerHTML = `<h1 id="post-modal-title" style="margin:0 0 14px;font-family:var(--display);font-size:28px;line-height:1.05;">${esc(item.title)}</h1>${player}`;
+      const directUrl = item.url ? normalizeVideoUrl(item.url) : "";
+      const player = directUrl
+        ? `<div class="video-modal-frame" id="modal-video-host"><iframe referrerpolicy="no-referrer" style="width:100%;height:100%;border:0;display:block;background:#000;" src="${esc(directUrl)}" allowfullscreen allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen"></iframe></div>`
+        : `<div class="video-modal-frame" id="modal-video-host"><div class="video-placeholder"><h3>Archivált videó</h3><p>Betöltés...</p></div></div>`;
+      const modalActions = directUrl
+        ? `<div class="video-modal-actions"><a class="btn btn-sm btn-primary" href="${esc(directUrl)}" target="_blank" rel="noreferrer">Videó megnyitása új lapon ↗</a></div>`
+        : "";
+      body.innerHTML = `<h1 id="post-modal-title" style="margin:0 0 14px;font-family:var(--display);font-size:28px;line-height:1.05;">${esc(item.title)}</h1>${player}${modalActions}`;
       openModalShell();
+      if (item.local_path) {
+        const seqAtOpen = modalCloseSeq;
+        requestSignedArchiveUrl(item.local_path).then((signedUrl) => {
+          if (!signedUrl || seqAtOpen !== modalCloseSeq) return;
+          const host = $("#modal-video-host");
+          if (!host) return;
+          host.innerHTML = renderArchiveVideoMarkup(signedUrl, item.url || "", { autoplay: true });
+          bindArchiveVideoState(host.querySelector(".video-player-wrap"), { fallbackUrl: item.url || "", autoplay: true });
+        });
+      }
     });
   });
 
