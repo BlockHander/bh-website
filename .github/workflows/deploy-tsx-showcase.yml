@@ -22,6 +22,12 @@ jobs:
       - name: Check out the website repository
         uses: actions/checkout@v4
 
+      - name: Check out Folio
+        uses: actions/checkout@v4
+        with:
+          repository: BlockHander/folio
+          path: folio-src
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
@@ -41,9 +47,10 @@ jobs:
       - name: Assemble the existing site and showcase
         run: |
           mkdir site
-          rsync -a --info=progress2 --exclude='/.git/' --exclude='/.github/' --exclude='/tsx-app/' --exclude='/site/' ./ site/
-          mkdir -p site/tsx
+          rsync -a --info=progress2 --exclude='/.git/' --exclude='/.github/' --exclude='/tsx-app/' --exclude='/folio-src/' --exclude='/site/' ./ site/
+          mkdir -p site/tsx site/folio
           cp -a tsx-app/dist/. site/tsx/
+          rsync -a --exclude='/.git/' --exclude='/.github/' --exclude='/desktop/' folio-src/ site/folio/
           cp site/atlas/index.html site/atlas/404.html
 
       - name: Upload Pages artifact
