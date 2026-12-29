@@ -1,16 +1,58 @@
-/* Atlas of Physics: shared tokens (Anatomy light theme). */
-:root {
-  --page: #f2f2ef; --card: #fbfbfa; --text: #57575a; --strong: #18181a; --muted: #8c8c90;
-  --hi: #26262a; --mid: #8a8a8f; --lo: #b4b4b8; --faint: #d4d4d6; --lit: #000;
-  --red: #e5484d;
-  --serif: 'EB Garamond', Georgia, serif; --sans: 'Inter', system-ui, sans-serif; --mono: 'JetBrains Mono', ui-monospace, monospace;
-  --lift: inset 0 1px 0 0 #fff, 0 0 0 1px #0000000f, 0 1px 1px -.5px #0000000a, 0 3px 3px -1.5px #0000000a, 0 6px 6px -3px #0000000a, 0 12px 12px -6px #0000000a, 0 24px 24px -12px #0000000a;
+/* AtlasClass: Observatory Slate-Indigo shared tokens & base stylesheet. */
+:root,
+:root[data-theme="light"] {
+  --page: #f4f7fb;
+  --card: #ffffff;
+  --elev: #e8eef6;
+  --glass: rgba(255, 255, 255, 0.80);
+  --text: #334155;
+  --strong: #0f172a;
+  --muted: #475569;
+  --hi: #0369a1;
+  --hi-hover: #075985;
+  --hi-ink: #ffffff;
+  --hi-soft: rgba(3, 105, 161, 0.10);
+  --hi-border: rgba(3, 105, 161, 0.34);
+  --mid: #64748b;
+  --lo: #94a3b8;
+  --faint: rgba(15, 23, 42, 0.12);
+  --lit: #075985;
+  --red: #dc2626;
+  --green: #059669;
+  --blue: #0284c7;
+  --brass: #b45309;
+  --green-bg: rgba(5, 150, 105, 0.12);
+  --red-bg: rgba(220, 38, 38, 0.10);
+  --brass-bg: rgba(180, 83, 9, 0.12);
+  --veil: rgba(255, 255, 255, 0.90);
+  --serif: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --lift:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.9),
+    0 0 0 1px rgba(15, 23, 42, 0.06),
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 6px 16px -4px rgba(15, 23, 42, 0.08),
+    0 18px 36px -12px rgba(15, 23, 42, 0.10);
+  --feel-press: 0.965;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.2, 1.3, 0.4, 1);
+  --feel-fast: 150ms;
+  --feel-med: 260ms;
+  --feel-sheet: 360ms;
+  color-scheme: light;
 }
+
 * { box-sizing: border-box; margin: 0; }
-html { background: var(--page); color: var(--text); font: 15px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+html { background: var(--page); color: var(--text); font: 15px/1.6 var(--sans); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 body { background: var(--page); }
 a { color: inherit; }
+::selection { background: var(--hi-soft); color: var(--strong); }
 :focus-visible { outline: 2px solid var(--hi); outline-offset: 3px; }
+
+/* Filled primary surfaces keep high-contrast ink in both light and dark modes. */
+:is(.btn, .pd-btn):not(.ghost):not(.danger), .pd-open, .pd-msg.me, .plan .ribbon,
+.seg button[aria-pressed="true"], .xchips button[aria-pressed="true"] { color: var(--hi-ink); }
 
 /* Page to page: a soft crossfade, under the book opening from its card and closing into it (engine/cover.js).
    Not in Safari (font: -apple-system-body is WebKit's alone): from Nov 2026 PostHog showed ~1 in 5 Safari desktop page
@@ -29,73 +71,126 @@ html.book-vt::view-transition-old(root), html.book-vt::view-transition-new(root)
 
 @media (prefers-color-scheme: dark) {
 
-:root:not([data-theme="light"]) {
-  --page: #121214; --card: #1c1c1f; --text: #a9a9ae; --strong: #f1f1ee; --muted: #85858b;
-  --hi: #e6e6e3; --mid: #7c7c82; --lo: #55555b; --faint: #303035; --lit: #ffffff;
-  --red: #ef5a5f;
-  --lift: inset 0 1px 0 0 #ffffff0d, 0 0 0 1px #ffffff14, 0 2px 4px -1px #00000066, 0 12px 24px -12px #0000008c;
-  --green: #4fbf83; --green-bg: #15291e; --red-bg: #331a1b; --blue: #7ea0e6; --veil: rgba(28, 28, 31, .92);
-  --brass: #e0b04a; --brass-bg: #2b2414;
-  --pf-ink: #1a1a1c; --pf-paper: #d6d4cc;   /* portraits stay a print, dark ink on a dimmed paper: inverted, a face looks like a negative */
-  color-scheme: dark;
-}
+  :root:not([data-theme="light"]) {
+    --page: #0b0f17;
+    --card: #131a26;
+    --elev: #1c2536;
+    --glass: rgba(15, 22, 34, 0.78);
+    --text: #cbd5e1;
+    --strong: #edf2f7;
+    --muted: #94a3b8;
+    --hi: #38bdf8;
+    --hi-hover: #7dd3fc;
+    --hi-ink: #07131e;
+    --hi-soft: rgba(56, 189, 248, 0.14);
+    --hi-border: rgba(56, 189, 248, 0.36);
+    --mid: #64748b;
+    --lo: #475569;
+    --faint: rgba(148, 163, 184, 0.18);
+    --lit: #7dd3fc;
+    --red: #f87171;
+    --green: #34d399;
+    --blue: #38bdf8;
+    --brass: #fbbf24;
+    --green-bg: rgba(16, 185, 129, 0.14);
+    --red-bg: rgba(248, 113, 113, 0.14);
+    --brass-bg: rgba(251, 191, 36, 0.14);
+    --veil: rgba(15, 22, 34, 0.90);
+    --lift:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.05),
+      0 0 0 1px rgba(255, 255, 255, 0.06),
+      0 2px 6px -1px rgba(0, 0, 0, 0.45),
+      0 14px 32px -12px rgba(0, 0, 0, 0.65);
+    --pf-ink: #1a1a1c; --pf-paper: #d6d4cc;   /* portraits stay a print, dark ink on a dimmed paper: inverted, a face looks like a negative */
+    color-scheme: dark;
+  }
 
-/* the figures and their pictures: paper to night, ink to light */
-:root:not([data-theme="light"]) :is(#gl, .panel canvas, .panel img, .vis img, .vis video, .demo video, .subject img, .card img, .shelf img, img[src*="/img/"]) {
-  filter: invert(.9) hue-rotate(180deg);
-}
+  /* the figures and their pictures: tuned so white paper blends into the deep slate-indigo ground */
+  :root:not([data-theme="light"]) :is(#gl, .panel canvas, .panel img, .vis img, .vis video, .demo video, .subject img, .card img, .shelf img, img[src*="/img/"]) {
+    filter: invert(0.92) hue-rotate(192deg) saturate(1.10) brightness(0.96);
+  }
 
-/* text on a filled (now light) button reads dark */
-:root:not([data-theme="light"]) :is(.btn, .pd-btn):not(.ghost), :root:not([data-theme="light"]) .pd-open, :root:not([data-theme="light"]) .pd-msg.me, :root:not([data-theme="light"]) .plan .ribbon,
-:root:not([data-theme="light"]) .seg button[aria-pressed="true"], :root:not([data-theme="light"]) .xchips button[aria-pressed="true"] { color: var(--page); }
+  /* text on a filled button uses high-contrast --hi-ink */
+  :root:not([data-theme="light"]) :is(.btn, .pd-btn):not(.ghost), :root:not([data-theme="light"]) .pd-open, :root:not([data-theme="light"]) .pd-msg.me, :root:not([data-theme="light"]) .plan .ribbon,
+  :root:not([data-theme="light"]) .seg button[aria-pressed="true"], :root:not([data-theme="light"]) .xchips button[aria-pressed="true"] { color: var(--hi-ink); }
 
-/* light literals: hovers, veils behind labels on the figure, the pills over it */
-:root:not([data-theme="light"]) .parts button:hover, :root:not([data-theme="light"]) .parts button:focus-visible, :root:not([data-theme="light"]) .pager button:hover, :root:not([data-theme="light"]) .pd-x:hover { background: #2a2a2e; }
-:root:not([data-theme="light"]) .chart .bar { fill: #2a2a2e; }
-:root:not([data-theme="light"]) .lbl.mark { color: var(--text); }   /* names on the figures: book.css's #86868c, history's #4a4a50 */
-:root:not([data-theme="light"]) .paused, :root:not([data-theme="light"]) .lbl.qmark, :root:not([data-theme="light"]) .tagp, :root:not([data-theme="light"]) .xopen, :root:not([data-theme="light"]) .xbar { background: var(--veil); }
-@media (max-width: 900px) and (min-height: 521px) { :root:not([data-theme="light"]) :is(.corner.br, .corner.bl) { background: var(--veil); } }
-@media (max-width: 600px) { :root:not([data-theme="light"]) .panel .card { background: var(--veil); } }
-:root:not([data-theme="light"]) .flash { background: var(--green-bg); }
-:root:not([data-theme="light"]) .plan-line .tag.warn { background: var(--red-bg); }
-:root:not([data-theme="light"]) .leaf-back .folio, :root:not([data-theme="light"]) .page.left .folio { background: linear-gradient(transparent, var(--card) 45%); }
+  /* hovers, focus rings, veils behind labels on the figure, and pills over it */
+  :root:not([data-theme="light"]) .parts button:focus-visible { background: var(--elev); }
+  @media (hover: hover) and (pointer: fine) {
+    :root:not([data-theme="light"]) .parts button:hover, :root:not([data-theme="light"]) .pager button:hover, :root:not([data-theme="light"]) .pd-x:hover { background: var(--elev); }
+    :root:not([data-theme="light"]) .btn.danger:hover:not(:disabled) { border-color: var(--red); }
+  }
+  :root:not([data-theme="light"]) .chart .bar { fill: var(--elev); }
+  :root:not([data-theme="light"]) .lbl.mark { color: var(--text); }
+  :root:not([data-theme="light"]) .paused, :root:not([data-theme="light"]) .lbl.qmark, :root:not([data-theme="light"]) .tagp, :root:not([data-theme="light"]) .xopen, :root:not([data-theme="light"]) .xbar { background: var(--veil); }
+  @media (max-width: 900px) and (min-height: 521px) { :root:not([data-theme="light"]) :is(.corner.br, .corner.bl) { background: var(--veil); } }
+  @media (max-width: 600px) { :root:not([data-theme="light"]) .panel .card { background: var(--veil); } }
+  :root:not([data-theme="light"]) .flash { background: var(--green-bg); }
+  :root:not([data-theme="light"]) .plan-line .tag.warn { background: var(--red-bg); }
+  :root:not([data-theme="light"]) .leaf-back .folio, :root:not([data-theme="light"]) .page.left .folio { background: linear-gradient(transparent, var(--card) 45%); }
 
-/* right and wrong, Premium's blue */
-:root:not([data-theme="light"]) .choices button.right, :root:not([data-theme="light"]) .ui .mc.ok { background: var(--green-bg); border-color: var(--green); }
-:root:not([data-theme="light"]) .choices button.right .letter, :root:not([data-theme="light"]) .ui .mc.ok b, :root:not([data-theme="light"]) .tag.free, :root:not([data-theme="light"]) .pd .tag.free, :root:not([data-theme="light"]) .pd-ok { color: var(--green); }
-:root:not([data-theme="light"]) .ui .mc.ok .L { background: var(--green); border-color: var(--green); color: var(--page); }
-:root:not([data-theme="light"]) .choices button.wrong, :root:not([data-theme="light"]) .pd-slip { background: var(--red-bg); }
-:root:not([data-theme="light"]) .btn.danger { color: var(--red); border-color: #6b2f31; }
-:root:not([data-theme="light"]) .btn.danger:hover:not(:disabled) { border-color: var(--red); }
-:root:not([data-theme="light"]) .lbl.vec.blue, :root:not([data-theme="light"]) .panel .lbl.blue, :root:not([data-theme="light"]) .xref a, :root:not([data-theme="light"]) .marq .row em { color: var(--blue); }
-:root:not([data-theme="light"]) .xref { border-left-color: var(--blue); }
-:root:not([data-theme="light"]) .chart .total { stroke: var(--blue); }
+  /* right and wrong, accent blue */
+  :root:not([data-theme="light"]) .choices button.right, :root:not([data-theme="light"]) .ui .mc.ok { background: var(--green-bg); border-color: var(--green); }
+  :root:not([data-theme="light"]) .choices button.right .letter, :root:not([data-theme="light"]) .ui .mc.ok b, :root:not([data-theme="light"]) .tag.free, :root:not([data-theme="light"]) .pd .tag.free, :root:not([data-theme="light"]) .pd-ok { color: var(--green); }
+  :root:not([data-theme="light"]) .ui .mc.ok .L { background: var(--green); border-color: var(--green); color: var(--hi-ink); }
+  :root:not([data-theme="light"]) .choices button.wrong, :root:not([data-theme="light"]) .pd-slip { background: var(--red-bg); }
+  :root:not([data-theme="light"]) .btn.danger { color: var(--red); border-color: rgba(248, 113, 113, 0.42); }
+  :root:not([data-theme="light"]) .lbl.vec.blue, :root:not([data-theme="light"]) .panel .lbl.blue, :root:not([data-theme="light"]) .xref a, :root:not([data-theme="light"]) .marq .row em { color: var(--blue); }
+  :root:not([data-theme="light"]) .xref { border-left-color: var(--blue); }
+  :root:not([data-theme="light"]) .chart .total { stroke: var(--blue); }
 }
 
 :root[data-theme="dark"] {
-  --page: #121214; --card: #1c1c1f; --text: #a9a9ae; --strong: #f1f1ee; --muted: #85858b;
-  --hi: #e6e6e3; --mid: #7c7c82; --lo: #55555b; --faint: #303035; --lit: #ffffff;
-  --red: #ef5a5f;
-  --lift: inset 0 1px 0 0 #ffffff0d, 0 0 0 1px #ffffff14, 0 2px 4px -1px #00000066, 0 12px 24px -12px #0000008c;
-  --green: #4fbf83; --green-bg: #15291e; --red-bg: #331a1b; --blue: #7ea0e6; --veil: rgba(28, 28, 31, .92);
-  --brass: #e0b04a; --brass-bg: #2b2414;
+  --page: #0b0f17;
+  --card: #131a26;
+  --elev: #1c2536;
+  --glass: rgba(15, 22, 34, 0.78);
+  --text: #cbd5e1;
+  --strong: #edf2f7;
+  --muted: #94a3b8;
+  --hi: #38bdf8;
+  --hi-hover: #7dd3fc;
+  --hi-ink: #07131e;
+  --hi-soft: rgba(56, 189, 248, 0.14);
+  --hi-border: rgba(56, 189, 248, 0.36);
+  --mid: #64748b;
+  --lo: #475569;
+  --faint: rgba(148, 163, 184, 0.18);
+  --lit: #7dd3fc;
+  --red: #f87171;
+  --green: #34d399;
+  --blue: #38bdf8;
+  --brass: #fbbf24;
+  --green-bg: rgba(16, 185, 129, 0.14);
+  --red-bg: rgba(248, 113, 113, 0.14);
+  --brass-bg: rgba(251, 191, 36, 0.14);
+  --veil: rgba(15, 22, 34, 0.90);
+  --lift:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.05),
+    0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 2px 6px -1px rgba(0, 0, 0, 0.45),
+    0 14px 32px -12px rgba(0, 0, 0, 0.65);
   --pf-ink: #1a1a1c; --pf-paper: #d6d4cc;   /* portraits stay a print, dark ink on a dimmed paper: inverted, a face looks like a negative */
   color-scheme: dark;
 }
 
-/* the figures and their pictures: paper to night, ink to light */
+/* the figures and their pictures: tuned so white paper blends into the deep slate-indigo ground */
 :root[data-theme="dark"] :is(#gl, .panel canvas, .panel img, .vis img, .vis video, .demo video, .subject img, .card img, .shelf img, img[src*="/img/"]) {
-  filter: invert(.9) hue-rotate(180deg);
+  filter: invert(0.92) hue-rotate(192deg) saturate(1.10) brightness(0.96);
 }
 
-/* text on a filled (now light) button reads dark */
+/* text on a filled button uses high-contrast --hi-ink */
 :root[data-theme="dark"] :is(.btn, .pd-btn):not(.ghost), :root[data-theme="dark"] .pd-open, :root[data-theme="dark"] .pd-msg.me, :root[data-theme="dark"] .plan .ribbon,
-:root[data-theme="dark"] .seg button[aria-pressed="true"], :root[data-theme="dark"] .xchips button[aria-pressed="true"] { color: var(--page); }
+:root[data-theme="dark"] .seg button[aria-pressed="true"], :root[data-theme="dark"] .xchips button[aria-pressed="true"] { color: var(--hi-ink); }
 
-/* light literals: hovers, veils behind labels on the figure, the pills over it */
-:root[data-theme="dark"] .parts button:hover, :root[data-theme="dark"] .parts button:focus-visible, :root[data-theme="dark"] .pager button:hover, :root[data-theme="dark"] .pd-x:hover { background: #2a2a2e; }
-:root[data-theme="dark"] .chart .bar { fill: #2a2a2e; }
-:root[data-theme="dark"] .lbl.mark { color: var(--text); }   /* names on the figures: book.css's #86868c, history's #4a4a50 */
+/* hovers, focus rings, veils behind labels on the figure, and pills over it */
+:root[data-theme="dark"] .parts button:focus-visible { background: var(--elev); }
+@media (hover: hover) and (pointer: fine) {
+  :root[data-theme="dark"] .parts button:hover, :root[data-theme="dark"] .pager button:hover, :root[data-theme="dark"] .pd-x:hover { background: var(--elev); }
+  :root[data-theme="dark"] .btn.danger:hover:not(:disabled) { border-color: var(--red); }
+}
+:root[data-theme="dark"] .chart .bar { fill: var(--elev); }
+:root[data-theme="dark"] .lbl.mark { color: var(--text); }
 :root[data-theme="dark"] .paused, :root[data-theme="dark"] .lbl.qmark, :root[data-theme="dark"] .tagp, :root[data-theme="dark"] .xopen, :root[data-theme="dark"] .xbar { background: var(--veil); }
 @media (max-width: 900px) and (min-height: 521px) { :root[data-theme="dark"] :is(.corner.br, .corner.bl) { background: var(--veil); } }
 @media (max-width: 600px) { :root[data-theme="dark"] .panel .card { background: var(--veil); } }
@@ -103,43 +198,44 @@ html.book-vt::view-transition-old(root), html.book-vt::view-transition-new(root)
 :root[data-theme="dark"] .plan-line .tag.warn { background: var(--red-bg); }
 :root[data-theme="dark"] .leaf-back .folio, :root[data-theme="dark"] .page.left .folio { background: linear-gradient(transparent, var(--card) 45%); }
 
-/* right and wrong, Premium's blue */
+/* right and wrong, accent blue */
 :root[data-theme="dark"] .choices button.right, :root[data-theme="dark"] .ui .mc.ok { background: var(--green-bg); border-color: var(--green); }
 :root[data-theme="dark"] .choices button.right .letter, :root[data-theme="dark"] .ui .mc.ok b, :root[data-theme="dark"] .tag.free, :root[data-theme="dark"] .pd .tag.free, :root[data-theme="dark"] .pd-ok { color: var(--green); }
-:root[data-theme="dark"] .ui .mc.ok .L { background: var(--green); border-color: var(--green); color: var(--page); }
+:root[data-theme="dark"] .ui .mc.ok .L { background: var(--green); border-color: var(--green); color: var(--hi-ink); }
 :root[data-theme="dark"] .choices button.wrong, :root[data-theme="dark"] .pd-slip { background: var(--red-bg); }
-:root[data-theme="dark"] .btn.danger { color: var(--red); border-color: #6b2f31; }
-:root[data-theme="dark"] .btn.danger:hover:not(:disabled) { border-color: var(--red); }
+:root[data-theme="dark"] .btn.danger { color: var(--red); border-color: rgba(248, 113, 113, 0.42); }
 :root[data-theme="dark"] .lbl.vec.blue, :root[data-theme="dark"] .panel .lbl.blue, :root[data-theme="dark"] .xref a, :root[data-theme="dark"] .marq .row em { color: var(--blue); }
 :root[data-theme="dark"] .xref { border-left-color: var(--blue); }
 :root[data-theme="dark"] .chart .total { stroke: var(--blue); }
 
-/* Motion: one curve for things arriving or settling (expo-out), one with a little overshoot for things that land
-   (a chip, a toast). Durations: under .3s for anything a student does often (pressing, answering, the drawer, hovers);
-   longer only for rare moments (level-up, a theme switch, the book opening). */
-:root { --ease-out: cubic-bezier(.16, 1, .3, 1); --ease-spring: cubic-bezier(.2, 1.3, .4, 1); }
-
 /* The light/dark button (tools/build.mjs puts it in the nav and the footer, engine/book.js in a chapter's top bar):
    a moon while the page is light, a sun while it is dark (the head script sets aria-pressed to "dark is on") */
-.theme { display: inline-grid; place-items: center; width: 36px; height: 36px; flex: none; padding: 0; border: 0; border-radius: 50%;
-  background: none; color: var(--hi); cursor: pointer; }
-.theme:hover { background: color-mix(in srgb, var(--strong) 10%, transparent); }
-.theme:focus-visible { outline: 2px solid var(--strong); outline-offset: 2px; }
+.theme {
+  display: inline-grid; place-items: center; width: 36px; height: 36px; flex: none; padding: 0; border: 0; border-radius: 50%;
+  background: none; color: var(--strong); cursor: pointer;
+  transition: background var(--feel-fast) var(--ease-out), color var(--feel-fast) var(--ease-out), transform var(--feel-fast) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .theme:hover { background: var(--hi-soft); color: var(--hi); }
+}
+.theme:active { transform: scale(var(--feel-press)); }
+.theme:focus-visible { outline: 2px solid var(--hi); outline-offset: 2px; }
 .theme svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .theme .sun, .theme[aria-pressed="true"] .moon { display: none; }
 .theme[aria-pressed="true"] .sun { display: block; }
+
 /* switching: the whole page cross-fades, slowly enough to be easy on the eyes (the head script adds .theme-vt for the
    switch's view transition); every part that has its own transition name (the nav, a book) fades with the page */
-html.theme-vt::view-transition-group(*) { animation-duration: .5s; }
-html.theme-vt::view-transition-old(*), html.theme-vt::view-transition-new(*) { animation: .5s var(--ease-out) both; mix-blend-mode: normal; }
+html.theme-vt::view-transition-group(*) { animation-duration: 0.48s; }
+html.theme-vt::view-transition-old(*), html.theme-vt::view-transition-new(*) { animation: 0.48s var(--ease-out) both; mix-blend-mode: normal; }
 html.theme-vt::view-transition-old(*) { animation-name: theme-out; }
 html.theme-vt::view-transition-new(*) { animation-name: theme-in; }
 @keyframes theme-out { to { opacity: 0; } }
 @keyframes theme-in { from { opacity: 0; } }
 
-/* Skeletons (the colours win over whatever the placeholder borrows its shape from, a .btn or a .ring): what's loading, drawn in its own place and at its own size, so nothing moves when it arrives (tools/build.mjs
-   appends this to every atlas.css, as it does theme.css). A .sk holds its line height with a &nbsp; and hides the text;
-   a soft light runs across it. */
+/* Skeletons (the colours win over whatever the placeholder borrows its shape from, a .btn or a .ring): what's loading,
+   drawn in its own place and at its own size, so nothing moves when it arrives (tools/build.mjs appends this to every
+   atlas.css, as it does theme.css). A .sk holds its line height with a &nbsp; and hides the text; a soft light runs across it. */
 .sk { display: inline-block; vertical-align: middle; max-width: 100%; min-width: 2em; border-radius: 6px; color: transparent !important;
   background: color-mix(in srgb, var(--strong) 8%, transparent) !important; border-color: transparent !important; box-shadow: none !important; position: relative; overflow: hidden; user-select: none; pointer-events: none; line-height: 1; }
 .sk::after { content: ''; position: absolute; inset: 0; transform: translateX(-100%);
@@ -147,4 +243,11 @@ html.theme-vt::view-transition-new(*) { animation-name: theme-in; }
 .sk.round { border-radius: 50%; }
 .sk.block { display: block; }
 @keyframes sk { to { transform: translateX(100%); } }
-@media (prefers-reduced-motion: reduce) { .sk::after { animation: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .sk::after { animation: none; }
+  .theme { transition: none; }
+  .theme:active { transform: none; }
+  html.theme-vt::view-transition-group(*),
+  html.theme-vt::view-transition-old(*),
+  html.theme-vt::view-transition-new(*) { animation-duration: 0.01ms !important; }
+}
