@@ -7,10 +7,10 @@
 .seal .i { fill: none; stroke: var(--strong); stroke-width: .8; }
 .seal .g { fill: none; stroke: var(--brass); stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; }
 .seal .t { fill: var(--brass); font-family: var(--mono); font-weight: 500; text-anchor: middle; dominant-baseline: central; }
-.seal.locked .o { fill: none; stroke: var(--lo); stroke-dasharray: 3 3; }
+.seal.locked .o { fill: none; stroke: var(--mid); stroke-dasharray: 3 3; }
 .seal.locked .i { stroke: var(--faint); }
-.seal.locked .g { stroke: var(--lo); }
-.seal.locked .t { fill: var(--lo); }
+.seal.locked .g { stroke: var(--mid); }
+.seal.locked .t { fill: var(--muted); }
 
 .rw-stars { display: inline-flex; gap: 2px; vertical-align: -2px; }
 .rw-stars svg { width: 13px; height: 13px; stroke-width: 1.6; stroke-linejoin: round; }
@@ -40,7 +40,7 @@
 
 /* seal toasts: top centre, clear of the notch, above the drawer and the bottom sheet */
 .rw-toasts {
-  position: fixed; z-index: 40; top: calc(12px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%);
+  position: fixed; z-index: 40; top: calc(68px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%);
   width: min(380px, calc(100% - 24px)); display: grid; gap: 8px; pointer-events: none;
 }
 .rw-toast {
